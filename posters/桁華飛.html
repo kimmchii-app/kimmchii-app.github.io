@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桁華飛｜退休雀聖的牌桌</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script src="poster.js"></script>
+<!-- 主題：退休雀聖的牌桌。麻將桌的綠絨布是底色，吊燈的暖光從上面打下來；封面是一張象牙色的大牌，照片嵌在牌面上。
+     段落用麻將局數「東風東」到「南風西」標示，分隔線是一顆骰子。一手胡在一條的牌、夜市的假算命攤、
+     摺過的舊紅包袋和招財古錢、沒上色的半開蓮花、一隻鳥雜貨店，最後是一張點了才翻開的「中」 -->
+<style>
+  :root {
+    --felt: #0d3b2c;
+    --felt-deep: #072419;
+    --ivory: #f6f0de;
+    --ivory-2: #e6dabb;
+    --jade: #2a8a5c;
+    --jade-dark: #145236;
+    --red: #c4232b;
+    --gold: #d9a93a;
+    --gold-hi: #f3cf72;
+    --navy: #1d2a52;
+    --ink: #f1ead6;
+    --muted: #a9bba9;
+    --line: rgba(217, 169, 58, .35);
+    --card-ink: #2a2418;
+    --card-muted: #6d644c;
+    --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+    --mono: "Consolas", "Courier New", ui-monospace, monospace;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--felt-deep); }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 16px/1.85 var(--sans);
+    background:
+      radial-gradient(70% 34% at 50% 0%, rgba(255, 210, 120, .26), transparent 72%),
+      radial-gradient(120% 60% at 50% 40%, transparent 55%, rgba(0, 0, 0, .35)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .1 0 0 0 0 .06 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(var(--felt), #0a3225 60%, var(--felt-deep));
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  .nw { white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  main { max-width: 600px; margin: 0 auto; padding: 0 16px 64px; }
+
+  /* ---------- 麻將牌 ---------- */
+  .tile {
+    --w: clamp(29px, 9.4vw, 44px);
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: var(--w);
+    aspect-ratio: 3 / 4;
+    border-radius: calc(var(--w) * .14);
+    background: linear-gradient(170deg, #fffbef, var(--ivory) 45%, var(--ivory-2));
+    box-shadow:
+      0 calc(var(--w) * .13) 0 var(--jade),
+      0 calc(var(--w) * .13 + 2px) 0 var(--jade-dark),
+      0 calc(var(--w) * .13 + 8px) 14px rgba(0, 0, 0, .45),
+      inset 0 1px 0 #fff;
+    font: 900 calc(var(--w) * .6)/1 var(--serif);
+    color: var(--navy);
+    user-select: none;
+  }
+  .tile b { font-weight: 900; }
+  .tile.wan { grid-template-rows: auto auto; align-content: center; gap: 1px; font-size: calc(var(--w) * .42); }
+  .tile.wan b { color: var(--navy); }
+  .tile.wan i { font-style: normal; color: var(--red); }
+  .tile.zhong b { color: var(--red); font-size: calc(var(--w) * .66); }
+  .tile.fa b { color: var(--jade); font-size: calc(var(--w) * .62); }
+  .tile .bird { width: 80%; height: auto; }
+  .tile.name { --w: clamp(42px, 13vw, 56px); }
+  .tile.name b { color: var(--navy); }
+
+  /* ---------- 共用 ---------- */
+  .divider { display: flex; align-items: center; gap: 14px; margin: 46px 0 40px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+  .die {
+    width: 22px; height: 22px; border-radius: 5px;
+    background:
+      radial-gradient(circle at 28% 28%, var(--red) 0 2.3px, transparent 2.9px),
+      radial-gradient(circle at 72% 28%, var(--red) 0 2.3px, transparent 2.9px),
+      radial-gradient(circle at 28% 72%, var(--red) 0 2.3px, transparent 2.9px),
+      radial-gradient(circle at 72% 72%, var(--red) 0 2.3px, transparent 2.9px),
+      linear-gradient(145deg, #fffbef, var(--ivory-2));
+    box-shadow: 0 2px 0 #b9ad8a, 0 5px 10px rgba(0, 0, 0, .45);
+    rotate: 14deg;
+  }
+  .round {
+    display: table;
+    margin: 0 auto 12px;
+    padding: 3px 14px 3px calc(14px + .4em);
+    font: 900 13px/1.6 var(--serif);
+    letter-spacing: .4em;
+    color: var(--red);
+    background: linear-gradient(170deg, #fffbef, var(--ivory-2));
+    border-radius: 4px;
+    box-shadow: 0 3px 0 var(--jade), 0 5px 0 var(--jade-dark), 0 8px 12px rgba(0, 0, 0, .35);
+  }
+  h2 {
+    margin: 0 0 24px;
+    font: 900 clamp(27px, 7.6vw, 35px)/1.3 var(--serif);
+    text-align: center;
+    letter-spacing: .12em;
+    color: var(--ivory);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+  }
+  .sec { padding: 4px 0; }
+  :where(.sec) p { margin: 0 0 12px; }
+  .climax { margin: 26px 0 0; font: 900 20px/1.75 var(--serif); text-align: center; color: var(--gold-hi); letter-spacing: .04em; }
+  .note { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+  .art { display: block; margin: 0 auto 26px; }
+  .art > svg { display: block; margin-inline: auto; }
+
+  /* ---------- 封面 ---------- */
+  .cover { position: relative; margin: 0 -16px; padding: 34px 16px 6px; text-align: center; overflow: clip; }
+  .cover::before {
+    content: "";
+    position: absolute; left: 50%; top: -40px;
+    width: 640px; height: 520px; margin-left: -320px;
+    background: radial-gradient(closest-side, rgba(255, 214, 130, .28), rgba(255, 214, 130, .06) 55%, transparent);
+    pointer-events: none;
+    animation: hum 7s ease-in-out infinite;
+  }
+  .hero { position: relative; width: min(72%, 290px); margin: 0 auto; }
+  .big-tile {
+    position: relative;
+    padding: 11px;
+    border-radius: 24px;
+    background: linear-gradient(165deg, #fffbef, var(--ivory) 40%, var(--ivory-2));
+    box-shadow:
+      0 16px 0 var(--jade),
+      0 19px 0 var(--jade-dark),
+      0 44px 60px rgba(0, 0, 0, .55),
+      inset 0 2px 0 #fff;
+    rotate: -2deg;
+    animation: float 7s ease-in-out infinite alternate;
+  }
+  .big-tile .face { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 15px; background: var(--felt-deep); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25); }
+  .big-tile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .big-tile .face::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .28) 48%, transparent 60%) 120% 0 / 300% 100% no-repeat;
+    animation: sheen 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .kicker { margin: 52px 0 6px; font: 700 14px/1.6 var(--sans); letter-spacing: .3em; color: var(--gold-hi); }
+  h1 { margin: 0; font: 900 clamp(52px, 17vw, 78px)/1.15 var(--serif); letter-spacing: .14em; padding-left: .14em; color: var(--ivory); text-shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 0 40px rgba(255, 214, 130, .25); }
+  .alias { margin: 6px 0 0; font: 700 15px/1.6 var(--serif); letter-spacing: .3em; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .chips li { padding: 2px 12px; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: rgba(0, 0, 0, .18); }
+  .tagline { margin: 30px 0 0; font: 900 clamp(21px, 6vw, 25px)/1.7 var(--serif); color: var(--gold-hi); }
+
+  /* ---------- 01 個人資料 ---------- */
+  .card {
+    padding: 26px 22px 18px;
+    color: var(--card-ink);
+    background: linear-gradient(170deg, #fffbef, var(--ivory) 50%, var(--ivory-2));
+    border-radius: 14px;
+    box-shadow: 0 10px 0 var(--jade), 0 13px 0 var(--jade-dark), 0 30px 50px rgba(0, 0, 0, .5), inset 0 1px 0 #fff;
+  }
+  .name-tiles { display: flex; justify-content: center; gap: 10px; margin: 0 0 24px; }
+  .name-tiles .tile { box-shadow: 0 6px 0 var(--jade), 0 8px 0 var(--jade-dark), 0 12px 14px rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(0, 0, 0, .08); }
+  .register { margin: 0; }
+  .register div { display: grid; grid-template-columns: 3.6em 1fr; gap: 10px; padding: 9px 0; border-top: 1px dashed rgba(42, 36, 24, .22); }
+  .register div:first-child { border-top: 0; }
+  .register dt { font: 900 14px/1.75 var(--serif); color: var(--red); letter-spacing: .1em; }
+  .register dd { margin: 0; font-size: 15px; line-height: 1.75; }
+
+  /* ---------- 02 胡牌 ---------- */
+  .hand { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px; margin: 6px 0 40px; }
+  .meld { display: flex; gap: 3px; }
+  .win { position: relative; }
+  .win .tile { translate: 0 -8px; box-shadow: 0 calc(var(--w) * .13) 0 var(--jade), 0 calc(var(--w) * .13 + 2px) 0 var(--jade-dark), 0 0 0 2px var(--gold-hi), 0 0 26px rgba(243, 207, 114, .55); }
+  .win::after {
+    content: "胡";
+    position: absolute; left: 50%; top: -38px;
+    translate: -50% 0;
+    font: 900 15px/1 var(--serif);
+    color: var(--gold-hi);
+    animation: bob 2.6s ease-in-out infinite;
+  }
+  .js .hand[data-reveal] .tile { opacity: 0; translate: 0 -18px; transition: opacity .5s var(--ease), translate .5s var(--ease); }
+  .js .hand[data-reveal].is-visible .tile { opacity: 1; translate: 0 0; }
+  .js .hand[data-reveal].is-visible .win .tile { translate: 0 -8px; transition-delay: .7s; }
+  .hand .meld:nth-child(2) .tile { transition-delay: .25s; }
+
+  /* ---------- 03 算命攤 ---------- */
+  .stall { width: 100%; border-radius: 8px; box-shadow: 0 24px 50px rgba(0, 0, 0, .5), 0 0 0 1px rgba(217, 169, 58, .18); }
+  .stall .bulb { animation: twinkle 3.2s ease-in-out infinite; animation-delay: var(--d); }
+  .stall .glow { animation: hum 5s ease-in-out infinite; }
+  .stall .banner { transform-box: fill-box; transform-origin: 50% 0; animation: flutter 5s ease-in-out infinite alternate; }
+  .stall .banner-ch { font: 900 22px var(--serif); fill: #f3d68a; }
+  .stall .box-big { font: 900 19px var(--serif); fill: #c4232b; letter-spacing: .06em; }
+
+  /* ---------- 04 招財術 ---------- */
+  .luck { width: min(80%, 300px); overflow: visible; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .5)); }
+  .luck .hb-ch { font: 900 30px var(--serif); fill: #f3d68a; }
+  .luck .coin-ch { font: 900 12px var(--serif); fill: #6b4a10; }
+  .luck .coin { transform-box: fill-box; transform-origin: 50% 50%; animation: coin 6s ease-in-out infinite alternate; }
+  .luck .glint { transform-box: fill-box; transform-origin: 50% 50%; animation: glint 4s ease-in-out infinite; }
+  .charms { margin: 0 0 18px; padding: 0; list-style: none; }
+  .charms li { position: relative; padding: 0 0 0 30px; margin: 0 0 14px; }
+  .charms li::before {
+    content: "";
+    position: absolute; left: 2px; top: .38em;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: radial-gradient(circle, transparent 0 2.5px, transparent 2.5px), radial-gradient(circle at 38% 32%, #fbe6a2, var(--gold) 55%, #9a7020);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  }
+  .charms li::after { content: ""; position: absolute; left: 7px; top: calc(.38em + 5px); width: 6px; height: 6px; background: var(--felt); }
+  .charms b { color: var(--gold-hi); font-family: var(--serif); }
+
+  /* ---------- 05 蓮花與柯小姐（保持神祕，只留蓮花） ---------- */
+  .lotus { width: min(64%, 250px); overflow: visible; }
+  .climax.quote { font-size: clamp(16px, 4.9vw, 20px); }
+  .lotus path { fill: none; stroke: var(--ivory); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .js .lotus-wrap[data-reveal] .lotus path { stroke-dashoffset: 1; }
+  .js .lotus-wrap[data-reveal].is-visible .lotus path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease) calc(var(--i) * .22s); }
+
+  /* ---------- 06 雜貨店 ---------- */
+  .shop { width: min(92%, 360px); border-radius: 8px; box-shadow: 0 24px 50px rgba(0, 0, 0, .5), 0 0 0 1px rgba(217, 169, 58, .18); }
+  .shop .sign { font: 900 19px var(--serif); fill: #c4232b; letter-spacing: .08em; }
+  .shop .rent { font: 900 11px var(--serif); fill: #fff3d0; }
+  .shop .smoke { animation: drift 5s ease-in-out infinite alternate; }
+  .shop .awning { transform-box: fill-box; transform-origin: 50% 100%; animation: flutter 6s ease-in-out infinite alternate; }
+
+  /* ---------- 07 借運 ---------- */
+  .bet { position: relative; display: grid; justify-items: center; margin: 4px 0 30px; }
+  .flip { --w: 92px; position: relative; display: block; width: var(--w); aspect-ratio: 3 / 4; cursor: pointer; perspective: 600px; -webkit-tap-highlight-color: transparent; }
+  .flip-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .9s var(--ease); }
+  .flip .face {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    border-radius: 13px;
+    backface-visibility: hidden;
+    box-shadow: 0 10px 0 var(--jade-dark), 0 22px 26px rgba(0, 0, 0, .5);
+  }
+  .flip .back { background: radial-gradient(circle at 30% 25%, #3fae78, var(--jade) 55%, var(--jade-dark)); box-shadow: 0 10px 0 #c9bd9a, 0 12px 0 #a39776, 0 22px 26px rgba(0, 0, 0, .5), inset 0 0 0 3px rgba(255, 255, 255, .12); }
+  .flip .back::after { content: ""; width: 46%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .22); }
+  .flip .front { transform: rotateY(180deg); background: linear-gradient(170deg, #fffbef, var(--ivory) 45%, var(--ivory-2)); font: 900 62px/1 var(--serif); color: var(--red); box-shadow: 0 10px 0 var(--jade), 0 12px 0 var(--jade-dark), 0 0 0 2px var(--gold-hi), 0 0 40px rgba(243, 207, 114, .5); }
+  #blow:checked ~ .flip .flip-inner { transform: rotateY(180deg); }
+  #blow:focus-visible ~ .flip { outline: 2px solid var(--gold-hi); outline-offset: 10px; border-radius: 14px; }
+  .bet-hint { margin: 42px 0 0; font: 700 15px/1.6 var(--serif); color: var(--muted); letter-spacing: .12em; text-align: center; }
+  .bet-hint .on { display: none; color: var(--gold-hi); font-size: 19px; }
+  #blow:checked ~ .bet-hint .on { display: inline; }
+  #blow:checked ~ .bet-hint .off { display: none; }
+  .ways { margin: 0; padding: 0; list-style: none; }
+  .ways li { position: relative; padding: 0 0 0 26px; margin: 0 0 14px; }
+  .ways li::before { content: ""; position: absolute; left: 3px; top: .5em; width: 9px; height: 12px; border-radius: 2px; background: var(--ivory); box-shadow: 0 2px 0 var(--jade); }
+
+  /* ---------- 結尾 ---------- */
+  .end { position: relative; padding: 18px 0 0; text-align: center; }
+  .end .hero { width: min(62%, 250px); }
+  .end .big-tile { rotate: 2deg; animation-direction: alternate-reverse; }
+  .last { margin: 56px 0 0; font: 900 clamp(21px, 6vw, 26px)/1.75 var(--serif); }
+  .last .hl { color: var(--gold-hi); }
+  .hope { margin: 16px 0 0; color: var(--muted); }
+  .seal {
+    display: grid; place-items: center;
+    width: 64px; height: 64px;
+    margin: 32px auto 0;
+    font: 900 36px/1 var(--serif);
+    color: var(--red);
+    border: 3px solid var(--red);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px var(--felt), inset 0 0 0 3.5px var(--red);
+    rotate: -8deg;
+    opacity: .9;
+  }
+  .js .seal[data-reveal] { translate: none; transition: none; }
+  .js .seal[data-reveal].is-visible { animation: stamp .6s var(--ease) .2s both; }
+  .colophon { margin: 18px 0 0; font-size: 13px; letter-spacing: .2em; color: var(--muted); }
+
+  /* ---------- 動態 ---------- */
+  @keyframes hum { 50% { opacity: .7; } }
+  @keyframes float { from { translate: 0 0; } to { translate: 0 -8px; } }
+  @keyframes sheen { 0%, 55% { background-position: 120% 0; } 100% { background-position: -20% 0; } }
+  @keyframes bob { 50% { translate: -50% -4px; } }
+  @keyframes twinkle { 50% { opacity: .55; } }
+  @keyframes flutter { from { skew: 0deg 0deg; } to { skew: -2deg 0deg; } }
+  @keyframes coin { from { rotate: -4deg; translate: 0 0; } to { rotate: 5deg; translate: 0 -5px; } }
+  @keyframes glint { 0%, 70%, 100% { opacity: 0; scale: .4; } 80% { opacity: 1; scale: 1; } }
+  @keyframes drift { from { translate: 0 0; opacity: .2; } to { translate: 3px -4px; opacity: .45; } }
+  @keyframes stamp { 0% { opacity: 0; scale: 1.8; } 70% { opacity: .95; scale: .95; } 100% { opacity: .9; scale: 1; } }
+  .js [data-reveal] { opacity: 0; translate: 0 16px; transition: opacity .8s var(--ease), translate .8s var(--ease); }
+  .js [data-reveal].is-visible { opacity: 1; translate: none; }
+
+  @media (max-width: 420px) {
+    .card { padding: 22px 16px 14px; }
+    .register div { grid-template-columns: 3.2em 1fr; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js [data-reveal], .js .hand[data-reveal] .tile { opacity: 1; translate: none; }
+    .js .lotus-wrap[data-reveal] .lotus path { stroke-dashoffset: 0; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a13"/><stop offset="1" stop-color="#12291f"/></linearGradient>
+    <radialGradient id="lamp"><stop offset="0" stop-color="#ffd98a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a141c"/><stop offset=".5" stop-color="#d0262e"/><stop offset="1" stop-color="#9a141c"/></linearGradient>
+    <linearGradient id="hongbao" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2363c"/><stop offset=".6" stop-color="#b8141d"/><stop offset="1" stop-color="#8e0f16"/></linearGradient>
+    <radialGradient id="gold" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fbe6a2"/><stop offset=".5" stop-color="#d9a93a"/><stop offset="1" stop-color="#9a7020"/></radialGradient>
+    <linearGradient id="kraft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c48e"/><stop offset="1" stop-color="#c9a468"/></linearGradient>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2219"/><stop offset=".6" stop-color="#173528"/><stop offset="1" stop-color="#2a3a28"/></linearGradient>
+    <linearGradient id="facade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cdc3a6"/><stop offset=".5" stop-color="#e4dbc0"/><stop offset="1" stop-color="#c3b99b"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4" stop-opacity=".5"/><stop offset="1" stop-color="#c8862e" stop-opacity=".45"/></linearGradient>
+    <radialGradient id="shopglow" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#fff6da" stop-opacity=".7"/><stop offset="1" stop-color="#b8761e" stop-opacity=".5"/></radialGradient>
+  </defs>
+</svg>
+<main>
+
+  <!-- 封面：嵌在大牌上的照片 -->
+  <header class="cover">
+    <figure class="hero" data-reveal>
+      <div class="big-tile"><div class="face"><img src="../images/characters/桁華飛-1.jpg" alt="桁華飛戴著金框圓眼鏡，嘴角帶笑看過來，穿著橘灰色花紋襯衫"></div></div>
+    </figure>
+    <p class="kicker" data-reveal><span class="nw">嘉義夜市</span>・<span class="nw">退休雀聖</span></p>
+    <h1 data-reveal><span class="nw">桁華飛</span></h1>
+    <p class="alias" data-reveal><span class="nw">桁爺</span>・<span class="nw">華仔</span></p>
+    <ul class="chips" data-reveal><li><span class="nw">前澳門雀聖</span></li><li><span class="nw">47 歲</span></li><li><span class="nw">181 cm</span></li></ul>
+    <p class="tagline" data-reveal>天時地利人和，<br>我命由我不由天。</p>
+  </header>
+
+  <div class="divider" aria-hidden="true"><span class="die"></span></div>
+
+  <!-- 01 個人資料 -->
+  <section class="sec">
+    <p class="round" data-reveal>東風東</p>
+    <h2 data-reveal>人稱<span class="nw">桁爺</span></h2>
+    <div class="card" data-reveal>
+      <p class="name-tiles" role="img" aria-label="三張麻將牌，刻著桁、華、飛"><span class="tile name"><b>桁</b></span><span class="tile name"><b>華</b></span><span class="tile name"><b>飛</b></span></p>
+      <dl class="register">
+        <div><dt>稱呼</dt><dd>年紀比他小的叫他<span class="nw">桁爺</span>，比他大的<span class="nw">叫他華仔</span></dd></div>
+        <div><dt>年齡</dt><dd><span class="nw">47 歲</span></dd></div>
+        <div><dt>身高</dt><dd><span class="nw">181 cm</span></dd></div>
+        <div><dt>外貌</dt><dd><span class="nw">後梳的黑髮</span>、<span class="nw">棕色眼睛</span>，<span class="nw">長相痞氣</span></dd></div>
+        <div><dt>刺青</dt><dd>腰上一朵<span class="nw">半開的蓮花</span></dd></div>
+        <div><dt>衣著</dt><dd>花花綠綠的<span class="nw">休閒襯衫</span>、<span class="nw">休閒褲</span>、<span class="nw">夾腳拖</span>、<span class="nw">墨鏡</span></dd></div>
+        <div><dt>住處</dt><dd><span class="nw">嘉義</span>的<span class="nw">無電梯小公寓</span>，樓下開<span class="nw">雜貨店</span></dd></div>
+        <div><dt>車</dt><dd>老款<span class="nw">黑色賓士</span>、復古的<span class="nw">野狼檔車</span></dd></div>
+        <div><dt>錢</dt><dd>銀行存了很多，<span class="nw">沒做任何投資</span>；錢包裡<span class="nw">現金和零錢</span>很多</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span class="die"></span></div>
+
+  <!-- 02 雀聖 -->
+  <section class="sec">
+    <p class="round" data-reveal>東風南</p>
+    <h2 data-reveal><span class="nw">永遠的冠軍</span></h2>
+    <div class="hand" data-reveal role="img" aria-label="一手胡牌：一萬、二萬、三萬，三張紅中，最後胡的是一條"><div class="meld"><span class="tile wan" role="img" aria-label="一萬"><b>一</b><i>萬</i></span><span class="tile wan" role="img" aria-label="二萬"><b>二</b><i>萬</i></span><span class="tile wan" role="img" aria-label="三萬"><b>三</b><i>萬</i></span></div><div class="meld"><span class="tile zhong" role="img" aria-label="紅中"><b>中</b></span><span class="tile zhong" role="img" aria-label="紅中"><b>中</b></span><span class="tile zhong" role="img" aria-label="紅中"><b>中</b></span></div><div class="meld win"><span class="tile bird-tile" role="img" aria-label="一條"><svg class="bird" viewBox="0 0 40 52" aria-hidden="true"><path d="M3 45 L13 33 L17 39 Z" fill="#c4232b"/><ellipse cx="21" cy="33" rx="11.5" ry="8" transform="rotate(-25 21 33)" fill="#1f7a4a"/><circle cx="30" cy="20.5" r="5.6" fill="#1f7a4a"/><path d="M35 19.5 L40 21.6 L35 23.4 Z" fill="#d9a93a"/><circle cx="31.6" cy="19.6" r="1.2" fill="#fbf7ea"/><path d="M29.5 15.2 q2-4.6 5.6-3.4 q-2.4 1-3.2 4.2 z" fill="#c4232b"/><path d="M13.5 32.5 Q21 25 28.5 30 Q21 37 13.5 32.5 Z" fill="#1d2a52"/><path d="M19 40.5 L18 47.5 M23.5 40 L23.5 47.5" stroke="#c4232b" stroke-width="1.7" stroke-linecap="round"/></svg></span></div></div>
+    <p data-reveal>年輕時去<span class="nw">澳門</span>工作，迷上那裡的<span class="nw">賭場和牌館</span>，<span class="nw">連霸好幾年</span>的<span class="nw">澳門雀聖</span>。</p>
+    <p data-reveal>他覺得自己的運氣<span class="nw">差不多用完了</span>，就帶著<span class="nw">連勝雀聖</span>的名號<span class="nw">安全下莊</span>。三年前退休，回<span class="nw">台灣</span><span class="nw">嘉義</span>定居。</p>
+    <p data-reveal>現在只出入<span class="nw">小型麻將館</span>，偶爾去認識的<span class="nw">地下賭場</span>玩幾局，給朋友<span class="nw">做場子</span>。他不提當年，真的提到了，也只說是過去的<span class="nw">好運氣</span>。</p>
+    <p class="climax" data-reveal>退休的隔年，<span class="nw">麻將比賽</span>不辦了。<br>他成了<span class="nw">永遠的冠軍</span>。</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span class="die"></span></div>
+
+  <!-- 03 算命攤 -->
+  <section class="sec">
+    <p class="round" data-reveal>東風西</p>
+    <h2 data-reveal>夜市的<span class="nw">假算命攤</span></h2>
+    <div class="art" data-reveal><svg class="stall" viewBox="0 0 320 250" role="img" aria-label="夜市角落的小算命攤：紅布條寫著童叟無欺，桌上的燈箱寫著手相、面相"><rect width="320" height="250" rx="8" fill="url(#night)"/><ellipse class="glow" cx="225" cy="160" rx="110" ry="60" fill="url(#lamp)"/><path d="M-10 24 Q160 80 330 24" fill="none" stroke="#3a382c" stroke-width="1.3"/><g class="bulb" style="--d:0s"><circle cx="5.45" cy="37.86" r="11" fill="#ffcf6e" opacity=".18"/><rect x="3.45" y="28.86" width="4" height="4" fill="#2b2a22"/><circle cx="5.45" cy="36.86" r="4.2" fill="#ffd98a"/></g><g class="bulb" style="--d:-0.37s"><circle cx="36.36" cy="46.19" r="11" fill="#ffcf6e" opacity=".18"/><rect x="34.36" y="37.19" width="4" height="4" fill="#2b2a22"/><circle cx="36.36" cy="45.19" r="4.2" fill="#ffd98a"/></g><g class="bulb" style="--d:-0.74s"><circle cx="67.27" cy="52.67" r="11" fill="#ffcf6e" opacity=".18"/><rect x="65.27" y="43.67" width="4" height="4" fill="#2b2a22"/><circle cx="67.27" cy="51.67" r="4.2" fill="#ffd98a"/></g><g class="bulb" style="--d:-1.11s"><circle cx="98.18" cy="57.3" r="11" fill="#ffcf6e" opacity=".18"/><rect x="96.18" y="48.3" width="4" height="4" fill="#2b2a22"/><circle cx="98.18" cy="56.3" r="4.2" fill="#ffd98a"/></g><g class="bulb" style="--d:-1.48s"><circle cx="129.09" cy="60.07" r="11" fill="#ffcf6e" opacity=".18"/><rect x="127.09" y="51.07" width="4" height="4" fill="#2b2a22"/><circle cx="129.09" cy="59.07" r="4.2" fill="#ffd98a"/></g><g class="bulb" style="--d:-1.85s"><circle cx="160" cy="61" r="11" fill="#ffcf6e" opacity=".18"/><rect x="158" y="52" width="4" height="4" fill="#2b2a22"/><circle cx="160" cy="60" r="4.2" fill="#ffd98a"/></g><g class="bulb" style="--d:-2.22s"><circle cx="190.91" cy="60.07" r="11" fill="#ffcf6e" opacity=".18"/><rect x="188.91" y="51.07" width="4" height="4" fill="#2b2a22"/><circle cx="190.91" cy="59.07" r="4.2" fill="#ffd98a"/></g><g class="bulb" style="--d:-2.59s"><circle cx="221.82" cy="57.3" r="11" fill="#ffcf6e" opacity=".18"/><rect x="219.82" y="48.3" width="4" height="4" fill="#2b2a22"/><circle cx="221.82" cy="56.3" r="4.2" fill="#ffd98a"/></g><g class="bulb" style="--d:-2.96s"><circle cx="252.73" cy="52.67" r="11" fill="#ffcf6e" opacity=".18"/><rect x="250.73" y="43.67" width="4" height="4" fill="#2b2a22"/><circle cx="252.73" cy="51.67" r="4.2" fill="#ffd98a"/></g><g class="bulb" style="--d:-3.33s"><circle cx="283.64" cy="46.19" r="11" fill="#ffcf6e" opacity=".18"/><rect x="281.64" y="37.19" width="4" height="4" fill="#2b2a22"/><circle cx="283.64" cy="45.19" r="4.2" fill="#ffd98a"/></g><g class="bulb" style="--d:-3.7s"><circle cx="314.55" cy="37.86" r="11" fill="#ffcf6e" opacity=".18"/><rect x="312.55" y="28.86" width="4" height="4" fill="#2b2a22"/><circle cx="314.55" cy="36.86" r="4.2" fill="#ffd98a"/></g><path d="M52 56 V236" stroke="#5b4a34" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="54" r="3.4" fill="#d9a93a"/><g class="banner"><path d="M55 64 H98 V212 L89 222 L80 212 L71 222 L62 212 L55 212 Z" fill="url(#cloth)"/><path d="M60 70 H93 V206 H60 Z" fill="none" stroke="#e9c66a" stroke-width=".9" opacity=".75"/><text class="banner-ch" x="76.5" y="98" text-anchor="middle">童</text><text class="banner-ch" x="76.5" y="129" text-anchor="middle">叟</text><text class="banner-ch" x="76.5" y="160" text-anchor="middle">無</text><text class="banner-ch" x="76.5" y="191" text-anchor="middle">欺</text></g><path d="M124 186 H306 L312 236 H118 Z" fill="#8f1a21"/><path d="M124 186 H306 L308 196 H122 Z" fill="#b3262d"/><path d="M124 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M136.2 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M148.4 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M160.6 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M172.8 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M185 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M197.2 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M209.4 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M221.6 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M233.8 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M246 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M258.2 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M270.4 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M282.6 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M294.8 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><path d="M307 236 l2 6 l2 -6" fill="#d9a93a" opacity=".85"/><rect x="166" y="128" width="118" height="56" rx="5" fill="#fff6df" stroke="#c4232b" stroke-width="3"/><rect x="172" y="134" width="106" height="44" rx="2" fill="none" stroke="#c4232b" stroke-width=".8" opacity=".5"/><text class="box-big" x="225" y="164" text-anchor="middle">手相・面相</text><path d="M196 184 v4 M254 184 v4" stroke="#3a382c" stroke-width="2"/><path d="M0 242 H320" stroke="#1c2a22" stroke-width="16"/></svg></div>
+    <p data-reveal>他在夜市擺了一個<span class="nw">小算命攤</span>，標榜<span class="nw">童叟無欺</span>。其實他根本<span class="nw">不會算命</span>，純粹<span class="nw">拿來斂財</span>。</p>
+    <p data-reveal>專看<span class="nw">手相</span>、<span class="nw">面相</span>這種<span class="nw">不需要器材</span>的<span class="nw">人相掛</span>。攤位不起眼，擺攤時<span class="nw">偷偷摸摸</span>的，怕被<span class="nw">警察</span>注意到。</p>
+    <p data-reveal>他相信直覺，<span class="nw">對上眼</span>就<span class="nw">攬客</span>。最喜歡看<span class="nw">手相</span>，因為可以趁機<span class="nw">吃豆腐</span>。</p>
+    <p class="climax" data-reveal>講得<span class="nw">十分有理</span>，<br>其實全是<span class="nw">一派胡言</span>。</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span class="die"></span></div>
+
+  <!-- 04 招財術 -->
+  <section class="sec">
+    <p class="round" data-reveal>東風北</p>
+    <h2 data-reveal><span class="nw">招財術</span></h2>
+    <div class="art" data-reveal><svg class="luck" viewBox="0 0 260 210" role="img" aria-label="摺過的舊紅包袋，上面印著吉；旁邊一枚招財進寶古錢"><g transform="rotate(-7 112 101)"><rect x="60" y="16" width="104" height="170" rx="6" fill="url(#hongbao)"/><rect x="68" y="24" width="88" height="154" rx="3" fill="none" stroke="#e9c66a" stroke-width="1.1" opacity=".85"/><path d="M60 26 Q112 66 164 26" fill="none" stroke="#7a0f15" stroke-width="1.4" opacity=".7"/><circle cx="112" cy="110" r="25" fill="none" stroke="#e9c66a" stroke-width="1.6"/><text class="hb-ch" x="112" y="121" text-anchor="middle">吉</text><path d="M62 101 H162" stroke="#fff" stroke-width="1" opacity=".16"/><path d="M62 102 H162" stroke="#000" stroke-width="1" opacity=".18"/></g><g class="coin"><circle cx="190" cy="150" r="40" fill="url(#gold)" stroke="#8a6418" stroke-width="1.5"/><circle cx="190" cy="150" r="33" fill="none" stroke="#8a6418" stroke-width="1.2"/><rect x="181" y="141" width="18" height="18" fill="#0b3326" stroke="#8a6418" stroke-width="1.4"/><text class="coin-ch" x="190" y="134" text-anchor="middle">招</text><text class="coin-ch" x="209" y="155" text-anchor="middle">財</text><text class="coin-ch" x="190" y="176" text-anchor="middle">進</text><text class="coin-ch" x="171" y="155" text-anchor="middle">寶</text><path class="glint" d="M162 122 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#fff6d0"/></g></svg></div>
+    <p data-reveal>他十分信仰<span class="nw">民間招財術</span>，身上的刺青和配飾都照著<span class="nw">招財術</span>配，<span class="nw">招財小物</span>再奇怪也<span class="nw">隨身帶著</span>。</p>
+    <ul class="charms">
+      <li data-reveal><b><span class="nw">紅內褲</span></b>：避邪、旺運、開運。</li>
+      <li data-reveal><b><span class="nw">錢母</span></b>：放在錢包裡、不花掉的錢，會幫你生錢的種子。</li>
+      <li data-reveal><b><span class="nw">舊紅包袋</span></b>：摺好放進錢包，<span class="nw">錢常來找你</span>。</li>
+      <li data-reveal><b>錢包</b>：不放<span class="nw">破鈔</span>和<span class="nw">發票</span>，<span class="nw">錢頭</span>朝<span class="nw">同一個方向</span>，留一點<span class="nw">不花的錢</span>。</li>
+    </ul>
+    <p class="note" data-reveal>迷信<span class="nw">民間傳言</span>，卻完全不信<span class="nw">民間信仰</span>。</p>
+    <p class="climax" data-reveal>很有錢，但<span class="nw">不愛花</span>。<br>他只是喜歡看數字<span class="nw">往上漲</span>。</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span class="die"></span></div>
+
+  <!-- 05 蓮花與柯小姐 -->
+  <section class="sec">
+    <p class="round" data-reveal>南風東</p>
+    <h2 data-reveal><span class="nw">柯小姐</span></h2>
+    <div class="art lotus-wrap" data-reveal><svg class="lotus" viewBox="0 0 200 170" role="img" aria-label="一朵沒有上色的半開蓮花，只有線條"><path d="M100 28 C86 54 86 96 100 120 C114 96 114 54 100 28 Z" pathLength="1" style="--i:0"/><path d="M100 120 C78 108 66 80 72 48 C88 60 98 88 100 120" pathLength="1" style="--i:1"/><path d="M100 120 C122 108 134 80 128 48 C112 60 102 88 100 120" pathLength="1" style="--i:2"/><path d="M100 122 C70 124 46 104 37 77 C60 79 84 96 100 122" pathLength="1" style="--i:3"/><path d="M100 122 C130 124 154 104 163 77 C140 79 116 96 100 122" pathLength="1" style="--i:4"/><path d="M100 46 V108" pathLength="1" style="--i:5"/><path d="M58 128 C80 138 120 138 142 128" pathLength="1" style="--i:6"/><path d="M100 136 C100 146 98 154 94 162" pathLength="1" style="--i:7"/><path d="M36 150 H78 M122 150 H164 M70 162 H86 M114 162 H130" pathLength="1" style="--i:8"/></svg></div>
+    <p data-reveal>腰上的<span class="nw">蓮花刺青</span><span class="nw">沒有上色</span>，是一朵<span class="nw">半開的蓮花</span>。蓮花守財：<span class="nw">不漏財</span>，心穩、<span class="nw">判斷穩</span>，錢就<span class="nw">留得住</span>。</p>
+    <p class="climax quote" data-reveal>「不要為了錢<span class="nw">迷失自己的夢想</span>，<br>做一朵<span class="nw">出淤泥而不染</span>的<span class="nw">賭場蓮花</span>。」</p>
+    <p class="note" data-reveal>據說是<span class="nw">哪位舊人說的</span>。</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span class="die"></span></div>
+
+  <!-- 06 雜貨店 -->
+  <section class="sec">
+    <p class="round" data-reveal>南風南</p>
+    <h2 data-reveal><span class="nw">一隻鳥雜貨店</span></h2>
+    <div class="art" data-reveal><svg class="shop" viewBox="0 0 300 400" role="img" aria-label="四層樓的台式老公寓：一樓是掛著一隻鳥雜貨店扛棒的雜貨店，門口有扭蛋機；二樓窗戶亮著燈，三樓三扇小窗，屋頂有遮陽棚和躺椅"><rect width="300" height="400" rx="8" fill="url(#dusk)"/><circle cx="246" cy="44" r="13" fill="#f3e6be" opacity=".9"/><rect x="60" y="86" width="180" height="294" fill="url(#facade)"/><path d="M60 92 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 99 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 106 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 113 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 120 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 127 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 134 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 141 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 148 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 155 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 162 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 169 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 176 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 183 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 190 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 197 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 204 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 211 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 218 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 225 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 232 H240" stroke="#b9ad8e" stroke-width=".5" opacity=".55"/><path d="M60 86 H240" stroke="#8d846c" stroke-width="3"/><path d="M56 76 H244 V88 H56 Z" fill="#cfc4a6"/><path d="M56 76 H244" stroke="#a89f83" stroke-width="2"/><g class="awning"><path d="M168 40 L214 48 L168 30 L122 48 Z" fill="#c4232b"/><path d="M168 30 L140 45 L150 46 Z M168 30 L186 46 L196 47 Z" fill="#f6f0de"/><path d="M168 30 V76" stroke="#6b5a44" stroke-width="2"/></g><path d="M118 74 L130 64 H156 L160 74" fill="none" stroke="#6b5a44" stroke-width="2.4" stroke-linejoin="round"/><path d="M118 74 L124 66" stroke="#6b5a44" stroke-width="2.4"/><rect x="198" y="64" width="16" height="10" rx="2" fill="#3a3a32"/><circle cx="203" cy="69" r="2.6" fill="#8d846c"/><path d="M210 64 l6 -8" stroke="#3a3a32" stroke-width="1.2"/><ellipse cx="226" cy="73" rx="6" ry="2" fill="#7c7a70"/><path class="smoke" d="M226 70 q-3 -6 1 -11 q4 -5 0 -10" fill="none" stroke="#f6f0de" stroke-width="1.2" opacity=".35"/><rect x="76" y="104" width="36" height="44" fill="#24352d" stroke="#6f6754" stroke-width="2.4"/><path d="M94 104 V148" stroke="#6f6754" stroke-width="1.4"/><rect x="132" y="104" width="36" height="44" fill="#f7cf78" stroke="#6f6754" stroke-width="2.4"/><path d="M150 104 V148" stroke="#6f6754" stroke-width="1.4"/><rect x="188" y="104" width="36" height="44" fill="#24352d" stroke="#6f6754" stroke-width="2.4"/><path d="M206 104 V148" stroke="#6f6754" stroke-width="1.4"/><g transform="rotate(4 214 126)"><rect x="200" y="112" width="24" height="30" fill="#d3262e"/><text class="rent" x="212" y="125" text-anchor="middle">出</text><text class="rent" x="212" y="138" text-anchor="middle">租</text></g><path d="M60 164 H240" stroke="#8d846c" stroke-width="2.4"/><rect x="78" y="180" width="62" height="46" fill="#f5c46a"/><rect x="78" y="180" width="62" height="46" fill="url(#warm)"/><g stroke="#3f4a40" stroke-width="1.6" fill="none"><rect x="75" y="177" width="68" height="52"/><path d="M86.3 177 V229"/><path d="M97.6 177 V229"/><path d="M108.9 177 V229"/><path d="M120.2 177 V229"/><path d="M131.5 177 V229"/><path d="M75 203 q8.5 -8 17 0 t17 0 t17 0 t17 0"/></g><rect x="160" y="180" width="62" height="46" fill="#f5c46a"/><rect x="160" y="180" width="62" height="46" fill="url(#warm)"/><g stroke="#3f4a40" stroke-width="1.6" fill="none"><rect x="157" y="177" width="68" height="52"/><path d="M168.3 177 V229"/><path d="M179.6 177 V229"/><path d="M190.9 177 V229"/><path d="M202.2 177 V229"/><path d="M213.5 177 V229"/><path d="M157 203 q8.5 -8 17 0 t17 0 t17 0 t17 0"/></g><path d="M60 238 H240" stroke="#8d846c" stroke-width="2.4"/><rect x="56" y="244" width="188" height="34" rx="2" fill="#f6f0de" stroke="#c4232b" stroke-width="3"/><g transform="translate(66 248) scale(.5)"><path d="M3 45 L13 33 L17 39 Z" fill="#c4232b"/><ellipse cx="21" cy="33" rx="11.5" ry="8" transform="rotate(-25 21 33)" fill="#1f7a4a"/><circle cx="30" cy="20.5" r="5.6" fill="#1f7a4a"/><path d="M35 19.5 L40 21.6 L35 23.4 Z" fill="#d9a93a"/><circle cx="31.6" cy="19.6" r="1.2" fill="#fbf7ea"/><path d="M29.5 15.2 q2-4.6 5.6-3.4 q-2.4 1-3.2 4.2 z" fill="#c4232b"/><path d="M13.5 32.5 Q21 25 28.5 30 Q21 37 13.5 32.5 Z" fill="#1d2a52"/><path d="M19 40.5 L18 47.5 M23.5 40 L23.5 47.5" stroke="#c4232b" stroke-width="1.7" stroke-linecap="round"/></g><text class="sign" x="158" y="268" text-anchor="middle">一隻鳥雜貨店</text><rect x="76" y="288" width="148" height="92" fill="#f4d58a"/><rect x="76" y="288" width="148" height="92" fill="url(#shopglow)"/><path d="M84 318 H164" stroke="#8a5a2a" stroke-width="2.4"/><rect x="88" y="309" width="6" height="8" fill="#d9a93a" opacity=".85"/><rect x="97" y="309" width="6" height="8" fill="#2f5aa8" opacity=".85"/><rect x="106" y="309" width="6" height="8" fill="#c4232b" opacity=".85"/><rect x="115" y="309" width="6" height="8" fill="#2a8a5c" opacity=".85"/><rect x="124" y="309" width="6" height="8" fill="#d9a93a" opacity=".85"/><rect x="133" y="309" width="6" height="8" fill="#2f5aa8" opacity=".85"/><rect x="142" y="309" width="6" height="8" fill="#c4232b" opacity=".85"/><rect x="151" y="309" width="6" height="8" fill="#2a8a5c" opacity=".85"/><rect x="160" y="309" width="6" height="8" fill="#d9a93a" opacity=".85"/><path d="M84 340 H164" stroke="#8a5a2a" stroke-width="2.4"/><rect x="88" y="331" width="6" height="8" fill="#c4232b" opacity=".85"/><rect x="97" y="331" width="6" height="8" fill="#2a8a5c" opacity=".85"/><rect x="106" y="331" width="6" height="8" fill="#d9a93a" opacity=".85"/><rect x="115" y="331" width="6" height="8" fill="#2f5aa8" opacity=".85"/><rect x="124" y="331" width="6" height="8" fill="#c4232b" opacity=".85"/><rect x="133" y="331" width="6" height="8" fill="#2a8a5c" opacity=".85"/><rect x="142" y="331" width="6" height="8" fill="#d9a93a" opacity=".85"/><rect x="151" y="331" width="6" height="8" fill="#2f5aa8" opacity=".85"/><rect x="160" y="331" width="6" height="8" fill="#c4232b" opacity=".85"/><path d="M84 362 H164" stroke="#8a5a2a" stroke-width="2.4"/><rect x="88" y="353" width="6" height="8" fill="#d9a93a" opacity=".85"/><rect x="97" y="353" width="6" height="8" fill="#2f5aa8" opacity=".85"/><rect x="106" y="353" width="6" height="8" fill="#c4232b" opacity=".85"/><rect x="115" y="353" width="6" height="8" fill="#2a8a5c" opacity=".85"/><rect x="124" y="353" width="6" height="8" fill="#d9a93a" opacity=".85"/><rect x="133" y="353" width="6" height="8" fill="#2f5aa8" opacity=".85"/><rect x="142" y="353" width="6" height="8" fill="#c4232b" opacity=".85"/><rect x="151" y="353" width="6" height="8" fill="#2a8a5c" opacity=".85"/><rect x="160" y="353" width="6" height="8" fill="#d9a93a" opacity=".85"/><rect class="fridge" x="176" y="300" width="40" height="80" rx="2" fill="#dff1ff" stroke="#8aa3b5" stroke-width="2"/><path d="M196 300 V380" stroke="#8aa3b5" stroke-width="1.4"/><path d="M180 320 H212" stroke="#8aa3b5" stroke-width="1"/><rect x="182" y="310" width="4" height="10" rx="1.4" fill="#d9a93a"/><rect x="189" y="310" width="4" height="10" rx="1.4" fill="#c4232b"/><rect x="200" y="310" width="4" height="10" rx="1.4" fill="#d9a93a"/><rect x="207" y="310" width="4" height="10" rx="1.4" fill="#c4232b"/><path d="M180 342 H212" stroke="#8aa3b5" stroke-width="1"/><rect x="182" y="332" width="4" height="10" rx="1.4" fill="#c4232b"/><rect x="189" y="332" width="4" height="10" rx="1.4" fill="#2a8a5c"/><rect x="200" y="332" width="4" height="10" rx="1.4" fill="#c4232b"/><rect x="207" y="332" width="4" height="10" rx="1.4" fill="#2a8a5c"/><path d="M180 364 H212" stroke="#8aa3b5" stroke-width="1"/><rect x="182" y="354" width="4" height="10" rx="1.4" fill="#2a8a5c"/><rect x="189" y="354" width="4" height="10" rx="1.4" fill="#d9a93a"/><rect x="200" y="354" width="4" height="10" rx="1.4" fill="#2a8a5c"/><rect x="207" y="354" width="4" height="10" rx="1.4" fill="#d9a93a"/><rect x="72" y="282" width="156" height="22" fill="#9aa39a"/><path d="M72 285 H228" stroke="#6f786f" stroke-width="1"/><path d="M72 289 H228" stroke="#6f786f" stroke-width="1"/><path d="M72 293 H228" stroke="#6f786f" stroke-width="1"/><path d="M72 297 H228" stroke="#6f786f" stroke-width="1"/><path d="M72 301 H228" stroke="#6f786f" stroke-width="1"/><path d="M60 238 V380 M240 238 V380" stroke="#8d846c" stroke-width="3"/><circle cx="28" cy="340" r="9" fill="#eaf4f0" opacity=".85" stroke="#8aa3b5"/><circle cx="25" cy="343" r="2.6" fill="#d9a93a"/><circle cx="31" cy="341" r="2.6" fill="#c4232b"/><circle cx="28" cy="336" r="2.6" fill="#2a8a5c"/><rect x="20" y="348" width="16" height="32" rx="2" fill="#c4232b"/><circle cx="28" cy="358" r="3" fill="#f6f0de"/><circle cx="48" cy="340" r="9" fill="#eaf4f0" opacity=".85" stroke="#8aa3b5"/><circle cx="45" cy="343" r="2.6" fill="#d9a93a"/><circle cx="51" cy="341" r="2.6" fill="#c4232b"/><circle cx="48" cy="336" r="2.6" fill="#2a8a5c"/><rect x="40" y="348" width="16" height="32" rx="2" fill="#2f5aa8"/><circle cx="48" cy="358" r="3" fill="#f6f0de"/><path d="M0 381 H300" stroke="#1b2a22" stroke-width="4"/><rect y="382" width="300" height="18" rx="0" fill="#16241d"/></svg></div>
+    <p data-reveal><span class="nw">嘉義</span>的<span class="nw">台式復古</span>小公寓，<span class="nw">沒有電梯</span>。一樓是<span class="nw">雜貨店</span>，扛棒上寫著「<span class="nw">一隻鳥雜貨店</span>」。<span class="nw">一隻鳥</span>是<span class="nw">麻將牌</span>的一條，也是他的<span class="nw">雀聖身分</span>。</p>
+    <p data-reveal>門口有幾台<span class="nw">扭蛋機</span>，鄰居的老人和小孩<span class="nw">偶爾來串門</span>。他自己也常拿店裡的<span class="nw">零食和菸來用</span>。</p>
+    <p data-reveal>二樓是他住的地方，地上鋪著<span class="nw">一大張地毯</span>，可以直接躺在地上。三樓有三間<span class="nw">小套房</span>，可以出租；四樓是屋頂，擺著<span class="nw">遮陽棚</span>、<span class="nw">躺椅</span>、<span class="nw">收音機</span>和<span class="nw">菸灰缸</span>。</p>
+    <p class="climax" data-reveal>每天早上，他在屋頂<span class="nw">撒一杯茶</span>在地上。<br>這叫<span class="nw">「敬天」</span>。</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span class="die"></span></div>
+
+  <!-- 07 借運 -->
+  <section class="sec">
+    <p class="round" data-reveal>南風西</p>
+    <h2 data-reveal><span class="nw">借運</span></h2>
+    <div class="bet" data-reveal>
+      <input type="checkbox" id="blow" class="sr">
+      <label for="blow" class="flip"><span class="sr">翻開壓著的牌</span><span class="flip-inner" aria-hidden="true"><span class="face back"></span><span class="face front">中</span></span></label>
+      <p class="bet-hint" aria-live="polite"><span class="off">開牌前，先<span class="nw">吹一口氣</span></span><span class="on">中了。</span></p>
+    </div>
+    <ul class="ways">
+      <li data-reveal>開麻將前習慣<span class="nw">壓牌</span>，讓身邊<span class="nw">中意的人</span><span class="nw">吹一口氣</span>，說是<span class="nw">借運</span>。</li>
+      <li data-reveal>嘴巴很甜，<span class="nw">很會調情</span>；<span class="nw">毛手毛腳</span>，<span class="nw">也說是借運</span>。</li>
+      <li data-reveal>一邊幫你花錢，一邊說你<span class="nw">破財</span>。嘴上抱怨，其實是<span class="nw">寵溺</span>。</li>
+      <li data-reveal>他把愛情<span class="nw">當賭博</span>。輸過一次，之後就沒有<span class="nw">穩定的關係</span>；<span class="nw">給足曖昧</span>，心裡也有<span class="nw">深層的空虛</span>。</li>
+    </ul>
+    <p class="climax" data-reveal>真的<span class="nw">動了感情</span>，就<span class="nw">不再輕浮</span>，<br>會變得深情，也會<span class="nw">好好珍惜</span>。</p>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="end">
+    <figure class="hero" data-reveal>
+      <div class="big-tile"><div class="face"><img src="../images/characters/桁華飛-4.jpg" alt="桁華飛在賭場裡舉著一張發財牌，戴著淺色眼鏡，穿著花襯衫，背後是吃角子老虎機的燈光"></div></div>
+    </figure>
+    <p class="last" data-reveal>跟他<span class="nw">對上眼</span>的人，<br><span class="hl">他都當成<span class="nw">幸運的直覺</span>。</span></p>
+    <p class="hope" data-reveal>坐下來，<span class="nw">吹一口氣</span>，<br><span class="nw">借他一點運</span>吧。</p>
+    <p class="seal" data-reveal aria-hidden="true">胡</p>
+    <p class="colophon" data-reveal><span class="nw">桁華飛</span>｜<span class="nw">嘉義夜市</span>・<span class="nw">退休雀聖</span></p>
+  </section>
+
+</main>
+</body>
+</html>
