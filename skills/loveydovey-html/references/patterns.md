@@ -228,7 +228,7 @@ Path('page.html').write_text(doc, encoding='utf-8', newline='\n')
 
 ## 9. 讓 SVG 圖形動起來
 
-SVG 內建動畫不會動，改用頁面樣式的 `@keyframes` 加 class：
+SVG 的 `<animate>`、`<animateTransform>` 不會動，改用頁面樣式的 `@keyframes` 加 class：
 
 ```html
 <style>
@@ -250,6 +250,14 @@ SVG 內建動畫不會動，改用頁面樣式的 `@keyframes` 加 class：
 - `transform-box:fill-box` 讓旋轉、縮放以圖形自己為中心，不加的話會繞著整張 SVG 的左上角轉。
 - `stroke-dasharray` 要大於等於線條長度，線才會從無到有畫出來。
 - 元素本身有 `transform` 屬性時，CSS 的 `transform` 會蓋掉它。這時外面再包一層 `<g>`，屬性留在裡面，動畫放在外層。
+- 要讓圖形沿著曲線走，用實測會動的 `<animateMotion>`，`path` 寫要走的路線：
+
+```html
+<svg viewBox="0 0 200 100" width="200" height="100" aria-hidden="true">
+  <path d="M10 80 Q100 0 190 80" fill="none" stroke="#ffffff33"/>
+  <circle r="6" fill="#f0c36a"><animateMotion path="M10 80 Q100 0 190 80" dur="3s" repeatCount="indefinite"/></circle>
+</svg>
+```
 
 ## 10. 旋轉光邊
 

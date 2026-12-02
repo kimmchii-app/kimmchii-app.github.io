@@ -35,14 +35,11 @@ BLOCKED_TAGS = {
     'use': 'SVG 的 <use> 會被擋，把圖形直接畫出來',
     'animate': 'SVG 內建動畫 <animate> 不會動，' + SMIL,
     'animatetransform': 'SVG 內建動畫 <animateTransform> 不會動，' + SMIL,
+    'video': '<video> 實測在 App 裡不能用（有播放鈕、自動播放都一樣），動態效果改用 @keyframes 或動態 WebP',
+    'audio': '<audio> 實測在 App 裡不能用',
 }
-UNTESTED_TAGS = {
-    'set': 'SVG 的 <set> 沒測過，跟 <animate> 同一類，多半也不會動，' + SMIL,
-    'animatemotion': 'SVG 的 <animateMotion> 沒測過，跟 <animate> 同一類，多半也不會動，' + SMIL,
-    'video': '<video> 還沒在 App 裡測過，先做測試卡確認',
-    'audio': '<audio> 還沒在 App 裡測過，先做測試卡確認',
-    'picture': '<picture> 還沒在 App 裡測過，先做測試卡確認',
-}
+# 還沒在 App 裡測過的標籤；目前沒有，測出新的未知標籤時加在這裡
+UNTESTED_TAGS = {}
 URL_ATTRS = {'src', 'href', 'xlink:href', 'poster', 'srcset', 'data', 'action', 'formaction'}
 
 RE_CSS_URL = re.compile(r'url\(\s*(?:"([^"]*)"|\'([^\']*)\'|([^)\s]*))\s*\)', re.I)
@@ -81,8 +78,6 @@ class Checker(HTMLParser):
             self.add(WARN, line, UNTESTED_TAGS[tag])
         if tag == 'style':
             self.in_style = True
-            if self.in_head:
-                self.add(WARN, line, '<style> 放在 <head> 裡還沒測過，實測有效的位置是 <body> 裡')
         if tag == 'link' and self.in_head:
             self.add(WARN, line, '<link> 放在 <head> 裡還沒測過，實測有效的位置是 <body> 裡')
 
@@ -104,8 +99,6 @@ class Checker(HTMLParser):
                     self.check_url(u, line, f'<{tag} {name}>', is_link=(tag == 'a' and name == 'href'))
                 if tag == 'link' and name == 'href' and 'stylesheet' in rel:
                     self.check_stylesheet(value, line, '<link>')
-            elif 'url(#' in value.replace(' ', ''):
-                self.add(WARN, line, f'{name}="{short(value)}" 用 url(#id) 參照，還沒在 App 裡測過')
 
     def handle_endtag(self, tag):
         if tag == 'style':
@@ -151,12 +144,18 @@ class Checker(HTMLParser):
             return line0 + css.count('\n', 0, pos) if block else line0
 
         if block:
-            hits = [m.start() for m in re.finditer('<', css)]
+            # < 後面接英文字母、數字、底線、/ 或 !：整個 <style> 會被拿掉（字母、數字實測過）
+            hits = [m.start() for m in re.finditer(r'<[A-Za-z0-9_/!]', css)]
             for pos in hits[:5]:
                 self.add(ERR, at(pos), f'<style> 內容有「{short(css[pos:pos + 20], 20)}」：'
-                                       '樣式裡只要有 <，App 會把整個 <style> 拿掉，頁面變成沒有樣式')
+                                       '< 後面接英文字母、數字、_、/ 或 !，看起來像標籤，App 會把整個 <style> 拿掉，頁面變成沒有樣式')
             if len(hits) > 5:
-                self.add(ERR, at(hits[5]), f'<style> 內容還有 {len(hits) - 5} 處 <，沒有一一列出')
+                self.add(ERR, at(hits[5]), f'<style> 內容還有 {len(hits) - 5} 處這種 <，沒有一一列出')
+            # 其他的 <：接空格實測不會被拿掉，接其他符號或中文還沒測過
+            others = [m.start() for m in re.finditer(r'<(?![A-Za-z0-9_/!])', css)]
+            for pos in others[:3]:
+                self.add(WARN, at(pos), f'<style> 內容有「{short(css[pos:pos + 20], 20)}」：'
+                                        '< 後面接空格實測不會被拿掉，接其他字元還沒測過；範圍查詢建議改用 max-width／min-width')
 
         for m in re.finditer(r'@property\b', css, re.I):
             self.add(ERR, at(m.start()), '@property 要有作用就得在 syntax 寫 <angle> 這類字，'
@@ -164,9 +163,8 @@ class Checker(HTMLParser):
         for m in re.finditer(r':target\b', css, re.I):
             self.add(ERR, at(m.start()), ':target 要靠 #錨點連結觸發，App 裡錨點沒反應，改用 <details> 或 :focus')
         for m in re.finditer(r'position\s*:\s*fixed', css, re.I):
-            self.add(WARN, at(m.start()), 'position:fixed 還沒在 App 裡測過，可能蓋到 App 自己的介面')
-        for m in re.finditer(r'@container\b', css, re.I):
-            self.add(WARN, at(m.start()), '@container 還沒在 App 裡測過，先做測試卡確認')
+            self.add(ERR, at(m.start()), 'position:fixed 在 App 裡不會固定在螢幕上，會跟著內容捲動，'
+                                         '位置也會跑到 HTML 區塊外框的角落；框內捲動時要黏住可以用 position:sticky')
 
         imports = set()
         for m in RE_IMPORT.finditer(css):
@@ -241,8 +239,12 @@ def check_file(path):
         line = bisect.bisect_right(starts, pos)
         head, _, payload = d.partition(',')
         kind = head[5:].split(';')[0]
-        if 'svg' in kind and re.search(r'<(animate|set)\b', svg_source(head, payload), re.I):
-            c.add(ERR, line, 'data: 圖片裡的 SVG 內建動畫不會動，' + SMIL)
+        if 'svg' in kind:
+            src = svg_source(head, payload)
+            if re.search(r'<(animate|animatetransform)\b', src, re.I):
+                c.add(ERR, line, 'data: 圖片裡的 SVG 內建動畫不會動，' + SMIL)
+            elif re.search(r'<(set|animatemotion)\b', src, re.I):
+                c.add(WARN, line, 'data: 圖片裡的 <set>／<animateMotion> 還沒測過（直接寫在頁面上的實測會動）')
         if len(d) >= BIG_DATA:
             c.add(INFO, line, f'data: 內嵌的 {kind} 佔 {len(d):,} 字元')
 

@@ -11,7 +11,7 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 
 1. **整份最多 50,000 字元**：標籤、樣式、內嵌圖片的 base64 全部算在內，以字元數計算，不是位元組。
 2. **不能有 JavaScript**：`<script>` 和 `onclick` 這類屬性都會被拿掉。互動只能靠 `<details>`，或 `tabindex` 加 `:focus`。
-3. **`<style>` 的內容不能出現 `<`**：連 CSS 註解裡的也算。只要出現 `<` 加英文字母（例如註解寫了 `<style>`，或 `@property` 的 `syntax:"<angle>"`），App 會把整個 `<style>` 拿掉，頁面直接變成沒有樣式的純文字，看起來就是嚴重跑版。
+3. **`<style>` 的內容不能出現 `<`**：連 CSS 註解裡的也算。只要出現 `<` 後面接英文字母或數字（例如註解寫了 `<style>`、`@property` 的 `syntax:"<angle>"`、`@media (width<600px)`），App 會把整個 `<style>` 拿掉，頁面直接變成沒有樣式的純文字，看起來就是嚴重跑版。實測 `<` 前後留空格（`width < 600px`）不會被拿掉，但最保險還是完全不用 `<`。
 4. **外部資源一律用完整的 `https://` 網址**：相對路徑在 App 裡找不到檔案。字型只能從 Google Fonts 載入，或用 data: 內嵌。
 5. **先照手機寬度設計**：讀者幾乎都在手機上看，版面要在 320px 到 390px 寬時也排得好。
 
@@ -45,7 +45,7 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 </html>
 ```
 
-- `<style>` 和字型的 `<link>` 放在 body 裡，實測有效的就是這個位置。放在 head 還沒測過。
+- `<style>` 放在 body 或 head 都有效。字型的 `<link>` 放在 body 裡實測有效，放在 head 還沒測過，所以骨架把兩者都放在 body。
 - body 的背景色用 style 屬性再寫一次，樣式還沒套用前畫面才不會閃白。
 - 外層容器限制 `max-width`，寬螢幕上才不會拉得太開。
 
@@ -55,11 +55,11 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 
 | 類別 | 可以用 | 不能用 |
 |---|---|---|
-| 樣式 | `<style>`、class、id、CSS 變數、`@media`、`@supports`、`::before`／`::after`、`:has()`、`backdrop-filter`、`writing-mode` 直排、`position:sticky`、scroll-snap | `<style>` 內容有 `<`（整段失效）、`@property` |
-| 動畫 | `@keyframes`、`transition`、用 class 讓 inline SVG 元素動、`animation-timeline:view()` 捲動淡入、data: 內嵌的 GIF 和動態 WebP | SVG 內建動畫（`<animate>`、`<animateTransform>`），包在 data: 背景圖裡也不會動 |
-| 互動 | `<details>`／`<summary>`（加 `name` 可以一次只開一個）、`tabindex="0"` 加 `:focus`／`:focus-within`、`:active`、`::details-content` 展開動畫 | JavaScript、勾選框和單選按鈕（`<input>`）、`<button>`、popover、`#錨點` 頁內連結、`<iframe>` |
+| 樣式 | `<style>`（放在 body 或 head 都可以）、class、id、CSS 變數、`@media`、`@supports`、`@container`、`::before`／`::after`、`:has()`、`backdrop-filter`、`writing-mode` 直排、`position:sticky`、scroll-snap | `<style>` 內容有 `<` 接英文字母或數字（整段失效）、`@property`、`position:fixed`（不會固定，跟著內容捲動） |
+| 動畫 | `@keyframes`、`transition`、用 class 讓 inline SVG 元素動、SVG 的 `<set>` 和 `<animateMotion>`、`animation-timeline:view()` 捲動淡入、data: 內嵌的 GIF 和動態 WebP | SVG 的 `<animate>`、`<animateTransform>`，包在 data: 背景圖裡也不會動 |
+| 互動 | `<details>`／`<summary>`（加 `name` 可以一次只開一個）、`tabindex="0"` 加 `:focus`／`:focus-within`、`:active`、`::details-content` 展開動畫、外部連結（開新分頁） | JavaScript、勾選框和單選按鈕（`<input>`）、`<button>`、popover、`#錨點` 頁內連結、`<iframe>` |
 | 字型 | Google Fonts 的 `<link>` 或 `@import`、data: 內嵌的 woff2 | 指向其他網站的 `@font-face`（就算對方開了 CORS 也載不進來） |
-| 圖片 | 完整 https 網址的 `<img>` 和背景圖、data: 圖片、inline SVG | SVG 的 `<use>` |
+| 圖片與影音 | 完整 https 網址的 `<img>` 和背景圖、data: 圖片、inline SVG、SVG 用 `url(#id)` 參照漸層／濾鏡／clipPath／mask、`<picture>`、`srcset` | SVG 的 `<use>`、`<video>`、`<audio>` |
 
 ## 互動：沒有 JavaScript 時怎麼做
 
@@ -72,12 +72,15 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 
 勾選框、單選按鈕、`<button>`、popover 在 App 裡點了沒反應，`#錨點` 連結和 iframe 也不能用。原網頁用這些做的效果，一律換成上面的寫法。
 
+連到其他網站的 `<a href="https://…">` 可以用，點了會開新分頁。
+
 ## 動畫
 
 - 用 `@keyframes` 加 class。inline SVG 裡的元素也能這樣動，記得加 `transform-box:fill-box`，旋轉、縮放的中心點才會落在圖形自己身上。
-- SVG 內建動畫不會動，不要用；`@property` 的 syntax 一定要寫 `<angle>` 這類字，會觸發第 3 條規則，也不要用。需要轉動漸層光邊時，改成轉一塊比外框大的 `::before` 漸層，做法在 patterns.md。
+- SVG 的 `<animate>`、`<animateTransform>` 不會動，不要用。`<set>` 和 `<animateMotion>` 實測會動，要讓圖形沿著曲線走時可以用 `<animateMotion>`。
+- `@property` 的 syntax 一定要寫 `<angle>` 這類字，會觸發第 3 條規則，不要用。需要轉動漸層光邊時，改成轉一塊比外框大的 `::before` 漸層，做法在 patterns.md。
 - 捲動到才淡入：把 `animation-timeline:view()` 包在 `@supports` 裡，不支援的環境就照常直接顯示，不會整段消失。
-- GIF 和動態 WebP 會動，但 base64 很吃字數：160×80、12 格的小 GIF 就約 2 萬字元，同一段做成 WebP 不到一半。留給 CSS 做不到的效果，能放上網路就改用網址。
+- GIF 和動態 WebP 會動，但 base64 很吃字數：160×80、12 格的小 GIF 就約 2 萬字元，同一段做成 WebP 不到一半。留給 CSS 做不到的效果，能放上網路就改用網址。`<video>` 在 App 裡不能用，沒辦法拿來代替 GIF。
 - 加上 `@media (prefers-reduced-motion: reduce)` 把持續播放的動畫關掉。
 
 ## 字型
@@ -90,7 +93,7 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 
 - `<img>` 加上 `width`、`height` 屬性，圖片載入前版面才不會跳動；再用 `width:100%;height:auto` 或 `aspect-ratio` 加 `object-fit:cover` 控制實際大小。
 - 想降低被長按存圖的機會，可以在圖片加 `pointer-events:none;-webkit-user-drag:none`，外層加 `-webkit-user-select:none;user-select:none;-webkit-touch-callout:none`。這只是增加難度，擋不住截圖。
-- SVG 圖形直接畫出來，不要用 `<use>` 重複引用。
+- SVG 圖形直接畫出來，不要用 `<use>` 重複引用。漸層、濾鏡、clipPath、mask 可以用 `url(#id)` 參照，id 取不會跟頁面其他地方重複的名字。
 - data: 的 SVG 背景圖寫在 `<style>` 裡時，SVG 原始碼的 `<` 會觸發第 3 條規則，要先把 `<` 編碼成 `%3C`，做法見 patterns.md 的「data: SVG 背景圖」。
 
 ## 省字數
@@ -109,19 +112,19 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 - 並排的區塊用 `flex-wrap`，或 `@media (max-width: 520px)` 改成上下排。
 - 中文短句結尾容易落單一兩個字：外層加 `text-wrap:pretty`，還是落單的句子，把最後幾個字包進 `white-space:nowrap` 的 span。
 - 寬度大於螢幕的內容（平面圖、長表格）放進 `overflow-x:auto` 的容器，讓它在容器裡左右滑，不要撐開整頁。
+- 浮動按鈕、固定的頂端列做不到：`position:fixed` 會跟著內容捲動，位置也會跑到 HTML 區塊外框的角落。要讓標題在捲動時黏住，可以在 `overflow:auto` 的框裡用 `position:sticky`，實測過的就是這種框內捲動。
 
 ## 還沒測過的寫法
 
 下面這些還沒在 App 裡確認過。要用之前先做測試卡給使用者試，確認後補進 [references/support.md](references/support.md)：
 
-- `<video>`、`<audio>`
-- `<style>` 放在 `<head>` 裡
-- `position:fixed`（可能蓋到 App 自己的介面）
-- SVG 內用 `url(#id)` 參照漸層、濾鏡、clipPath
-- `@container` 容器查詢
-- 外部連結點下去，是在 App 裡開還是跳到瀏覽器
+- 字型的 `<link>` 放在 `<head>` 裡
+- `@import` 其他網站的樣式表
+- `@font-face` 直接指向 fonts.gstatic.com
+- `<style>` 裡的 `<` 後面接空格以外的符號（例如 `<=`）或中文
+- `<details name>` 加絕對定位、標題排成一列的分頁（兩種寫法各自可用，合起來還沒測過）
 
-其他零星的未測項目也列在 support.md 各表格裡。
+support.md 各表格標成「未測」的就是這些。
 
 ## 檢查腳本
 
@@ -129,8 +132,8 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 
 只用 Python 標準函式庫。先印出字數，以及 `<style>`、style 屬性、data: 內嵌各佔多少，再列出：
 
-- **錯誤**（一定要改）：超過 50,000 字元、`<script>`、`on…=` 事件屬性、`javascript:` 網址、`<style>` 內容有 `<`、`@property`、`<input>`、`<button>`、popover、`<iframe>`、SVG 的 `<use>`、`<animate>`、`<animateTransform>`（包在 data: 圖片裡的也算）、`#錨點` 連結、`:target`、相對路徑的資源。
-- **警告**（確認過再決定）：字數超過 45,000、`@font-face` 指向 data: 以外的網址、載入 Google Fonts 以外的樣式表、`http://` 資源、`position:fixed`，還有沒測過的寫法：放在 `<head>` 的 `<style>`／`<link>`、`<video>`、`<audio>`、`<picture>`、SVG 的 `<set>`／`<animateMotion>`、`url(#id)`、`@container`。
+- **錯誤**（一定要改）：超過 50,000 字元、`<script>`、`on…=` 事件屬性、`javascript:` 網址、`<style>` 內容有 `<` 接英文字母、數字、底線、`/` 或 `!`、`@property`、`<input>`、`<button>`、popover、`<iframe>`、`<video>`、`<audio>`、SVG 的 `<use>`、`<animate>`、`<animateTransform>`（包在 data: 圖片裡的也算）、`#錨點` 連結、`:target`、`position:fixed`、相對路徑的資源。
+- **警告**（確認過再決定）：字數超過 45,000、`<style>` 內容有 `<` 接其他字元（接空格實測沒問題，其他沒測過）、`@font-face` 指向 data: 以外的網址、載入 Google Fonts 以外的樣式表、`http://` 資源，還有沒測過的寫法：放在 `<head>` 的 `<link>`、包在 data: 圖片裡的 `<set>`／`<animateMotion>`。
 - **參考**：2,000 字元以上的 data: 內嵌內容，方便找出最佔字數的地方。
 
 有錯誤時結束代碼是 1，沒有錯誤是 0。
