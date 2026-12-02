@@ -77,3 +77,12 @@ python scripts/check_html.py 檔案.html
 - 支援狀況是測試當時的 App 版本和裝置測出來的，App 改版後結果可能不同。
 - App 沒有公開說明會過濾哪些內容，support.md 裡「App 怎麼過濾」一節是從測試結果推測的。
 - 標成「未測」的寫法，例如 `<video>`、`position:fixed`、外部連結，要用之前先做測試卡貼進 App 確認。
+
+## 回報問題、提出修改
+
+發現規則有錯、有新的 App 測試結果，或想提出修改，可以用下面兩種方式：
+
+- **GitHub Issues**：[開一則新的 issue](https://github.com/kimmchii-app/kimmchii-app.github.io/issues/new?title=%5Bloveydovey-html%5D%20&body=%E6%83%B3%E5%9B%9E%E5%A0%B1%E7%9A%84%E6%98%AF%EF%BC%9A%EF%BC%88%E9%8C%AF%E8%AA%A4%E3%80%81%E6%96%B0%E7%9A%84%E6%B8%AC%E8%A9%A6%E7%B5%90%E6%9E%9C%E6%88%96%E4%BF%AE%E6%94%B9%E5%BB%BA%E8%AD%B0%EF%BC%89%0A%0A%E7%94%A8%E5%88%B0%E7%9A%84%E5%AF%AB%E6%B3%95%EF%BC%9A%0A%E5%9C%A8%20App%20%E8%A3%A1%E7%9C%8B%E5%88%B0%E7%9A%84%E7%B5%90%E6%9E%9C%EF%BC%9A%0A%E6%89%8B%E6%A9%9F%E5%9E%8B%E8%99%9F%E5%92%8C%20App%20%E7%89%88%E6%9C%AC%EF%BC%9A%0A)，標題會自動加上 `[loveydovey-html]`。需要 GitHub 帳號。
+- **私訊**：Threads [@kimmchii.obg](https://www.threads.com/@kimmchii.obg)。
+
+回報 App 測試結果時，請附上用到的寫法、在 App 裡看到的結果，以及手機型號和 App 版本。
