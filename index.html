@@ -718,6 +718,21 @@
   }
   .bot-note strong { color: var(--secondary-deep); }
 
+  /* 卿卿我我 HTML 燈箱：沿用菜園廣播的版型，另外補兩顆並排的按鈕和內文截圖 */
+  .bot-cta .btn.is-ghost { color: var(--primary-deep); background: #fff; border-color: rgba(76, 138, 94, .45); }
+  .skill-shot { margin: 0 0 20px; }
+  .skill-shot img {
+    display: block;
+    width: 100%; height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    -webkit-user-select: none; user-select: none; -webkit-user-drag: none;
+  }
+  .skill-shot figcaption { margin-top: 8px; font-size: 13px; line-height: 1.7; color: var(--secondary-muted); text-wrap: pretty; }
+  .bot-group .skill-shot { margin: 14px 0 0; }
+  .bot-group code { font-family: "Cascadia Code", Consolas, "Courier New", monospace; font-size: .92em; }
+
   /* 向外連結 */
   .links { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
   .links button { width: 100%; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -886,7 +901,8 @@
         <div class="panel-head"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><h2>VIBE程式</h2></div>
         <p class="hint">做過的小工具與程式。</p>
         <div class="grid">
-          <div class="card"><span class="tag">網頁</span><h3>程式 A</h3><p>用途說明</p><a class="btn" href="#">開啟<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          <!-- 卿卿我我 HTML：點「看用途說明」把 #skill-guide 的內容倒進燈箱；skill 本體放在 skills/loveydovey-html -->
+          <div class="card"><span class="tag">Skill</span><h3>卿卿我我 HTML</h3><p>給 Claude 用的 skill。照實測規則寫出能直接貼進卿卿我我的角色頁 HTML。</p><button type="button" class="btn" id="skill-open" aria-haspopup="dialog">看用途說明<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <!-- 菜園廣播：點「看功能介紹」把 #bot-guide 的內容倒進燈箱 -->
           <div class="card"><span class="tag">機器人</span><h3>菜園廣播</h3><p>菜園宇宙的 Discord 機器人。發公告、查角色卡、送授權申請。</p><button type="button" class="btn" id="bot-open" aria-haspopup="dialog">看功能介紹<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <div class="card"><span class="tag">工具</span><h3>程式 C</h3><p>用途說明</p><a class="btn" href="#">開啟<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
@@ -996,6 +1012,83 @@
   </div>
 
   <p class="bot-note"><strong>收不到私訊？</strong>Discord 不讓機器人被加好友，它只能私訊「跟它有共同伺服器」的人。所以要先待在菜園宇宙DC裡，再點伺服器名稱，打開「隱私設定」，確認「私人訊息」是開啟的。在 Discord 裡打 /說明 可以看所有指令。</p>
+</template>
+
+<!-- 卿卿我我 HTML 的用途說明：VIBE程式那張卡片點下去，整塊搬進燈箱。
+     完整說明在 skills/loveydovey-html/README.md（GitHub 上會直接顯示），這裡只放重點 -->
+<template id="skill-guide">
+  <figure class="bot-hero">
+    <img src="skills/loveydovey-html/docs/hero.webp" alt="三支手機畫面：深夜電台主持人的角色頁、星塔守門人的海報、夜間古書店店主的角色頁" width="1600" height="1000" loading="lazy" draggable="false">
+    <figcaption><a href="https://github.com/kimmchii-app/kimmchii-app.github.io/tree/main/skills/loveydovey-html" target="_blank" rel="noopener" aria-label="在 GitHub 上看 loveydovey-html"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>loveydovey-html</a></figcaption>
+  </figure>
+
+  <p class="bot-lead">請 Claude 寫要貼進卿卿我我 App 的角色頁 HTML 時，它會照實際貼進 App 測出來的規則寫，避開會被 App 拿掉的寫法，寫完再用附的腳本檢查一遍。圖中的角色都是測試用的虛構範例。</p>
+
+  <div class="bot-cta">
+    <a class="btn" href="https://github.com/kimmchii-app/kimmchii-app.github.io/tree/main/skills/loveydovey-html" target="_blank" rel="noopener">到 GitHub 看<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn is-ghost" href="skills/loveydovey-html.skill" download>下載 .skill 檔<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+    <small>GitHub 上有完整的規則、程式碼範例和檢查腳本。.skill 是打包好的檔案，可以直接上傳到 Claude。</small>
+  </div>
+
+  <figure class="skill-shot">
+    <img src="skills/loveydovey-html/docs/before-after.webp" alt="左邊是樣式被拿掉的頁面，只剩純文字和單選按鈕；右邊是改寫後的版本，有標題、光邊外框和分頁" width="1600" height="1120" loading="lazy" draggable="false">
+    <figcaption>左邊是模擬貼進 App 後的畫面：CSS 裡出現了 &lt;div&gt; 和 &lt;angle&gt;，整段樣式被拿掉。右邊照規則改寫，單選按鈕做的分頁改用 &lt;details&gt;，版面就正常了。</figcaption>
+  </figure>
+
+  <div class="bot-groups">
+    <div class="bot-group is-tomato">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>用平常的話說就好</h3>
+      <dl>
+        <dt>「幫我把這份角色設定做成卿卿我我的 HTML」</dt>
+        <dd>整理素材、寫成單一 HTML 檔，跑完檢查再用手機寬度預覽。</dd>
+        <dt>「貼進卿卿我我之後樣式全不見了」</dt>
+        <dd>找出被 App 拿掉的寫法，改成能用的版本。</dd>
+        <dt>「這張海報用 JavaScript 切換分頁」</dt>
+        <dd>按鈕和分頁改寫成不用 JavaScript 也點得動的寫法。</dd>
+        <dt>「檔案超過 5 萬字貼不進去」</dt>
+        <dd>重複的樣式併成 class、內嵌圖片改用網址，縮到上限以內。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group is-leaf">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>它會照這五條規則寫</h3>
+      <dl>
+        <dt>最多 50,000 字元</dt>
+        <dd>標籤、樣式、內嵌圖片的 base64 都算在內。</dd>
+        <dt>不能有 JavaScript</dt>
+        <dd>互動只能靠 &lt;details&gt;，或 tabindex 加 :focus。</dd>
+        <dt>&lt;style&gt; 裡不能有 &lt;</dt>
+        <dd>連 CSS 註解也算。只要出現，App 會把整個 &lt;style&gt; 拿掉。</dd>
+        <dt>完整的 https 網址</dt>
+        <dd>圖片、字型不能用相對路徑。字型只能從 Google Fonts 載入，或用 data: 內嵌。</dd>
+        <dt>先照手機寬度設計</dt>
+        <dd>320px 到 390px 寬也要排得好。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group is-bloom">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>附檢查腳本</h3>
+      <dl>
+        <dt>python scripts/check_html.py 檔案.html</dt>
+        <dd>算字數，列出會被 App 擋掉的寫法和還沒測過的寫法。只用 Python 標準函式庫，不必另外安裝套件。</dd>
+      </dl>
+      <figure class="skill-shot">
+        <img src="skills/loveydovey-html/docs/checker.webp" alt="檢查腳本的輸出：broken.html 有 5 個錯誤，fixed.html 沒有錯誤" width="1920" height="920" loading="lazy" draggable="false">
+      </figure>
+    </div>
+
+    <div class="bot-group is-carrot">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>安裝</h3>
+      <dl>
+        <dt>Claude Code</dt>
+        <dd>把 loveydovey-html 資料夾放進 <code>~/.claude/skills/</code>，重開後提到卿卿我我的 HTML 就會自動套用，也可以輸入 <code>/loveydovey-html</code> 直接叫用。</dd>
+        <dt>Claude 網頁版、桌面 App</dt>
+        <dd>下載 .skill 檔，到 Claude 設定裡管理 Skills 的地方上傳。只接受 .zip 時，把副檔名改成 .zip。</dd>
+      </dl>
+    </div>
+  </div>
+
+  <p class="bot-note"><strong>App 改版後可能會變。</strong>這份規則是測試當時的 App 版本和裝置測出來的。標成「未測」的寫法，例如影片、position:fixed，要用之前先做測試卡貼進 App 確認。</p>
 </template>
 
 <dialog class="copybox" id="copybox" aria-labelledby="copybox-title">
@@ -1615,18 +1708,19 @@
 
   document.getElementById('remind-open').addEventListener('click', openRemindGuide);
 
-  // 菜園廣播：內容寫死在 #bot-guide 的 template 裡，這裡只負責複製一份進燈箱
-  function openBotGuide() {
+  // 菜園廣播、卿卿我我 HTML：內容寫死在 template 裡，這裡只負責複製一份進燈箱
+  function openTemplateGuide(title, templateId) {
     copyboxRequest++;
     removeContactWidget();
-    document.getElementById('copybox-title').textContent = '菜園廣播';
+    document.getElementById('copybox-title').textContent = title;
     copyboxTabs.replaceChildren();
-    copyboxBody.replaceChildren(document.getElementById('bot-guide').content.cloneNode(true));
+    copyboxBody.replaceChildren(document.getElementById(templateId).content.cloneNode(true));
     copyboxBody.scrollTop = 0;
     if (!copybox.open) copybox.showModal();
   }
 
-  document.getElementById('bot-open').addEventListener('click', openBotGuide);
+  document.getElementById('bot-open').addEventListener('click', () => openTemplateGuide('菜園廣播', 'bot-guide'));
+  document.getElementById('skill-open').addEventListener('click', () => openTemplateGuide('卿卿我我 HTML', 'skill-guide'));
 
   const contactOpen = document.getElementById('contact-open');
   const licenceOpen = document.getElementById('licence-open');
