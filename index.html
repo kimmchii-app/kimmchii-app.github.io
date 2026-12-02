@@ -1058,8 +1058,8 @@
         <dd>標籤、樣式、內嵌圖片的 base64 都算在內。</dd>
         <dt>不能有 JavaScript</dt>
         <dd>互動只能靠 &lt;details&gt;，或 tabindex 加 :focus。</dd>
-        <dt>&lt;style&gt; 裡不能有 &lt;</dt>
-        <dd>連 CSS 註解也算。只要出現，App 會把整個 &lt;style&gt; 拿掉。</dd>
+        <dt>&lt;style&gt; 裡不要用 &lt;</dt>
+        <dd>連 CSS 註解也算。&lt; 後面接英文字母或數字時，App 會把整個 &lt;style&gt; 拿掉。&lt; 後面留空格不會被拿掉，但最保險還是完全不用。</dd>
         <dt>完整的 https 網址</dt>
         <dd>圖片、字型不能用相對路徑。字型只能從 Google Fonts 載入，或用 data: 內嵌。</dd>
         <dt>先照手機寬度設計</dt>
@@ -1074,7 +1074,7 @@
         <dd>算字數，列出會被 App 擋掉的寫法和還沒測過的寫法。只用 Python 標準函式庫，不必另外安裝套件。</dd>
       </dl>
       <figure class="skill-shot">
-        <img src="skills/loveydovey-html/docs/checker.webp" alt="檢查腳本的輸出：broken.html 有 5 個錯誤，fixed.html 沒有錯誤" width="1920" height="920" loading="lazy" draggable="false">
+        <img src="skills/loveydovey-html/docs/checker.webp" alt="檢查腳本的輸出：broken.html 有 5 個錯誤，fixed.html 沒有錯誤" width="1920" height="1002" loading="lazy" draggable="false">
       </figure>
     </div>
 
