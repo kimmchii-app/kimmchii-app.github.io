@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卿卿我我｜互動與嵌入測試</title>
+</head>
+<body style="margin:0;background:#0d0a14">
+<div class="t-page"><style>
+:root{interpolate-size:allow-keywords}
+.t-page{max-width:720px;margin:0 auto;padding:40px 20px 80px;box-sizing:border-box;background:#0d0a14;color:#ece6f5;font:15px/1.9 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+.t-h1{font:700 26px/1.4 serif;letter-spacing:.1em}
+.t-note{margin-top:8px;font-size:14px;color:#a99fbb}
+.card{margin-top:16px;padding:16px;background:#1b1529;border:1px solid #c9a7ff2b;border-radius:6px}
+.head{display:flex;align-items:center;gap:10px}
+.no{flex:none;width:28px;height:28px;border-radius:50%;background:#cfb2ff;color:#120d1c;font:700 15px/28px serif;text-align:center}
+.ttl{flex:1;min-width:0;font:700 16px/1.5 serif}
+.desc{margin-top:8px;font-size:13.5px;line-height:1.75;color:#a99fbb}
+.demo{margin-top:12px}
+.pill{display:inline-grid;flex:none}
+.pill>span{grid-area:1/1;padding:2px 10px;border-radius:999px;font-size:12px;line-height:20px;color:#fff;text-align:center;white-space:nowrap}
+.pill .x{background:#8a2433}
+.pill .x.tap{background:#4b4060}
+.pill .v{background:#1f7a4d;opacity:0}
+
+/* A iframe */
+.frame{display:block;width:100%;height:560px;border:1px solid #c9a7ff2b;border-radius:6px;background:#0d0a14}
+
+/* B 頁面樣式讓 SVG 元素動 */
+.sv{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;overflow:visible}
+.sv-draw{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 3s ease-in-out infinite}
+.sv-spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+.sv-flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .18s ease-in-out infinite alternate}
+@keyframes draw{60%,100%{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flick{from{transform:scaleY(1) skewX(-3deg)}to{transform:scaleY(1.12) skewX(3deg)}}
+
+/* C 點一下顯示 */
+.tapme{display:inline-block;padding:6px 16px;border:1px solid #cfb2ff;border-radius:999px;color:#cfb2ff;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.secret{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .5s}
+.tapme:focus{background:#cfb2ff;color:#120d1c}
+.tapme:focus + .secret{max-height:120px;opacity:1}
+.cc:focus-within .x{opacity:0}
+.cc:focus-within .v{opacity:1}
+
+/* D 按住變色 */
+.press{display:block;padding:18px;border-radius:8px;background:#2a2140;text-align:center;cursor:pointer;transition:background-color .15s,transform .15s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.press:hover{background:#3a2f58}
+.press:active{background:#cfb2ff;color:#120d1c;transform:scale(.96)}
+
+/* E 左右滑動相簿 */
+.snap{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px}
+.snap::-webkit-scrollbar{display:none}
+.snap img{flex:0 0 72%;width:72%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:6px;scroll-snap-align:center;pointer-events:none}
+
+/* F 黏住的標題 */
+.stick-box{height:180px;overflow-y:auto;border:1px solid #c9a7ff2b;border-radius:6px}
+.stick{position:sticky;top:0;padding:6px 12px;background:#cfb2ff;color:#120d1c;font-weight:700}
+.stick-box p{margin:0;padding:8px 12px;border-bottom:1px dashed #c9a7ff2b}
+
+/* G 清單滑開 */
+.slide{border-top:1px solid #c9a7ff2b;border-bottom:1px solid #c9a7ff2b}
+.slide summary{padding:10px 2px;cursor:pointer}
+.slide::details-content{height:0;overflow:clip;transition:height .5s ease,content-visibility .5s allow-discrete}
+.slide[open]::details-content{height:auto}
+
+/* H 旋轉光邊 */
+.ring{position:relative;padding:2px;border-radius:10px;overflow:hidden;isolation:isolate}
+.ring::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:150vmax;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(#cfb2ff,#0d0a14 30%,#d8b46a 50%,#0d0a14 70%,#cfb2ff);animation:spin 4s linear infinite}
+.ring div{position:relative;padding:18px;border-radius:8px;background:#1b1529;text-align:center}
+
+/* I 毛玻璃 */
+.glass-wrap{position:relative;height:180px;border-radius:6px;overflow:hidden;background:url(https://kimmchii.net/characters/%E8%BD%89%E7%94%9F%EF%BC%81%E6%88%90%E7%82%BA%E9%AD%94%E7%8D%B8%E4%B9%8B%E6%AF%8D/images/6.jpg) center 20%/cover}
+.glass{position:absolute;left:12%;right:12%;bottom:16px;padding:12px;border-radius:8px;background:#ffffff26;border:1px solid #ffffff40;text-align:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.ci .x{opacity:0}.ci .v{opacity:1}}
+
+/* J 直排 */
+.vert{writing-mode:vertical-rl;height:220px;margin:0 auto;font:700 20px/2 serif;letter-spacing:.2em}
+</style><div class="t-h1">卿卿我我 互動與嵌入測試</div><div style="margin-top:12px">這份測嵌入網站海報、點擊互動的替代做法，還有幾種視覺效果。C 和 I 有標籤會自己變綠，其他請照說明看看有沒有效果。</div><div class="t-note">回報時告訴我哪幾格不行就好，例如「A 框裡空白，D、G 沒效果，其他都可以」。</div><div class="card"><div class="head"><span class="no">A</span><span class="ttl">嵌入網站海報（iframe）</span></div><div class="desc">框裡放的是網站上原本的轉生海報。先看框裡有沒有出現海報；再捲到「紫月」那段點月相按鈕，月亮換形狀就代表框裡的 JavaScript 能跑。</div><div class="demo"><iframe class="frame" src="https://kimmchii.net/posters/%E8%BD%89%E7%94%9F%EF%BC%81%E6%88%90%E7%82%BA%E9%AD%94%E7%8D%B8%E4%B9%8B%E6%AF%8D.html" title="轉生！成為魔獸之母 宣傳海報" loading="lazy"></iframe></div></div><div class="card"><div class="head"><span class="no">B</span><span class="ttl">SVG 動畫（頁面樣式控制）</span></div><div class="desc">第一份測過 SVG 內建動畫不行，這格改用頁面上的樣式讓 SVG 動：月亮的線會畫出來、魔法陣會轉、火焰會跳。</div><div class="demo"><svg class="sv" viewBox="0 0 300 110" aria-hidden="true"><path class="sv-draw" d="M70 20 A35 35 0 1 0 70 90 A28 35 0 1 1 70 20 Z" fill="none" stroke="#cfb2ff" stroke-width="3"/><g class="sv-spin"><circle cx="150" cy="55" r="34" fill="none" stroke="#d8b46a" stroke-width="1.5" stroke-dasharray="6 5"/><polygon points="150,27 174,69 126,69" fill="none" stroke="#d8b46a" stroke-width="1.5"/><polygon points="150,83 174,41 126,41" fill="none" stroke="#d8b46a" stroke-width="1.5"/></g><path class="sv-flame" d="M240 92 C222 90 220 70 230 58 C230 68 236 70 236 64 C236 50 244 42 250 34 C248 48 262 56 260 72 C259 86 252 92 240 92 Z" fill="#f59a2a"/></svg></div></div><div class="card cc"><div class="head"><span class="no">C</span><span class="ttl">點一下顯示</span><span class="pill"><span class="x tap">點點看</span><span class="v">✓ 可用</span></span></div><div class="desc">不用勾選框，改讓文字點了之後「被選取」。點下面的按鈕，下面會出現一行字，標籤也會變綠；點旁邊空白處會收回去。</div><div class="demo"><span class="tapme" tabindex="0">點我</span><div class="secret">點了之後才出現的文字。</div></div></div><div class="card"><div class="head"><span class="no">D</span><span class="ttl">按住變色</span></div><div class="desc">手指按住下面的方塊，它會變亮、稍微縮小，放開就恢復。</div><div class="demo"><div class="press" tabindex="0">按住我</div></div></div><div class="card"><div class="head"><span class="no">E</span><span class="ttl">左右滑動相簿</span></div><div class="desc">用手指左右滑，照片會一張一張停好。</div><div class="demo"><div class="snap"><img src="https://kimmchii.net/characters/%E8%BD%89%E7%94%9F%EF%BC%81%E6%88%90%E7%82%BA%E9%AD%94%E7%8D%B8%E4%B9%8B%E6%AF%8D/images/7.jpg" alt="" width="600" height="750"><img src="https://kimmchii.net/characters/%E8%BD%89%E7%94%9F%EF%BC%81%E6%88%90%E7%82%BA%E9%AD%94%E7%8D%B8%E4%B9%8B%E6%AF%8D/images/6.jpg" alt="" width="600" height="750"><img src="https://kimmchii.net/characters/%E8%BD%89%E7%94%9F%EF%BC%81%E6%88%90%E7%82%BA%E9%AD%94%E7%8D%B8%E4%B9%8B%E6%AF%8D/images/5.jpg" alt="" width="600" height="750"></div></div></div><div class="card"><div class="head"><span class="no">F</span><span class="ttl">黏住的標題</span></div><div class="desc">在框裡往下捲，紫色標題應該一直黏在框的最上面。</div><div class="demo"><div class="stick-box"><div class="stick">我是黏住的標題</div><p>第 1 行，往下捲動這個框</p><p>第 2 行，往下捲動這個框</p><p>第 3 行，往下捲動這個框</p><p>第 4 行，往下捲動這個框</p><p>第 5 行，往下捲動這個框</p><p>第 6 行，往下捲動這個框</p><p>第 7 行，往下捲動這個框</p><p>第 8 行，往下捲動這個框</p><p>第 9 行，往下捲動這個框</p><p>第 10 行，往下捲動這個框</p></div></div></div><div class="card"><div class="head"><span class="no">G</span><span class="ttl">清單滑開動畫</span></div><div class="desc">點開時內容會慢慢滑出來，不是一下子跳出來。不支援的話會直接打開，一樣能用。</div><div class="demo"><details class="slide"><summary>點我展開</summary><div style="padding:0 2px 12px">這段內容會慢慢滑出來。<br>第二行。<br>第三行。</div></details></div></div><div class="card"><div class="head"><span class="no">H</span><span class="ttl">旋轉光邊</span></div><div class="desc">框的邊緣有一道光一直繞圈。</div><div class="demo"><div class="ring"><div>光會繞著這個框轉</div></div></div></div><div class="card ci"><div class="head"><span class="no">I</span><span class="ttl">毛玻璃</span><span class="pill"><span class="x">✕ 被擋</span><span class="v">✓ 可用</span></span></div><div class="desc">照片上的那塊半透明板子，後面的照片應該是模糊的。</div><div class="demo"><div class="glass-wrap"><div class="glass">後面的照片是模糊的</div></div></div></div><div class="card"><div class="head"><span class="no">J</span><span class="ttl">直排文字</span></div><div class="desc">下面這段字應該由上往下、由右往左排。</div><div class="demo"><div class="vert">第二十一代魔獸之母<br>國庫餘額零魔幣</div></div></div></div>
+</body>
+</html>

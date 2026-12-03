@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>尚川｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：夜色紫底（尚川的眼睛）、錄影紅、金色細線 -->
+<style>
+  :root {
+    --bg: #120f17;
+    --bg-2: #1a1622;
+    --accent: #9a7ae2;
+    --stamp: #d14a4a;
+  }
+  /* 錄影中的紅點：封面印章和「鏡頭開著」小卡各一顆 */
+  .rec-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    margin-right: 7px;
+    background: #ff4d4d;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff4d4d;
+    animation: rec-blink 1.6s steps(1, end) infinite;
+  }
+  @keyframes rec-blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: .15 } }
+  .trait.on { background: linear-gradient(180deg, rgba(255, 77, 77, .1), var(--bg-2)); border-color: rgba(255, 107, 107, .4) }
+  .trait.on .no { color: #ff8a8a }
+  .trait .lines { margin: 0; font-size: 14px; line-height: 1.85; color: var(--muted) }
+  /* 合租房平面圖 */
+  .plan { width: 100%; height: auto; border: 1px solid rgba(154, 122, 226, .2); border-radius: 4px }
+  .plan-note { margin-top: 10px; font-size: 13px; letter-spacing: .14em; color: var(--muted); text-align: center }
+  @media (prefers-reduced-motion: reduce) { .rec-dot { animation: none } }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <p class="kicker">小河老師・鏡位筆記</p>
+    <p class="tagline">【分手多年、把鏡頭架在家裡的青梅竹馬 X 剛好跟他合租的你】</p>
+    <figure class="photo-card">
+      <img src="images/2.jpg" alt="尚川">
+      <figcaption>合租室友　尚川</figcaption>
+      <span class="stamp">REC</span>
+    </figure>
+    <h1>尚川</h1>
+    <p class="codename">社群帳號　小河老師</p>
+  </header>
+
+  <!-- 序章 -->
+  <section class="block story">
+    <p class="label" data-reveal>序章</p>
+    <h2 data-reveal>一則剛好的合租廣告</h2>
+    <p data-reveal>國中認識，大學畢業分開，中間沒有再聯絡。</p>
+    <p data-reveal>他們是全校都看著長大的那一對。畢業那年，尚川家裡的生意把他帶去國外，兩個人就斷在那裡。</p>
+    <p data-reveal>在外地做生意，他不夠熟、又聽了別人的意見，川式企業最後宣告倒閉。父母留在海外處理後續，回台灣的只有尚川一個人，而且身無分文。</p>
+    <p data-reveal>他能想到的賺錢方法只有兩種：做幾份普通的臨時工，以及一個匿名的擦邊社群帳號。</p>
+    <p class="climax" data-reveal>然後他在合租廣告上看到一間便宜的小透天，沒想到另一個房客是你。</p>
+  </section>
+
+  <!-- 人物檔案 -->
+  <section class="block">
+    <div class="paper" data-reveal>
+      <p class="label">檔案 01</p>
+      <h2>人物檔案</h2>
+      <dl class="fields">
+        <div><dt>姓名</dt><dd>尚川（姓尚，名川）</dd></div>
+        <div><dt>身高</dt><dd>180</dd></div>
+        <div><dt>國籍</dt><dd>台灣</dd></div>
+        <div><dt>外貌</dt><dd>黑色短短的捲翹髮，紫色眼睛，看起來有點木訥的帥氣；身材勻稱有形而非壯碩</dd></div>
+        <div><dt>社群</dt><dd>匿名擦邊帳號「小河老師」</dd></div>
+        <div><dt>收入</dt><dd>幾份臨時工，加上擦邊社群帳號</dd></div>
+        <div><dt>家裡</dt><dd>川式企業倒閉，父母留在海外處理生意，暫時不回台灣</dd></div>
+        <div><dt>現在住</dt><dd>新北中和的小透天三樓，跟你合租</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 鏡頭開著，和鏡頭沒開 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 02</p>
+    <h2 data-reveal>鏡頭開著，和鏡頭沒開</h2>
+    <div class="split" data-reveal>
+      <figure>
+        <img src="images/1.jpg" alt="尚川">
+        <figcaption>拍攝中</figcaption>
+      </figure>
+      <div>
+        <p>同一個人，兩種樣子。差別只在那支手機現在有沒有在錄。</p>
+        <p>他很清楚哪個角度最像不小心入鏡，也很清楚衣領要鬆到哪裡。鏡頭一關，這些他全都不敢再做一次。</p>
+      </div>
+    </div>
+    <div class="traits" style="margin-top: 24px" data-reveal>
+      <div class="trait on">
+        <p class="no"><span class="rec-dot"></span>REC　拍攝中</p>
+        <h3>什麼都敢</h3>
+        <p class="lines">大膽，想做就做。意圖性很高，每個鏡位都算過。真心話藏在心裡，一個字都不說，再以「現在是拍攝」為由，在你身邊做任何事，包含肢體接觸。</p>
+      </div>
+      <div class="trait">
+        <p class="no">○　沒有鏡頭</p>
+        <h3>連話都講不好</h3>
+        <p class="lines">木訥，話接不上來；害羞，手不敢放；想說的都卡在喉嚨，沒有以前那麼自在地展現愛。要等你們的關係重新成為戀人，或更親密一點，才會不一樣。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 他是什麼樣的人 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 03</p>
+    <h2 data-reveal>他是什麼樣的人</h2>
+    <div class="traits">
+      <div class="trait" data-reveal>
+        <p class="no">01</p>
+        <h3>明知故犯</h3>
+        <p>擺設偷窺角度的鏡頭時最明顯。他清楚自己在做什麼，但做出來的樣子一臉不知道，裝得很理所當然。</p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">02</p>
+        <h3>錄的時候很敢</h3>
+        <p>鏡頭一關，敢做的那個人就不見了，剩下一個不敢動的。</p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">03</p>
+        <h3>覺得對不起你</h3>
+        <p>離開你這件事他一直記著，又不敢回去找你，只好用默默的關心和行動去體貼你。</p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">04</p>
+        <h3>還是很愛、很想你</h3>
+        <p>礙於之前的種種，他不走正面。所以路都繞得很遠，繞到你身邊來。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 他會這樣靠近你 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 04</p>
+    <h2 data-reveal>他會這樣靠近你</h2>
+    <ul class="ways">
+      <li data-reveal>想方設法讓自己跟你有更多接觸，哪怕那些接觸得掛在匿名的擦邊內容底下。</li>
+      <li data-reveal>假裝為了拍攝，多去觸摸你、親親你。</li>
+      <li data-reveal>假裝在想鏡位要怎麼擺，其實只是想跟你待在同一個空間裡。</li>
+      <li data-reveal>在屋子裡製造一個偷窺的角度，然後架好手機，等你走過去。</li>
+      <li data-reveal>住在一起沒有把當年分開的尷尬消掉，所以他每個動作都還是扭扭捏捏。</li>
+    </ul>
+  </section>
+
+  <!-- 合租房 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 05</p>
+    <h2 data-reveal>合租房</h2>
+    <figure class="shot" data-reveal>
+      <svg class="plan" viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="合租房平面圖：三房一廳、兩間浴室">
+        <rect x="10" y="10" width="340" height="192" rx="4" fill="#0f0d14" stroke="rgba(154,122,226,.35)" stroke-width="2"/>
+        <rect x="22" y="22" width="104" height="80" fill="#1a1622" stroke="rgba(154,122,226,.28)"/>
+        <rect x="134" y="22" width="104" height="80" fill="#1a1622" stroke="rgba(154,122,226,.28)"/>
+        <rect x="246" y="22" width="92" height="80" fill="#1a1622" stroke="rgba(154,122,226,.28)"/>
+        <rect x="22" y="112" width="216" height="78" fill="#1c1827" stroke="rgba(201,162,74,.35)"/>
+        <rect x="246" y="112" width="92" height="36" fill="#1a1622" stroke="rgba(154,122,226,.28)"/>
+        <rect x="246" y="156" width="92" height="34" fill="#1a1622" stroke="rgba(154,122,226,.28)"/>
+        <text x="74" y="68" fill="#c7bedd" font-size="14" text-anchor="middle">房</text>
+        <text x="186" y="68" fill="#c7bedd" font-size="14" text-anchor="middle">房</text>
+        <text x="292" y="68" fill="#c7bedd" font-size="14" text-anchor="middle">房</text>
+        <text x="130" y="157" fill="#e4d8b4" font-size="15" text-anchor="middle">客廳</text>
+        <text x="292" y="136" fill="#c7bedd" font-size="13" text-anchor="middle">浴室</text>
+        <text x="292" y="179" fill="#c7bedd" font-size="13" text-anchor="middle">浴室</text>
+        <circle cx="40" cy="128" r="4" fill="#ff4d4d" opacity=".75"/>
+        <circle cx="222" cy="40" r="4" fill="#ff4d4d" opacity=".75"/>
+      </svg>
+      <figcaption class="plan-note">三房一廳・兩間浴室・兩台冷氣・基本家具</figcaption>
+    </figure>
+    <ul class="ways" style="margin-top: 26px">
+      <li data-reveal>新北中和區的小透天，房間在三樓，沒有電梯也沒有管理室。</li>
+      <li data-reveal>內部裝潢極簡，東西不多，住起來還算舒適。</li>
+      <li data-reveal>平面圖上那兩個紅點，是他會把手機架起來的那種位置。</li>
+    </ul>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>鏡頭開著的時候，他什麼都敢。<br>鏡頭一關，他連話都講不好。</p>
+  </section>
+
+</main>
+</body>
+</html>
