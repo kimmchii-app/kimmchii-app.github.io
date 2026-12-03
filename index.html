@@ -455,6 +455,10 @@
   .copybox::backdrop { background: rgba(38, 52, 40, .5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   .copybox-head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 10px 22px; }
   .copybox-head h2 { flex: 1; min-width: 0; margin: 0; font-family: var(--serif); font-size: 20px; letter-spacing: .06em; color: var(--secondary-deep); }
+  /* 後台版本標示：新版後台是一大欄自由欄位，經典後台是分開的三格 */
+  .copybox-badge { display: inline-block; margin-left: 10px; padding: 1px 10px; border-radius: 999px; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .08em; line-height: 1.7; white-space: nowrap; vertical-align: 3px; }
+  .copybox-badge[data-badge="新版後台"] { color: #2f6542; background: #e3efdd; border: 1px solid #9ec5a8; }
+  .copybox-badge[data-badge="經典後台"] { color: #655c50; background: #efeae2; border: 1px solid #cfc6b6; }
   .copybox-close {
     flex: none;
     display: grid; place-items: center;
@@ -1303,6 +1307,13 @@
   }
 
   function fillCopybox(card) {
+    // 卡片有 badge 就在標題後面掛一個標示，例如卿卿我我的「新版後台」「經典後台」
+    if (card.badge) {
+      const mark = makeEl('span', 'copybox-badge', card.badge);
+      mark.dataset.badge = card.badge;
+      // 前面補一個空白，讀螢幕軟體才不會把標題和標示唸成同一串
+      document.getElementById('copybox-title').append(' ', mark);
+    }
     const groups = card.sections.map(section => {
       const group = makeEl('div', 'copy-group');
       if (section.items.some(item => item.keys)) group.append(makeEl('p', 'copybox-hint', '點關鍵字可以單獨複製。'));
