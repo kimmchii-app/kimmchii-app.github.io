@@ -387,6 +387,64 @@
   .spell-filter button[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
   .spell-filter button[aria-pressed="true"]::before { background: #fff; }
 
+  /* 角色選單：放大鏡搜尋標籤，每張卡片底下列出自己的標籤 */
+  .card[hidden] { display: none; }
+  .char-search { position: relative; max-width: 360px; margin: 14px 0 4px; }
+  .char-search > .icon { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--secondary-muted); pointer-events: none; }
+  .char-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 40px 9px 40px;
+    font: inherit; font-size: 16px;
+    color: var(--secondary-deep);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .char-search input::placeholder { color: rgba(138, 107, 48, .5); }
+  .char-search input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-tint); }
+  .char-search input::-webkit-search-cancel-button,
+  .char-search input::-webkit-calendar-picker-indicator { display: none !important; -webkit-appearance: none; }
+  .char-search .clear {
+    position: absolute; right: 6px; top: 50%;
+    width: 30px; height: 30px; margin-top: -15px; padding: 0;
+    display: grid; place-items: center;
+    color: var(--secondary-muted);
+    background: none; border: 0; border-radius: 50%;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .2s var(--ease), color .2s var(--ease);
+  }
+  .char-search .clear[hidden] { display: none; }
+  .char-search .clear .icon { width: 14px; height: 14px; }
+  @media (hover: hover) { .char-search .clear:hover { color: var(--primary-deep); background: var(--primary-tint); } }
+
+  .card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 8px; }
+  .card-tags:empty { display: none; }
+  .card-tags span { padding: 0 8px; font-size: 12px; line-height: 1.75; white-space: nowrap; color: var(--primary-deep); background: var(--primary-tint); border-radius: 99px; }
+  .card-tags .hit { color: #fff; background: var(--primary-deep); }
+  .card-tags .more { padding: 0 2px; color: var(--secondary-muted); background: none; }
+
+  /* 角色頁的標籤：點了回角色選單搜尋這個標籤 */
+  .char-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .char-tags button {
+    padding: 1px 10px;
+    font: inherit; font-size: 12.5px; font-weight: 500;
+    color: var(--primary-deep);
+    background: var(--primary-tint);
+    border: 1px solid transparent;
+    border-radius: 99px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .2s var(--ease), transform .15s var(--ease);
+  }
+  @media (hover: hover) { .char-tags button:hover { border-color: var(--primary); } }
+  .char-tags button:active { transform: scale(.97); }
+
   .spell-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
   .spell-card {
     position: relative;
@@ -802,6 +860,8 @@
     .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .card { padding: 10px; }
     .card h3 { font-size: 16px; }
+    .card-tags span { padding: 0 7px; font-size: 11.5px; }
+    .char-search { max-width: none; }
     .detail { grid-template-columns: 1fr; gap: 16px; }
     /* 照片佔四成寬；照片和右邊資料卡上下齊平（誰比較高，另一邊就拉到一樣高） */
     .detail-side { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: stretch; }
@@ -838,6 +898,7 @@
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
   <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 5H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h4v4l5-4h7a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/></symbol>
   <symbol id="i-licence" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 14l2 2 4-4"/></symbol>
@@ -871,7 +932,14 @@
         <!-- 角色卡列表：卡片由 characters.js 的清單產生 -->
         <div class="view" id="character-list">
           <div class="panel-head"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><h2>角色選單</h2></div>
-          <p class="hint" id="character-count">角色卡片</p>
+          <!-- 放大鏡搜尋：建議清單由 characters.js 裡每個角色的 tags 產生 -->
+          <div class="char-search" role="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="character-search" list="character-tag-list" placeholder="搜尋標籤，例如：現代 黑道" aria-label="搜尋角色標籤或名稱" autocomplete="off" enterkeyhint="search">
+            <button type="button" class="clear" id="character-search-clear" aria-label="清除搜尋" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+            <datalist id="character-tag-list"></datalist>
+          </div>
+          <p class="hint" id="character-count" aria-live="polite">角色卡片</p>
           <div class="grid" id="character-grid"></div>
         </div>
         <!-- 角色頁：點卡片後顯示 -->
@@ -892,6 +960,7 @@
                   <dt>年齡</dt><dd id="detail-age"></dd>
                   <dt>身高</dt><dd id="detail-height"></dd>
                   <dt>職業</dt><dd id="detail-job"></dd>
+                  <dt>標籤</dt><dd id="detail-tags" class="char-tags"></dd>
                   <dt>可視故事</dt><dd id="detail-stories" class="downloads"></dd>
                   <dt>下載角色卡</dt><dd id="detail-downloads" class="downloads"></dd>
                 </dl>
@@ -1145,6 +1214,7 @@
   }
 
   // 角色卡：照 characters.js 的清單產生，第一張照片當封面，點了開角色頁
+  const characterCards = [];
   for (const c of characters) {
     const card = document.createElement('a');
     card.className = 'card';
@@ -1166,10 +1236,92 @@
     }
     const name = document.createElement('h3');
     name.textContent = c.name;
-    card.append(portrait, name);
+    // 卡片底下列出自己的標籤
+    const tagRow = makeEl('div', 'card-tags');
+    card.append(portrait, name, tagRow);
     grid.append(card);
+    characterCards.push({ card, name: c.name, tags: [...new Set(c.tags || [])], tagRow });
   }
-  document.getElementById('character-count').textContent = `共 ${characters.length} 位角色，點卡片看詳細資料`;
+
+  // 放大鏡搜尋：比對標籤（也比對角色名稱），空白或逗號隔開可以一次搜好幾個，要每個都符合才會顯示
+  const CARD_TAGS = 3; // 卡片上先列幾個標籤，其他用「+N」帶過
+  const characterCount = document.getElementById('character-count');
+  const searchInput = document.getElementById('character-search');
+  const searchClear = document.getElementById('character-search-clear');
+  const charEmpty = makeEl('p', 'spell-empty', '找不到符合的角色，換個關鍵字看看。');
+  const normTag = s => s.toLowerCase();
+
+  // 搜尋框的建議清單：所有標籤，照「有幾位角色」多到少排
+  const tagTotals = new Map();
+  for (const { tags } of characterCards) for (const tag of tags) tagTotals.set(tag, (tagTotals.get(tag) || 0) + 1);
+  document.getElementById('character-tag-list').append(...[...tagTotals.keys()]
+    .sort((a, b) => tagTotals.get(b) - tagTotals.get(a))
+    .map(tag => {
+      const option = document.createElement('option');
+      option.value = tag;
+      option.label = `${tagTotals.get(tag)} 位角色`;
+      return option;
+    }));
+
+  // 搜到的標籤排前面並標亮；沒在搜尋時照原本順序列前 CARD_TAGS 個
+  function renderCardTags({ tags, tagRow }, hits) {
+    const ordered = [...tags.filter(t => hits.has(t)), ...tags.filter(t => !hits.has(t))];
+    const shown = ordered.slice(0, Math.max(CARD_TAGS, hits.size));
+    tagRow.replaceChildren(...shown.map(t => makeEl('span', hits.has(t) ? 'hit' : '', t)));
+    if (ordered.length > shown.length) tagRow.append(makeEl('span', 'more', `+${ordered.length - shown.length}`));
+  }
+
+  function filterCharacters() {
+    const words = searchInput.value.split(/[\s,，、#]+/).filter(Boolean);
+    const terms = words.map(normTag);
+    let shown = 0;
+    for (const entry of characterCards) {
+      const hits = new Set();
+      const ok = terms.every(term => {
+        const matched = entry.tags.filter(t => normTag(t).includes(term));
+        matched.forEach(t => hits.add(t));
+        return matched.length || normTag(entry.name).includes(term);
+      });
+      entry.card.hidden = !ok;
+      if (ok) shown++;
+      renderCardTags(entry, ok ? hits : new Set());
+    }
+    searchClear.hidden = !searchInput.value;
+    if (shown) charEmpty.remove();
+    else grid.append(charEmpty);
+    characterCount.textContent = words.length
+      ? `搜尋${words.map(w => `「${w}」`).join('')}找到 ${shown} 位角色${shown ? '，點卡片看詳細資料' : ''}`
+      : `共 ${characters.length} 位角色，點卡片看詳細資料`;
+  }
+
+  function setSearch(text) {
+    searchInput.value = text;
+    filterCharacters();
+  }
+  searchInput.addEventListener('input', filterCharacters);
+  searchInput.addEventListener('keydown', e => { if (e.key === 'Escape' && searchInput.value) { e.preventDefault(); setSearch(''); } });
+  searchClear.addEventListener('click', () => { setSearch(''); searchInput.focus(); });
+  filterCharacters();
+
+  // 角色頁的標籤：點了回角色選單，用這個標籤搜尋
+  function showTag(tag) {
+    setSearch(tag);
+    location.hash = '#characters';
+  }
+
+  function setTags(c) {
+    const box = document.getElementById('detail-tags');
+    const tags = [...new Set(c.tags || [])];
+    box.replaceChildren(...tags.map(tag => {
+      const btn = makeEl('button', '', tag);
+      btn.type = 'button';
+      btn.title = `看所有有「${tag}」標籤的角色`;
+      btn.addEventListener('click', () => showTag(tag));
+      return btn;
+    }));
+    if (!tags.length) box.textContent = '尚未填寫';
+    box.classList.toggle('empty', !tags.length);
+  }
 
   function setField(id, text) {
     const el = document.getElementById(id);
@@ -1812,6 +1964,7 @@
     setField('detail-age', c.age);
     setField('detail-height', c.height);
     setField('detail-job', c.job);
+    setTags(c);
     setDownloads(c);
     setStories(c);
     const poster = document.getElementById('detail-poster');
