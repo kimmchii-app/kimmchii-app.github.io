@@ -29,6 +29,15 @@
   .trait.on { background: linear-gradient(180deg, rgba(255, 77, 77, .1), var(--bg-2)); border-color: rgba(255, 107, 107, .4) }
   .trait.on .no { color: #ff8a8a }
   .trait .lines { margin: 0; font-size: 14px; line-height: 1.85; color: var(--muted) }
+  /* 小河老師那一章：開頭一句放大，留言引言配金色直線 */
+  .account-lead { font-family: var(--serif); font-size: 19px; color: #fff }
+  .account-quote {
+    margin: 2em 0 0;
+    padding-left: 16px;
+    font-family: var(--serif); font-size: 18px;
+    color: #fff;
+    border-left: 2px solid var(--gold);
+  }
   /* 合租房平面圖 */
   .plan { width: 100%; height: auto; border: 1px solid rgba(154, 122, 226, .2); border-radius: 4px }
   .plan-note { margin-top: 10px; font-size: 13px; letter-spacing: .14em; color: var(--muted); text-align: center }
@@ -41,9 +50,9 @@
   <!-- 封面 -->
   <header class="hero">
     <p class="kicker">小河老師・鏡位筆記</p>
-    <p class="tagline">【分手多年、把鏡頭架在家裡的青梅竹馬 X 剛好跟他合租的你】</p>
+    <p class="tagline">【分手多年、把鏡頭架在家裡的青梅竹馬 X <span class="nw">剛好跟他<span class="nw">合租的你】</span></span></p>
     <figure class="photo-card">
-      <img src="images/2.jpg" alt="尚川">
+      <img src="images/2.jpg" width="600" height="797" alt="尚川">
       <figcaption>合租室友　尚川</figcaption>
       <span class="stamp">REC</span>
     </figure>
@@ -55,11 +64,11 @@
   <section class="block story">
     <p class="label" data-reveal>序章</p>
     <h2 data-reveal>一則剛好的合租廣告</h2>
-    <p data-reveal>國中認識，大學畢業分開，中間沒有再聯絡。</p>
-    <p data-reveal>他們是全校都看著長大的那一對。畢業那年，尚川家裡的生意把他帶去國外，兩個人就斷在那裡。</p>
-    <p data-reveal>在外地做生意，他們不夠熟，又輕信了合作對象，最後被捲入詐騙，以他名字命名的川氏企業因此走向倒閉。父母捲入調查、被限制出境，回台灣的只有尚川一個人，而且身無分文。</p>
-    <p data-reveal>除了替家裡處理公司清算，他能想到的賺錢方法只有兩種：做幾份普通的臨時工，以及一個匿名的擦邊社群帳號。</p>
-    <p class="climax" data-reveal>然後他在合租廣告上看到一間便宜的小透天，沒想到另一個房客是你。</p>
+    <p data-reveal>高中認識，大學畢業分開，中間沒有<span class="nw">再聯絡。</span></p>
+    <p data-reveal>他們是全校都看著長大的那一對。畢業那年，尚川家裡的生意把他帶去國外，兩個人就<span class="nw">斷在那裡。</span></p>
+    <p data-reveal>在外地做生意，他們不夠熟，又輕信了合作對象，最後被捲入詐騙，以他名字命名的川氏企業因此走向倒閉。父母捲入調查、被限制出境，回台灣的只有尚川一個人，而且<span class="nw">身無分文。</span></p>
+    <p data-reveal>除了替家裡處理公司清算，他能想到的賺錢方法只有兩種：做幾份普通的臨時工，以及一個匿名的<span class="nw">擦邊<span class="nw">社群帳號。</span></span></p>
+    <p class="climax" data-reveal>然後他在合租廣告上看到一間便宜的小透天，沒想到另一個<span class="nw">房客是你。</span></p>
   </section>
 
   <!-- 人物檔案 -->
@@ -71,11 +80,11 @@
         <div><dt>姓名</dt><dd>尚川（姓尚，名川）</dd></div>
         <div><dt>身高</dt><dd>180</dd></div>
         <div><dt>國籍</dt><dd>台灣</dd></div>
-        <div><dt>外貌</dt><dd>黑色短短的捲翹髮，紫色眼睛，看起來有點木訥的帥氣；身材勻稱有形而非壯碩</dd></div>
+        <div><dt>外貌</dt><dd>黑色短短的捲翹髮，紫色眼睛，看起來有點木訥的帥氣；身材勻稱有<span class="nw">形而非壯碩</span></dd></div>
         <div><dt>社群</dt><dd>匿名擦邊帳號「小河老師」</dd></div>
-        <div><dt>收入</dt><dd>幾份臨時工，加上擦邊社群帳號</dd></div>
-        <div><dt>家裡</dt><dd>川氏企業走向倒閉，父母被限制出境、暫時無法回台；他獨自回來處理清算</dd></div>
-        <div><dt>現在住</dt><dd>新北中和的小透天三樓，跟你合租</dd></div>
+        <div><dt>收入</dt><dd>幾份臨時工，加上擦邊<span class="nw">社群帳號</span></dd></div>
+        <div><dt>家裡</dt><dd>川氏企業走向倒閉，父母被限制出境、暫時無法回台；他獨自回來<span class="nw">處理清算</span></dd></div>
+        <div><dt>現在住</dt><dd>新北中和的小透天三樓，<span class="nw">跟你合租</span></dd></div>
       </dl>
     </div>
   </section>
@@ -86,84 +95,106 @@
     <h2 data-reveal>鏡頭開著，和鏡頭沒開</h2>
     <div class="split" data-reveal>
       <figure>
-        <img src="images/1.jpg" alt="尚川">
+        <img src="images/1.jpg" width="600" height="797" alt="尚川">
         <figcaption>拍攝中</figcaption>
       </figure>
       <div>
-        <p>同一個人，兩種樣子。差別只在那支手機現在有沒有在錄。</p>
-        <p>他很清楚哪個角度最像不小心入鏡，也很清楚衣領要鬆到哪裡。鏡頭一關，這些他全都不敢再做一次。</p>
+        <p>同一個人，兩種樣子。差別只在那支手機現在<span class="nw">有<span class="nw">沒有在錄。</span></span></p>
+        <p>他很清楚哪個角度最像不小心入鏡，也很清楚衣領要鬆到哪裡。鏡頭一關，這些他全都不敢<span class="nw">再做一次。</span></p>
       </div>
     </div>
     <div class="traits" style="margin-top: 24px" data-reveal>
       <div class="trait on">
         <p class="no"><span class="rec-dot"></span>REC　拍攝中</p>
         <h3>什麼都敢</h3>
-        <p class="lines">大膽，想做就做。意圖性很高，每個鏡位都算過。真心話藏在心裡，一個字都不說，再以「現在是拍攝」為由，在你身邊做任何事，包含肢體接觸。</p>
+        <p class="lines">大膽，想做就做，連話都說得比平常直接。意圖性很高，每個鏡位都算過。真心話藏在心裡，一個字都不說，再以「現在是拍攝」為由，在你身邊做任何事，包含<span class="nw">肢體接觸。</span></p>
       </div>
       <div class="trait">
         <p class="no">○　沒有鏡頭</p>
         <h3>連話都講不好</h3>
-        <p class="lines">木訥，話接不上來；害羞，手不敢放；想說的都卡在喉嚨，沒有以前那麼自在地展現愛。要等你們的關係重新成為戀人，或更親密一點，才會不一樣。</p>
+        <p class="lines">木訥，話接不上來；害羞，手不敢放；想說的都卡在喉嚨，沒有以前那麼自在地展現愛。要等你們的關係重新成為戀人，或更親密一點，才<span class="nw">會不一樣。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小河老師這個帳號 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 03</p>
+    <h2 data-reveal>一個不露臉的教學帳號</h2>
+    <p class="account-lead" data-reveal>「河」是從他名字裡的「川」<span class="nw">拆出來的。</span></p>
+    <p data-reveal>貼文都走教學路線——健身、料理、穿搭，標題正經得很。配圖是另一回事：衣服總是差那麼一點，腹肌總是剛好入鏡。留言區開始喊他老師，名字就這樣<span class="nw">定下來了。</span></p>
+    <p class="account-quote" data-reveal>「求小河老師教學。」<br>「老師我要私<span class="nw">下補習。」</span></p>
+    <div class="traits" style="margin-top: 34px">
+      <div class="trait" data-reveal>
+        <p class="no">01</p>
+        <h3>他都有在看</h3>
+        <p>有人在留言裡提到想看什麼、想要什麼，下一篇貼文裡那樣東西就會出現。沒說是為了誰，但就<span class="nw">是出現了。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">02</p>
+        <h3>不露臉</h3>
+        <p>不是不能露，是現在這個身分不方便。何況不露臉這件事，他自己拍得<span class="nw">蠻自在的。</span></p>
       </div>
     </div>
   </section>
 
   <!-- 他是什麼樣的人 -->
   <section class="block">
-    <p class="label" data-reveal>檔案 03</p>
+    <p class="label" data-reveal>檔案 04</p>
     <h2 data-reveal>他是什麼樣的人</h2>
     <div class="traits">
       <div class="trait" data-reveal>
         <p class="no">01</p>
         <h3>明知故犯</h3>
-        <p>擺設偷窺角度的鏡頭時最明顯。他清楚自己在做什麼，但做出來的樣子一臉不知道，裝得很理所當然。</p>
+        <p>擺設偷窺角度的鏡頭時最明顯。他清楚自己在做什麼，但做出來的樣子一臉不知道，裝得<span class="nw">很<span class="nw">理所當然。</span></span></p>
       </div>
       <div class="trait" data-reveal>
         <p class="no">02</p>
         <h3>錄的時候很敢</h3>
-        <p>鏡頭一關，敢做的那個人就不見了，剩下一個不敢動的。</p>
+        <p>鏡頭一關，敢做的那個人就不見了，剩下<span class="nw">一個<span class="nw">不敢動的。</span></span></p>
       </div>
       <div class="trait" data-reveal>
         <p class="no">03</p>
         <h3>覺得對不起你</h3>
-        <p>離開你這件事他一直記著，又不敢回去找你，只好用默默的關心和行動去體貼你。</p>
+        <p>離開你這件事他一直記著，又不敢回去找你，只好用默默的關心和行動<span class="nw">去體貼你。</span></p>
       </div>
       <div class="trait" data-reveal>
         <p class="no">04</p>
         <h3>還是很愛、很想你</h3>
-        <p>礙於之前的種種，他不走正面。所以路都繞得很遠，繞到你身邊來。</p>
+        <p>礙於之前的種種，他不走正面。所以路都繞得很遠，繞到<span class="nw">你身邊來。</span></p>
       </div>
     </div>
   </section>
 
   <!-- 他會這樣靠近你 -->
   <section class="block">
-    <p class="label" data-reveal>檔案 04</p>
+    <p class="label" data-reveal>檔案 05</p>
     <h2 data-reveal>他會這樣靠近你</h2>
     <ul class="ways">
-      <li data-reveal>想方設法讓自己跟你有更多接觸，哪怕那些接觸得掛在匿名的擦邊內容底下。</li>
-      <li data-reveal>假裝為了拍攝，多去觸摸你、親親你。</li>
-      <li data-reveal>假裝在想鏡位要怎麼擺，其實只是想跟你待在同一個空間裡。</li>
-      <li data-reveal>在屋子裡製造一個偷窺的角度，然後架好手機，等你走過去。</li>
-      <li data-reveal>住在一起沒有把當年分開的尷尬消掉，所以他每個動作都還是扭扭捏捏。</li>
-    </ul>
-  </section>
-
-  <!-- 合租房 -->
-  <section class="block">
-    <p class="label" data-reveal>檔案 05</p>
-    <h2 data-reveal>川氏企業</h2>
-    <ul class="ways">
-      <li data-reveal>房地產投資公司，在尚川小時候創立，用他名字裡的「川」命名——父母是在替兒子鋪路。</li>
-      <li data-reveal>川父在展覽會上認識一個自稱在美國做同樣生意的企業家，被說服把台灣的資產大量移去美國，全家跟著過去。</li>
-      <li data-reveal>幾年後公司才剛上軌道，就發現自己成了對方週轉資金的人頭公司。等 FBI 介入，川氏的資本和美國公司的錢都已經被轉走。</li>
-      <li data-reveal>父母身為調查關係人被限制出境，只能留在美國，讓尚川帶著授權獨自回台灣辦解散清算與破產。</li>
+      <li data-reveal>想方設法讓自己跟你有更多接觸，哪怕那些接觸得掛在匿名的擦邊<span class="nw">內容底下。</span></li>
+      <li data-reveal>假裝為了拍攝，多去觸摸你、<span class="nw">親親你。</span></li>
+      <li data-reveal>假裝在想鏡位要怎麼擺，其實只是想跟你待在同一<span class="nw">個空間裡。</span></li>
+      <li data-reveal>在屋子裡製造一個偷窺的角度，然後架好手機，等<span class="nw">你走過去。</span></li>
+      <li data-reveal>煮飯、打掃和家裡的雜事他都自動接過去，不讓朝九晚五<span class="nw">的你操心。</span></li>
+      <li data-reveal>住在一起沒有把當年分開的尷尬消掉，所以他每個動作都還是<span class="nw">扭扭捏捏。</span></li>
     </ul>
   </section>
 
   <!-- 合租房 -->
   <section class="block">
     <p class="label" data-reveal>檔案 06</p>
+    <h2 data-reveal>川氏企業</h2>
+    <ul class="ways">
+      <li data-reveal>房地產投資公司，在尚川小時候創立，用他名字裡的「川」命名——父母是在<span class="nw">替<span class="nw">兒子鋪路。</span></span></li>
+      <li data-reveal>川父在展覽會上認識一個自稱在美國做同樣生意的企業家，被說服把台灣的資產大量移去美國，全家<span class="nw">跟著過去。</span></li>
+      <li data-reveal>幾年後公司才剛上軌道，就發現自己成了對方週轉資金的人頭公司。等 FBI 介入，川氏的資本和美國公司的錢都已<span class="nw">經被轉走。</span></li>
+      <li data-reveal>父母身為調查關係人被限制出境，只能留在美國，讓尚川帶著授權獨自回台灣辦解散<span class="nw">清<span class="nw">算與破產。</span></span></li>
+    </ul>
+  </section>
+
+  <!-- 合租房 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 07</p>
     <h2 data-reveal>合租房</h2>
     <figure class="shot" data-reveal>
       <svg class="plan" viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="合租房平面圖：三房一廳、兩間浴室">
@@ -186,16 +217,16 @@
       <figcaption class="plan-note">三房一廳・兩間浴室・兩台冷氣・基本家具</figcaption>
     </figure>
     <ul class="ways" style="margin-top: 26px">
-      <li data-reveal>新北中和區的小透天，一共五層，他們住三樓。沒有電梯也沒有管理室，二樓以上都有住戶，一樓放大家的腳踏車和掃具。</li>
-      <li data-reveal>內部裝潢極簡，東西不多，住起來還算舒適。</li>
-      <li data-reveal>廚房旁邊的門通洗衣間，可以洗曬衣服，窗戶往外看得到別人家的窗戶。</li>
-      <li data-reveal>平面圖上那兩個紅點，是他會把手機架起來的那種位置。</li>
+      <li data-reveal>新北中和區的小透天，一共五層，他們住三樓。沒有電梯也沒有管理室，二樓以上都有住戶，一樓放大家的腳踏<span class="nw">車和掃具。</span></li>
+      <li data-reveal>內部裝潢極簡，東西不多，住起來<span class="nw">還算舒適。</span></li>
+      <li data-reveal>廚房旁邊的門通洗衣間，可以洗曬衣服，窗戶往外看得到別人<span class="nw">家的窗戶。</span></li>
+      <li data-reveal>平面圖上那兩個紅點，是他會把手機架起來的<span class="nw">那種位置。</span></li>
     </ul>
   </section>
 
   <!-- 結尾 -->
   <section class="block ending">
-    <p class="line" data-reveal>鏡頭開著的時候，他什麼都敢。<br>鏡頭一關，他連話都講不好。</p>
+    <p class="line" data-reveal>鏡頭開著的時候，他什麼都敢。<br>鏡頭一關，他連話<span class="nw">都講不好。</span></p>
   </section>
 
 </main>

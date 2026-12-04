@@ -273,6 +273,9 @@
     .tips .arch { width: min(230px, 76%); margin: 0 auto; }
     .badge { width: 88px; height: 88px; font-size: 11px; }
   }
+
+  /* 句尾不要落單一兩個字 */
+  .nw { white-space: nowrap }
 </style>
 </head>
 <body>
@@ -282,7 +285,7 @@
   <header class="cover">
     <div class="tiles"></div>
     <div class="cover-in">
-      <p class="issuer"><span>大港觀光導覽</span><span>大港漁會 發行</span></p>
+      <p class="issuer"><span>大港觀光導覽</span><span class="nw">大港<span class="nw">漁會 發行</span></span></p>
       <p class="hiya">嗨呀！</p>
       <p class="welcome">歡迎來到大港</p>
       <div class="cover-art">
@@ -290,7 +293,7 @@
           <h1>江懷晝</h1>
           <p>大港漁產最佳代言人</p>
         </div>
-        <figure class="arch"><img src="images/2.jpg" alt="坐在沙發上的江懷晝"></figure>
+        <figure class="arch"><img src="images/2.jpg" width="600" height="900" alt="坐在沙發上的江懷晝"></figure>
         <p class="badge">連續幾年<br>最佳漁會<br>會長</p>
       </div>
     </div>
@@ -299,9 +302,9 @@
   <!-- 認識代言人 -->
   <section class="meet wavy">
     <h2 class="sign">認識代言人</h2>
-    <p data-reveal>這座很大的港灣養活了好幾代人，整個城鎮因此叫做大港。街上的每個角落，都看得到魚類的地磚、磁磚和彩繪。</p>
+    <p data-reveal>這座很大的港灣養活了好幾代人，整個城鎮因此叫做大港。街上的每個角落，都看得到魚類的地磚、磁<span class="nw">磚和彩繪。</span></p>
     <article class="card" data-reveal>
-      <figure><img src="images/1.jpg" alt="江懷晝的證件照"></figure>
+      <figure><img src="images/1.jpg" width="600" height="800" alt="江懷晝的證件照"></figure>
       <div>
         <p class="org">大港漁會　會長</p>
         <p class="card-name">江懷晝</p>
@@ -309,10 +312,10 @@
           <div><dt>年齡</dt><dd>50</dd></div>
           <div><dt>身高</dt><dd>183</dd></div>
         </dl>
-        <p class="looks">白色及肩長髮綁成馬尾，綠色眼睛，戴著一副眼鏡，總是帶著優雅的笑臉。</p>
+        <p class="looks">白色及肩長髮綁成馬尾，綠色眼睛，戴著一副眼鏡，總是帶著優<span class="nw">雅的笑臉。</span></p>
       </div>
     </article>
-    <p data-reveal>不少觀光客是看到這位帥氣的會長，才來到大港旅遊。</p>
+    <p data-reveal>不少觀光客是看到這位帥氣的會長，才來到<span class="nw">大港旅遊。</span></p>
   </section>
 
   <!-- 導覽地圖 -->
@@ -374,10 +377,10 @@
       </svg>
     </figure>
     <ol class="spots">
-      <li data-reveal><b>大港漁會</b>三層樓的白色網狀錐形小樓。走廊彎繞得像迷宮，請照標示走。</li>
-      <li data-reveal><b>嗨呀魚市場</b>漁人的口頭禪是「嗨呀」。當地人要買魚貨，都說去嗨呀買就好。</li>
-      <li data-reveal><b>碼頭</b>停泊漁船和觀光渡輪，每年夏天舉辦「好漁友釣魚大會」。</li>
-      <li data-reveal><b>燈塔觀景台</b>著名的約會景點，可以看到整個大港的外海。</li>
+      <li data-reveal><b>大港漁會</b>三層樓的白色網狀錐形小樓。走廊彎繞得像迷宮，請<span class="nw">照標示走。</span></li>
+      <li data-reveal><b>嗨呀魚市場</b>漁人的口頭禪是「嗨呀」。當地人要買魚貨，都說去嗨<span class="nw">呀買就好。</span></li>
+      <li data-reveal><b>碼頭</b>停泊漁船和觀光渡輪，每年夏天舉辦「好漁友釣<span class="nw">魚大會」。</span></li>
+      <li data-reveal><b>燈塔觀景台</b>著名的約會景點，可以看到整個大<span class="nw">港的外海。</span></li>
     </ol>
   </section>
 
@@ -385,23 +388,23 @@
   <section class="tips wavy">
     <h2 class="sign">哪裡遇得到會長</h2>
     <div class="tips-grid">
-      <figure class="arch" data-reveal><img src="images/3.jpg" alt="帶著笑容的江懷晝"></figure>
+      <figure class="arch" data-reveal><img src="images/3.jpg" width="600" height="750" alt="帶著笑容的江懷晝"></figure>
       <dl data-reveal>
         <dt>嗨呀魚市場</dt>
-        <dd>魚販阿姨和大嬸們經常投餵他，他也很喜歡拿攤販送的漁產。來這裡時，他會換上親民的便服。</dd>
+        <dd>魚販阿姨和大嬸們經常投餵他，他也很喜歡拿攤販送的漁產。來這裡時，他會換上親<span class="nw">民的便服。</span></dd>
         <dt>每年的活動</dt>
-        <dd>釣魚大會、漁產品大賞等活動，都有他協助安排。</dd>
+        <dd>釣魚大會、漁產品大賞等活動，都有他<span class="nw">協助安排。</span></dd>
         <dt>認得出他</dt>
-        <dd>白色襯衫、綠色西裝背心、卡其色西裝褲，身上總帶著一張小漁網。</dd>
+        <dd>白色襯衫、綠色西裝背心、卡其色西裝褲，身上總帶著一<span class="nw">張小漁網。</span></dd>
       </dl>
     </div>
   </section>
 
   <!-- 導覽結束 -->
   <section class="turn wavy">
-    <p class="hook" data-reveal>他說，那張小漁網隨時可以抓魚。</p>
+    <p class="hook" data-reveal>他說，那張小漁網隨時<span class="nw">可以抓魚。</span></p>
     <p class="punch" data-reveal>基本上，是拿來抓人用的。</p>
-    <p class="closed" data-reveal>導覽到這裡結束<br>以下海域，不對觀光客開放</p>
+    <p class="closed" data-reveal>導覽到這裡結束<br>以下海域，不對<span class="nw">觀光客開放</span></p>
   </section>
 
   <!-- 往下潛 -->
@@ -432,16 +435,16 @@
 
   <!-- 名片背面 -->
   <section class="back">
-    <figure><img src="images/4.jpg" alt="回過頭的江懷晝"></figure>
+    <figure><img src="images/4.jpg" width="600" height="750" alt="回過頭的江懷晝"></figure>
     <div class="back-in">
       <article class="card-back" data-reveal>
         <p class="org">鐵鉤　副手與代理人</p>
         <p class="card-name">江懷晝</p>
         <small>代表自己的物件：漁網</small>
       </article>
-      <p data-reveal>鐵鉤是從漁會分出來的黑道。漁會在明處，鐵鉤在暗處。</p>
-      <p data-reveal>只要言鐶舂不在場，鐵鉤的事就交給他處理。他也代表鐵鉤與政府機構、企業交涉，協助言鐶舂推動黑道轉型。</p>
-      <p class="gear" data-reveal><b>漁網發射器</b>綠色的小型發射器，貼著一張漁網貼紙。用了很多年，他視作「戰友」，非常寶貝。</p>
+      <p data-reveal>鐵鉤是從漁會分出來的黑道。漁會在明處，鐵<span class="nw">鉤在暗處。</span></p>
+      <p data-reveal>只要言鐶舂不在場，鐵鉤的事就交給他處理。他也代表鐵鉤與政府機構、企業交涉，協助言鐶舂推動<span class="nw">黑道轉型。</span></p>
+      <p class="gear" data-reveal><b>漁網發射器</b>綠色的小型發射器，貼著一張漁網貼紙。用了很多年，他視作「戰友」，<span class="nw">非常寶貝。</span></p>
     </div>
   </section>
 
@@ -465,21 +468,21 @@
       <article data-reveal>
         <p class="rel">兄弟</p>
         <h3>言鐶舂</h3>
-        <p>鐵鉤的老大。年輕時兩人爭過老大的位置，後來江懷晝把位置讓給了他。江懷晝覺得黑道轉型的想法很蠢、很可愛，還是選擇支持，也曾在他的錢包裡放夜總會的名片。</p>
+        <p>鐵鉤的老大。年輕時兩人爭過老大的位置，後來江懷晝把位置讓給了他。江懷晝覺得黑道轉型的想法很蠢、很可愛，還是選擇支持，也曾在他的錢包裡放夜總<span class="nw">會的名片。</span></p>
       </article>
       <article data-reveal>
         <p class="rel">對手</p>
         <h3>黔鯨</h3>
-        <p>幫主施十鉞帶領的新生代地下組織，目標是剷除鐵鉤。江懷晝暗中派手下阻擋，想在言鐶舂不知情的情況下剷除他們，替兄弟分憂。</p>
+        <p>幫主施十鉞帶領的新生代地下組織，目標是剷除鐵鉤。江懷晝暗中派手下阻擋，想在言鐶舂不知情的情況下剷除他們，替<span class="nw">兄弟分憂。</span></p>
       </article>
     </div>
-    <p class="footnote" data-reveal>附註：他水性很好，私底下會衝浪。這件事沒有人知道。</p>
+    <p class="footnote" data-reveal>附註：他水性很好，私底下會衝浪。這件事沒<span class="nw">有人知道。</span></p>
   </section>
 
   <!-- 結尾 -->
   <section class="end">
-    <figure><img src="images/5.jpg" alt="摘下眼鏡的江懷晝"></figure>
-    <p class="vline"><span>安靜的時候，他是一張靜靜躺著的漁網。</span><span>動手的時候，必定手到擒拿。</span></p>
+    <figure><img src="images/5.jpg" width="600" height="750" alt="摘下眼鏡的江懷晝"></figure>
+    <p class="vline"><span>安靜的時候，他是一張靜靜躺著的漁網。</span><span>動手的時候，必定<span class="nw">手到擒拿。</span></span></p>
   </section>
 
 </main>

@@ -218,7 +218,8 @@
 
   /* 帶你看房 */
   .rooms-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 18px; }
-  .rooms-nav button {
+  .rooms-nav label {
+    display: inline-block; -webkit-user-select: none; user-select: none;
     padding: 3px 15px;
     font-size: 14px; letter-spacing: .1em;
     background: var(--panel);
@@ -226,8 +227,14 @@
     border-radius: 999px;
     cursor: pointer;
   }
-  .rooms-nav button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .rooms-nav button:focus-visible { outline: 2px solid var(--honey-text); outline-offset: 2px; }
+  .rm { position: absolute; opacity: 0; pointer-events: none; }
+  #rm-entry:checked ~ .rooms-nav label[for="rm-entry"],
+#rm-living:checked ~ .rooms-nav label[for="rm-living"],
+#rm-kitchen:checked ~ .rooms-nav label[for="rm-kitchen"],
+#rm-bath:checked ~ .rooms-nav label[for="rm-bath"],
+#rm-bed:checked ~ .rooms-nav label[for="rm-bed"],
+#rm-balcony:checked ~ .rooms-nav label[for="rm-balcony"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .rm:focus-visible ~ .rooms-nav label { outline: 2px solid var(--honey-text); outline-offset: 2px; }
   .room + .room { margin-top: 36px; }
   .room figure { overflow: hidden; border-radius: 6px; box-shadow: 0 20px 40px -24px rgba(80, 52, 20, .55); }
   .room img { aspect-ratio: 16 / 9; object-fit: cover; }
@@ -237,8 +244,19 @@
   .room li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.85; }
   .room li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 6px; height: 6px; border-radius: 50%; background: var(--wood); }
   /* 有 JS 時一次只顯示一間；沒有 JS 就全部排下來 */
-  .js .room:not(.is-on) { display: none; }
-  .js .room.is-on { animation: fade .45s var(--ease); }
+  .room { display: none; }
+  #rm-entry:checked ~ .room[data-panel="entry"],
+#rm-living:checked ~ .room[data-panel="living"],
+#rm-kitchen:checked ~ .room[data-panel="kitchen"],
+#rm-bath:checked ~ .room[data-panel="bath"],
+#rm-bed:checked ~ .room[data-panel="bed"],
+#rm-balcony:checked ~ .room[data-panel="balcony"] { display: block; }
+  #rm-entry:checked ~ .room[data-panel="entry"],
+#rm-living:checked ~ .room[data-panel="living"],
+#rm-kitchen:checked ~ .room[data-panel="kitchen"],
+#rm-bath:checked ~ .room[data-panel="bath"],
+#rm-bed:checked ~ .room[data-panel="bed"],
+#rm-balcony:checked ~ .room[data-panel="balcony"] { animation: fade .45s var(--ease); }
   @keyframes fade { from { opacity: 0; } }
 
   /* 一天的聲音 */
@@ -342,7 +360,7 @@
   .js [data-reveal].is-visible { opacity: 1; translate: none; }
   @media (prefers-reduced-motion: reduce) {
     .js [data-reveal] { opacity: 1; translate: none; transition: none; }
-    .js .room.is-on { animation: none; }
+    .room { animation: none; }
   }
 
   @media (max-width: 520px) {
@@ -356,6 +374,9 @@
     .flow b { padding: 0 10px; font-size: 13px; }
     .verb { font-size: 12px; letter-spacing: .04em; }
   }
+
+  /* 句尾不要落單一兩個字 */
+  .nw { white-space: nowrap }
 </style>
 </head>
 <body>
@@ -376,13 +397,13 @@
   <section>
     <p class="tag" data-reveal>入住須知</p>
     <h2 data-reveal>歡迎回家</h2>
-    <p class="lead" data-reveal>光元森六和不良品鬱也是一對同性情侶，也是你的好閨蜜和同居人。三個人一起住在月華社區B棟5樓，他們睡一間，你睡一間。</p>
+    <p class="lead" data-reveal>光元森六和不良品鬱也是一對同性情侶，也是你的好閨蜜和同居人。三個人一起住在月華社區B棟5樓，他們睡一間，<span class="nw">你睡一間。</span></p>
     <dl class="dict" data-reveal>
       <dt>好ㄍㄟˋ蜜</dt>
       <dd class="pos">名詞</dd>
-      <dd>一、取 Gay 的讀音「ㄍㄟˋ」，諧音閨蜜。</dd>
-      <dd>二、指光元森六與不良品鬱也這對情侶。</dd>
-      <dd class="eg">例：第一印象像一對幼稚愛玩的好兄弟，多認識一陣子，才發現原來是情侶。</dd>
+      <dd>一、取 Gay 的讀音「ㄍㄟˋ」，<span class="nw">諧音閨蜜。</span></dd>
+      <dd>二、指光元森六與不良品鬱也<span class="nw">這對情侶。</span></dd>
+      <dd class="eg">例：第一印象像一對幼稚愛玩的好兄弟，多認識一陣子，才發現原<span class="nw">來是情侶。</span></dd>
     </dl>
     <ol class="rulebook">
       <li data-reveal><span class="k">住址</span><p>月華社區B棟5樓。月華社區是月華集團蓋的高級社區，B棟是三棟裡唯一有空中花園和溫室的一棟。</p></li>
@@ -398,7 +419,7 @@
   <section class="alt">
     <p class="tag" data-reveal>室友檔案</p>
     <h2 data-reveal>金毛大狗與黑豹</h2>
-    <p data-reveal>兩人同樣 24 歲、身高 183 公分，留著及肩長髮。工作都跟保養身體有關，所以看起來都是美男子。</p>
+    <p data-reveal>兩人同樣 24 歲、身高 183 公分，留著及肩長髮。工作都跟保養身體有關，所以看起來都<span class="nw">是美男子。</span></p>
 
     <div class="mates">
       <article class="mate sen" data-reveal>
@@ -417,9 +438,9 @@
           </dl>
         </div>
         <div class="mate-text">
-          <p>網路上很紅的有氧運動與瑜伽老師，在 YouTube、Threads 和其他社群平台都有自己的頻道。閃亮亮的金色及肩長髮、藍色眼睛，四肢線條流暢，有好看的薄肌；臉蛋細緻，是被鬱也督促出來的。</p>
-          <p>開朗活潑的金毛大狗，見人就笑。話很多，很喜歡交朋友，會在對方沒察覺時摸清他的情緒。身段和臉都漂亮，帶點溫柔大姊姊的感覺，發現他是男生的人常會驚呼一聲。</p>
-          <p>溫柔底下藏著強勢，會慢慢引導人做得更多；你做到了，他會給你不同形式的獎勵。會撒嬌，口氣可愛，貼到愛人身上的動作卻很慢，而且有目的。</p>
+          <p>網路上很紅的有氧運動與瑜伽老師，在 YouTube、Threads 和其他社群平台都有自己的頻道。閃亮亮的金色及肩長髮、藍色眼睛，四肢線條流暢，有好看的薄肌；臉蛋細緻，是被鬱也督<span class="nw">促出來的。</span></p>
+          <p>開朗活潑的金毛大狗，見人就笑。話很多，很喜歡交朋友，會在對方沒察覺時摸清他的情緒。身段和臉都漂亮，帶點溫柔大姊姊的感覺，發現他是男生的人常會<span class="nw">驚呼一聲。</span></p>
+          <p>溫柔底下藏著強勢，會慢慢引導人做得更多；你做到了，他會給你不同形式的獎勵。會撒嬌，口氣可愛，貼到愛人身上的動作卻很慢，而<span class="nw">且有目的。</span></p>
         </div>
         <ul class="chips" aria-label="森六的代表物">
           <li>黃色羽毛</li><li>蜂蜜罐杯子</li><li>Q版黃鸝抱枕</li><li>一整排護髮品</li>
@@ -442,9 +463,9 @@
           </dl>
         </div>
         <div class="mate-text">
-          <p>從百貨專櫃的化妝推銷員起家，後來開了自己的一對一化妝教室，擅長皮膚管理。烏溜溜的黑色及肩長髮、紅色眼睛，不愛笑，臉很冷淡；身上的薄肌，是被森六拉去運動練出來的。</p>
-          <p>眼神銳利的冷漠黑豹，熟了以後是乖巧的大貓。嚇到人不會慚愧，反而當成個人特色，很有自信。個性懶散，但很配合；被森六拉去運動時會嘆氣，嘆完還是去。</p>
-          <p>話不多、表情不多，一開口就很直白，常點出別人沒想到的地方。對色彩十分敏銳，看陌生人先看身上的配色和臉。化妝對他來說是藝術，素顏是充滿無限可能的空白畫布。</p>
+          <p>從百貨專櫃的化妝推銷員起家，後來開了自己的一對一化妝教室，擅長皮膚管理。烏溜溜的黑色及肩長髮、紅色眼睛，不愛笑，臉很冷淡；身上的薄肌，是被森六拉去運動<span class="nw">練出來的。</span></p>
+          <p>眼神銳利的冷漠黑豹，熟了以後是乖巧的大貓。嚇到人不會慚愧，反而當成個人特色，很有自信。個性懶散，但很配合；被森六拉去運動時會嘆氣，嘆<span class="nw">完還是去。</span></p>
+          <p>話不多、表情不多，一開口就很直白，常點出別人沒想到的地方。對色彩十分敏銳，看陌生人先看身上的配色和臉。化妝對他來說是藝術，素顏是充滿無限可能的<span class="nw">空白畫布。</span></p>
         </div>
         <ul class="chips" aria-label="鬱也的代表物">
           <li>黑色羽毛</li><li>三角錐馬克杯</li><li>Q版大卷尾鳥抱枕</li><li>化妝台</li>
@@ -457,12 +478,12 @@
   <section>
     <p class="tag" data-reveal>情侶觀察</p>
     <h2 data-reveal>表面上，只是好兄弟</h2>
-    <p data-reveal>兩人對彼此的愛一樣大，大到沒有上限，表面上卻像兄弟。平時工作很努力，讓人覺得安全、可以依靠；私底下滑稽又傻氣，最喜歡一起耍笨。</p>
+    <p data-reveal>兩人對彼此的愛一樣大，大到沒有上限，表面上卻像兄弟。平時工作很努力，讓人覺得安全、可以依靠；私底下滑稽又傻氣，最喜歡<span class="nw">一起耍笨。</span></p>
     <ul class="duo">
       <li data-reveal><span class="k">在外</span><p>習慣隱密地牽手，不大肆宣揚。</p></li>
       <li data-reveal><span class="k">在家</span><p>摟腰、抱抱、親親，一天好幾次。路過就互打屁股、互撞屁股，喜歡聽對方哀哀叫。</p></li>
     </ul>
-    <p class="gap" data-reveal>一個眼神就知道對方要做什麼，也很配合。偶爾會故意裝作不知道，反著來。</p>
+    <p class="gap" data-reveal>一個眼神就知道對方要做什麼，也很配合。偶爾會故意裝作不知道<span class="nw">，反著來。</span></p>
 
     <p class="push-title" data-reveal>互相督促紀錄</p>
     <ol class="push">
@@ -485,26 +506,27 @@
   <section class="alt">
     <p class="tag" data-reveal>帶你看房</p>
     <h2 data-reveal>從玄關走到陽台</h2>
-    <p data-reveal>電梯到五樓，出來是寬敞明亮的樓梯間和一扇做工簡約的鐵門。進門之後，客廳和開放式廚房連成一片，正對著大片落地窗，窗外是陽台。</p>
-    <p class="note" data-reveal>家裡的配色是對色彩敏銳的鬱也決定的：溫暖的米白與木質色調，點綴著森六的鵝黃、鬱也的墨黑，還有你的顏色。空氣裡常有鬱也挑的淡淡香氛和蠟燭。</p>
+    <p data-reveal>電梯到五樓，出來是寬敞明亮的樓梯間和一扇做工簡約的鐵門。進門之後，客廳和開放式廚房連成一片，正對著大片落地窗，窗<span class="nw">外是陽台。</span></p>
+    <p class="note" data-reveal>家裡的配色是對色彩敏銳的鬱也決定的：溫暖的米白與木質色調，點綴著森六的鵝黃、鬱也的墨黑，還有你的顏色。空氣裡常有鬱也挑的淡淡香<span class="nw">氛和蠟燭。</span></p>
 
     <div data-reveal>
+      <input type="radio" name="rm" id="rm-entry" class="rm" checked><input type="radio" name="rm" id="rm-living" class="rm"><input type="radio" name="rm" id="rm-kitchen" class="rm"><input type="radio" name="rm" id="rm-bath" class="rm"><input type="radio" name="rm" id="rm-bed" class="rm"><input type="radio" name="rm" id="rm-balcony" class="rm">
       <div class="rooms-nav" role="group" aria-label="選擇要看的空間">
-        <button type="button" data-room="entry" aria-pressed="true">玄關</button>
-        <button type="button" data-room="living" aria-pressed="false">客廳</button>
-        <button type="button" data-room="kitchen" aria-pressed="false">廚房</button>
-        <button type="button" data-room="bath" aria-pressed="false">浴室</button>
-        <button type="button" data-room="bed" aria-pressed="false">他們的房間</button>
-        <button type="button" data-room="balcony" aria-pressed="false">陽台</button>
+        <label for="rm-entry">玄關</label>
+        <label for="rm-living">客廳</label>
+        <label for="rm-kitchen">廚房</label>
+        <label for="rm-bath">浴室</label>
+        <label for="rm-bed">他們的房間</label>
+        <label for="rm-balcony">陽台</label>
       </div>
 
       <article class="room entry is-on" data-panel="entry">
         <figure><img src="images/玄關.webp" width="1024" height="1536" alt="玄關的鞋櫃與三雙室內拖鞋" loading="lazy"></figure>
         <h3>玄關</h3>
         <ul>
-          <li>鞋櫃大半被森六各色的運動鞋佔據；鬱也只有幾雙黑鞋，擺得整整齊齊。</li>
-          <li>地上三雙室內拖鞋：一雙鵝黃、一雙墨黑，還有一雙是你的。</li>
-          <li>三個人回家，都把鑰匙丟進同一個托盤。</li>
+          <li>鞋櫃大半被森六各色的運動鞋佔據；鬱也只有幾雙黑鞋，擺得<span class="nw">整整齊齊。</span></li>
+          <li>地上三雙室內拖鞋：一雙鵝黃、一雙墨黑，還有一<span class="nw">雙是你的。</span></li>
+          <li>三個人回家，都把鑰匙丟進同<span class="nw">一個托盤。</span></li>
         </ul>
       </article>
 
@@ -512,11 +534,11 @@
         <figure><img src="images/客廳.webp" width="1200" height="673" alt="陽光灑進客廳，L型大沙發上放著黃色小鳥與黑色小鳥抱枕，窗邊有補光燈與腳架" loading="lazy"></figure>
         <h3>客廳</h3>
         <ul>
-          <li>L型大沙發，三個人可以並排躺下。長邊中間是森六的位置，轉角是鬱也窩成一團的地方；兩人再怎麼黏在一起，沙發上永遠留著你的位置。</li>
-          <li>三人最常待在沙發前的大地毯上，一起看電視、打電動、吃宵夜、耍笨，玩累了就地躺平。</li>
-          <li>靠落地窗的一角是森六的拍攝角落，放著瑜伽墊、環形補光燈和腳架。鬱也常被抓去入鏡，一起做雙人瑜伽，或當背景裡懶洋洋躺著的路人。</li>
-          <li>電視櫃抽屜裡有三支手把，其中一支被森六輸到惱羞時捏得特別鬆。</li>
-          <li>落地窗邊陽光最好的那塊地板，是鬱也曬太陽的地方。陽光移動，他就跟著換位置。</li>
+          <li>L型大沙發，三個人可以並排躺下。長邊中間是森六的位置，轉角是鬱也窩成一團的地方；兩人再怎麼黏在一起，沙發上永遠留著<span class="nw">你的位置。</span></li>
+          <li>三人最常待在沙發前的大地毯上，一起看電視、打電動、吃宵夜、耍笨，玩累了<span class="nw">就地躺平。</span></li>
+          <li>靠落地窗的一角是森六的拍攝角落，放著瑜伽墊、環形補光燈和腳架。鬱也常被抓去入鏡，一起做雙人瑜伽，或當背景裡懶洋洋躺<span class="nw">著的路人。</span></li>
+          <li>電視櫃抽屜裡有三支手把，其中一支被森六輸到惱羞時捏<span class="nw">得特別鬆。</span></li>
+          <li>落地窗邊陽光最好的那塊地板，是鬱也曬太陽的地方。陽光移動，他就跟<span class="nw">著換位置。</span></li>
         </ul>
       </article>
 
@@ -524,10 +546,10 @@
         <figure><img src="images/廚房.webp" width="1200" height="676" alt="開放式廚房與三人座餐桌，桌巾上印著羽毛圖案，桌上擺著一個花瓶" loading="lazy"></figure>
         <h3>廚房</h3>
         <ul>
-          <li>三人座的餐桌鋪著羽毛桌巾，黃色羽毛代表森六，黑色羽毛代表鬱也。桌上的花瓶，代表你。</li>
-          <li>雙開門冰箱左右分治：一邊是森六標好日期與熱量的健康餐盒，一邊塞滿鬱也買回來誘惑森六的宵夜和零食。</li>
-          <li>森六負責煮健康餐，鬱也負責「買」宵夜。</li>
-          <li>森六的杯子長得像蜂蜜罐，鬱也的馬克杯印著三角錐。客人來，只能用沒有主人的那一排。</li>
+          <li>三人座的餐桌鋪著羽毛桌巾，黃色羽毛代表森六，黑色羽毛代表鬱也。桌上的花瓶<span class="nw">，代表你。</span></li>
+          <li>雙開門冰箱左右分治：一邊是森六標好日期與熱量的健康餐盒，一邊塞滿鬱也買回來誘惑森六的宵<span class="nw">夜和零食。</span></li>
+          <li>森六負責煮健康餐，鬱也負責「<span class="nw">買」宵夜。</span></li>
+          <li>森六的杯子長得像蜂蜜罐，鬱也的馬克杯印著三角錐。客人來，只能用沒有主人<span class="nw">的那一排。</span></li>
         </ul>
       </article>
 
@@ -535,10 +557,10 @@
         <figure><img src="images/浴室.webp" width="1200" height="673" alt="乾濕分離的浴室，鏡子周圍裝著化妝燈，旁邊是大浴缸" loading="lazy"></figure>
         <h3>浴室</h3>
         <ul>
-          <li>三人共用，乾濕分離。浴缸大到塞得進兩個 183 公分的男人，為了它，特地花錢跟房東改了裝潢。</li>
-          <li>鏡子周圍裝著鬱也要求的化妝燈，照得毫無陰影，臉上任何瑕疵都逃不過他的眼睛。</li>
-          <li>保養品分成三區，不可以拿錯。你那一區，由鬱也親自挑選補貨。</li>
-          <li>兩支吹風機，兩人常互相幫對方吹頭髮。排水孔卡頭髮時會互相推託，但金色還是黑色，一看就知道。</li>
+          <li>三人共用，乾濕分離。浴缸大到塞得進兩個 183 公分的男人，為了它，特地花錢跟房東<span class="nw">改了裝潢。</span></li>
+          <li>鏡子周圍裝著鬱也要求的化妝燈，照得毫無陰影，臉上任何瑕疵都逃不過<span class="nw">他的眼睛。</span></li>
+          <li>保養品分成三區，不可以拿錯。你那一區，由鬱也親自<span class="nw">挑選補貨。</span></li>
+          <li>兩支吹風機，兩人常互相幫對方吹頭髮。排水孔卡頭髮時會互相推託，但金色還是黑色，一<span class="nw">看就知道。</span></li>
         </ul>
       </article>
 
@@ -546,10 +568,10 @@
         <figure><img src="images/房間.webp" width="1200" height="675" alt="加大雙人床上的棉被捲成一團，衣櫃一邊是亮色衣服、一邊是深色衣服，窗外是夕陽" loading="lazy"></figure>
         <h3>他們的房間</h3>
         <ul>
-          <li>加大的雙人床，森六睡靠門那側，鬱也睡靠窗那側。棉被常被怕冷又懶散的鬱也捲走。</li>
-          <li>靠窗是鬱也的化妝台，刷具像畫筆一樣插在筆筒裡，彩妝照色票排列。森六是唯一被允許坐在他面前當模特兒的人。</li>
-          <li>衣櫃左邊是鵝黃與亮色，右邊是墨黑與深色，一眼看得出分界。</li>
-          <li>早上常見森六拉著賴床的鬱也起來運動。房門開著時，這裡是全家最常傳出笑鬧聲的房間。</li>
+          <li>加大的雙人床，森六睡靠門那側，鬱也睡靠窗那側。棉被常被怕冷又懶散的<span class="nw">鬱也捲走。</span></li>
+          <li>靠窗是鬱也的化妝台，刷具像畫筆一樣插在筆筒裡，彩妝照色票排列。森六是唯一被允許坐在他面前當模<span class="nw">特兒的人。</span></li>
+          <li>衣櫃左邊是鵝黃與亮色，右邊是墨黑與深色，一眼看<span class="nw">得出分界。</span></li>
+          <li>早上常見森六拉著賴床的鬱也起來運動。房門開著時，這裡是全家最常傳出笑鬧<span class="nw">聲的房間。</span></li>
         </ul>
       </article>
 
@@ -557,10 +579,10 @@
         <figure><img src="images/陽台.webp" width="1200" height="673" alt="黃昏的陽台，晾衣架上掛滿黃色的運動服，地上鋪著瑜伽墊" loading="lazy"></figure>
         <h3>陽台</h3>
         <ul>
-          <li>客廳落地窗外的陽台，往下可以看到月華社區的中庭。</li>
-          <li>晾衣架被森六大量的運動服與瑜伽服佔滿，鬱也的黑衣服被擠到角落。</li>
-          <li>天氣好的早晨，森六在陽台做拜日式；鬱也縮在落地窗邊的地板上，拿著三角錐馬克杯看他。一個在屋裡，一個在屋外，隔著一道紗門。</li>
-          <li>梅雨季衣服晾不乾，森六的運動服全部搬進室內吹除濕機。</li>
+          <li>客廳落地窗外的陽台，往下可以看到月華社<span class="nw">區的中庭。</span></li>
+          <li>晾衣架被森六大量的運動服與瑜伽服佔滿，鬱也的黑衣服被<span class="nw">擠到角落。</span></li>
+          <li>天氣好的早晨，森六在陽台做拜日式；鬱也縮在落地窗邊的地板上，拿著三角錐馬克杯看他。一個在屋裡，一個在屋外，隔著<span class="nw">一道紗門。</span></li>
+          <li>梅雨季衣服晾不乾，森六的運動服全部搬進室內<span class="nw">吹除濕機。</span></li>
         </ul>
       </article>
     </div>
@@ -575,31 +597,31 @@
         <p class="when">早晨</p>
         <ul>
           <li>森六的鬧鐘響，窗簾「唰」一聲拉開，接著是鬱也把棉被捲得更緊的悶哼。</li>
-          <li>廚房裡，果汁機打奶昔、平底鍋煎蛋、咖啡機滴漏。</li>
-          <li>陽台上，森六伸展時的深呼吸。</li>
+          <li>廚房裡，果汁機打奶昔、平底鍋煎蛋、咖<span class="nw">啡機滴漏。</span></li>
+          <li>陽台上，森六伸展時<span class="nw">的深呼吸。</span></li>
         </ul>
       </li>
       <li class="noon" data-reveal>
         <p class="when">白天</p>
         <ul>
           <li>森六拍片時放節拍音樂，對著鏡頭說話，語氣比平常更甜。拍攝角落一開拍，全家自動降低音量。</li>
-          <li>鬱也在畫面外嘆氣，偶爾被拉進畫面。</li>
-          <li>陽台的衣架被風吹得互相碰撞。</li>
+          <li>鬱也在畫面外嘆氣，偶爾被<span class="nw">拉進畫面。</span></li>
+          <li>陽台的衣架被風吹得<span class="nw">互相碰撞。</span></li>
         </ul>
       </li>
       <li class="eve" data-reveal>
         <p class="when">晚上</p>
         <ul>
           <li>電視綜藝、遊戲音效、互相吐槽。輸的人要去廚房拿飲料。</li>
-          <li>洗完澡，兩支吹風機同時開，說話要用喊的。</li>
+          <li>洗完澡，兩支吹風機同時開，說話<span class="nw">要用喊的。</span></li>
         </ul>
       </li>
       <li class="night" data-reveal>
         <p class="when">深夜</p>
         <ul>
           <li>冰箱門被輕輕打開，「啵」一聲。接著是鬱也從黑暗中出聲：「森六，你在吃什麼」</li>
-          <li>電視關了，剩下蠟燭燒芯的細響，和有人窩在沙發上睡著的呼吸聲。</li>
-          <li>房門關上之後的聲音，好ㄍㄟˋ蜜從不解釋，你也不需要問。</li>
+          <li>電視關了，剩下蠟燭燒芯的細響，和有人窩在沙發上睡著<span class="nw">的呼吸聲。</span></li>
+          <li>房門關上之後的聲音，好ㄍㄟˋ蜜從不解釋，你也<span class="nw">不需要問。</span></li>
         </ul>
       </li>
     </ol>
@@ -611,17 +633,17 @@
     <h2 data-reveal>冰箱門上的便利貼</h2>
     <div class="fridge" data-reveal>
       <ol class="notes">
-        <li class="first"><span class="no">第一條</span>森六跟鬱也不可以分手。</li>
+        <li class="first"><span class="no">第一條</span>森六跟鬱也不<span class="nw">可以分手。</span></li>
         <li><span class="no">第二條</span>房間可以隨意進出。</li>
-        <li><span class="no">第三條</span>沙發上永遠留一個位置給你。</li>
-        <li><span class="no">第四條</span>補光燈亮了，全家降低音量。</li>
-        <li><span class="no">第五條</span>打電動輸的人，去廚房拿飲料。</li>
-        <li><span class="no">第六條</span>保養品分三區，不可以拿錯。</li>
+        <li><span class="no">第三條</span>沙發上永遠留一個<span class="nw">位置給你。</span></li>
+        <li><span class="no">第四條</span>補光燈亮了，全家<span class="nw">降低音量。</span></li>
+        <li><span class="no">第五條</span>打電動輸的人，去廚<span class="nw">房拿飲料。</span></li>
+        <li><span class="no">第六條</span>保養品分三區，不<span class="nw">可以拿錯。</span></li>
         <li><span class="no">第七條</span>冰箱左右分治。</li>
         <li><span class="no">第八條</span>去海邊記得帶毯子。</li>
       </ol>
     </div>
-    <p class="note" data-reveal>第八條背後的細節，他們到現在都不肯說。</p>
+    <p class="note" data-reveal>第八條背後的細節，他們到現在<span class="nw">都不肯說。</span></p>
   </section>
 
   <!-- 回憶 -->
@@ -661,19 +683,9 @@
   <section class="end">
     <p class="trio" data-reveal aria-hidden="true"><i></i><i></i><i></i></p>
     <p class="sys-line" data-reveal>月華社區・B棟5樓</p>
-    <p class="line" data-reveal>他們再怎麼黏在一起，<br>沙發上永遠留著你的位置。</p>
+    <p class="line" data-reveal>他們再怎麼黏在一起，<br>沙發上永遠留著<span class="nw">你的位置。</span></p>
   </section>
 
 </main>
-<script>
-  // 帶你看房：點按鈕切換空間，一次只顯示一間
-  const roomButtons = [...document.querySelectorAll('[data-room]')];
-  const rooms = [...document.querySelectorAll('.room')];
-  function showRoom(id) {
-    rooms.forEach(r => r.classList.toggle('is-on', r.dataset.panel === id));
-    roomButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.room === id)));
-  }
-  roomButtons.forEach(b => b.addEventListener('click', () => showRoom(b.dataset.room)));
-</script>
 </body>
 </html>

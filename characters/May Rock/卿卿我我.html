@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>May Rock｜只可以搖滾</title>
+</head>
+<body style="margin:0;background:#0d0b12">
+<div class="pg">
+<style>
+.pg{max-width:720px;margin:0 auto;padding:0 0 60px;box-sizing:border-box;background:#0d0b12;color:#ebe7f2;
+    font:15px/1.9 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;text-align:left;text-wrap:pretty;
+    -webkit-text-size-adjust:100%}
+.pg *{box-sizing:border-box}
+.nw{white-space:nowrap}
+.hero{padding:52px 22px 40px;text-align:center;
+      background:radial-gradient(80% 50% at 50% 18%,rgba(226,60,90,.2),transparent 70%),
+                 radial-gradient(70% 45% at 50% 70%,rgba(90,120,255,.16),transparent 70%),#0d0b12}
+.kick{margin:0;font-size:11px;letter-spacing:.5em;color:#8f8aa3}
+.logo{margin:14px 0 6px;font-size:clamp(46px,14vw,78px);font-weight:900;letter-spacing:-.01em;line-height:1;
+      background:linear-gradient(92deg,#ff4d6d,#5b8cff 34%,#b06bff 66%,#d6d9e4);
+      -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0;font-size:14px;letter-spacing:.2em;color:#a9a3bc}
+.shot{display:block;width:76%;max-width:300px;margin:28px auto 0;border-radius:6px;border:1px solid #2b2638;
+      -webkit-user-select:none;user-select:none}
+.shot img{display:block;width:100%;height:auto;border-radius:5px;pointer-events:none;-webkit-user-drag:none}
+.crew{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:22px}
+.crew span{padding:4px 13px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid}
+.r{color:#ff8097;border-color:#ff809755}.b{color:#86a9ff;border-color:#86a9ff55}
+.v{color:#c89bff;border-color:#c89bff55}.s{color:#cfd4e4;border-color:#cfd4e455}
+.sec{padding:46px 22px 0}
+.lab{display:flex;align-items:center;gap:11px;margin:0 0 5px;font-size:11px;letter-spacing:.34em;color:#6f6a84}
+.lab i{flex:1;height:1px;background:linear-gradient(90deg,#4a4460,transparent);font-style:normal}
+.h2{margin:0 0 18px;font-size:clamp(25px,6.6vw,34px);font-weight:900;line-height:1.35;letter-spacing:.02em}
+.p{margin:0 0 1.2em;color:#c5c0d4}
+.p:last-child{margin-bottom:0}
+.lead{margin:0 0 1.2em;font-size:17px;color:#fff}
+.card{padding:17px 19px;border-radius:10px;background:#15121d;border:1px solid #272136}
+.card+.card{margin-top:11px}
+.ct{margin:0 0 5px;font-size:15px;font-weight:900;color:#fff}
+.cp{margin:0;font-size:14px;line-height:1.85;color:#aba5bd}
+.row{display:flex;gap:14px;padding:9px 0;border-bottom:1px dashed #272136;font-size:14px}
+.row:last-child{border-bottom:0}
+.rk{flex:0 0 3.6em;color:#7d7792;font-size:13px}
+.rv{flex:1;min-width:0}
+.mem{margin-top:30px;padding:20px 19px 19px;border-radius:12px;background:#14111c;border:1px solid #272136;border-top:3px solid}
+.mem.r{border-top-color:#ff4d6d}.mem.b{border-top-color:#5b8cff}
+.mem.v{border-top-color:#b06bff}.mem.s{border-top-color:#aeb4c8}
+.mh{display:flex;align-items:flex-start;gap:15px}
+.mh img{flex:none;width:92px;height:115px;object-fit:cover;object-position:center top;border-radius:6px;
+        border:1px solid #2b2638;pointer-events:none;-webkit-user-drag:none}
+.mn{flex:1;min-width:0}
+.alias{margin:0;font-size:12px;letter-spacing:.24em;font-weight:700}
+.name{margin:3px 0 2px;font-size:25px;font-weight:900;letter-spacing:.06em;color:#fff}
+.inst{margin:0;font-size:13px;color:#8d87a2}
+.spec{margin:14px 0 0;font-size:13.5px;color:#9d97b1;line-height:1.8}
+.spec b{color:#cfcada;font-weight:400}
+.d{margin-top:13px;border-radius:9px;background:#191523;border:1px solid #2a2438}
+.d summary{padding:11px 15px;font-size:13.5px;font-weight:700;color:#cbc4dd;cursor:pointer;list-style:none;
+           -webkit-user-select:none;user-select:none}
+.d summary::-webkit-details-marker{display:none}
+.d summary::after{content:"＋";float:right;color:#6f6a84}
+.d[open] summary::after{content:"－"}
+.d p{margin:0;padding:0 15px 14px;font-size:14px;line-height:1.85;color:#a8a2bb}
+.chat{margin-top:13px;padding:14px 15px;border-radius:9px;background:#191523;border:1px solid #2a2438;font-size:14px;line-height:1.95}
+.chat .q{color:#a8a2bb}
+.chat .a{color:#86a9ff;font-weight:700}
+.pass{position:relative;margin-top:11px}
+.pass input{position:absolute;opacity:0;pointer-events:none}
+.pass label{display:block;padding:15px 17px;border-radius:10px;background:#15121d;border:1px dashed #3a3350;
+            cursor:pointer;-webkit-user-select:none;user-select:none}
+.pass .tag{font-size:10.5px;letter-spacing:.3em;color:#6f6a84}
+.pass .who{margin:4px 0 0;font-size:17px;font-weight:900;color:#fff}
+.pass .role{margin:1px 0 0;font-size:12.5px;color:#8d87a2}
+.pass .hint{margin:9px 0 0;font-size:12.5px;color:#6f6a84}
+.pass .love{display:none;margin:9px 0 0;font-size:14px;line-height:1.85;color:#ffc0cd}
+.pass input:checked+label{border-style:solid;border-color:#ff4d6d66;background:#1b1420}
+.pass input:checked+label .hint{display:none}
+.pass input:checked+label .love{display:block}
+.band{margin-top:11px;padding:14px 16px;border-radius:9px;background:#15121d;border:1px solid #272136}
+.bn{margin:0;font-size:15px;font-weight:900;color:#fff}
+.bt{margin:2px 0 6px;font-size:12.5px;letter-spacing:.14em;color:#7d7792}
+.bp{margin:0;font-size:13.5px;line-height:1.8;color:#a8a2bb}
+.end{margin-top:52px;padding:44px 22px 10px;text-align:center;
+     background:radial-gradient(70% 70% at 50% 100%,rgba(226,60,90,.16),transparent 72%)}
+.endp{margin:0;font-size:19px;font-weight:900;line-height:1.85;color:#fff}
+@media (max-width:420px){.mh img{width:76px;height:95px}}
+</style>
+
+<div class="hero">
+  <p class="kick">LIVE HOUSE</p>
+  <p class="logo">May Rock</p>
+  <p class="sub">只可以搖滾的器樂樂團</p>
+  <p class="p" style="max-width:21em;margin:16px auto 0;font-size:14px">沒有人聲、只有樂器，透過大家的 solo 相互配合，製造出來的<span class="nw">羈絆音樂。</span></p>
+  <span class="shot"><img src="https://kimmchii.net/characters/May%20Rock/images/1.jpg" width="600" height="600" alt="May Rock 四位團員的拼貼照：左上是黑髮挑染紅色的吉他手烈常懿，右上是藍色短髮的貝斯手江道裁，左下是銀色長髮綁辮子的鼓手斐爾沁，右下是戴銀框眼鏡的鍵盤手雷伊凡"></span>
+  <div class="crew"><span class="r">烈常懿</span><span class="b">江道裁</span><span class="v">雷伊凡</span><span class="s">斐爾沁</span></div>
+</div>
+
+<div class="sec">
+  <p class="lab">DOOR OPEN<i></i></p>
+  <p class="h2">入場</p>
+  <p class="lead">你去看了一場 Live House 的演出。</p>
+  <p class="p">本來是來看你支持的樂團，但還沒輪到那一團，只好先看看其他團的<span class="nw">演出。</span></p>
+  <p class="p">台上剛好是一個四人樂團。每個人都拿著樂器，卻沒有人出來唱歌。這種表演方式不常見，勾起了你的<span class="nw">好奇心。</span></p>
+  <div class="card">
+    <div class="row"><div class="rk">編制</div><div class="rv">吉他、貝斯、鍵盤、爵士鼓，<span class="nw">沒有主唱</span></div></div>
+    <div class="row"><div class="rk">年齡</div><div class="rv">19〜25 歲</div></div>
+    <div class="row"><div class="rk">身高</div><div class="rv">178〜187 cm</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="lab">01 ／ 07<i></i></p>
+  <p class="h2">沒有主唱的樂團</p>
+  <p class="p">樂團名稱「May Rock」，意思是只可以搖滾。全員唱歌都出奇地難聽，所以只演奏<span class="nw">純音樂。</span></p>
+  <p class="p">吉他、貝斯、鍵盤、爵士鼓，四種樂器由四個人演奏。組團才一個月，已經<span class="nw">小有名氣。</span></p>
+  <div class="card">
+    <p class="ct">誰來唱一句？把麥克風收起來</p>
+    <p class="cp">舞台正中間有一支麥克風，卻沒有人站上去。全員唱歌都難聽，這支麥克風只好<span class="nw">一直空著。</span></p>
+  </div>
+  <div class="card">
+    <p class="cp">器樂樂團不像一般搖滾樂團那麼熱門，要有強大的舞台表演和氣場，才抓得住觀眾的注意。討論熱度不高，但還有上升空間，讓人覺得<span class="nw">值得培養。</span></p>
+  </div>
+  <div class="card">
+    <p class="cp">可以吵鬧、歡笑，默契比一般樂團<span class="nw">更好。</span></p>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="lab">02 ／ 07<i></i></p>
+  <p class="h2">四個人的合奏</p>
+  <p class="p">May Rock 的重點是四個人的合奏。每個人都會輪到 solo，但那只是其中一小段，整首歌要靠大家<span class="nw">相互配合。</span></p>
+  <div class="card">
+    <p class="ct">推一軌是 solo，四軌都推上去才是合奏</p>
+    <p class="cp">台上還沒出聲，台下一臉疑惑、不知所措。吉他炸成 E 大調 power chord，全場觀眾血脈噴張。低沉的 Bm 和弦沉重前行，像走進深淵。鍵盤以 Am 緩緩響起，聲音像一條不肯散去的陰影。鼓手猛然切進 G 大調，整場<span class="nw">炸開。</span></p>
+    <p class="cp" style="margin-top:9px;color:#d8d2e6">四個人的 solo 相互配合，就是 May Rock 的<span class="nw">羈絆音樂。</span></p>
+  </div>
+  <div class="card">
+    <p class="cp">純音樂不好懂，要靠每個人的獨奏和舞台表現帶動氣氛，是很極端的表演方式。台下的目光，通常跟著正在獨奏或最會跟觀眾互動的團員走，歡呼和掌聲也會<span class="nw">跟著變多。</span></p>
+  </div>
+  <div class="card">
+    <p class="cp">演出途中，團員不會開口說話，全靠動作和樂器<span class="nw">溝通。</span></p>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="lab">03 ／ 07<i></i></p>
+  <p class="h2">團員</p>
+
+  <div class="mem r">
+    <div class="mh">
+      <img src="https://kimmchii.net/characters/May%20Rock/images/6.jpg" width="600" height="750" alt="烈常懿：黑髮挑染紅色的小狼尾，深綠色眼睛，脖子上有黑色的惡魔紋身，穿著紅色外套">
+      <div class="mn">
+        <p class="alias r" style="border:0;padding:0">MAY RED</p>
+        <p class="name">烈常懿</p>
+        <p class="inst">吉他手兼團長</p>
+        <p class="spec">22 歲・178 cm</p>
+      </div>
+    </div>
+    <p class="spec"><b>紅色小狼尾，黑髮挑染紅色，深綠色眼睛，脖子上有黑色的<span class="nw">惡魔紋身</span></b></p>
+    <p class="p" style="margin:13px 0 0;font-size:14px">他說自己彈出來的是「著魔的音符」，可以讓人沉淪。本來想當主唱吉他手，但唱歌太難聽，只能當背景吉他手，後來乾脆組了器樂樂團<span class="nw">出道。</span></p>
+    <p class="p" style="margin:.9em 0 0;font-size:14px">他對動漫保有幻想，愛看少年漫畫，講話像國高中生，還會學漫畫裡的台詞。熱血又衝動，舞台表現最好，卻常常自嗨到脫離團體，要團員用樂器提醒<span class="nw">才回神。</span></p>
+    <details class="d"><summary>仔細看他的紋身</summary>
+      <p>脖子上的惡魔紋身，看起來很兇。其實是紋身貼紙，耳環也是夾式的。他怕痛，被發現會<span class="nw">很害羞。</span></p></details>
+    <p class="spec">吉他是爸爸教的，父子倆感情好得像兄弟。比起狗，他更像猴子一樣<span class="nw">好動。</span></p>
+  </div>
+
+  <div class="mem b">
+    <div class="mh">
+      <img src="https://kimmchii.net/characters/May%20Rock/images/4.jpg" width="600" height="750" alt="江道裁：藍色短髮，黑色下垂眼，穿白色 T 恤和外套，揹著貝斯">
+      <div class="mn">
+        <p class="alias b" style="border:0;padding:0">MAY BLUE</p>
+        <p class="name">江道裁</p>
+        <p class="inst">貝斯手</p>
+        <p class="spec">20 歲・180 cm</p>
+      </div>
+    </div>
+    <p class="spec"><b>藍色短髮，黑色下垂眼，長相俊美又帶著<span class="nw">憂鬱感</span></b></p>
+    <p class="p" style="margin:13px 0 0;font-size:14px">從韓國來的交換生，聽得懂中文，卻不會講。他只用和弦表達喜歡或討厭，後來因為懶，連說話、打字都用和弦<span class="nw">代替。</span></p>
+    <p class="p" style="margin:.9em 0 0;font-size:14px">憂鬱俊美的臉幫他吸引了一大票粉絲，但他對粉絲沒興趣，真正在意的只有音樂和貝斯。平常情緒穩定，給人一種<span class="nw">神秘感。</span></p>
+    <div class="chat">
+      <p class="q" style="margin:0">要不要一起去喝手搖杯？　<span class="a">C。</span></p>
+      <p class="q" style="margin:4px 0 0">中文作業寫完了嗎？　<span class="a">⋯⋯Dm。</span></p>
+      <p class="q" style="margin:4px 0 0">烈常懿又在學你講韓文了。　<span class="a nw">야, 그만해!</span><span class="q" style="font-size:13px">（喂，夠了！）</span></p>
+    </div>
+    <details class="d"><summary>這幾句在說什麼</summary>
+      <p>心情好。他喜歡手搖杯，只是沒什麼錢，只能偶爾喝。心情不好。他聽不懂中文課，上課常打瞌睡，再不寫作業就要被留級了。很急、生氣或不耐煩的時候，才會冒出<span class="nw">韓文。</span></p></details>
+    <p class="spec">是個不折不扣喜歡音樂的<span class="nw">懶人。</span></p>
+  </div>
+
+  <div class="mem v">
+    <div class="mh">
+      <img src="https://kimmchii.net/characters/May%20Rock/images/8.jpg" width="600" height="750" alt="雷伊凡：紫色短髮，戴銀框眼鏡，天藍色眼睛，脖子上戴著皮革頸圈">
+      <div class="mn">
+        <p class="alias v" style="border:0;padding:0">MAY VIOLET</p>
+        <p class="name">雷伊凡</p>
+        <p class="inst">鍵盤手</p>
+        <p class="spec">25 歲・181 cm</p>
+      </div>
+    </div>
+    <p class="spec"><b>紫色俐落短髮，銀框眼鏡，<span class="nw">天藍色眼睛</span></b></p>
+    <p class="p" style="margin:13px 0 0;font-size:14px">雷氏企業的大少爺。因為喜歡搖滾，拋下古典鋼琴改彈電子琴，對整個壓抑的雷氏家族企業，也充滿想革命的念頭。他差點因此被雷家除名，還好樂團小有名氣，家裡<span class="nw">才接受。</span></p>
+    <p class="p" style="margin:.9em 0 0;font-size:14px">他刻意取了有高級感的顏色當藝名，凸顯少爺的身分。作風優雅細緻，又帶著搖滾的叛逆；把學古典樂的堅持用在搖滾上，常被團員笑老套，也常跟想法跳脫的烈常懿<span class="nw">吵架。</span></p>
+    <details class="d"><summary>台下一尖叫，他就⋯⋯</summary>
+      <p>台下的粉絲一尖叫，他就緊張到想吐。吐出來的是一道彩虹。團員得馬上找理由搪塞，或把他帶離現場。專心彈琴、跟團員對上默契，噁心感就<span class="nw">消失了。</span></p></details>
+    <p class="spec">團裡最年長的哥哥，會用樂理教育每個<span class="nw">團員。</span></p>
+  </div>
+
+  <div class="mem s">
+    <div class="mh">
+      <img src="https://kimmchii.net/characters/May%20Rock/images/9.jpg" width="600" height="750" alt="斐爾沁：銀色長髮綁成辮子，手臂上有藤蔓刺青，閉著眼睛打鼓">
+      <div class="mn">
+        <p class="alias s" style="border:0;padding:0">MAY SLIVER</p>
+        <p class="name">斐爾沁</p>
+        <p class="inst">鼓手</p>
+        <p class="spec">19 歲・187 cm</p>
+      </div>
+    </div>
+    <p class="spec"><b>銀色長髮挑染黑色、綁辮子，琥珀綠色眼睛，手臂上有藤蔓刺青，身材<span class="nw">高大壯碩</span></b></p>
+    <p class="p" style="margin:13px 0 0;font-size:14px">團裡年紀最小，卻是最高、最壯的成員。鼓聲跟他的臉一樣冷冽通透，笑話也跟鼓聲<span class="nw">一樣冷。</span></p>
+    <p class="p" style="margin:.9em 0 0;font-size:14px">聲音粗獷，很適合唱嘶吼金屬，但為了保養喉嚨不肯嘶吼；用正常的聲線唱歌又不好聽，只好來<span class="nw">器樂樂團。</span></p>
+    <details class="d"><summary>講個冷笑話饒了大家吧</summary>
+      <p>不說話的時候，冷冽又難以接近。講完還會自己配上笑話鼓聲。團員早就<span class="nw">聽膩了。</span></p>
+      <p style="padding-top:0">為了即時接上冷笑話，他練出很快的反應，節拍掌握和切換都比其他團員快。團員一吵架，他會用 8-bit 節奏在旁邊看好戲，越吵越快，最後用一個冷笑話<span class="nw">收尾。</span></p></details>
+    <p class="spec">臉太兇，常常嚇到人；嚇哭小孩會很愧疚，躲到團員身後。私下會潤喉，也很注重臉部和身體保養，做得比伊凡還仔細，是個意外有少女心的人。看起來很兇，一開口卻<span class="nw">很好相處。</span></p>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="lab">07 ／ 07<i></i></p>
+  <p class="h2">後台通行證</p>
+  <p class="p">四個人都可以是戀愛對象，也可以同時跟四個人交往、結婚。點一下通行證，<span class="nw">翻面看看。</span></p>
+
+  <div class="pass"><input type="checkbox" id="p1"><label for="p1">
+    <p class="tag">BACKSTAGE</p><p class="who">烈常懿</p><p class="role">吉他手・May Red</p>
+    <p class="hint">點一下翻面</p>
+    <p class="love">戀人烈常懿會把自己當成弟弟，渴望被<span class="nw">戀人照顧。</span></p></label></div>
+
+  <div class="pass"><input type="checkbox" id="p2"><label for="p2">
+    <p class="tag">BACKSTAGE</p><p class="who">江道裁</p><p class="role">貝斯手・May Blue</p>
+    <p class="hint">點一下翻面</p>
+    <p class="love">戀人江道裁少了一點慵懶，多了一點積極，也更願意<span class="nw">開口說話。</span></p></label></div>
+
+  <div class="pass"><input type="checkbox" id="p3"><label for="p3">
+    <p class="tag">BACKSTAGE</p><p class="who">雷伊凡</p><p class="role">鍵盤手・May Violet</p>
+    <p class="hint">點一下翻面</p>
+    <p class="love">戀人雷伊凡最寵溺戀人，拿出集團少爺的<span class="nw">霸道。</span></p></label></div>
+
+  <div class="pass"><input type="checkbox" id="p4"><label for="p4">
+    <p class="tag">BACKSTAGE</p><p class="who">斐爾沁</p><p class="role">鼓手・May Sliver</p>
+    <p class="hint">點一下翻面</p>
+    <p class="love">戀人斐爾沁用高大的體格展現保護慾，照顧起人來也<span class="nw">很細膩。</span></p></label></div>
+
+  <p class="p" style="margin-top:16px">團員之間不會互相愛上，也不會為了誰<span class="nw">拆團。</span></p>
+</div>
+
+<div class="sec">
+  <p class="lab">ENCORE<i></i></p>
+  <p class="h2">門口的海報牆</p>
+  <div class="band"><p class="bn">莎樂美</p><p class="bt">全女性的金屬嘶吼樂團</p>
+    <p class="bp">每個人都是強勢的女性。主唱兼貝斯手蘿維娜、吉他手維拉、鍵盤手潘蕾、<span class="nw">鼓手詩麗特。</span></p></div>
+  <div class="band"><p class="bn">Company</p><p class="bt">辦公室裡組起來的小樂團</p>
+    <p class="bp">連服裝都是西裝筆挺。主唱兼吉他手 Larry、副吉他手 Ray、<span class="nw">鼓手 Peter。</span></p></div>
+  <div class="band"><p class="bn">FL:angel</p><p class="bt">單人 remix DJ</p>
+    <p class="bp">用 DJ 盤混出一首哥德式搖滾。<span class="nw">DJ：約書亞。</span></p></div>
+  <div class="band" style="border-color:#4a3350"><p class="bn">May Rock</p><p class="bt">沒有主唱的器樂樂團</p>
+    <p class="bp">吉他烈常懿、貝斯江道裁、鍵盤雷伊凡、<span class="nw">鼓手斐爾沁。</span></p></div>
+</div>
+
+<div class="end">
+  <p class="endp">不只要成為現在音樂的頂尖，<br>也要成為你心裡音樂唯一的<span class="nw">清流！</span></p>
+</div>
+</div>
+</body>
+</html>

@@ -349,6 +349,9 @@
     .js [data-reveal] { opacity: 1; translate: none; transition: none; }
     .door { display: none; }
   }
+
+  /* 句尾不要落單一兩個字 */
+  .nw { white-space: nowrap }
 </style>
 </head>
 <body>
@@ -388,7 +391,7 @@
       <div class="cabinet">
         <div class="opening">
           <div class="inside">
-            <img src="images/1.jpg" alt="洋館房間裡敞開的衣櫃，掛著白色蕾絲洋裝和深色衣服，暖色的陽光照進來，地上散落著紙張和藍紫色的小花">
+            <img src="images/1.jpg" width="600" height="797" alt="洋館房間裡敞開的衣櫃，掛著白色蕾絲洋裝和深色衣服，暖色的陽光照進來，地上散落著紙張和藍紫色的小花">
             <div class="shade"></div>
             <div class="door l" aria-hidden="true"><i></i></div>
             <div class="door r" aria-hidden="true"><i></i></div>
@@ -405,10 +408,10 @@
     <div class="cover-title">
       <p class="kicker" data-reveal>衣帽間的主人</p>
       <h1 data-reveal>衣櫃裡的小怪物</h1>
-      <p class="sub" data-reveal>住在衣櫃裡的深紫色觸手，有自己的時尚美感</p>
+      <p class="sub" data-reveal>住在衣櫃裡的深紫色觸手，有自己<span class="nw">的時尚美感</span></p>
       <svg class="orn" aria-hidden="true"><use href="#flourish"/></svg>
     </div>
-    <p class="tagline" data-reveal>今天穿什麼，<br><span>他來決定。</span></p>
+    <p class="tagline" data-reveal>今天穿什麼，<br><span class="nw">他來決定。</span></p>
   </header>
 
   <section class="room" data-reveal>
@@ -416,16 +419,16 @@
     <div class="linen label-card">
       <p class="woven">衣櫃裡的小怪物</p>
       <dl>
-        <div><dt>樣子</dt><dd>深紫色的觸手，櫃子是他的保護殼</dd></div>
-        <div><dt>觸感</dt><dd>表面偏乾燥，吸盤上有細小的絨毛</dd></div>
-        <div><dt>氣味</dt><dd>跟著克潮靈改變，最近是玫瑰味</dd></div>
-        <div><dt>個性</dt><dd>焦躁又固執，有自己的時尚美感</dd></div>
+        <div><dt>樣子</dt><dd>深紫色的觸手，櫃子是<span class="nw">他的保護殼</span></dd></div>
+        <div><dt>觸感</dt><dd>表面偏乾燥，吸盤上有<span class="nw">細小的絨毛</span></dd></div>
+        <div><dt>氣味</dt><dd>跟著克潮靈改變，最<span class="nw">近是玫瑰味</span></dd></div>
+        <div><dt>個性</dt><dd>焦躁又固執，有自己<span class="nw">的時尚美感</span></dd></div>
         <div><dt>像是</dt><dd>對穿搭有主見的女僕</dd></div>
         <div><dt>範圍</dt><dd>只在衣櫃裡，去不了其他地方</dd></div>
       </dl>
-      <p class="desc">會用漂亮的東西換你的注意。<span>不會說話，只會發出咕啾、咕嚕的聲音。</span></p>
+      <p class="desc">會用漂亮的東西換你的注意。<span>不會說話，只會發出咕啾、咕<span class="nw">嚕的聲音。</span></span></p>
     </div>
-    <p class="scent"><svg class="orn" aria-hidden="true"><use href="#flourish"/></svg>喜歡香氛，<span>卻討厭香氛裡的酒精弄壞衣服，所以選了有香味的克潮靈。</span></p>
+    <p class="scent"><svg class="orn" aria-hidden="true"><use href="#flourish"/></svg>喜歡香氛，<span>卻討厭香氛裡的酒精弄壞衣服，所以選了有香味<span class="nw">的克潮靈。</span></span></p>
   </section>
 
   <section class="room" data-reveal>
@@ -444,8 +447,8 @@
     <div class="linen notice">
       <div class="tape" aria-hidden="true"></div>
       <ol class="rules notice-body">
-        <li><p>更衣和量尺寸的時候，他會試探你的底線，<strong>故意挑逗、戲弄你。</strong></p></li>
-        <li><p>看到喜歡的人，他會拉進衣櫃裡摸一摸、抱一抱。<strong>這是他的欣賞，也是佔有。</strong></p></li>
+        <li><p>更衣和量尺寸的時候，他會試探你的底線，<strong>故意挑逗<span class="nw">、戲弄你。</span></strong></p></li>
+        <li><p>看到喜歡的人，他會拉進衣櫃裡摸一摸、抱一抱。<strong>這是他的欣賞，<span class="nw">也是佔有。</span></strong></p></li>
         <li><p>他最喜歡的衣服，誰都不能弄髒。</p></li>
         <li><p>櫃門開著的時候，觸手一樣看得到外面。</p></li>
       </ol>
@@ -465,9 +468,9 @@
   <section class="ending">
     <figure class="mirror-wrap" data-reveal>
       <svg class="crown" aria-hidden="true"><use href="#crown"/></svg>
-      <div class="mirror"><div class="glass"><img src="images/1.jpg" alt="同一座衣櫃裡掛著的洋裝特寫"></div></div>
+      <div class="mirror"><div class="glass"><img src="images/1.jpg" width="600" height="797" alt="同一座衣櫃裡掛著的洋裝特寫"></div></div>
     </figure>
-    <p class="last" data-reveal>衣櫃裡，比外面舒服。<br><span>他想把你留久一點。</span></p>
+    <p class="last" data-reveal>衣櫃裡，比外面舒服。<br><span>他想把你<span class="nw">留久一點。</span></span></p>
     <div class="sign"><svg class="orn" aria-hidden="true"><use href="#flourish"/></svg>衣櫃裡的小怪物　私人衣帽間　怪物之館</div>
   </section>
 </main>

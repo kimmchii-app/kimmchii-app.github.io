@@ -27,19 +27,31 @@ ERR, WARN, INFO = 0, 1, 2
 LABEL = {ERR: '[錯誤]', WARN: '[警告]', INFO: '[參考]'}
 
 SMIL = '改用頁面 <style> 的 @keyframes 加 class'
+OFFICIAL = '官方清單列為會移除'
 BLOCKED_TAGS = {
     'script': '<script> 會被拿掉，App 不執行 JavaScript',
-    'input': '<input>（勾選框、單選按鈕）在 App 裡點了沒反應，改用 <details> 或 tabindex＋:focus',
-    'button': '<button> 在 App 裡點了沒反應，改用 <details> 或 tabindex＋:focus',
-    'iframe': '<iframe> 在 App 裡是空白的',
+    'button': f'<button> {OFFICIAL}，改用 <details> 或 tabindex＋:focus',
+    'form': f'<form> {OFFICIAL}',
+    'textarea': f'<textarea> {OFFICIAL}',
+    'select': f'<select> {OFFICIAL}，選單改用 <details>',
+    'base': f'<base> {OFFICIAL}',
+    'iframe': '<iframe> 在 App 裡是空白的，官方也列為會移除',
+    'frame': f'<frame> {OFFICIAL}',
+    'object': f'<object> {OFFICIAL}',
+    'embed': f'<embed> {OFFICIAL}',
+    'slot': f'<slot> {OFFICIAL}',
     'use': 'SVG 的 <use> 會被擋，把圖形直接畫出來',
     'animate': 'SVG 內建動畫 <animate> 不會動，' + SMIL,
     'animatetransform': 'SVG 內建動畫 <animateTransform> 不會動，' + SMIL,
     'video': '<video> 實測在 App 裡不能用（有播放鈕、自動播放都一樣），動態效果改用 @keyframes 或動態 WebP',
     'audio': '<audio> 實測在 App 裡不能用',
 }
-# 還沒在 App 裡測過的標籤；目前沒有，測出新的未知標籤時加在這裡
-UNTESTED_TAGS = {}
+# 要提醒的標籤：目前能用，但官方說會移除，或還沒在 App 裡測過
+UNTESTED_TAGS = {
+    'link': '<link> 實測有效，但官方清單列為會移除，之後可能失效；'
+            'Google Fonts 建議改用 <style> 裡的 @import url(\'https://fonts.googleapis.com/…\')',
+}
+# <meta> 會被移除但不影響顯示，放在 <head> 只為了本機預覽，所以不列出
 URL_ATTRS = {'src', 'href', 'xlink:href', 'poster', 'srcset', 'data', 'action', 'formaction'}
 
 RE_CSS_URL = re.compile(r'url\(\s*(?:"([^"]*)"|\'([^\']*)\'|([^)\s]*))\s*\)', re.I)
@@ -78,10 +90,7 @@ class Checker(HTMLParser):
             self.add(WARN, line, UNTESTED_TAGS[tag])
         if tag == 'style':
             self.in_style = True
-        if tag == 'link' and self.in_head:
-            self.add(WARN, line, '<link> 放在 <head> 裡還沒測過，實測有效的位置是 <body> 裡')
 
-        rel = (dict(attrs).get('rel') or '').lower()
         for name, value in attrs:
             value = value or ''
             if name.startswith('on'):
@@ -92,13 +101,11 @@ class Checker(HTMLParser):
                 self.attr_style_chars += len(value)
                 self.check_css(value, line, block=False)
             elif name in URL_ATTRS:
-                if tag == 'use':
-                    continue  # <use> 本身已經列為錯誤
+                if tag in ('use', 'base', 'form', 'iframe', 'frame', 'object', 'embed'):
+                    continue  # 標籤本身已經列為錯誤
                 urls = [u.split()[0] for u in value.split(',') if u.strip()] if name == 'srcset' else [value]
                 for u in urls:
                     self.check_url(u, line, f'<{tag} {name}>', is_link=(tag == 'a' and name == 'href'))
-                if tag == 'link' and name == 'href' and 'stylesheet' in rel:
-                    self.check_stylesheet(value, line, '<link>')
 
     def handle_endtag(self, tag):
         if tag == 'style':
@@ -126,17 +133,20 @@ class Checker(HTMLParser):
         elif low.startswith('#'):
             if is_link:
                 self.add(ERR, line, f'頁內錨點連結 href="{short(u)}" 在 App 裡沒反應，長內容改用 <details> 收合')
-            else:
-                self.add(WARN, line, f'{where} 用 #id 參照，還沒在 App 裡測過：{short(u)}')
+            # 其他 #id 參照（SVG 的 url(#漸層)、濾鏡、clipPath、mask）實測可用，不列出
         elif is_link and low.startswith(('mailto:', 'tel:')):
             return
         else:
             self.add(ERR, line, f'{where} 是相對路徑，App 裡找不到這個檔案，改用完整的 https:// 網址：{short(u)}')
 
-    def check_stylesheet(self, url, line, where):
+    def check_import(self, url, line):
         low = url.strip().lower()
-        if low.startswith('https://') and not low.startswith('https://fonts.googleapis.com/'):
-            self.add(WARN, line, f'{where} 載入 Google Fonts 以外的樣式表，還沒在 App 裡測過：{short(url)}')
+        if low.startswith('https://fonts.googleapis.com/'):
+            return
+        if low.startswith('https://'):
+            self.add(ERR, line, f'@import 載入 Google Fonts 以外的樣式表，{OFFICIAL}（外部 CSS @import）：{short(url)}')
+        else:
+            self.check_url(url, line, '@import')
 
     # ---------- CSS ----------
     def check_css(self, css, line0, block):
@@ -170,9 +180,7 @@ class Checker(HTMLParser):
         for m in RE_IMPORT.finditer(css):
             u = m.group(2)
             imports.add(u)
-            if not m.group(1):
-                self.check_url(u, at(m.start()), '@import')
-            self.check_stylesheet(u, at(m.start()), '@import')
+            self.check_import(u, at(m.start()))
 
         font_urls = set()
         for m in RE_FONT_FACE.finditer(css):

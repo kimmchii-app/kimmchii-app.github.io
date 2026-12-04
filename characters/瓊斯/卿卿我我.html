@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>瓊斯｜水電維修單</title>
+<style>:root{--sand:#f3e3c3;--sand-2:#e9cf9f;--paper:#fffdf6;--ink:#2b2118;--muted:#6f5a44;--denim:#2d4766;--clay:#b9542f;--copper:#b8733a;--pen:#2449b3;--red:#c8342b;--sans:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--serif:"Noto Serif TC","Songti TC",serif;--mono:ui-monospace,Consolas,Menlo,monospace;--ease:cubic-bezier(.22,.61,.36,1);--gutter:clamp(18px,5.5vw,40px);--pipe:linear-gradient(180deg,#5e3216 0,#a8642f 16%,#f4c591 34%,#d99250 54%,#9b5427 80%,#5e3216 100%)}*{box-sizing:border-box}html,body{margin:0}body{background:radial-gradient(90% 40% at 50% 0%,rgba(255,196,120,.35),transparent 70%),repeating-linear-gradient(115deg,rgba(120,80,30,.035) 0 2px,transparent 2px 7px),var(--sand);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-text-size-adjust:100%;overflow-x:hidden}main{max-width:640px;margin:0 auto;padding:0 var(--gutter) 40px}.nw{white-space:nowrap}p{margin:0}.sky{position:relative;height:220px;margin:0 calc(var(--gutter) * -1);overflow:hidden;background:linear-gradient(180deg,#e8703f 0%,#f39a55 30%,#f8c27a 62%,#fbe2a8 100%)}.rays{position:absolute;left:calc(14% - 104px);top:-78px;width:300px;height:300px;border-radius:50%;background:repeating-conic-gradient(rgba(255,244,205,.3) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}.sun{position:absolute;left:14%;top:26px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fffbe2 0 22%,#ffe08a 48%,#ffb653 100%);box-shadow:0 0 0 14px rgba(255,230,150,.25),0 0 60px 26px rgba(255,210,120,.55);animation:glare 5s ease-in-out infinite}@keyframes glare{0%,100%{box-shadow:0 0 0 14px rgba(255,230,150,.25),0 0 60px 26px rgba(255,210,120,.55)}50%{box-shadow:0 0 0 22px rgba(255,230,150,.18),0 0 80px 36px rgba(255,210,120,.6)}}.desert{position:absolute;left:0;bottom:0;width:100%;height:150px}.haze path{fill:none;stroke:rgba(255,250,235,.65);stroke-width:1.6;stroke-linecap:round;animation:rise 4.5s ease-in infinite;animation-delay:var(--d)}@keyframes rise{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}.thermo{position:absolute;z-index:2;right:var(--gutter);top:14px;display:grid;justify-items:center;gap:3px;filter:drop-shadow(0 3px 3px rgba(90,40,10,.3))}.thermo svg{width:34px;height:110px}.thermo .merc{transform-box:fill-box;transform-origin:50% 100%}.thermo span{font-size:12px;font-weight:700;letter-spacing:.2em;padding:0 .3em 0 .5em;color:#fbe8c4;background:var(--denim);border-radius:3px;line-height:1.6}.hero{text-align:center}.eyebrow{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;margin:-42px 0 0;padding:4px 12px;border-radius:999px;background:rgba(43,33,24,.85);color:#fbe8c4;font-size:13px;letter-spacing:.12em;line-height:1.6}.eyebrow svg{width:20px;height:20px}.board{position:relative;isolation:isolate;width:min(100%,360px);margin:30px auto 0;padding:30px 14px 16px;border-radius:14px;transform:rotate(-1.2deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.22 .012' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .16 0 0 0 0 .05 0 0 0 1.5 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),linear-gradient(160deg,#cd9459,#a56c38);box-shadow:0 18px 34px rgba(90,50,20,.35),inset 0 0 0 2px rgba(255,220,170,.3),inset 0 -3px 0 rgba(70,35,10,.25)}.copy{position:absolute;z-index:-1;inset:34px 12px 12px;border-radius:2px}.copy.y{background:#f6e5a1;transform:rotate(2.2deg) translate(4px,4px)}.copy.p{background:#f2cbd0;transform:rotate(-1.6deg) translate(-3px,7px)}.sheet{position:relative;overflow:hidden;padding:12px 12px 14px;background:var(--paper);box-shadow:0 2px 5px rgba(60,35,10,.25);text-align:left}.sheet::before,.sheet::after{content:"";position:absolute;border-radius:50%;pointer-events:none}.sheet::after{right:-24px;bottom:-34px;width:86px;height:86px;box-shadow:inset 0 0 0 2.5px rgba(146,92,38,.2),inset 0 0 12px 3px rgba(146,92,38,.07)}.sheet::before{right:-14px;bottom:-30px;width:80px;height:80px;box-shadow:inset 0 0 0 1.5px rgba(146,92,38,.12)}.sheet-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;margin-bottom:10px;border-bottom:3px double var(--denim)}.sheet-head b{display:inline-flex;align-items:center;gap:5px;font-family:var(--serif);font-size:17px;letter-spacing:.2em;color:var(--denim)}.sheet-head b svg{flex:none;width:22px;height:22px}.sheet-head span{font-family:var(--mono);font-size:13px;color:var(--red)}.shot{position:relative;display:grid;place-items:center;margin:0;aspect-ratio:4 / 5;overflow:hidden;border:1px solid #d8c8aa;background:repeating-linear-gradient(45deg,#efe4cf 0 9px,#f8f1e2 9px 18px)}.shot img{display:block;width:100%;height:100%;object-fit:cover}.shot .wait{display:none}.sign{position:relative;display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:baseline;gap:2px 8px;margin-top:10px;font-size:12px;color:var(--muted)}.sign b{font-size:15px;color:var(--pen);border-bottom:1px solid #cdbf9f;transform:rotate(-2deg);display:inline-block}h1{margin:28px 0 0;font-family:var(--serif);font-size:clamp(60px,19vw,96px);line-height:1.1;letter-spacing:.14em;padding-left:.14em;color:var(--denim)}.h1-pipe{width:min(70%,260px);height:12px;margin:6px auto 0;border-radius:6px;background:var(--pipe);position:relative}.h1-pipe::before,.h1-pipe::after{content:"";position:absolute;top:-3px;width:12px;height:18px;border-radius:3px;background:var(--pipe);filter:brightness(.85);box-shadow:inset 1.5px 0 0 rgba(255,226,186,.45),inset -1.5px 0 0 rgba(70,30,8,.35)}.h1-pipe::before{left:14%}.h1-pipe::after{right:14%}.alias{margin-top:12px;font-size:14px;color:var(--muted)}.specs{display:grid;grid-template-columns:1fr 1fr;margin:22px 0 0;border:1.5px solid var(--denim);border-radius:4px;background:var(--paper);text-align:left}.specs div{padding:8px 12px;border-right:1px solid rgba(45,71,102,.25);border-bottom:1px solid rgba(45,71,102,.25)}.specs div:nth-child(2n){border-right:0}.specs div:nth-last-child(-n + 2){border-bottom:0}.specs dt{font-size:12px;color:var(--muted);line-height:1.5}.specs dd{margin:0;font-weight:700;line-height:1.5}.lead{margin-top:20px;font-size:16px;text-align:left}.pipe{position:relative;height:12px;margin:84px 0 46px;border-radius:6px;background:var(--pipe);box-shadow:0 7px 8px -5px rgba(90,50,20,.4)}.pipe::before,.pipe::after{content:"";position:absolute;top:-3px;width:16px;height:18px;border-radius:3px;background:var(--pipe);filter:brightness(.86);box-shadow:inset 2px 0 0 rgba(255,226,186,.45),inset -2px 0 0 rgba(70,30,8,.35)}.pipe::before{left:14%}.pipe::after{right:14%}.pipe .fit{position:absolute;left:50%;top:-58px;width:64px;height:80px;margin-left:-32px;overflow:visible}.pipe .needle{transform-box:view-box;transform-origin:32px 18px;animation:needle 3.4s ease-in-out infinite}@keyframes needle{0%,100%{transform:rotate(14deg)}30%{transform:rotate(24deg)}36%{transform:rotate(18deg)}62%{transform:rotate(30deg)}68%{transform:rotate(22deg)}}.pipe .drip{transform-box:fill-box;transform-origin:50% 0;animation:fall 2.6s ease-in infinite}@keyframes fall{0%,35%{transform:translateY(0) scale(.3);opacity:0}50%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(30px) scale(1);opacity:0}}.pipe .sweep{transform-box:view-box;transform-origin:32px 41px;animation:spin 6s linear infinite}h2{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding-bottom:8px;border-bottom:1.5px solid var(--ink);font-family:var(--serif);font-size:22px;line-height:1.4}h2 .no{font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--paper);background:var(--denim);padding:2px 8px;border-radius:3px;outline:1px dashed rgba(255,253,246,.65);outline-offset:-3px}.block>p + p,.block>p + div,.block>div + p{margin-top:12px}.form{position:relative;background:var(--paper);border:1.5px solid var(--denim);border-radius:4px;box-shadow:4px 5px 0 -1px #f6e5a1,8px 10px 0 -2px #f2cbd0,0 10px 18px rgba(90,50,20,.16)}.form::before{content:"";position:absolute;left:12px;top:-5px;width:24px;height:5px;border-radius:1px;background:linear-gradient(#f2f4f6,#8d969e);box-shadow:0 1px 1px rgba(0,0,0,.3);transform:rotate(-22deg)}.row{display:grid;grid-template-columns:4.4em 1fr;border-bottom:1px solid rgba(45,71,102,.25)}.row:last-of-type{border-bottom:0}.row .k{padding:9px 0;text-align:center;font-size:13px;color:var(--denim);background:rgba(45,71,102,.07);border-right:1px solid rgba(45,71,102,.25)}.row .v{padding:9px 12px}.row .hand{color:var(--pen);font-weight:700}.checks{margin:0;padding:9px 12px;list-style:none}.checks li{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start}.checks li + li{margin-top:6px}.box{position:relative;width:16px;height:16px;margin-top:.4em;border:1.5px solid var(--denim);border-radius:2px}.box svg{position:absolute;left:-2px;top:-6px;width:22px;height:20px;overflow:visible}.box path{fill:none;stroke:var(--pen);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}.memo{margin:4px 12px 12px;padding:6px 10px;color:var(--red);font-weight:700;border:1.5px dashed rgba(200,52,43,.6);border-radius:4px;transform:rotate(-1.5deg)}.street svg{display:block;width:100%;height:auto;overflow:visible}.street .peck{transform-box:fill-box;transform-origin:30% 90%;animation:peck 3.2s ease-in-out infinite}@keyframes peck{0%,52%,100%{transform:none}56%,64%,72%{transform:translate(1.6px,.4px) rotate(6deg)}60%,68%{transform:none}}.street .chip{opacity:0;animation:chip 3.2s ease-out infinite;animation-delay:var(--d)}@keyframes chip{0%,55%{opacity:0;transform:translate(0,0)}60%{opacity:1}85%,100%{opacity:0;transform:translate(var(--x),10px)}}.street .tumble-move{transform:translate(300px,147px);animation:tumble 11s linear infinite}@keyframes tumble{0%{transform:translate(228px,147px);opacity:0}4%{opacity:1}14%{transform:translate(258px,144px)}26%{transform:translate(292px,147px)}38%{transform:translate(324px,144.5px)}50%{transform:translate(358px,147px);opacity:1}52%,100%{transform:translate(362px,147px);opacity:0}}.street .tumble{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}.tags{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px;text-align:center;font-size:13px;line-height:1.5}.tags b{position:relative;display:block;width:fit-content;margin:2px auto 0;padding:0 4px;color:var(--pen)}.note{font-size:14px;color:var(--muted)}.money{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 2px;filter:drop-shadow(0 4px 6px rgba(90,50,20,.2))}.receipt{position:relative;padding:14px 12px 34px;text-align:center;background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(120,90,50,.03) 3px 4px),var(--paper);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% / 12px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% / 12px 100%;transform:rotate(-1.4deg)}.receipt.spend{transform:rotate(1.2deg)}.receipt::after{content:"";position:absolute;left:50%;bottom:13px;width:66%;height:12px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,transparent 5px 6px,var(--ink) 6px 7px,transparent 7px 10px,var(--ink) 10px 12px,transparent 12px 13px);opacity:.75}.receipt .k{padding-bottom:6px;font-size:12px;color:var(--muted);border-bottom:1px dashed #c8b796}.receipt .v{margin-top:8px;padding-bottom:8px;font-size:17px;font-weight:700;line-height:1.5;border-bottom:1px dashed #c8b796}.receipt.spend .v{color:var(--clay)}.tenant{position:relative;padding:14px 16px 16px;background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:0 6px 14px rgba(90,50,20,.12)}.tenant .tag{display:inline-block;font-size:12px;letter-spacing:.2em;padding:0 8px;color:var(--paper);background:var(--ink);border-radius:2px;line-height:1.8}.tenant .who{margin-top:6px;font-family:var(--serif);font-size:30px;line-height:1.3;color:var(--denim)}.tenant dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0 0}.tenant dt{font-size:13px;color:var(--muted)}.tenant dd{margin:0}.tenant .bar{margin-top:10px;padding-top:10px;border-top:1px dashed #c8b796}@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(5deg)}}.notes{margin:14px 0 0;padding:0;list-style:none}.notes li{position:relative;padding-left:20px}.notes li + li{margin-top:4px}.notes li::before{content:"";position:absolute;left:3px;top:.75em;width:9px;height:5px;border-radius:3px;background:var(--pipe)}.block>.ledger{position:relative;width:min(100%,300px);margin:62px auto 0;padding:14px 16px 16px 44px;background:linear-gradient(90deg,transparent 32px,rgba(200,52,43,.45) 32px 33.5px,transparent 33.5px),var(--paper);border-top:6px solid var(--clay);box-shadow:0 6px 14px rgba(90,50,20,.14)}.ledger .t{font-family:var(--serif);font-size:17px;letter-spacing:.2em;color:var(--clay)}.ledger .r{display:grid;grid-template-columns:3em 1fr;align-items:baseline;padding:6px 0;border-bottom:1px dashed #c8b796}.ledger .r span{font-size:13px;color:var(--muted)}.ledger .r:last-of-type b{font-size:18px}@keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}@keyframes blink{0%,91%,97%,100%{transform:none}94%{transform:scaleY(.1)}}.envelope{position:relative;margin-top:18px;padding:16px 18px;background:var(--paper);border:8px solid transparent;border-image:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--paper) 10px 16px,var(--denim) 16px 26px,var(--paper) 26px 32px) 8;box-shadow:0 6px 14px rgba(90,50,20,.14)}.envelope .stamp{position:absolute;right:12px;top:10px;width:48px;height:60px;padding:5px;background:#fffaf0;-webkit-mask:radial-gradient(circle,#0000 1.9px,#000 2.2px) -3px -3px / 6px 6px,linear-gradient(#000 0 0) content-box;mask:radial-gradient(circle,#0000 1.9px,#000 2.2px) -3px -3px / 6px 6px,linear-gradient(#000 0 0) content-box;transform:rotate(3deg)}.envelope .stamp svg{display:block;width:100%;height:100%}.envelope .line{display:grid;grid-template-columns:2.6em 1fr;gap:10px}.envelope .line + .line{margin-top:4px}.envelope .line span{font-size:13px;color:var(--muted)}.envelope .line b{color:var(--pen)}.envelope .what{margin-top:12px;padding-top:10px;border-top:1px dashed #c8b796}.ending{padding:30px 0 10px;text-align:center}.ending .pre{font-size:15px;color:var(--muted)}.ending .big{margin-top:12px;font-family:var(--serif);font-size:clamp(25px,7.2vw,34px);line-height:1.55;color:var(--denim)}.ending svg{display:block;width:min(80%,300px);height:16px;margin:6px auto 0;overflow:visible}.ending svg path{fill:none;stroke:var(--pen);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1}footer{margin-top:40px;padding-top:18px;border-top:1.5px solid var(--ink);text-align:center;font-size:13px;color:var(--muted);line-height:1.7}footer .receive{display:flex;justify-content:center;align-items:baseline;gap:10px;margin-bottom:14px}footer .receive i{display:inline-block;width:130px;border-bottom:1px solid var(--muted)}footer svg{display:block;width:28px;height:28px;margin:0 auto 4px}footer b{color:var(--ink)}@media (min-width:560px){.specs{grid-template-columns:repeat(4,1fr)}.specs div{border-bottom:0}.specs div:nth-child(2n){border-right:1px solid rgba(45,71,102,.25)}.specs div:last-child{border-right:0}}@media (prefers-reduced-motion:reduce){.rays,.sun,.haze path,.pipe .needle,.pipe .drip,.pipe .sweep,.street .peck,.street .chip,.street .tumble-move,.street .tumble{animation:none}.haze path,.street .chip{opacity:0}}</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="sky" aria-hidden="true">
+<div class="rays"></div>
+<div class="sun"></div>
+<svg class="desert" viewBox="0 0 640 150" preserveAspectRatio="xMidYMax slice" fill="none" stroke="#3b6436" stroke-width="1" stroke-linecap="round"><g fill="#fff2d2" opacity=".6"><rect x="300" y="14" width="96" height="3" rx="1.5"/><rect x="324" y="20" width="58" height="2.4" rx="1.2"/><rect x="520" y="30" width="70" height="2.6" rx="1.3"/><rect x="60" y="34" width="60" height="2.4" rx="1.2"/></g><g stroke="#7a3a1d" stroke-width="1.2"><path d="M352 34q3-3 6 0q3-3 6 0"/><path d="M374 43q2.4-2.4 4.8 0q2.4-2.4 4.8 0"/></g><path d="M0 150V98L40 92L70 96L110 88L160 94L210 86L260 92L320 84L380 92L430 86L480 92L540 84L600 92L640 88V150Z" fill="#eaa874" opacity=".55"/><path d="M0 150V112L16 106L24 94H90L98 106L118 112V150Z" fill="#d07a49" opacity=".8"/><path d="M136 150V100L152 92L160 72L170 62H266L276 72L286 92L306 100L322 106V150Z" fill="#c8693d"/><path d="M252 62H266L276 72L286 92L306 100L322 106V150H262L258 112L250 84Z" fill="#9a4426" opacity=".55"/><path d="M170 62H266L270.5 66.5H165.5Z" fill="#8e3f22"/><path d="M159 76H278M141 98H300" stroke="#eda877" stroke-width="1.4" opacity=".45"/><path d="M156 84H281" stroke="#a84f2c" opacity=".45"/><path d="M182 67L180 90M206 67L205 82M232 67L234 86" stroke="#a84f2c" opacity=".35"/><path d="M392 150V110L408 104L416 76L424 52H470L476 76L486 104L506 112V150Z" fill="#b4562f"/><path d="M458 52H470L476 76L486 104L506 112V150H466L464 100L460 70Z" fill="#7f3a1f" opacity=".5"/><path d="M424 52H470L471 56.5H422.5Z" fill="#6d2d16"/><path d="M420 66H473" stroke="#e3936a" stroke-width="1.3" opacity=".45"/><path d="M414 86H479" stroke="#8e3f22" opacity=".5"/><path d="M548 150V116L562 110L568 92H604L610 110L630 116V150Z" fill="#c8693d" opacity=".85"/><path d="M0 150V124Q80 114 170 121T340 119T500 117T640 121V150Z" fill="#d9955a"/><svg viewBox="0 0 40 96" x="60" y="84" width="26" height="62"><g stroke-linejoin="round"><path d="M20 100V12" stroke-width="11"/><path d="M20 58H9.5V32" stroke-width="7.5"/><path d="M20 48H30.5V24" stroke-width="7.5"/><path d="M17.4 96V13" stroke="#5f8f4c" stroke-width="3"/><path d="M8 56V33M29 46V25" stroke="#5f8f4c" stroke-width="2"/><path d="M22.6 96V14M24.6 92V18" stroke="#284a27" stroke-width=".8"/></g><g fill="#fff6e0"><circle cx="20" cy="7.4" r="2.4"/><circle cx="9.5" cy="27.6" r="2"/><circle cx="30.5" cy="19.6" r="2"/></g><g fill="#f2c14e"><circle cx="20" cy="7.4" r=".9"/><circle cx="9.5" cy="27.6" r=".8"/><circle cx="30.5" cy="19.6" r=".8"/></g></svg>
+<svg viewBox="0 0 40 96" x="196" y="58" width="36" height="86" stroke="#3b6436" stroke-width="7.5"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 100V12" stroke-width="11"/><path d="M20 58H9.5V32"/><path d="M20 48H30.5V24"/><path d="M17.4 96V13" stroke="#5f8f4c" stroke-width="3"/><path d="M8 56V33M29 46V25" stroke="#5f8f4c" stroke-width="2"/><path d="M22.6 96V14M24.6 92V18" stroke="#284a27" stroke-width=".8"/></g><g fill="#fff6e0"><circle cx="20" cy="7.4" r="2.4"/><circle cx="9.5" cy="27.6" r="2"/><circle cx="30.5" cy="19.6" r="2"/></g><g fill="#f2c14e"><circle cx="20" cy="7.4" r=".9"/><circle cx="9.5" cy="27.6" r=".8"/><circle cx="30.5" cy="19.6" r=".8"/></g></svg>
+<svg viewBox="0 0 40 96" x="344" y="74" width="28" height="67" stroke="#3b6436" stroke-width="7.5"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 100V12" stroke-width="11"/><path d="M20 58H9.5V32"/><path d="M20 48H30.5V24"/><path d="M17.4 96V13" stroke="#5f8f4c" stroke-width="3"/><path d="M8 56V33M29 46V25" stroke="#5f8f4c" stroke-width="2"/><path d="M22.6 96V14M24.6 92V18" stroke="#284a27" stroke-width=".8"/></g><g fill="#fff6e0"><circle cx="20" cy="7.4" r="2.4"/><circle cx="9.5" cy="27.6" r="2"/><circle cx="30.5" cy="19.6" r="2"/></g><g fill="#f2c14e"><circle cx="20" cy="7.4" r=".9"/><circle cx="9.5" cy="27.6" r=".8"/><circle cx="30.5" cy="19.6" r=".8"/></g></svg>
+<svg viewBox="0 0 40 96" x="452" y="82" width="24" height="58" stroke="#3b6436" stroke-width="7.5"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 100V12" stroke-width="11"/><path d="M20 58H9.5V32"/><path d="M20 48H30.5V24"/><path d="M17.4 96V13" stroke="#5f8f4c" stroke-width="3"/><path d="M8 56V33M29 46V25" stroke="#5f8f4c" stroke-width="2"/><path d="M22.6 96V14M24.6 92V18" stroke="#284a27" stroke-width=".8"/></g><g fill="#fff6e0"><circle cx="20" cy="7.4" r="2.4"/><circle cx="9.5" cy="27.6" r="2"/><circle cx="30.5" cy="19.6" r="2"/></g><g fill="#f2c14e"><circle cx="20" cy="7.4" r=".9"/><circle cx="9.5" cy="27.6" r=".8"/><circle cx="30.5" cy="19.6" r=".8"/></g></svg>
+<svg viewBox="0 0 40 96" x="580" y="70" width="32" height="77" stroke="#3b6436" stroke-width="7.5"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 100V12" stroke-width="11"/><path d="M20 58H9.5V32"/><path d="M20 48H30.5V24"/><path d="M17.4 96V13" stroke="#5f8f4c" stroke-width="3"/><path d="M8 56V33M29 46V25" stroke="#5f8f4c" stroke-width="2"/><path d="M22.6 96V14M24.6 92V18" stroke="#284a27" stroke-width=".8"/></g><g fill="#fff6e0"><circle cx="20" cy="7.4" r="2.4"/><circle cx="9.5" cy="27.6" r="2"/><circle cx="30.5" cy="19.6" r="2"/></g><g fill="#f2c14e"><circle cx="20" cy="7.4" r=".9"/><circle cx="9.5" cy="27.6" r=".8"/><circle cx="30.5" cy="19.6" r=".8"/></g></svg>
+<path d="M0 150V136Q120 128 250 134T470 132T640 134V150Z" fill="#c47d47"/>
+<g fill="#6b7438">
+<circle cx="250" cy="130" r="4"/><circle cx="256" cy="127.5" r="5"/><circle cx="262" cy="130" r="3.6"/>
+<circle cx="400" cy="125" r="3.4"/><circle cx="405" cy="123" r="4.2"/><circle cx="410" cy="125.5" r="3"/>
+<circle cx="170" cy="136" r="3.2"/><circle cx="175" cy="134" r="4"/>
+</g>
+<g fill="#6c8a45">
+<ellipse cx="312" cy="131" rx="5" ry="6.5"/>
+<ellipse cx="305" cy="124" rx="4" ry="5" transform="rotate(-25 305 124)"/>
+<ellipse cx="319" cy="123" rx="4" ry="5.2" transform="rotate(20 319 123)"/>
+</g>
+<g fill="#c9466b"><circle cx="303" cy="119" r="1.4"/><circle cx="321" cy="118" r="1.4"/><circle cx="313" cy="124.5" r="1.3"/></g>
+<g fill="#a8653a" opacity=".6"><circle cx="190" cy="142" r="1.2"/><circle cx="226" cy="145" r="1"/><circle cx="288" cy="141" r="1.3"/><circle cx="356" cy="144" r="1"/><circle cx="432" cy="142" r="1.2"/><circle cx="470" cy="146" r="1"/></g>
+<g class="haze">
+<path d="M250 112q8-5 16 0t16 0t16 0" style="--d:0s"/>
+<path d="M330 104q8-5 16 0t16 0t16 0" style="--d:1.5s"/>
+<path d="M410 114q8-5 16 0t16 0t16 0" style="--d:3s"/>
+</g>
+</svg>
+<div class="thermo">
+<svg viewBox="0 0 36 116" fill="none" stroke="#2d4766" stroke-width="1"><rect x="1" y="1" width="34" height="114" rx="8" fill="#f6efdc" stroke-width="2"/><rect x="4.5" y="4.5" width="27" height="107" rx="5.5" stroke="#c8342b"/><circle cx="18" cy="9" r="1.6" fill="#8b97a2"/><circle cx="18" cy="108.5" r="1.6" fill="#8b97a2"/><rect x="22" y="18.5" width="6" height="10" fill="#c8342b" opacity=".25"/><path d="M9 20H14M11 26H14M9 32H14M11 38H14M9 44H14M11 50H14M9 56H14M11 62H14M9 68H14M11 74H14M9 80H14M11 86H14"/><path d="M22 20H27M22 26H25M22 32H27M22 38H25M22 44H27M22 50H25M22 56H27M22 62H25M22 68H27M22 74H25M22 80H27M22 86H25"/><rect x="15" y="12" width="6" height="84" rx="3" fill="#fffdf8" stroke="#8b97a2" stroke-width=".8"/><rect class="merc" x="16.6" y="16" width="2.8" height="78" rx="1.4" fill="#d9372b"/><circle cx="18" cy="98" r="6" fill="#d9372b" stroke="#8b97a2" stroke-width=".8"/><path d="M15.6 95.8A3 3 0 0 1 18.4 94.2" stroke="#ff9d8c" stroke-linecap="round"/><path d="M16 15V90" stroke="#fff" stroke-width=".8" opacity=".9"/><circle cx="31.5" cy="111.5" r="1.4" fill="#9b5a2a" opacity=".5"/><circle cx="4" cy="6" r="1" fill="#9b5a2a" opacity=".4"/></svg>
+<span>怕熱</span>
+</div>
+</div>
+<p class="eyebrow">亞利桑那州</svg>啄木鳥社區</p>
+<div class="board">
+<span class="copy y" aria-hidden="true"></span>
+<span class="copy p" aria-hidden="true"></span>
+<div class="sheet">
+<p class="sheet-head"><b></svg>水電維修單</b><span class="nw">No. 190</span></p>
+</svg>
+<figure class="shot">
+<img src="https://kimmchii.net/characters/%E7%93%8A%E6%96%AF/images/1.jpg" width="600" height="750" alt="瓊斯：戴著眼鏡、留著鬍子，敞開襯衫坐在掛滿工具的工作間">
+<span class="wait" aria-hidden="true">照片準備中</span>
+</figure>
+<p class="sign" aria-hidden="true">師傅<b>瓊斯</b>狀態<b class="nw">邊修邊唸</b></p>
+</div>
+</div>
+<h1>瓊斯</h1>
+<div class="h1-pipe" aria-hidden="true"></div>
+<p class="alias">全名貝塔尼·瓊斯，<span class="nw">大家叫他瓊斯<span class="nw">或瓊斯先生</span></span></p>
+<dl class="specs">
+<div><dt>身高</dt><dd>190 cm</dd></div>
+<div><dt>頭髮</dt><dd>紅棕色短髮</dd></div>
+<div><dt>眼睛</dt><dd>藍色</dd></div>
+<div><dt>身分</dt><dd>水電工兼房東</dd></div>
+</dl>
+<p class="lead">從威斯康辛搬來的水電工，臉上留著<span class="nw">鬍子，</span>身材因為工作練得壯碩。脾氣<span class="nw">暴躁、</span>很會唸，<span class="nw">邊唸邊把壞掉的<span class="nw">水電修好。</span></span></p>
+</header>
+<div class="pipe" aria-hidden="true">
+<svg class="fit" viewBox="0 0 64 80" fill="url(#g-brass)" stroke="#7d5a16" stroke-width=".8" stroke-linecap="round"><rect x="12" y="55" width="8" height="18" rx="1.5"/><rect x="44" y="55" width="8" height="18" rx="1.5"/><path d="M20 54H44V74Q44 78 40 78H24Q20 78 20 74Z"/><path d="M24 54V46Q24 42 28 42H36Q40 42 40 46V54Z" fill="url(#g-brassH)"/><rect x="26" y="35" width="12" height="7" rx="1" fill="url(#g-brassH)"/><path d="M30 35V42M34 35V42" stroke-width=".6" opacity=".6"/><rect x="30.5" y="22" width="3" height="14" fill="url(#g-steelH)"/><circle cx="32" cy="20" r="15" fill="none" stroke="#a8261e" stroke-width="4.4"/><circle cx="32" cy="20" r="15" fill="none" stroke="#d9473a" stroke-width="2.4"/><g fill="#c8342b"><circle cx="45.9" cy="14.3" r="2.4"/><circle cx="37.7" cy="6.1" r="2.4"/><circle cx="26.3" cy="6.1" r="2.4"/><circle cx="18.1" cy="14.3" r="2.4"/><circle cx="18.1" cy="25.7" r="2.4"/><circle cx="26.3" cy="33.9" r="2.4"/><circle cx="37.7" cy="33.9" r="2.4"/><circle cx="45.9" cy="25.7" r="2.4"/></g><path d="M28.9 16.9L21.4 9.4M35.1 16.9L42.6 9.4M28.9 23.1L21.4 30.6M35.1 23.1L42.6 30.6" stroke="#a8261e" stroke-width="2.8"/><circle cx="32" cy="20" r="4.6" fill="#a8261e"/><path d="M34.2 20L33.1 21.9H30.9L29.8 20L30.9 18.1H33.1Z" fill="#d9dee3"/><path d="M21.6 9.6A15 15 0 0 1 37.6 6.1" stroke="#ff9d8c" stroke-width="1.1" fill="none"/></svg>
+</div>
+<section class="block order">
+<h2><span class="no">01</span>工作內容</svg></h2>
+<div class="form">
+<div class="row"><span class="k">客戶</span><span class="v">啄木鳥社區的住戶</span></div>
+<div class="row"><span class="k">師傅</span><span class="v hand">瓊斯</span></div>
+<div class="row"><span class="k">項目</span>
+<ul class="checks">
+<li><span class="box"><svg viewBox="0 0 22 20"><path pathLength="1" d="M3 11l5 5L20 2" style="--i:0"/></svg></span>巡社區的水管、花灑</li>
+<li><span class="box"><svg viewBox="0 0 22 20"><path pathLength="1" d="M3 11l5 5L20 2" style="--i:1"/></svg></span><span>該換的東西要馬上換，<span class="nw">不換就一直上門</span></span></li>
+<li><span class="box"><svg viewBox="0 0 22 20"><path pathLength="1" d="M3 11l5 5L20 2" style="--i:2"/></svg></span><span>特別看廚房、浴室<span class="nw">乾不乾淨</span></span></li>
+</ul>
+</div>
+<div class="row"><span class="k">工具</span><span class="v">隨身帶基本工具，<span class="nw">卡車上還有工具包</span></span></div>
+<div class="row"><span class="k">眼鏡</span><span class="v">要看仔細時，<span class="nw">才戴老花眼鏡</span></span></div>
+<p class="memo">備註：手髒了先洗手，<span class="nw">不准碰人。</span></p>
+</div>
+</section>
+<div class="pipe" aria-hidden="true">
+<svg class="fit" viewBox="0 0 64 80" fill="none" stroke="#2b2118" stroke-width=".8" stroke-linecap="round"><path d="M20 55H44Q46 55 46 57V71Q46 73 44 73H20Q18 73 18 71V57Q18 55 20 55Z" fill="url(#g-cu)" stroke="#6b3818"/><rect x="27" y="40" width="10" height="16" fill="url(#g-cuH)" stroke="#6b3818"/><rect x="25" y="33" width="14" height="8" rx="1" fill="url(#g-brassH)" stroke="#7d5a16"/><path d="M29.5 33V41M34.5 33V41" stroke="#7d5a16" stroke-width=".6" opacity=".6"/><circle cx="32" cy="18" r="17" fill="url(#g-steel)" stroke="#5d6770" stroke-width="1"/><circle cx="32" cy="18" r="14" fill="#fffdf6" stroke="#8b97a2"/><path d="M44.2 18A12.2 12.2 0 0 1 40.6 26.6" stroke="#c8342b" stroke-width="2"/><path d="M24.2 25.8L22.5 27.6M21 18H18.5M24.2 10.2L22.5 8.4M32 7V4.5M39.8 10.2L41.5 8.4M43 18H45.5M39.8 25.8L41.5 27.6" stroke-width="1"/><path d="M20.9 22.6L19.5 23.2M20.9 13.4L19.5 12.8M27.4 6.9L26.8 5.5M36.6 6.9L37.2 5.5M43.1 13.4L44.5 12.8M43.1 22.6L44.5 23.2" stroke-width=".6"/><g class="needle"><path d="M32 18V6.5" stroke="#c8342b" stroke-width="1.6"/><path d="M32 18V22" stroke-width="2"/></g><circle cx="32" cy="18" r="2" fill="#2b2118"/><path d="M22.4 10A13 13 0 0 1 30 5.4" stroke="#fff" stroke-width="1.6" opacity=".85"/></svg>
+</div>
+<section class="block houses">
+<h2><span class="no">02</span>三棟房子</svg></h2>
+<p>啄木鳥社區是普通的住宅區，<span class="nw">住戶彼此都認識。</span>瓊斯在這裡有<span class="nw">三棟房子。</span></p>
+<div class="street">
+<g stroke="#6f9784" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M32 139L22 127"/><path d="M32 139L26 123"/><path d="M32 139L32.5 121"/><path d="M32 139L38 124"/><path d="M32 139L42 129"/></g>
+</g>
+<g>
+<rect x="196" y="66" width="9" height="18" fill="#9b4a2c"/><rect x="194.5" y="64" width="12" height="3" fill="#6d3a22"/>
+<path d="M196 71H205M196 76H205M200.5 66V71M198 71V76M203 71V76" stroke="#6d3a22" stroke-width=".6"/>
+<rect x="126" y="96" width="92" height="44" fill="#f1dfc4"/>
+<path d="M126 101H218M126 106H218M126 111H218M126 116H218M126 121H218M126 126H218M126 131H218M126 136H218" stroke="#c9ac84" stroke-width=".6" opacity=".7"/>
+<path d="M120 98L172 64L224 98Z" fill="#7b5a3e"/>
+<path d="M131 91H213M141 84.5H203M151 78H193M161 71.5H183" stroke="#5f442e" stroke-width=".9"/>
+<path d="M120 98L172 64L224 98" fill="none" stroke="#5f442e" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="172" cy="83" r="3.4" fill="#f1dfc4" stroke="#5f442e" stroke-width=".8"/><path d="M169.4 82H174.6M169.4 84H174.6" stroke="#5f442e" stroke-width=".5"/>
+<rect x="134" y="104" width="16" height="15" fill="#fffaf0"/><rect x="135.5" y="105.5" width="13" height="12" fill="#ffe3a0"/>
+<path d="M135.5 105.5L139 105.5L135.5 112ZM148.5 105.5L145 105.5L148.5 112Z" fill="#c8342b" opacity=".8"/><path d="M142 105.5V117.5M135.5 111.5H148.5" stroke="#fffaf0" stroke-width="1"/>
+<rect x="132.5" y="119" width="19" height="2" fill="#c9ac84"/>
+<rect x="194" y="104" width="16" height="15" fill="#fffaf0"/><rect x="195.5" y="105.5" width="13" height="12" fill="#ffe3a0"/>
+<path d="M195.5 105.5L199 105.5L195.5 112ZM208.5 105.5L205 105.5L208.5 112Z" fill="#c8342b" opacity=".8"/><path d="M202 105.5V117.5M195.5 111.5H208.5" stroke="#fffaf0" stroke-width="1"/>
+<rect x="192.5" y="119" width="19" height="2" fill="#c9ac84"/>
+<path d="M150 112H194L198 117H146Z" fill="#7b5a3e"/>
+<rect x="151" y="117" width="2.4" height="23" fill="#fffaf0"/><rect x="190.6" y="117" width="2.4" height="23" fill="#fffaf0"/>
+<rect x="165" y="117" width="14" height="23" fill="#2d4766"/><rect x="168" y="120" width="8" height="6" fill="#cfe3ee"/><circle cx="176.5" cy="130" r=".9" fill="#e9b827"/>
+<circle cx="186" cy="120.5" r="4.5" fill="#ffd77a" opacity=".35"/><rect x="185" y="118" width="2.4" height="4" rx=".8" fill="#ffd77a" stroke="#2b2118" stroke-width=".5"/>
+<rect x="163" y="139" width="18" height="1.6" fill="#b9542f"/>
+<rect x="155.5" y="120.5" width="7" height="7" rx="1" fill="#fffaf0" stroke="#2d4766" stroke-width=".7"/><svg viewBox="0 0 40 40" x="156" y="121" width="6" height="6" stroke-linecap="round"><g><path d="M10.5 28.5L3.5 38.6L8.6 37.4L13.6 32.6Z" fill="#2b2723"/><path d="M7 34.4L10.6 31.4M8.8 36.6L12 33.6" stroke="#e9dcc4" stroke-width=".8"/><ellipse cx="16.5" cy="22.5" rx="8.6" ry="12.4" transform="rotate(-22 16.5 22.5)" fill="url(#p-bars)"/><ellipse cx="21.2" cy="24" rx="5" ry="9.2" transform="rotate(-22 21.2 24)" fill="#d8bf98"/><path d="M19.6 31.6l2.6 1.8M20.6 29.8l2.8 1" stroke="#3a3530" stroke-width="1"/></g><g><circle cx="24" cy="11" r="6.2" fill="#cdb08a"/><path d="M20.8 7.2Q24 3.6 27.6 6.4L26.6 8.2Q24 6.8 21.8 8.6Z" fill="#d2382b"/><path d="M29.6 9.6L38.8 11.7L29.6 13.8Z" fill="#3a3530"/><path d="M30 11.6H37" stroke="#6a625b" stroke-width=".5"/><circle cx="26" cy="10.4" r="1.2" fill="#16110d"/><circle cx="26.4" cy="10" r=".4" fill="#fff"/></g></svg>
+<path d="M196 140L194.5 133H203.5L202 140Z" fill="#c46a3c"/>
+<ellipse cx="199" cy="130.5" rx="4" ry="3.6" fill="#5d8c4a"/><path d="M197 128V133M199 127V134M201 128V133" stroke="#3b6436" stroke-width=".5"/><circle cx="199" cy="127" r="1.2" fill="#e9668a"/>
+</g>
+<g>
+<path d="M262 140V84Q262 80 266 80H346Q350 80 350 84V140Z" fill="#dccbb1"/>
+<path d="M340 80H346Q350 80 350 84V140H340Z" fill="#c4b193" opacity=".7"/>
+<path d="M262 86H350" stroke="#c4b193" stroke-width="1.2"/>
+<rect x="276" y="88" width="7" height="3" fill="#8f7a66"/><rect x="328" y="88" width="7" height="3" fill="#8f7a66"/>
+<rect x="270" y="98" width="20" height="17" fill="#8f7a66"/><rect x="272" y="100" width="16" height="13" fill="#b9ae9c"/>
+<path d="M272 102.5H288M272 105H288M272 107.5H288M272 110H288" stroke="#9e9384" stroke-width=".8"/>
+<rect x="322" y="98" width="20" height="17" fill="#8f7a66"/><rect x="324" y="100" width="16" height="13" fill="#b9ae9c"/>
+<path d="M324 102.5H340M324 105H340M324 107.5H340M324 110H340" stroke="#9e9384" stroke-width=".8"/>
+<rect x="298" y="114" width="16" height="26" fill="#8b7a68"/><path d="M298 114H314" stroke="#6b5a4a" stroke-width="1.4"/>
+<circle cx="310.5" cy="127" r=".9" fill="#b9ae9c"/><rect x="308.6" y="128.4" width="3.8" height="4.6" rx=".6" fill="#3d3a36"/>
+<rect x="288.5" y="119.5" width="7" height="7" rx="1" fill="#f3ead8" stroke="#8f7a66" stroke-width=".7"/><svg viewBox="0 0 40 40" x="289" y="120" width="6" height="6" stroke-linecap="round"><g><path d="M10.5 28.5L3.5 38.6L8.6 37.4L13.6 32.6Z" fill="#2b2723"/><path d="M7 34.4L10.6 31.4M8.8 36.6L12 33.6" stroke="#e9dcc4" stroke-width=".8"/><ellipse cx="16.5" cy="22.5" rx="8.6" ry="12.4" transform="rotate(-22 16.5 22.5)" fill="url(#p-bars)"/><ellipse cx="21.2" cy="24" rx="5" ry="9.2" transform="rotate(-22 21.2 24)" fill="#d8bf98"/><path d="M19.6 31.6l2.6 1.8M20.6 29.8l2.8 1" stroke="#3a3530" stroke-width="1"/></g><g><circle cx="24" cy="11" r="6.2" fill="#cdb08a"/><path d="M20.8 7.2Q24 3.6 27.6 6.4L26.6 8.2Q24 6.8 21.8 8.6Z" fill="#d2382b"/><path d="M29.6 9.6L38.8 11.7L29.6 13.8Z" fill="#3a3530"/><path d="M30 11.6H37" stroke="#6a625b" stroke-width=".5"/><circle cx="26" cy="10.4" r="1.2" fill="#16110d"/><circle cx="26.4" cy="10" r=".4" fill="#fff"/></g></svg>
+<rect x="333" y="116" width="2" height="24" fill="#6b5a4a"/><rect x="322" y="116" width="26" height="2" fill="#6b5a4a"/>
+<path d="M326 118V120M344 118V120" stroke="#6b5a4a" stroke-width=".6"/>
+<rect x="323" y="120" width="24" height="13" fill="#fffaf0" stroke="#c8342b" stroke-width="1.4"/>
+<path d="M327 124.5H343M327 128.5H338" stroke="#c8342b" stroke-width="1.6"/>
+<g stroke="#a88f68" stroke-width="1.2" stroke-linecap="round" fill="none"><path d="M352 140L348 133M352 140L353 132M352 140L357 134"/></g>
+</g>
+<rect x="0" y="140" width="360" height="8" fill="#e2c597"/>
+<g fill="#c9a874"><circle cx="8" cy="143" r="1"/><circle cx="40" cy="145" r=".9"/><circle cx="96" cy="142" r="1.1"/><circle cx="130" cy="145.5" r=".9"/><circle cx="158" cy="142.5" r="1"/><circle cx="206" cy="144" r="1.1"/><circle cx="232" cy="142" r=".9"/><circle cx="252" cy="145" r="1"/><circle cx="290" cy="143" r=".9"/><circle cx="320" cy="145" r="1.1"/><circle cx="346" cy="142.5" r="1"/></g>
+<path d="M51 140H69L71 148H49Z" fill="#d8c6a4"/><path d="M165 140H179L181 148H163Z" fill="#d8c6a4"/><path d="M298 140H314L316 148H296Z" fill="#d8c6a4"/>
+<rect x="0" y="148" width="360" height="7" fill="#ece1cb"/>
+<path d="M24 148V155M60 148V155M96 148V155M132 148V155M168 148V155M204 148V155M240 148V155M276 148V155M312 148V155M348 148V155" stroke="#d3c4a6" stroke-width=".8"/>
+<rect x="0" y="155" width="360" height="3" fill="#b6a68c"/>
+<rect x="0" y="158" width="360" height="22" fill="#8e847a"/>
+<path d="M0 158.6H360" stroke="#a69b90" stroke-width=".8"/>
+<rect x="250" y="161" width="26" height="8" fill="#80766c"/>
+<path d="M140 166l7 2.4l5-1.6l8 3.2M222 173l6-2l4 1.4l7-2.6M300 164l5 3l6-1" fill="none" stroke="#75695f" stroke-width=".8"/>
+<svg viewBox="0 0 16 30" x="2" y="122" width="16" height="30" stroke-width=".7" stroke-linecap="round"><rect x="6.8" y="11" width="2.4" height="19" fill="#6b4a2e"/><path d="M1 12V6.5Q1 1.5 7.5 1.5Q14 1.5 14 6.5V12Z" fill="#4c5a6a"/><path d="M2.6 12V5.4" stroke="#3a4552"/><path d="M3.5 4Q7.5 2 12 4" fill="none" stroke="#8c9bab"/><circle cx="8" cy="7.6" r="3.1" fill="#efe3cc"/><svg viewBox="0 0 40 40" x="5" y="4.6" width="6" height="6"><g><path d="M10.5 28.5L3.5 38.6L8.6 37.4L13.6 32.6Z" fill="#2b2723"/><path d="M7 34.4L10.6 31.4M8.8 36.6L12 33.6" stroke="#e9dcc4" stroke-width=".8"/><ellipse cx="16.5" cy="22.5" rx="8.6" ry="12.4" transform="rotate(-22 16.5 22.5)" fill="url(#p-bars)"/><ellipse cx="21.2" cy="24" rx="5" ry="9.2" transform="rotate(-22 21.2 24)" fill="#d8bf98"/><path d="M19.6 31.6l2.6 1.8M20.6 29.8l2.8 1" stroke="#3a3530" stroke-width="1"/></g><g><circle cx="24" cy="11" r="6.2" fill="#cdb08a"/><path d="M20.8 7.2Q24 3.6 27.6 6.4L26.6 8.2Q24 6.8 21.8 8.6Z" fill="#d2382b"/><path d="M29.6 9.6L38.8 11.7L29.6 13.8Z" fill="#3a3530"/><path d="M30 11.6H37" stroke="#6a625b" stroke-width=".5"/><circle cx="26" cy="10.4" r="1.2" fill="#16110d"/><circle cx="26.4" cy="10" r=".4" fill="#fff"/></g></svg>
+</svg>
+<svg viewBox="0 0 16 30" x="132" y="122" width="16" height="30" stroke-width=".7" stroke-linecap="round"><rect x="6.8" y="11" width="2.4" height="19" fill="#6b4a2e"/><path d="M1 12V6.5Q1 1.5 7.5 1.5Q14 1.5 14 6.5V12Z" fill="#4c5a6a"/><path d="M2.6 12V5.4" stroke="#3a4552"/><path d="M3.5 4Q7.5 2 12 4" fill="none" stroke="#8c9bab"/><circle cx="8" cy="7.6" r="3.1" fill="#efe3cc"/><svg viewBox="0 0 40 40" x="5" y="4.6" width="6" height="6"><g><path d="M10.5 28.5L3.5 38.6L8.6 37.4L13.6 32.6Z" fill="#2b2723"/><path d="M7 34.4L10.6 31.4M8.8 36.6L12 33.6" stroke="#e9dcc4" stroke-width=".8"/><ellipse cx="16.5" cy="22.5" rx="8.6" ry="12.4" transform="rotate(-22 16.5 22.5)" fill="url(#p-bars)"/><ellipse cx="21.2" cy="24" rx="5" ry="9.2" transform="rotate(-22 21.2 24)" fill="#d8bf98"/><path d="M19.6 31.6l2.6 1.8M20.6 29.8l2.8 1" stroke="#3a3530" stroke-width="1"/></g><g><circle cx="24" cy="11" r="6.2" fill="#cdb08a"/><path d="M20.8 7.2Q24 3.6 27.6 6.4L26.6 8.2Q24 6.8 21.8 8.6Z" fill="#d2382b"/><path d="M29.6 9.6L38.8 11.7L29.6 13.8Z" fill="#3a3530"/><path d="M30 11.6H37" stroke="#6a625b" stroke-width=".5"/><circle cx="26" cy="10.4" r="1.2" fill="#16110d"/><circle cx="26.4" cy="10" r=".4" fill="#fff"/></g></svg>
+</svg>
+<rect x="145" y="117" width="1.2" height="8" fill="#6b4a2e"/><rect x="146.2" y="117" width="5" height="3" fill="#d2382b"/>
+<svg viewBox="0 0 16 30" x="274" y="122" width="16" height="30" stroke-width=".7" stroke-linecap="round"><rect x="6.8" y="11" width="2.4" height="19" fill="#6b4a2e"/><path d="M1 12V6.5Q1 1.5 7.5 1.5Q14 1.5 14 6.5V12Z" fill="#4c5a6a"/><path d="M2.6 12V5.4" stroke="#3a4552"/><path d="M3.5 4Q7.5 2 12 4" fill="none" stroke="#8c9bab"/><circle cx="8" cy="7.6" r="3.1" fill="#efe3cc"/><svg viewBox="0 0 40 40" x="5" y="4.6" width="6" height="6"><g><path d="M10.5 28.5L3.5 38.6L8.6 37.4L13.6 32.6Z" fill="#2b2723"/><path d="M7 34.4L10.6 31.4M8.8 36.6L12 33.6" stroke="#e9dcc4" stroke-width=".8"/><ellipse cx="16.5" cy="22.5" rx="8.6" ry="12.4" transform="rotate(-22 16.5 22.5)" fill="url(#p-bars)"/><ellipse cx="21.2" cy="24" rx="5" ry="9.2" transform="rotate(-22 21.2 24)" fill="#d8bf98"/><path d="M19.6 31.6l2.6 1.8M20.6 29.8l2.8 1" stroke="#3a3530" stroke-width="1"/></g><g><circle cx="24" cy="11" r="6.2" fill="#cdb08a"/><path d="M20.8 7.2Q24 3.6 27.6 6.4L26.6 8.2Q24 6.8 21.8 8.6Z" fill="#d2382b"/><path d="M29.6 9.6L38.8 11.7L29.6 13.8Z" fill="#3a3530"/><path d="M30 11.6H37" stroke="#6a625b" stroke-width=".5"/><circle cx="26" cy="10.4" r="1.2" fill="#16110d"/><circle cx="26.4" cy="10" r=".4" fill="#fff"/></g></svg>
+</svg>
+<g>
+<ellipse cx="63" cy="176.4" rx="46" ry="2.4" fill="rgba(40, 30, 20, .35)"/>
+<path d="M14 147.5H50M16 149.8H52" stroke="#c27d42" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M22 151H62V167H24Q22 167 22 165Z" fill="#b8402c"/>
+<rect x="28" y="145" width="30" height="7" rx="1" fill="url(#g-steel)" stroke="#5d6770" stroke-width=".6"/>
+<path d="M31 147.4h1.4M35 149.4h1.4M39 147.4h1.4M43 149.4h1.4M47 147.4h1.4M51 149.4h1.4M55 147.4h1.4" stroke="#8b97a2" stroke-width=".8"/>
+<path d="M62 167V146Q62 142 66 142H80Q83 142 85 145L90 153H101Q106 153 106 158V165Q106 167 104 167Z" fill="#c8452f"/>
+<path d="M66 145.5H79.5Q81.5 145.5 82.5 147.5L85.5 153H66Z" fill="#cfe3ee" stroke="#8e2e1f" stroke-width=".6"/>
+<path d="M73.5 145.5V153" stroke="#8e2e1f" stroke-width="1.4"/>
+<path d="M73.5 153V165M90 153V160" stroke="#8e2e1f" stroke-width=".7"/>
+<rect x="75" y="155.5" width="3.4" height="1.2" fill="#e8eef2"/>
+<rect x="84" y="148" width="3" height="3" fill="#2b2118"/>
+<path d="M24 157H104" stroke="#e5745a" stroke-width="1" opacity=".7"/>
+<rect x="102" y="161" width="6" height="4" rx="1" fill="url(#g-steel)"/><rect x="19" y="162" width="5" height="4" rx="1" fill="url(#g-steel)"/>
+<rect x="103.5" y="155.5" width="2.5" height="3" fill="#ffe9a8"/><rect x="22" y="153" width="2" height="4" fill="#ff6a4a"/>
+<path d="M29.6 167A9.4 9.4 0 0 1 48.4 167Z" fill="#2b2118"/><path d="M81.6 167A9.4 9.4 0 0 1 100.4 167Z" fill="#2b2118"/>
+<circle cx="39" cy="168" r="7.4" fill="#2b2118"/><circle cx="39" cy="168" r="3.4" fill="url(#g-steel)"/><circle cx="39" cy="168" r="1" fill="#5d6770"/>
+<circle cx="91" cy="168" r="7.4" fill="#2b2118"/><circle cx="91" cy="168" r="3.4" fill="url(#g-steel)"/><circle cx="91" cy="168" r="1" fill="#5d6770"/>
+</g>
+<g class="tumble-move"><g class="tumble" fill="none" stroke="#a8864f" stroke-width=".8"><circle r="6.5"/><path d="M-6-1Q0-8 5-3T-2 6T-5-4M-3 5Q4 2 6-2M-4-5Q2 0 0 6M-6 2Q-1 -2 4 4"/></g></g>
+<g transform="translate(217.5 100) scale(.5)">
+<g>
+<path d="M10.5 28.5L3.5 38.6L8.6 37.4L13.6 32.6Z" fill="#2b2723"/>
+<path d="M7 34.4L10.6 31.4M8.8 36.6L12 33.6" stroke="#e9dcc4" stroke-width=".8" stroke-linecap="round"/>
+<ellipse cx="16.5" cy="22.5" rx="8.6" ry="12.4" transform="rotate(-22 16.5 22.5)" fill="url(#p-bars)"/>
+<ellipse cx="21.2" cy="24" rx="5" ry="9.2" transform="rotate(-22 21.2 24)" fill="#d8bf98"/>
+<path d="M19.6 31.6l2.6 1.8M20.6 29.8l2.8 1" stroke="#3a3530" stroke-width="1" stroke-linecap="round"/>
+</g>
+<g class="peck"><g>
+<circle cx="24" cy="11" r="6.2" fill="#cdb08a"/>
+<path d="M20.8 7.2Q24 3.6 27.6 6.4L26.6 8.2Q24 6.8 21.8 8.6Z" fill="#d2382b"/>
+<path d="M29.6 9.6L38.8 11.7L29.6 13.8Z" fill="#3a3530"/>
+<path d="M30 11.6H37" stroke="#6a625b" stroke-width=".5"/>
+<circle cx="26" cy="10.4" r="1.25" fill="#16110d"/><circle cx="26.4" cy="10" r=".4" fill="#fff"/>
+</g></g>
+</g>
+<g fill="#a9b86a">
+<rect class="chip" x="235" y="105" width="2" height="2" style="--d:0s;--x:-9px"/>
+<rect class="chip" x="235" y="106.5" width="1.6" height="1.6" style="--d:.15s;--x:-14px"/>
+</g>
+</svg>
+<div class="tags">
+<p>自己住</p>
+<p>租給列尼一家<b>你家</b></p>
+<p>空著，待租售</p>
+</div>
+</div>
+<p class="note">每戶的門牌和信箱都有啄木鳥的印記，樹上<span class="nw">偶爾傳來</span><span class="nw">啄木<span class="nw">鳥的聲音。</span></span></p>
+<div class="money">
+<div class="receipt"><p class="k">自己的東西</p><p class="v">用到壞才換</p></div>
+<div class="receipt spend"><p class="k">伴侶想買的</p><p class="v">一定買，<br>買最好的</p></div>
+</div>
+<p>看起來沒什麼錢，<span class="nw">其實是社區裡最<span class="nw">有錢的人。</span></span></p>
+</section>
+<div class="pipe" aria-hidden="true">
+<svg class="fit" viewBox="0 0 64 80" fill="url(#g-brass)" stroke="#7d5a16" stroke-width=".8"><rect x="14" y="55.5" width="10" height="17" rx="1.5"/><rect x="40" y="55.5" width="10" height="17" rx="1.5"/><path d="M18.5 55.5V72.5M45.5 55.5V72.5" stroke-width=".6" opacity=".5"/><rect x="22" y="52" width="20" height="24" rx="2"/><path d="M27 52V76M37 52V76" stroke-opacity=".55"/><path d="M23.5 54H40.5" stroke="#fff6d0" stroke-opacity=".8"/><ellipse cx="32" cy="76.6" rx="2.2" ry="1" fill="#7fb9e3" opacity=".8"/><path class="drip" d="M32 77C30 80.5 29.4 82 29.4 83.4A2.6 2.6 0 0 0 34.6 83.4C34.6 82 34 80.5 32 77Z" fill="#5aa0d7"/></svg>
+</div>
+<section class="block reni">
+<h2><span class="no">03</span>老朋友列尼</svg></h2>
+<div class="tenant">
+</svg>
+<span class="tag">租客資料</span>
+<p class="who">列尼</p>
+<dl>
+<dt>年齡</dt><dd>48 歲</dd>
+<dt>身高</dt><dd>187 cm</dd>
+<dt>職業</dt><dd>計程車司機</dd>
+<dt>外貌</dt><dd>金髮、藍眼睛，<span class="nw">一臉傻笑</span></dd>
+</dl>
+<p class="bar">瓊斯的多年好友，已婚，有太太和<span class="nw">孩子，</span><span class="nw">卻常丟下他<span class="nw">們去酒吧。</span></span></p>
+</div>
+<ul class="notes">
+<li>瓊斯看不慣，還是當他身邊<span class="nw">可靠的兄弟</span></li>
+<li>有列尼家的備用鑰匙，<span class="nw">常過去<span class="nw">關心、整修</span></span></li>
+<li>在列尼家找東西，<span class="nw">跟在<span class="nw">自己家一樣</span></span></li>
+</ul>
+</section>
+<div class="pipe" aria-hidden="true">
+<svg class="fit" viewBox="0 0 64 80" fill="url(#g-brass)" stroke="#7d5a16" stroke-width=".8"><rect x="12" y="55" width="9" height="18" rx="1.5"/><rect x="43" y="55" width="9" height="18" rx="1.5"/><path d="M16.5 55V73M47.5 55V73" stroke-width=".6" opacity=".5"/><rect x="21" y="51" width="22" height="26" rx="7"/><rect x="29.5" y="44" width="5" height="8" fill="url(#g-steelH)"/><path d="M28 42Q28 38 32 38H58Q62 38 62 42V44Q62 47 58 47H33Q28 47 28 43Z" fill="#e9b827" stroke="#a07b12" stroke-width=".9"/><path d="M44 40.5H59" stroke="#fff3b8" stroke-width="1" stroke-linecap="round"/><circle cx="32" cy="42" r="2.6" fill="url(#g-steel)" stroke="#5d6770" stroke-width=".6"/></svg>
+</div>
+<section class="block granny">
+<h2><span class="no">04</span>菲蘿娜奶奶</svg></h2>
+<p>社區裡最會推銷的老太太。年輕時是大公司的<span class="nw">銷售冠軍，</span><span class="nw">退休了照樣推銷，</span><span class="nw">還養了<span class="nw">好幾隻貓。</span></span></p>
+<div class="ledger">
+<p class="t">成交紀錄</p>
+<p class="r"><span>客戶</span><b>瓊斯</b></p>
+<p class="r"><span>品項</span><b class="nw">房子 ×2</b></p>
+</div>
+<p>瓊斯能躲就躲，<span class="nw">怕又被推<span class="nw">銷第三間。</span></span></p>
+</section>
+<div class="pipe" aria-hidden="true">
+<svg class="fit" viewBox="0 0 64 80" fill="url(#g-brass)" stroke="#7d5a16" stroke-width=".8" stroke-linecap="round"><rect x="8" y="55.5" width="10" height="17" rx="1.5"/><rect x="46" y="55.5" width="10" height="17" rx="1.5"/><rect x="17" y="52" width="30" height="24" rx="4"/><path d="M24 64H38M35 61L38 64L35 67" fill="none" stroke="#fff6d0" stroke-width="1.2" stroke-linejoin="round" opacity=".8"/><rect x="28" y="48" width="8" height="5" fill="url(#g-brassH)" stroke-width=".6"/><circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="14.5" fill="#fffdf6"/><rect x="22" y="23.5" width="20" height="7" rx="1" fill="#2b2118"/><rect x="37" y="24.2" width="4.4" height="5.6" fill="#c8342b"/><text x="32" y="29" font-size="5.4" text-anchor="middle" fill="#fffdf6" font-family="ui-monospace, Consolas, monospace" letter-spacing=".6">0190</text><circle cx="32" cy="38.5" r="4.4" fill="none" stroke="#8b97a2" stroke-width=".6"/><g class="sweep" style="transform-origin: 32px 38.5px"><path d="M32 38.5V35" stroke="#c8342b" stroke-width="1.2"/></g><circle cx="32" cy="38.5" r=".9" fill="#2b2118"/><path d="M21 25A14.5 14.5 0 0 1 28 18" stroke="#fff" stroke-width="1.4" fill="none" opacity=".8"/></svg>
+</div>
+<section class="block home">
+<h2><span class="no">05</span>回不去的家</svg></h2>
+<p>父親是老賭鬼，想從家人身上榨錢去賭，<span class="nw">母親卻一直依附父親。</span>瓊斯受不了，<span class="nw">選擇離家。</span><span class="nw">一次大吵之後，</span><span class="nw">他跟家裡斷了聯繫，</span><span class="nw">不再回<span class="nw">威斯康辛。</span></span></p>
+<div class="envelope">
+<span class="stamp" aria-hidden="true">
+<svg viewBox="0 0 38 50" preserveAspectRatio="none" fill="none"><defs><linearGradient id="g-stampsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee7f45"/><stop offset="1" stop-color="#fbdc9c"/></linearGradient></defs><rect width="38" height="50" fill="url(#g-stampsky)"/><circle cx="26" cy="16" r="6.5" fill="#fff1b8"/><path d="M0 40V31L6 29L8.5 22H22L24 29L30 31L38 32V40Z" fill="#b9542f"/><path d="M8.5 22H22L22.6 24H7.9Z" fill="#7d3219"/><path d="M0 50V39Q19 35 38 39V50Z" fill="#d9955a"/><path d="M11 47V27M11 39H7V32M11 35H15V29" stroke="#3e6b3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="1" y="1" width="36" height="48" stroke="#fffaf0" stroke-width="1"/></svg>
+</span>
+<p class="line"><span>寄往</span>威斯康辛</p>
+<p class="line"><span>收件</span><b>姊姊</b></p>
+<p class="what">錢還是照匯：房租、基本開銷，<span class="nw">還有姊姊<span class="nw">提的投資。</span></span></p>
+</div>
+</section>
+<section class="ending">
+<p class="pre">他很羨慕有幸福家庭的人。</p>
+<p class="big">如果列尼不好好顧家，<br>他就接手。</p>
+</section>
+<footer>
+<p class="receive"><span>客戶簽收</span><i></i></p>
+</svg>
+<p><b>瓊斯</b>｜水電工兼房東</p>
+<p>亞利桑那州啄木鳥社區</p>
+</footer>
+</main>
+</body>
+</html>

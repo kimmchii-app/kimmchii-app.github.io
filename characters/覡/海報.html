@@ -325,25 +325,29 @@
   .face.real .look { color: #f4f1ff; }
   .face .cloud { position: absolute; width: 120px; right: -18px; bottom: -6px; fill: none; stroke-opacity: .32; }
   .face.real .cloud.l { right: auto; left: -24px; top: -10px; bottom: auto; width: 96px; transform: scaleX(-1); }
-  .js .faces { gap: 0; }
-  .js .faces .face { grid-area: 1 / 1; }
-  .js .faces .disguise { z-index: 1; transition: opacity 1.6s ease .5s, filter 1.6s ease .5s, transform 1.6s ease .5s; }
-  .js .faces.wet .disguise { opacity: 0; filter: blur(6px); transform: translateY(18px); pointer-events: none; }
+  .faces { gap: 0; }
+  .faces .face { grid-area: 1 / 1; }
+  .faces .disguise { z-index: 1; transition: opacity 1.6s ease .5s, filter 1.6s ease .5s, transform 1.6s ease .5s; }
+  .rain-sw:checked ~ .faces .disguise { opacity: 0; filter: blur(6px); transform: translateY(18px); pointer-events: none; }
   .rain {
     position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .6s ease;
     background-image: repeating-linear-gradient(104deg, transparent 0 18px, rgba(200, 216, 255, .38) 18px 19px, transparent 19px 34px);
     background-size: 100% 90px;
   }
-  .js .faces.wet .rain { opacity: 1; animation: fall .45s linear infinite; }
+  .rain-sw:checked ~ .faces .rain { opacity: 1; animation: fall .45s linear infinite; }
   @keyframes fall { to { background-position: -22px 90px; } }
   .faces-wrap { position: relative; }
   .rain-btn {
-    display: none; margin: 16px auto 0; padding: 8px 22px; border-radius: 999px;
+    display: block; width: max-content; margin: 16px auto 0; padding: 8px 22px; border-radius: 999px;
     border: 1.5px solid var(--bronze); background: transparent; color: var(--paper);
     font: inherit; font-size: 15px; letter-spacing: .14em; cursor: pointer;
   }
   .rain-btn:hover, .rain-btn:focus-visible { background: rgba(201, 162, 90, .14); }
-  .js .rain-btn { display: block; }
+  .rain-btn { -webkit-user-select: none; user-select: none; }
+  .rain-sw { position: absolute; opacity: 0; pointer-events: none; }
+  .rain-btn .t2 { display: none; }
+  .rain-sw:checked ~ .rain-btn .t1 { display: none; }
+  .rain-sw:checked ~ .rain-btn .t2 { display: inline; }
   .mask-note { margin: 18px 0 0; color: var(--muted); }
 
   /* 師父：直書手卷，由右往左讀 */
@@ -405,8 +409,7 @@
     .shift p { margin-top: 6px; }
     .shift.day { text-align: right; }
     .crew { grid-template-columns: repeat(4, 1fr); }
-    .faces { grid-template-columns: 1fr 1fr; }
-    .js .faces { grid-template-columns: 1fr; }
+    .faces { grid-template-columns: 1fr; }
     .couplet { font-size: 18px; }
     .scroll-wrap { margin-inline: 0; }
   }
@@ -414,7 +417,7 @@
     .paper-money { display: none; }
     .js [data-reveal] { opacity: 1; transform: none; transition: none; }
     .js .is-visible .bell, .hero-bell { animation: none; }
-    .js .faces.wet .rain { animation: none; }
+    .rain-sw:checked ~ .faces .rain { animation: none; }
     .bagua, .taiji, .dipper circle, .lantern, .ending .cloud { animation: none; }
     .js .t-si, .js .t-ba, .t-si .flower, .t-chu .rice .ear, .t-ku .sea .tide { animation: none; }
     .js .t-ba .claws .slash { transform: none; transition: none; }
@@ -490,38 +493,38 @@
       </div>
       <p class="alias">名字是師父蛤蟆祖取的</p>
     </div>
-    <p class="lead">他在夜裡搖著銅鈴，<br>帶死去的人回家。</p>
+    <p class="lead">他在夜裡搖著銅鈴，<br>帶死去<span class="nw">的人回家。</span></p>
     <dl class="specs">
       <div><dt>身高</dt><dd>181 cm</dd></div>
       <div><dt>頭髮</dt><dd>白色長髮</dd></div>
-      <div><dt>眼睛</dt><dd>黑色<span class="eye">．眼尾帶紫</span></dd></div>
+      <div><dt>眼睛</dt><dd>黑色<span class="eye nw">．眼尾帶紫</span></dd></div>
       <div><dt>衣著</dt><dd>藍色道士服</dd></div>
     </dl>
   </header>
 
   <section class="block" data-reveal>
     <h2><span class="num" aria-hidden="true">壹</span>趕屍人<svg class="bell" aria-hidden="true"><use href="#bell"/></svg></h2>
-    <p>趕屍這一行越來越沒落，他還是替留在偏鄉的人，把屍體送回同姓的家村。</p>
+    <p>趕屍這一行越來越沒落，他還是替留在偏鄉的人，把屍體送回同<span class="nw">姓的家村。</span></p>
     <div class="shifts">
       <div class="shift night"><b>夜</b><p>趕屍</p></div>
-      <div class="shift day"><b>晝</b><p>休息、採藥、防腐、寫符、習武</p></div>
+      <div class="shift day"><b>晝</b><p>休息、採藥、防腐、<span class="nw">寫符、習武</span></p></div>
       <svg class="taiji" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="19" fill="#e8d391" stroke="#c9a25a"/><path fill="#141a31" d="M0-19A19 19 0 0 0 0 19A9.5 9.5 0 0 0 0 0A9.5 9.5 0 0 1 0-19Z"/><circle cy="-9.5" r="2.6" fill="#141a31"/><circle cy="9.5" r="2.6" fill="#e8d391"/></svg>
     </div>
     <ul class="facts">
       <li>居無定所，住多半已荒廢的<span class="nw">趕屍客棧</span>，<span class="nw">或露宿野外</span></li>
-      <li>茅山法術、苗疆巫術都很強，最<span class="nw">擅長操控死物</span></li>
-      <li>有手機，但沒什麼機會用，不太熟練</li>
+      <li>茅山法術、苗疆巫術都很強，最<span class="nw">擅<span class="nw">長操控死物</span></span></li>
+      <li>有手機，但沒什麼機會用<span class="nw">，不太熟練</span></li>
     </ul>
   </section>
 
   <section class="block" data-reveal>
     <h2><span class="num" aria-hidden="true">貳</span>四個夥計<svg class="bell" aria-hidden="true"><use href="#bell"/></svg></h2>
-    <p>四具綠僵都是無名屍。名字是他取的，身上的衣服是他縫的；他一搖銅鈴，他們就<span class="nw">一蹦一跳地跟上。</span></p>
+    <p>四具綠僵都是無名屍。名字是他取的，身上的衣服是他縫的；他一搖銅鈴，他們就<span class="nw">一蹦一<span class="nw">跳地跟上。</span></span></p>
     <div class="crew">
       <article class="talisman t-si">
         <span class="deco patch" aria-hidden="true">肆</span><span class="deco hole" aria-hidden="true"></span><svg class="deco flower" viewBox="0 0 40 62" aria-hidden="true"><path class="stem" d="M34 62C33 44 26 22 8 6M31 46Q27 43 23 47M25 30Q21 27 17 31M16 16Q12.5 13 9 19"/><path class="leaf" d="M33 56C26 54 22 50 20 44C26 46 31 50 33 56ZM29 40C34 36 36 32 37 26C33 30 30 34 29 40Z"/><path class="bells" d="M19 50C18.5 55 17.5 58 16 60Q19 59 20 61Q22 59 23 61Q24 59 26 61Q27 59 30 60C28.5 58 27.5 55 27 50ZM13 34C12.5 39 11.5 42 10 44Q13 43 14 45Q16 43 17 45Q18 43 20 45Q21 43 24 44C22.5 42 21.5 39 21 34ZM5 22C4.5 27 3.5 30 2 32Q5 31 6 33Q8 31 9 33Q10 31 12 33Q13 31 16 32C14.5 30 13.5 27 13 22Z"/></svg>
         <div class="t-head" aria-hidden="true"><svg class="sanqing"><use href="#sanqing"/></svg><span>敕令</span></div>
-        <div class="t-body"><p class="past">生前書生</p><h3>小四</h3><p class="soul">覡的溫柔<br><span class="shade">也是優柔寡斷</span></p></div>
+        <div class="t-body"><p class="past">生前書生</p><h3>小四</h3><p class="soul">覡的溫柔<br><span class="shade nw">也<span class="nw">是優柔寡斷</span></span></p></div>
         <svg class="gall" aria-hidden="true"><use href="#gall"/></svg>
         <p class="like"><span>不動時像</span>一朵風鈴草</p>
         <p class="h">177 cm</p>
@@ -529,7 +532,7 @@
       <article class="talisman t-chu">
         <svg class="deco rice" aria-hidden="true"><path class="leaf" d="M24 58C29 48 31 40 32 32C29 42 27 50 24 61Z"/><path class="leaf" d="M24 100C19 90 17 82 16 74C19 84 21 92 24 103Z"/><line class="stalk" x1="24" y1="34" x2="24" y2="100%"/><g class="ear"><path class="stalk" d="M24 34V30C24 18 16 12 10 16C6 19 5 25 5 33"/><ellipse cx="25.6" cy="24.6" rx="1.7" ry="3.2" transform="rotate(-12.1 25.6 24.6)"/><ellipse cx="19" cy="20" rx="1.7" ry="3.2" transform="rotate(-36.2 19 20)"/><ellipse cx="17.4" cy="13.3" rx="1.7" ry="3.2" transform="rotate(-67.9 17.4 13.3)"/><ellipse cx="12.5" cy="17.2" rx="1.7" ry="3.2" transform="rotate(252.1 12.5 17.2)"/><ellipse cx="6.7" cy="16.2" rx="1.7" ry="3.2" transform="rotate(219 6.7 16.2)"/><ellipse cx="8.6" cy="21.7" rx="1.7" ry="3.2" transform="rotate(200.1 8.6 21.7)"/><ellipse cx="3.3" cy="25.1" rx="1.7" ry="3.2" transform="rotate(188.3 3.3 25.1)"/><ellipse cx="7.2" cy="30.7" rx="1.7" ry="3.2" transform="rotate(181.7 7.2 30.7)"/></g></svg>
         <div class="t-head" aria-hidden="true"><svg class="sanqing"><use href="#sanqing"/></svg><span>敕令</span></div>
-        <div class="t-body"><p class="past">生前農夫</p><h3>鋤葉</h3><p class="soul">覡的堅持<br><span class="shade">也是固執</span></p></div>
+        <div class="t-body"><p class="past">生前農夫</p><h3>鋤葉</h3><p class="soul">覡的堅持<br><span class="shade nw">也是固執</span></p></div>
         <svg class="gall" aria-hidden="true"><use href="#gall"/></svg>
         <p class="like"><span>不動時像</span>田裡的稻草人</p>
         <p class="h">179 cm</p>
@@ -537,7 +540,7 @@
       <article class="talisman t-ku">
         <svg class="deco sword" viewBox="0 0 14 132" aria-hidden="true"><path d="M7 2L10 10V96H4V10ZM0 96H14V100H0ZM5 100H9V122H5Z"/><circle cx="7" cy="126" r="4"/></svg><div class="deco sea" aria-hidden="true"><svg viewBox="0 0 120 40" preserveAspectRatio="xMidYMax slice"><g class="tide"><path class="water" d="M-15 24q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0q5 -6 10 0"/></g><path class="rock" d="M46 33L52 17L56 23L61 6L67 20L71 14L77 33Z"/><g class="tide"><path class="water" d="M-20 31q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0q5 -7 10 0M-20 42L-14 31M-15 42L-9 31M-10 42L-4 31M-5 42L1 31M0 42L6 31M5 42L11 31M10 42L16 31M15 42L21 31M20 42L26 31M25 42L31 31M30 42L36 31M35 42L41 31M40 42L46 31M45 42L51 31M50 42L56 31M55 42L61 31M60 42L66 31M65 42L71 31M70 42L76 31M75 42L81 31M80 42L86 31M85 42L91 31M90 42L96 31M95 42L101 31M100 42L106 31M105 42L111 31M110 42L116 31M115 42L121 31M120 42L126 31M125 42L131 31M130 42L136 31M135 42L141 31M140 42L146 31"/></g></svg></div>
         <div class="t-head" aria-hidden="true"><svg class="sanqing"><use href="#sanqing"/></svg><span>敕令</span></div>
-        <div class="t-body"><p class="past">生前將士</p><h3>哭江</h3><p class="soul">覡的保護慾<br><span class="shade">也是佔有慾</span></p></div>
+        <div class="t-body"><p class="past">生前將士</p><h3>哭江</h3><p class="soul">覡的保護慾<br><span class="shade nw">也是佔有慾</span></p></div>
         <svg class="gall" aria-hidden="true"><use href="#gall"/></svg>
         <p class="like"><span>不動時像</span>威嚴的雕像</p>
         <p class="h">183 cm</p>
@@ -545,18 +548,19 @@
       <article class="talisman t-ba">
         <svg class="deco patches" viewBox="0 0 160 280" preserveAspectRatio="none" aria-hidden="true"><path fill="rgba(255,236,200,.07)" d="M0 0H92L74 104L0 88Z"/><path fill="rgba(0,0,0,.14)" d="M92 0H160V150L100 168L74 104Z"/><path fill="rgba(150,100,50,.2)" d="M0 88L74 104L100 168L64 280H0Z"/><path fill="rgba(255,226,180,.06)" d="M100 168L160 150V280H64Z"/><path class="seam" d="M92 0L74 104L100 168L64 280M0 88L74 104M100 168L160 150"/></svg><svg class="deco claws" viewBox="0 0 160 280" preserveAspectRatio="none" aria-hidden="true"><g class="slash" style="--i:0"><path class="cut" d="M148 56Q82.8 90.2 40 150Q90.7 99.2 148 56Z"/><path class="edge" d="M148 56Q81.2 88.3 40 150"/></g><g class="slash" style="--i:1"><path class="cut" d="M156 78Q91.9 111.2 50 170Q99.7 120.1 156 78Z"/><path class="edge" d="M156 78Q90.2 109.2 50 170"/></g><g class="slash" style="--i:2"><path class="cut" d="M160 102Q99.6 133.4 62 190Q107.6 142.2 160 102Z"/><path class="edge" d="M160 102Q97.9 131.5 62 190"/></g></svg>
         <div class="t-head" aria-hidden="true"><svg class="sanqing"><use href="#sanqing"/></svg><span>敕令</span></div>
-        <div class="t-body"><p class="past">生前獵戶</p><h3>拔遂</h3><p class="soul">覡的野性<br><span class="shade">也是失控</span></p></div>
+        <div class="t-body"><p class="past">生前獵戶</p><h3>拔遂</h3><p class="soul">覡的野性<br><span class="shade nw">也是失控</span></p></div>
         <svg class="gall" aria-hidden="true"><use href="#gall"/></svg>
         <p class="like"><span>不動時像</span>傷痕累累的大樹</p>
         <p class="h">187 cm</p>
       </article>
     </div>
-    <p class="whisper">他心裡想要什麼，夥計會先<span class="nw">替他動起來。</span><br>對他來說，他們是最後的家人。</p>
+    <p class="whisper">他心裡想要什麼，夥計會先<span class="nw">替他動起來。</span><br>對他來說，他們是最<span class="nw">後的家人。</span></p>
   </section>
 
   <section class="block" data-reveal>
     <h2><span class="num" aria-hidden="true">參</span>易容術<svg class="bell" aria-hidden="true"><use href="#bell"/></svg></h2>
     <div class="faces-wrap">
+        <input type="checkbox" id="rain-sw" class="rain-sw">
       <div class="faces">
         <div class="face disguise">
           <p class="who">外人看到的覡</p>
@@ -566,13 +570,13 @@
           <svg class="cloud l" aria-hidden="true"><use href="#cloud"/></svg>
           <svg class="cloud" aria-hidden="true"><use href="#cloud"/></svg>
           <p class="who">真正的覡</p>
-          <p class="look">白色長髮，黑色眼睛，<br>眼尾一點紫。</p>
+          <p class="look">白色長髮，黑色眼睛，<br>眼<span class="nw">尾一點紫。</span></p>
         </div>
         <span class="rain" aria-hidden="true"></span>
       </div>
-      <button class="rain-btn" type="button" aria-pressed="false">下一場雨</button>
+      <label class="rain-btn" for="rain-sw"><span class="t1">下一場雨</span><span class="t2">雨停了</span></label>
     </div>
-    <p class="mask-note">易容遇水就溶，洗澡、下雨都藏不住。只有家人、情人和他感興趣的人看得到<span class="nw">真面目</span>；第一次給你看之前，他會先要你<span class="nw">親一下他的臉。</span></p>
+    <p class="mask-note">易容遇水就溶，洗澡、下雨都藏不住。只有家人、情人和他感興趣的人看得到<span class="nw">真面目</span>；第一次給你看之前，他會先要你<span class="nw">親一<span class="nw">下他的臉。</span></span></p>
   </section>
 
   <section class="block" data-reveal>
@@ -580,9 +584,9 @@
     <div class="scroll-wrap">
       <div class="scroll">
         <ul class="master">
-          <li>他是棄嬰，<br>被上一代趕屍人蛤蟆祖撿回去，<br>學了一身法術。</li>
-          <li>師父覺得他這張臉不適合趕屍，<br>他還是要做。</li>
-          <li class="last">師父病逝那天，<br>是他親手起屍，<br>送師父回老家下葬。</li>
+          <li>他是棄嬰，<br>被上一代趕屍人蛤蟆祖撿回去，<br>學了<span class="nw">一身法術。</span></li>
+          <li>師父覺得他這張臉不適合趕屍，<br>他<span class="nw">還是要做。</span></li>
+          <li class="last">師父病逝那天，<br>是他親手起屍，<br>送師父回<span class="nw">老家下葬。</span></li>
         </ul>
       </div>
     </div>
@@ -600,22 +604,12 @@
       <path d="M26 96h8l1.5 20h-11z" fill="#c3321f"/>
     </svg>
     <p class="pre">趕屍人不能有後。</p>
-    <p class="big">明知道不能擁有，<br>還是想擁有。</p>
+    <p class="big">明知道不能擁有，<br>還<span class="nw">是想擁有。</span></p>
     <svg class="cloud l" aria-hidden="true"><use href="#cloud"/></svg>
     <svg class="cloud r" aria-hidden="true"><use href="#cloud"/></svg>
   </section>
 
   <footer><span class="mini-seal" aria-hidden="true">覡</span>趕屍人<svg class="bell" aria-hidden="true"><use href="#bell"/></svg></footer>
 </main>
-<script>
-  // 易容術：按一下下雨，易容溶掉；再按一下雨停，易容回來
-  const faces = document.querySelector('.faces');
-  const rainBtn = document.querySelector('.rain-btn');
-  rainBtn.addEventListener('click', () => {
-    const wet = faces.classList.toggle('wet');
-    rainBtn.setAttribute('aria-pressed', String(wet));
-    rainBtn.textContent = wet ? '雨停了' : '下一場雨';
-  });
-</script>
 </body>
 </html>

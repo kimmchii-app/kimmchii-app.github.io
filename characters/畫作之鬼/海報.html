@@ -284,6 +284,9 @@
     .js [data-reveal] { opacity: 1; translate: none; transition: none; }
     .track b, .arch .flame { animation: none; }
   }
+
+  /* 句尾不要落單一兩個字 */
+  .nw { white-space: nowrap }
 </style>
 </head>
 <body>
@@ -312,7 +315,7 @@
     <figure class="portal">
       <svg class="finial" aria-hidden="true"><use href="#finial"/></svg>
       <div class="arch">
-        <img src="images/1.jpg" alt="洋館牆上掛著一幅半身油畫，斜射的陽光落在畫框和畫裡的白色小花上">
+        <img src="images/1.jpg" width="600" height="797" alt="洋館牆上掛著一幅半身油畫，斜射的陽光落在畫框和畫裡的白色小花上">
         <div class="shade"></div>
         <div class="flame"></div>
       </div>
@@ -324,10 +327,10 @@
     <div class="cover-title">
       <p class="kicker" data-reveal>館藏 No. Ⅰ</p>
       <h1 data-reveal>畫作之鬼</h1>
-      <p class="sub" data-reveal>看不見也摸不著，可以住進洋館裡任何一幅畫</p>
+      <p class="sub" data-reveal>看不見也摸不著，可以住進洋館裡<span class="nw">任何一幅畫</span></p>
       <svg class="orn" aria-hidden="true"><use href="#flourish"/></svg>
     </div>
-    <p class="tagline" data-reveal>挑一幅你喜歡的畫吧。<br><span>畫作之鬼會搬進去，從框裡伸手碰你。</span></p>
+    <p class="tagline" data-reveal>挑一幅你喜歡的畫吧。<br><span>畫作之鬼會搬進去，從框裡<span class="nw">伸手碰你。</span></span></p>
   </header>
 
   <section class="room" data-reveal>
@@ -339,24 +342,24 @@
         <div><dt>媒材</dt><dd>看不見也摸不著的形體</dd></div>
         <div><dt>尺寸</dt><dd>依所在的畫而定</dd></div>
         <div><dt>性別</dt><dd>依當下變成的畫而定</dd></div>
-        <div><dt>收藏</dt><dd>爺爺留下的洋館，現由繼承人保管</dd></div>
+        <div><dt>收藏</dt><dd>爺爺留下的洋館，現由<span class="nw">繼承人保管</span></dd></div>
       </dl>
-      <p class="desc">說起話來像一個輕浮的藝術家，卻很尊重主人的想法，介於調皮與聽話之間。很愛說話，也很愛找人說話，喜歡熱鬧，不喜歡孤單一人。</p>
+      <p class="desc">說起話來像一個輕浮的藝術家，卻很尊重主人的想法，介於調皮與聽話之間。很愛說話，也很愛找人說話，喜歡熱鬧，不喜歡<span class="nw">孤單一人。</span></p>
     </div>
   </section>
 
   <section class="room" data-reveal>
     <div class="head"><span class="numeral"><i>Ⅱ</i></span><h2>館內動線</h2><svg class="orn" aria-hidden="true"><use href="#flourish"/></svg></div>
-    <p class="lead">只能在畫裡移動。沿著牆壁，從一幅畫到下一幅畫，是畫與畫之間的橋樑；畫以外的地方都去不了。</p>
+    <p class="lead">只能在畫裡移動。沿著牆壁，從一幅畫到下一幅畫，是畫與畫之間的橋樑；畫以外的地方<span class="nw">都去不了。</span></p>
     <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
     <ol class="floors">
-      <li><b>三樓</b><span>主臥・四間客房・露天花園</span><em class="x">臥室和客房裡沒有掛畫</em></li>
-      <li><b>二樓</b><span>圖書室・娛樂室・餐廳</span><em>主人們用</em></li>
-      <li><b>一樓</b><span>廚房・餐廳・交誼廳</span><em>僕人用</em></li>
-      <li><b>地下</b><span>酒窖</span><em class="art">酒神壁畫</em></li>
-      <li><b>戶外</b><span>庭院</span><em class="x">花神壁畫是磚頭壁畫，進不去</em></li>
+      <li><b>三樓</b><span>主臥・四間客房・露天花園</span><em class="x">臥室和客房<span class="nw">裡沒有掛畫</span></em></li>
+      <li><b>二樓</b><span>圖書室・娛樂室・餐廳</span><em class="nw">主人們用</em></li>
+      <li><b>一樓</b><span>廚房・餐廳・交誼廳</span><em class="nw">僕人用</em></li>
+      <li><b>地下</b><span>酒窖</span><em class="art nw">酒神壁畫</em></li>
+      <li><b>戶外</b><span>庭院</span><em class="x">花神壁畫是磚頭壁<span class="nw">畫，進不去</span></em></li>
     </ol>
-    <p class="floors-note">除了戶外，洋館裡到處都有不同畫家的畫作。</p>
+    <p class="floors-note">除了戶外，洋館裡到處都有不同畫<span class="nw">家的畫作。</span></p>
   </section>
 
   <section class="room" data-reveal>
@@ -371,7 +374,7 @@
       <li class="ban"><b>磚頭壁畫</b><p>進不去，例如庭院的花神壁畫</p></li>
       <li class="ban"><b>把你拖進畫裡</b><p>不行，最多只能從框裡伸手出來</p></li>
     </ul>
-    <p class="touch">摸起來像什麼，要看他正待在哪一幅畫。<br><span>花的畫摸起來像花，人的畫摸起來像人的皮膚。</span></p>
+    <p class="touch">摸起來像什麼，要看他正待在哪一幅畫。<br><span>花的畫摸起來像花，人的畫摸起來像<span class="nw">人的皮膚。</span></span></p>
   </section>
 
   <section class="room" data-reveal>
@@ -400,10 +403,10 @@
 
   <section class="ending">
     <figure data-reveal>
-      <div class="frame"><i></i><i></i><i></i><i></i><div class="crop"><img src="images/1.jpg" alt="同一幅半身油畫的特寫"></div></div>
+      <div class="frame"><i></i><i></i><i></i><i></i><div class="crop"><img src="images/1.jpg" width="600" height="797" alt="同一幅半身油畫的特寫"></div></div>
       <figcaption class="placard"><b>畫作之鬼</b>　No. Ⅰ<br>此刻在這幅畫裡</figcaption>
     </figure>
-    <p class="last" data-reveal>如果哪天，這幅畫被取下來了，<br><span>請把它掛回去。他怕被忘記。</span></p>
+    <p class="last" data-reveal>如果哪天，這幅畫被取下來了，<br><span>請把它掛回去。他<span class="nw">怕被忘記。</span></span></p>
     <div class="sign"><svg class="orn" aria-hidden="true"><use href="#flourish"/></svg>畫作之鬼　館藏 No. Ⅰ　怪物之館</div>
   </section>
 </main>

@@ -1,6 +1,6 @@
 # 常用寫法
 
-第 1 到 12 節和第 14 節的寫法都在 App 裡實測過，只有第 3 節的「排成一列的分頁」還沒單獨測過；第 13、15、16、17 節也還沒單獨測過，用的都是不支援時頂多沒效果、不會弄壞版面的寫法。顏色、文字只是示意，換成自己的內容即可。CSS 片段放進頁面的 `<style>`，HTML 片段放進內容。
+第 1 到 12 節和第 14 節的寫法都在 App 裡實測過，例外有三個：第 3 節的「排成一列的分頁」、第 5 節用 `:has()` 控制其他地方的寫法，這兩種是各自實測過的寫法組合起來，還沒單獨測過；第 11 節改用 `@import`，`<link>` 也實測有效，但官方列為會移除。第 13、15、16、17 節也還沒單獨測過，用的都是不支援時頂多沒效果、不會弄壞版面的寫法。第 18 節的單選按鈕分頁 2026-12-03 實測有效。顏色、文字只是示意，換成自己的內容即可。CSS 片段放進頁面的 `<style>`，HTML 片段放進內容。
 
 ## 目錄
 
@@ -21,6 +21,7 @@
 15. 句尾不落單
 16. 降低被長按存圖的機會
 17. 減少動態效果
+18. 單選按鈕分頁
 
 ## 1. 自我回報標籤（測試卡）
 
@@ -279,25 +280,26 @@ SVG 的 `<animate>`、`<animateTransform>` 不會動，改用頁面樣式的 `@k
 
 ## 11. Google Fonts 只載用到的字
 
-網址加 `&text=`，只下載這些字，字型檔小很多。字串要網址編碼，`&` 在 HTML 屬性裡寫成 `&amp;`。
+用 `<style>` 裡的 `@import` 載入，網址加 `&text=`，只下載這些字，字型檔小很多。字串要網址編碼。`<link>` 實測也有效，但官方列為會移除，之後可能失效。
 
 ```python
 from urllib.parse import quote
 
-def gfont_link(family, text):
+def gfont_import(family, text):
     chars = ''.join(sorted(set(text)))
-    return ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='
-            f'{family}&amp;text={quote(chars)}">')
+    return ("<style>@import url('https://fonts.googleapis.com/css2?family="
+            f"{family}&text={quote(chars)}');</style>")
 
-print(gfont_link('Noto+Serif+TC:wght@700', '要用這個字型的所有文字'))
+print(gfont_import('Noto+Serif+TC:wght@700', '要用這個字型的所有文字'))
 ```
+
+`@import` 單獨放一個 `<style>`，而且要在那個區塊的最前面。萬一這段被拿掉，只會退回系統字型，不會連累主要樣式。
 
 ```css
 .title{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:700}
 ```
 
 - `text` 要包含所有使用這個字型的字。之後改了文字，網址也要一起更新，漏掉的字會退回系統字型。
-- 也可以在 `<style>` 最前面寫 `@import url('https://fonts.googleapis.com/css2?family=…');`，效果一樣。
 
 ## 12. 把標題字型包進檔案
 
@@ -394,3 +396,37 @@ print(f'.bg{{background:url("{svg_data(dot)}") 0 0/20px 20px}}')
 ```
 
 `.draw` 停掉後會停在線條還沒畫出來的狀態，需要的話另外補一條 `.draw{stroke-dashoffset:0}` 寫在同一個 `@media` 裡。
+
+## 18. 單選按鈕分頁
+
+官方清單列「CSS 分頁（單選・核取方塊）」可以用，2026-12-03 也實測有效（早期實測曾經沒反應，推測 App 之後改過版）。跟第 3 節的 `<details name>` 比，標籤列可以自由排版，再點一次也不會收起來。
+
+```html
+<style>
+.rt>input{position:absolute;opacity:0;pointer-events:none}
+.rt-bar{display:flex;gap:8px}
+.rt-bar>label{flex:1;padding:8px 4px;border:1px solid #f0c36a80;border-radius:999px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.rt-page{display:none;padding:14px 4px}
+#rt1:checked~.rt-bar>[for=rt1],
+#rt2:checked~.rt-bar>[for=rt2],
+#rt3:checked~.rt-bar>[for=rt3]{background:#f0c36a;color:#1a1a22}
+#rt1:checked~.p1,
+#rt2:checked~.p2,
+#rt3:checked~.p3{display:block}
+</style>
+
+<div class="rt">
+  <input type="radio" name="rt" id="rt1" checked>
+  <input type="radio" name="rt" id="rt2">
+  <input type="radio" name="rt" id="rt3">
+  <div class="rt-bar"><label for="rt1">第一頁</label><label for="rt2">第二頁</label><label for="rt3">第三頁</label></div>
+  <div class="rt-page p1">第一頁的內容</div>
+  <div class="rt-page p2">第二頁的內容</div>
+  <div class="rt-page p3">第三頁的內容</div>
+</div>
+```
+
+- `<input>` 要放在標籤列和內容前面，而且跟它們同一層，`~` 才選得到。
+- 同一頁有好幾組分頁時，`name` 和 `id` 每組都要不一樣。
+- `<input>` 不要包在 `<form>` 裡，`<form>` 官方列為會移除。
+- 如果 App 的官方範本「分頁・展開」寫法跟這裡不同，以範本為準。

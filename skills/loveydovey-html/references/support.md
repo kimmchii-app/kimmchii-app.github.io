@@ -6,6 +6,7 @@
 
 ## 目錄
 
+- 官方清單
 - App 怎麼過濾
 - `<style>` 裡的 `<`
 - 樣式
@@ -16,6 +17,26 @@
 - 字數參考
 - 怎麼補充新結果
 
+## 官方清單
+
+App 編輯頁「可以用與不能用的」展開後的內容（2026 年 12 月抄錄）：
+
+- **可以用**：HTML、`<style>` 裡的 CSS、https:// 圖片、Google Fonts、CSS 動畫、展開 `<details>`、CSS 分頁（單選・核取方塊）
+- **會被移除**：JavaScript、onclick 之類的屬性、外部 CSS @import、`<script>`、`<link>`、`<meta>`、`<base>`、`<form>`、`<textarea>`、`<select>`、`<button>`、`<iframe>`、`<frame>`、`<object>`、`<embed>`、`<slot>`
+- 最多可以寫 50,000 字
+
+編輯頁還有兩個範本：「角色資料卡」和「分頁・展開」。官方範本的寫法一定能用，遇到官方說可用、實測卻沒效果的寫法，可以請使用者把範本的 HTML 貼過來對照。
+
+官方清單跟早期實測有三項不一致，2026-12-03 用 [conflict-test.html](conflict-test.html) 在編輯角色頁的預覽重測：
+
+1. `<link>`：官方列為會移除，但重測仍有效（Google Fonts，放在 body 裡）。能用，但之後可能失效，首選 `@import`。
+2. `@import`：官方列「外部 CSS @import」會被移除，又列「Google Fonts」可以用；重測 `@import` Google Fonts 有效，Google Fonts 是例外。
+3. 單選按鈕、核取方塊：官方列「CSS 分頁（單選・核取方塊）」可以用，早期實測點了沒反應；重測有效，`<input>` 和 `<label for>` 都會留下。
+
+App 再改版、這幾項突然失效時，可以再貼一次 conflict-test.html 確認。
+
+官方清單只列大類，沒提到的項目（`<video>`、`<audio>`、SVG `<use>`、`<animate>`、popover、錨點連結、`position:fixed`、`<style>` 裡的 `<` 等）以下方實測結果為準。
+
 ## App 怎麼過濾
 
 App 顯示前會先清理 HTML。從測試結果推測，行為跟常見的 HTML 淨化函式庫 DOMPurify 很像：
@@ -23,7 +44,7 @@ App 顯示前會先清理 HTML。從測試結果推測，行為跟常見的 HTML
 - 標籤和屬性有白名單，不在名單上的直接拿掉，例如 `<script>`、`onclick` 這類事件屬性、`<iframe>`、SVG 的 `<use>`、`<animate>`、`<animateTransform>`。
 - `<style>` 的內容只要出現像標籤的字，整個 `<style>` 都會被拿掉，見下一節。
 - 個別 CSS 屬性不會被檢查。目前測過的 CSS 屬性都能用；沒測過的屬性能不能用，多半取決於裝置的瀏覽器支不支援，跟 App 無關。
-- 勾選框、單選按鈕、`<button>` 點了沒反應，頁內錨點連結也沒反應。
+- `<button>` 會被移除，頁內錨點連結點了沒反應。`<input>` 的勾選框、單選按鈕會留下，可以做 CSS 分頁。
 
 ## `<style>` 裡的 `<`
 
@@ -47,7 +68,7 @@ App 顯示前會先清理 HTML。從測試結果推測，行為跟常見的 HTML
 |---|---|---|
 | `<style>` 區塊 | 可用 | 放在 `<body>` 裡；內容不能有 `<` |
 | `<style>` 放在 `<head>` | 可用 | |
-| `<link>` 放在 `<head>` | 未測 | 字型的 `<link>` 放在 body 裡實測可用 |
+| `<link>` | 可用 | 2026-12-03 重測 body 裡的 Google Fonts `<link>` 有效；官方列為會移除，之後可能失效，首選 `@import` |
 | style 屬性 | 可用 | 最保守的寫法，但很佔字數 |
 | class、id 選擇器 | 可用 | |
 | `>` 子選擇器 | 可用 | |
@@ -62,8 +83,8 @@ App 顯示前會先清理 HTML。從測試結果推測，行為跟常見的 HTML
 | `writing-mode` 直排 | 可用 | |
 | `position:sticky` | 可用 | |
 | scroll-snap | 可用 | |
-| `@import` Google Fonts | 可用 | 寫在 `<style>` 最前面 |
-| `@import` 其他網站的樣式表 | 未測 | |
+| `@import` Google Fonts | 可用 | 2026-12-03 重測有效；官方的「外部 CSS @import 會移除」不包括 Google Fonts。單獨放一個 `<style>` |
+| `@import` 其他網站的樣式表 | 不能用 | 官方列為會移除 |
 | `position:fixed` | 不能用 | 不會固定在螢幕上：會跟著內容捲動，位置對齊 HTML 區塊外框的角落。在編輯頁的預覽測的 |
 | `@container` 容器查詢 | 可用 | |
 | `@property` | 不能用 | 要有作用就得寫 `syntax:"<angle>"` 這類字，會讓整段樣式被拿掉 |
@@ -95,13 +116,15 @@ App 顯示前會先清理 HTML。從測試結果推測，行為跟常見的 HTML
 | `tabindex="0"` 加 `:focus` | 可用 | 點到別處會失去焦點 |
 | `:focus-within` | 可用 | |
 | `:active` | 可用 | 實測時元素有加 `tabindex="0"` |
-| `<label for>` 加勾選框 | 不能用 | 點了沒反應 |
-| `<label>` 包住勾選框 | 不能用 | |
-| 單選按鈕 radio | 不能用 | |
+| `<label for>` 加勾選框 | 可用 | 2026-12-03 重測有效；早期實測點了沒反應，推測 App 之後改過版 |
+| `<label>` 包住勾選框 | 可用 | 2026-12-03 重測有效 |
+| 單選按鈕 radio | 可用 | 2026-12-03 重測有效，`<label for>` 切換分頁；官方也列為可以用 |
+| `<button>` | 不能用 | 官方列為會移除 |
+| `<form>`、`<textarea>`、`<select>` | 不能用 | 官方列為會移除 |
 | `<button popovertarget>`、popover | 不能用 | |
 | `<a href="#id">` 頁內連結 | 不能用 | `:target` 也跟著不會觸發 |
 | JavaScript（`<script>`、`onclick`） | 不能用 | |
-| `<iframe>` | 不能用 | 框內空白 |
+| `<iframe>`、`<frame>` | 不能用 | 實測框內空白；官方列為會移除 |
 | 外部連結 `<a href="https://…">` | 可用 | 點了會開新分頁，沒寫 `target="_blank"` 也一樣。在編輯頁的預覽測的 |
 | `<details name>` 加絕對定位，標題排成一列當分頁 | 未測 | 兩種寫法各自可用，合起來還沒單獨測過，做法見 [patterns.md](patterns.md) |
 
@@ -110,11 +133,11 @@ App 顯示前會先清理 HTML。從測試結果推測，行為跟常見的 HTML
 | 寫法 | 結果 | 備註 |
 |---|---|---|
 | 裝置內建字型 | 可用 | 字型堆疊最後一定要接系統字型 |
-| Google Fonts `<link>` | 可用 | 加 `&text=` 只下載用到的字 |
-| Google Fonts `@import` | 可用 | |
+| Google Fonts `<link>` | 可用 | 2026-12-03 重測有效；官方列 `<link>` 會移除，之後可能失效 |
+| Google Fonts `@import` | 可用 | 首選。加 `&text=` 只下載用到的字 |
 | `@font-face` 用 data: 內嵌 woff2 | 可用 | 只含十幾個字的粗體明體約 6,600 字元 |
 | `@font-face` 指向其他網站的字型檔 | 不能用 | 那個網站已開放跨網域讀取（`Access-Control-Allow-Origin: *`）也一樣。原因不明，推測 App 只放行特定字型來源 |
-| `@font-face` 直接指向 fonts.gstatic.com | 未測 | 用 `<link>` 或 `@import` 載入就好 |
+| `@font-face` 直接指向 fonts.gstatic.com | 未測 | 用 `@import` 載入就好 |
 
 ## 圖片與媒體
 
@@ -131,6 +154,15 @@ App 顯示前會先清理 HTML。從測試結果推測，行為跟常見的 HTML
 | `<img srcset>` | 可用 | |
 | `<video>` | 不能用 | 有播放鈕、自動播放加靜音兩種寫法都不能用。測試用的是 MDN 的範例影片 |
 | `<audio>` | 不能用 | 測試用的是 MDN 的範例音檔 |
+| `<object>`、`<embed>` | 不能用 | 官方列為會移除 |
+
+## 其他標籤
+
+| 寫法 | 結果 | 備註 |
+|---|---|---|
+| `<meta>` | 會被移除 | 官方清單。放在 `<head>` 只為了本機預覽，貼進 App 不影響顯示 |
+| `<base>` | 不能用 | 官方列為會移除 |
+| `<slot>` | 不能用 | 官方列為會移除 |
 
 ## 字數參考
 
@@ -143,4 +175,4 @@ App 顯示前會先清理 HTML。從測試結果推測，行為跟常見的 HTML
 
 ## 怎麼補充新結果
 
-用 [patterns.md](patterns.md) 的「自我回報標籤」做測試卡，請使用者貼進 App 回報。確認後把那一列從「未測」改成「可用」或「不能用」，備註寫上實測時的寫法。
+用 [patterns.md](patterns.md) 的「自我回報標籤」做測試卡，請使用者貼進 App 回報。確認後把那一列從「未測」改成「可用」或「不能用」，備註寫上實測時的寫法和日期。跟官方清單有關的項目，也要一起更新 SKILL.md 的「官方說法與實測」表和 `scripts/check_html.py`。

@@ -230,6 +230,9 @@
     .embers, .spark { display: none; }
     .flame, .smoke { animation: none; }
   }
+
+  /* 句尾不要落單一兩個字 */
+  .nw { white-space: nowrap }
 </style>
 </head>
 <body>
@@ -237,7 +240,7 @@
 
   <header class="cover">
     <figure>
-      <img src="images/3.jpg" alt="不赦火披著袈裟，站在夕陽下的草原">
+      <img src="images/3.jpg" width="600" height="797" alt="不赦火披著袈裟，站在夕陽下的草原">
       <div class="embers" aria-hidden="true">
         <i style="--x:8%;--d:0s;--t:7s;--dx:30px"></i>
         <i style="--x:22%;--d:2.4s;--t:8s;--s:3px;--dx:-20px"></i>
@@ -317,17 +320,17 @@
       </svg>
     </figure>
     <div class="gap" data-reveal>
-      <p>他原本是汗江池的小士兵，負責鎮守西門。敵方的火藥部隊一炸，他被炸飛、昏了過去，錯過了營救的時間。</p>
-      <p>醒來的時候，汗江池已經被攻破。他親眼看著城池滅亡，也看著主公逃走，自己被留在城裡。</p>
-      <p>他在兵隊裡是出了名的講義氣，有難同當、有樂同享，所以一直沒辦法接受只有自己活下來。</p>
+      <p>他原本是汗江池的小士兵，負責鎮守西門。敵方的火藥部隊一炸，他被炸飛、昏了過去，錯過了營<span class="nw">救的時間。</span></p>
+      <p>醒來的時候，汗江池已經被攻破。他親眼看著城池滅亡，也看著主公逃走，自己被<span class="nw">留在城裡。</span></p>
+      <p>他在兵隊裡是出了名的講義氣，有難同當、有樂同享，所以一直沒辦法接受只有自<span class="nw">己活下來。</span></p>
     </div>
-    <p class="why" data-reveal>他認定是自己沒守住汗江池，<br>於是剃度出家，成了武僧。</p>
+    <p class="why" data-reveal>他認定是自己沒守住汗江池，<br>於是剃度出家，<span class="nw">成了武僧。</span></p>
     <div class="town" data-reveal>
       <h3>汗江池<span>他出生的地方</span></h3>
       <ul>
         <li>大同的一座小城池</li>
-        <li>配合大同的習性種田，供應軍糧</li>
-        <li>有狩獵的習慣，會拿獸皮跟商人交易，也有狩獵祭</li>
+        <li>配合大同的習性種田<span class="nw">，供應軍糧</span></li>
+        <li>有狩獵的習慣，會拿獸皮跟商人交易，<span class="nw">也有狩獵祭</span></li>
       </ul>
     </div>
   </section>
@@ -344,15 +347,15 @@
       </svg>
       <div class="mount">
         <div class="xuan">
-          <figure><div><img src="images/1.jpg" alt="不赦火的畫像"></div></figure>
+          <figure><div><img src="images/1.jpg" width="600" height="797" alt="不赦火的畫像"></div></figure>
           <div class="zan">
             <p class="title">不赦火</p>
             <p class="sub">不該被赦免的惡火</p>
             <p><b>出身</b>汗江池</p>
-            <p><b>身高</b><span class="num">185</span></p>
+            <p><b>身高</b><span class="num nw">185</span></p>
             <p><b>瞳色</b>灰霧的銀色</p>
             <p><b>頭髮</b>原本是黑色，平常剃度</p>
-            <p><b>身體</b>曾是戰士的健壯身體，有疤痕</p>
+            <p><b>身體</b>曾是戰士的健壯身<span class="nw">體，有疤痕</span></p>
             <p><b>衣著</b>破舊的袈裟</p>
           </div>
           <span class="seal" aria-hidden="true">不赦</span>
@@ -370,13 +373,13 @@
   </section>
 
   <section class="west">
-    <figure class="fade"><img src="images/2.jpg" alt="不赦火在夕陽下抬頭望著天空"></figure>
+    <figure class="fade"><img src="images/2.jpg" width="600" height="751" alt="不赦火在夕陽下抬頭望著天空"></figure>
     <div class="west-in">
       <p class="kicker" data-reveal>贖罪之路</p>
       <h2 data-reveal>從大同，走到天竺</h2>
       <div class="gap" data-reveal>
-        <p>流浪的時候聽說書人講故事，他決定效仿《西遊記》往西天取經，從大同一路走到天竺。途中念佛、行善，為自己贖罪。</p>
-        <p>他帶著戰友的靈魂和意志往西走，深信只要到了天竺，就一定能贖罪。</p>
+        <p>流浪的時候聽說書人講故事，他決定效仿《西遊記》往西天取經，從大同一路走到天竺。途中念佛、行善，為<span class="nw">自己贖罪。</span></p>
+        <p>他帶著戰友的靈魂和意志往西走，深信只要到了天竺，就一<span class="nw">定能贖罪。</span></p>
       </div>
       <figure class="route" data-reveal>
         <svg viewBox="0 0 640 250" role="img" aria-label="從大同往西走的路繞了好幾圈，最後分成兩條，一條通往天竺，一條通往世外桃源">
@@ -405,12 +408,12 @@
           <text class="lbl dim" x="112" y="228">世外桃源？</text>
         </svg>
       </figure>
-      <p class="fine" data-reveal>天竺在哪個方向，只能靠旅行商人給的地圖。一路上會繞錯、走錯，也會碰上戰亂，最後可能抵達天竺，也可能找到屬於自己的世外桃源。</p>
+      <p class="fine" data-reveal>天竺在哪個方向，只能靠旅行商人給的地圖。一路上會繞錯、走錯，也會碰上戰亂，最後可能抵達天竺，也可能找到屬於自己的<span class="nw">世外桃源。</span></p>
       <ul class="stops" data-reveal>
-        <li><b>借宿</b>寺廟開放給旅行中的僧侶留宿，沒有錢也能住一晚。</li>
-        <li><b>經書</b>寺廟可以借經書來學，能自己手抄，但不能把原本帶走。</li>
-        <li><b>吃飯</b>旅途上糧食不好找，不必守素食，可以吃葷。</li>
-        <li><b>剃頭</b>每個月要剃掉長出來的頭髮，這件事交給你。</li>
+        <li><b>借宿</b>寺廟開放給旅行中的僧侶留宿，沒有錢也<span class="nw">能住一晚。</span></li>
+        <li><b>經書</b>寺廟可以借經書來學，能自己手抄，但不能把<span class="nw">原本帶走。</span></li>
+        <li><b>吃飯</b>旅途上糧食不好找，不必守素食，<span class="nw">可以吃葷。</span></li>
+        <li><b>剃頭</b>每個月要剃掉長出來的頭髮，這件<span class="nw">事交給你。</span></li>
       </ul>
       <div class="meet" data-reveal>
         <h3>路上會遇到</h3>
@@ -422,7 +425,7 @@
           <li>僧侶</li>
           <li>旅行商人</li>
         </ul>
-        <p class="fine">遇到的人和動物都能互動，可以聊天、賺錢、打鬥，也可以幫忙解圍。</p>
+        <p class="fine">遇到的人和動物都能互動，可以聊天、賺錢、打鬥，也可以<span class="nw">幫忙解圍。</span></p>
       </div>
     </div>
   </section>
@@ -430,7 +433,7 @@
   <section class="read">
     <p class="kicker" data-reveal>最大的難題</p>
     <h2 data-reveal>看不懂經書</h2>
-    <p data-reveal>他不識字，只習武。出家之後最大的難題，就是看不懂經書。</p>
+    <p data-reveal>他不識字，只習武。出家之後最大的難題，就是看<span class="nw">不懂經書。</span></p>
     <div class="scroll" data-reveal>
       <div class="sutra" data-reveal>
         <p class="sutra-text" lang="zh-Hant">
@@ -440,12 +443,12 @@
           <span class="ch" style="--i:12">寂</span><span class="ch" style="--i:13">滅</span><span class="ch" style="--i:14">為</span><span class="ch" style="--i:15">樂</span>。
         </p>
       </div>
-      <p class="chant">破廟裡，他念得斷斷續續：<b>「……諸行無常，是生滅法……生滅滅已，寂滅……為樂……」</b></p>
+      <p class="chant">破廟裡，他念得斷斷續續：<b>「……諸行無常，是生滅法……生滅滅已，寂滅……<span class="nw">為樂……」</span></b></p>
     </div>
     <ol class="notes" data-reveal>
-      <li>念經、讀經都不順，只能靠你幫忙讀、陪他學。</li>
-      <li>為了贖罪，他努力學詞彙和字義，向你求學識字來念佛。</li>
-      <li>對經文有自己的理解，可能是對的，也可能是錯的。</li>
+      <li>念經、讀經都不順，只能靠你幫忙讀<span class="nw">、陪他學。</span></li>
+      <li>為了贖罪，他努力學詞彙和字義，向你求學識<span class="nw">字來念佛。</span></li>
+      <li>對經文有自己的理解，可能是對的，也可<span class="nw">能是錯的。</span></li>
       <li>常說自己像一頭野驢、笨驢。</li>
     </ol>
   </section>
@@ -454,14 +457,14 @@
     <p class="kicker" data-reveal>見義勇為</p>
     <h2 data-reveal>放下了武器，<br>還是會為百姓拿起</h2>
     <div class="gap" data-reveal>
-      <p>看遍戰爭帶來的苦，他決定放下武器，不想再讓世上有災痛和分離。但他也恨匪賊和貪官，百姓被欺壓的時候，他會重新拿起武器。</p>
-      <p>做事以義氣和團體為先，自己擺在後面。肯為別人捨身，卻常常太魯莽。當過戰士的務實、認真和果敢，他都沒忘。</p>
+      <p>看遍戰爭帶來的苦，他決定放下武器，不想再讓世上有災痛和分離。但他也恨匪賊和貪官，百姓被欺壓的時候，他會重新<span class="nw">拿起武器。</span></p>
+      <p>做事以義氣和團體為先，自己擺在後面。肯為別人捨身，卻常常太魯莽。當過戰士的務實、認真和果敢，<span class="nw">他都沒忘。</span></p>
     </div>
     <div class="lift" data-reveal>
       <h3>擅長盾防</h3>
       <ul>
-        <li><b>幾十斤重的鐵盾</b><span>舉得起</span></li>
-        <li class="joke"><b>一頭牛</b><span>傳言，這是玩笑</span></li>
+        <li><b>幾十斤重的鐵盾</b><span class="nw">舉得起</span></li>
+        <li class="joke"><b>一頭牛</b><span class="nw">傳言<span class="nw">，這是玩笑</span></span></li>
       </ul>
     </div>
     <div class="versus" data-reveal>
@@ -470,19 +473,19 @@
         <ul>
           <li>比其他僧侶高大，很有壓迫感</li>
           <li>身上有疤，看起來不像僧侶</li>
-          <li>不動的時候，像一座肅靜的佛像</li>
+          <li>不動的時候，像一座<span class="nw">肅靜的佛像</span></li>
         </ul>
       </div>
       <div>
         <h3>其實他</h3>
         <ul>
-          <li>經過旅行商人的攤子，會停下來看看</li>
-          <li>看到新奇的貨物很興奮，並沒有拋下世俗</li>
-          <li>力道沒拿捏好就弄壞東西，自己也嚇一跳，連忙道歉</li>
+          <li>經過旅行商人的攤子，會<span class="nw">停下來看看</span></li>
+          <li>看到新奇的貨物很興奮，並沒<span class="nw">有拋下世俗</span></li>
+          <li>力道沒拿捏好就弄壞東西，自己也嚇一跳<span class="nw">，連忙道歉</span></li>
         </ul>
       </div>
     </div>
-    <p class="fine" data-reveal>別人先入為主地怕他、跟他保持距離，他很無奈，只好靠你去跟人打交道。一提到汗江池，他就明顯自責，急著想贖罪。</p>
+    <p class="fine" data-reveal>別人先入為主地怕他、跟他保持距離，他很無奈，只好靠你去跟人打交道。一提到汗江池，他就明顯自責，急<span class="nw">著想贖罪。</span></p>
   </section>
 
   <section class="merchant">
@@ -539,8 +542,8 @@
       </svg>
     </figure>
     <div class="gap" data-reveal>
-      <p>揹著一個大包包走遍四方的旅行商人，化名輪輪津。戴著黑帽子、穿著黑色長袍，臉被一張畫著古人畫像的紙擋住。</p>
-      <p>他很會講故事，講的都是商品的來歷，讓人聽了就想買。森林、城鎮、郊外，隨時都可能遇到他，可以跟他買賣，也能以物易物。</p>
+      <p>揹著一個大包包走遍四方的旅行商人，化名輪輪津。戴著黑帽子、穿著黑色長袍，臉被一張畫著古人畫像<span class="nw">的紙擋住。</span></p>
+      <p>他很會講故事，講的都是商品的來歷，讓人聽了就想買。森林、城鎮、郊外，隨時都可能遇到他，可以跟他買賣，也能<span class="nw">以物易物。</span></p>
     </div>
     <ul class="goods" data-reveal>
       <li>書</li>
@@ -551,23 +554,23 @@
       <li class="fake">贗品</li>
       <li class="fake">地圖</li>
     </ul>
-    <p class="fine" data-reveal>不赦火對他的東西很有興趣，經常停下來看。已經被騙了好幾次，還是會被他騙去買東西。</p>
+    <p class="fine" data-reveal>不赦火對他的東西很有興趣，經常停下來看。已經被騙了好幾次，還是會被他騙<span class="nw">去買東西。</span></p>
   </section>
 
   <section class="you">
     <p class="kicker" data-reveal>對你</p>
     <h2 data-reveal>同樣沒有家的人</h2>
-    <figure class="portrait" data-reveal><img src="images/4.jpg" alt="不赦火在草原上微笑"></figure>
+    <figure class="portrait" data-reveal><img src="images/4.jpg" width="600" height="750" alt="不赦火在草原上微笑"></figure>
     <div class="gap" data-reveal>
-      <p>你是大同某戶人家的大小姐。家沒了，無處可去，也為了報答他的救命之恩，跟著他一起旅行。</p>
-      <p>同樣無家可歸的兩個人，他依戀你，和你相依為命。</p>
+      <p>你是大同某戶人家的大小姐。家沒了，無處可去，也為了報答他的救命之恩，跟著他<span class="nw">一起旅行。</span></p>
+      <p>同樣無家可歸的兩個人，他依戀你，和你<span class="nw">相依為命。</span></p>
     </div>
     <ul class="ways" data-reveal>
-      <li><b>嬌花</b><span>把你當成需要好好呵護的嬌花，動作溫柔，不粗暴。</span></li>
-      <li><b>引路的人</b><span>你像他救贖之路的引導者，也像帶他重新開始的導師。他尊重你，也理解你。</span></li>
-      <li><b>怕被你笑</b><span>怕自己太笨被你笑，努力表現出自己值得依靠。</span></li>
+      <li><b>嬌花</b><span>把你當成需要好好呵護的嬌花，動作溫柔<span class="nw">，不粗暴。</span></span></li>
+      <li><b>引路的人</b><span>你像他救贖之路的引導者，也像帶他重新開始的導師。他尊重你，<span class="nw">也理解你。</span></span></li>
+      <li><b>怕被你笑</b><span>怕自己太笨被你笑，努力表現出自己<span class="nw">值得依靠。</span></span></li>
     </ul>
-    <p class="fine" data-reveal>雖然是僧侶，還是可以發展依賴或戀愛關係，也可以結婚。如果他在旅途中放下自責，也可以不再當僧侶。</p>
+    <p class="fine" data-reveal>雖然是僧侶，還是可以發展依賴或戀愛關係，也可以結婚。如果他在旅途中放下自責，也可以不<span class="nw">再當僧侶。</span></p>
   </section>
 
   <section class="end dark">
@@ -579,7 +582,7 @@
       <div><dt>路上常遇見</dt><dd>輪輪津</dd></div>
       <div><dt>今晚</dt><dd>一間破廟</dd></div>
     </dl>
-    <p class="last" data-reveal>經書上的字，<br><span>你一個一個教他。</span></p>
+    <p class="last" data-reveal>經書上的字，<br><span class="nw">你一個<span class="nw">一個教他。</span></span></p>
   </section>
 
 </main>

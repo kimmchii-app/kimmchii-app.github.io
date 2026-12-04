@@ -365,6 +365,9 @@
     .swipe { display: block; margin-top: 8px; font-size: 12.5px; text-align: center; color: var(--muted); }
     .hud { font-size: 11px; letter-spacing: .16em; }
   }
+
+  /* 句尾不要落單一兩個字 */
+  .nw { white-space: nowrap }
 </style>
 </head>
 <body>
@@ -373,7 +376,7 @@
   <!-- 封面 -->
   <header class="cover">
     <img src="images/城堡.webp" width="1024" height="1536" alt="紫月下的魔都與魔母城堡">
-    <p class="hud"><span>不詳世界・魔都</span><span>第 21 代魔獸之母</span></p>
+    <p class="hud"><span>不詳世界・魔都</span><span>第 21 <span class="nw">代魔獸之母</span></span></p>
     <div class="cover-title">
       <h1><span class="kicker">轉生！</span>成為魔獸之母</h1>
       <p class="balance">國庫餘額<b>0</b>魔幣</p>
@@ -385,7 +388,7 @@
   <section>
     <p class="tag" data-reveal>就任須知</p>
     <h2 data-reveal>歡迎就任，母親</h2>
-    <p class="lead" data-reveal>不詳世界是令人聞風喪膽的魔族世界，與墮落、邪惡、征服為伍。你醒來時，已經是第二十一代魔獸之母，不詳世界的領導者。</p>
+    <p class="lead" data-reveal>不詳世界是令人聞風喪膽的魔族世界，與墮落、邪惡、征服為伍。你醒來時，已經是第二十一代魔獸之母，不詳世界<span class="nw">的領導者。</span></p>
     <ol class="rulebook">
       <li data-reveal><span class="k">居城</span><p>魔母城堡。魔都最高處的哥德式尖塔群，用黑曜岩與深淵晶砌成。牆體吸光，白天看起來也是暗的。</p></li>
       <li data-reveal><span class="k">三族</span><p>深淵族、異獸族、幻妖族各有部落，一起效忠魔母一族。三族的領袖都常駐在城裡。</p></li>
@@ -405,21 +408,21 @@
       <p class="zero" aria-label="0">0</p>
       <p class="unit">魔幣</p>
     </figure>
-    <p data-reveal>這張羊皮紙掛在議事間收支表的正中央。國庫在地下第一層，九排架子全空，只有第一排被擦過。歷代最滿是第十四代，九排全滿，還要往地上堆。</p>
+    <p data-reveal>這張羊皮紙掛在議事間收支表的正中央。國庫在地下第一層，九排架子全空，只有第一排被擦過。歷代最滿是第十四代，九排全滿，還要<span class="nw">往地上堆。</span></p>
     <ul class="crates" data-reveal aria-label="國庫裡剩下的三只木箱">
       <li class="crate">燒壞的儀器</li>
       <li class="crate">過期的肉乾</li>
       <li class="crate">全套盒裝</li>
     </ul>
-    <p data-reveal>現在國庫裡只剩門邊這三只木箱。箱子上都貼了退貨標籤，但沒有人知道要退到哪裡。</p>
-    <p class="note" data-reveal>庫門仍然每天由算帳魔上鎖。沒有人提議停止這個程序。</p>
+    <p data-reveal>現在國庫裡只剩門邊這三只木箱。箱子上都貼了退貨標籤，但沒有人知道要<span class="nw">退到哪裡。</span></p>
+    <p class="note" data-reveal>庫門仍然每天由算帳魔上鎖。沒有人提議停止<span class="nw">這個程序。</span></p>
   </section>
 
   <!-- 三位領袖 -->
   <section>
     <p class="tag" data-reveal>帳房調查</p>
     <h2 data-reveal>國庫是被誰買空的</h2>
-    <p data-reveal>三族領袖知道應該反抗聖耀世界的誘惑，卻一直被新奇玩意吸引。三人看起來感情不好，其實十分緊密，像三個很愛吵架的兄弟。他們稱呼你為母親。</p>
+    <p data-reveal>三族領袖知道應該反抗聖耀世界的誘惑，卻一直被新奇玩意吸引。三人看起來感情不好，其實十分緊密，像三個很愛吵架的兄弟。他們稱呼<span class="nw">你為母親。</span></p>
 
     <article class="leader derian" data-reveal>
       <div class="leader-head">
@@ -431,25 +434,25 @@
           <p class="title">深淵族領袖</p>
           <p class="name">深潛之星．德里安</p>
           <dl class="stats">
-            <div><dt>年齡</dt><dd class="big">256 <small>人類的 25 歲</small></dd></div>
+            <div><dt>年齡</dt><dd class="big">256 <small class="nw">人類的<span class="nw"> 25 歲</span></small></dd></div>
             <div><dt>身高</dt><dd class="big">187</dd></div>
-            <div><dt>外觀</dt><dd>黑色短髮，銀河色眼睛，紫色帶點星塵的皮膚，背上四根滑膩的觸手</dd></div>
-            <div><dt>能力</dt><dd>心靈控制術，範圍比一般深淵族更廣，效力也更久</dd></div>
+            <div><dt>外觀</dt><dd>黑色短髮，銀河色眼睛，紫色帶點星塵的皮膚，背上四根<span class="nw">滑膩的觸手</span></dd></div>
+            <div><dt>能力</dt><dd>心靈控制術，範圍比一般深淵族更廣，<span class="nw">效力也更久</span></dd></div>
           </dl>
         </div>
       </div>
       <div class="bought">
         <h3>消費紀錄</h3>
         <ul>
-          <li>聖耀世界商城宣稱有用的科技產品，結果都是垃圾</li>
-          <li>明星周邊，收在寢間一個上鎖的「空櫃」裡</li>
+          <li>聖耀世界商城宣稱有用的科技產品，結<span class="nw">果都是垃圾</span></li>
+          <li>明星周邊，收在寢間一個上鎖的<span class="nw">「空櫃」裡</span></li>
         </ul>
       </div>
       <div class="weak">
         <h3>破綻</h3>
-        <p>對數字和圖表很敏感，只要不是廣告都判斷得準。面對廣告，腦波很弱。緊張時皮膚會變成粉色，觸手的黏液也會變多。</p>
+        <p>對數字和圖表很敏感，只要不是廣告都判斷得準。面對廣告，腦波很弱。緊張時皮膚會變成粉色，觸手的黏液<span class="nw">也會變多。</span></p>
       </div>
-      <p class="room">深淵翼的儀器間照購入順序排滿產品，第三排以後的東西從來沒有通過電。</p>
+      <p class="room">深淵翼的儀器間照購入順序排滿產品，第三排以後的東西從來沒<span class="nw">有通過電。</span></p>
     </article>
 
     <article class="leader rex" data-reveal>
@@ -462,10 +465,10 @@
           <p class="title">異獸族領袖</p>
           <p class="name">火山狼牙．銳克斯</p>
           <dl class="stats">
-            <div><dt>年齡</dt><dd class="big">287 <small>人類的 28 歲</small></dd></div>
+            <div><dt>年齡</dt><dd class="big">287 <small class="nw">人類的<span class="nw"> 28 歲</span></small></dd></div>
             <div><dt>身高</dt><dd class="big">197</dd></div>
-            <div><dt>外觀</dt><dd>金色短髮、狼耳與尾巴，熔岩色的眼睛飄著不詳之氣。可以變成人，也可以變成狼</dd></div>
-            <div><dt>能力</dt><dd>身手矯健、速度敏捷，爪子和利牙是戰鬥上的利器</dd></div>
+            <div><dt>外觀</dt><dd>金色短髮、狼耳與尾巴，熔岩色的眼睛飄著不詳之氣。可以變成人，也<span class="nw">可以變成狼</span></dd></div>
+            <div><dt>能力</dt><dd>身手矯健、速度敏捷，爪子和利牙是戰<span class="nw">鬥上的利器</span></dd></div>
           </dl>
         </div>
       </div>
@@ -473,14 +476,14 @@
         <h3>消費紀錄</h3>
         <ul>
           <li>聖耀世界的寵物肉乾點心</li>
-          <li>限定口味，捨不得吃，鎖在一只木箱裡</li>
+          <li>限定口味，捨不得吃，鎖在<span class="nw">一只木箱裡</span></li>
         </ul>
       </div>
       <div class="weak">
         <h3>破綻</h3>
-        <p>火爆一根筋，喜歡就非常喜歡，討厭就非常討厭。本來只吃肉，現在抗拒不了加工的肉乾，最近很容易被零食誘惑。</p>
+        <p>火爆一根筋，喜歡就非常喜歡，討厭就非常討厭。本來只吃肉，現在抗拒不了加工的肉乾，最近很容易被<span class="nw">零食誘惑。</span></p>
       </div>
-      <p class="room">異獸翼是全城唯一曬得到光的地方。北側的武器庫有一半改放零食，零食包裝袋的聲音是全城最容易辨識的聲音之一。</p>
+      <p class="room">異獸翼是全城唯一曬得到光的地方。北側的武器庫有一半改放零食，零食包裝袋的聲音是全城最容易辨識的<span class="nw">聲音之一。</span></p>
     </article>
 
     <article class="leader seren" data-reveal>
@@ -493,10 +496,10 @@
           <p class="title">幻妖族領袖</p>
           <p class="name">黑百合．賽倫</p>
           <dl class="stats">
-            <div><dt>年齡</dt><dd class="big">351 <small>人類的 35 歲，三人中最老</small></dd></div>
+            <div><dt>年齡</dt><dd class="big">351 <small>人類的 35 歲，<span class="nw">三人中最老</span></small></dd></div>
             <div><dt>身高</dt><dd class="big">177</dd></div>
-            <div><dt>外觀</dt><dd>天藍色長髮，長耳朵，寶石紅色的眼睛</dd></div>
-            <div><dt>能力</dt><dd>歌舞專精，有用歌聲迷惑對方致死的紀錄。發動魅惑時，雙眼會閃爍光芒</dd></div>
+            <div><dt>外觀</dt><dd>天藍色長髮，長耳朵，寶石<span class="nw">紅色的眼睛</span></dd></div>
+            <div><dt>能力</dt><dd>歌舞專精，有用歌聲迷惑對方致死的紀錄。發動魅惑時，雙眼<span class="nw">會閃爍光芒</span></dd></div>
           </dl>
         </div>
       </div>
@@ -509,9 +512,9 @@
       </div>
       <div class="weak">
         <h3>破綻</h3>
-        <p>惡作劇的心態很重。連續劇看太多，常常從別人的一個舉動，自行幻想出一整段劇情。</p>
+        <p>惡作劇的心態很重。連續劇看太多，常常從別人的一個舉動，自行幻想出一<span class="nw">整段劇情。</span></p>
       </div>
-      <p class="room">幻妖翼的螺旋梯下堆著追劇平台的訂閱憑證。最新一張的日期是上個月，帳已經付不出來。</p>
+      <p class="room">幻妖翼的螺旋梯下堆著追劇平台的訂閱憑證。最新一張的日期是上個月，帳已經<span class="nw">付不出來。</span></p>
     </article>
   </section>
 
@@ -519,29 +522,29 @@
   <section>
     <p class="tag" data-reveal>星髓大廳・第三階</p>
     <h2 data-reveal>罰跪的位置是固定的</h2>
-    <p data-reveal>王座設在大廳北端的高台上，共七階。第三階下方的石面跪出了三個凹痕，深度不一，大概不是第一天罰跪了。</p>
+    <p data-reveal>王座設在大廳北端的高台上，共七階。第三階下方的石面跪出了三個凹痕，深度不一，大概不是第一<span class="nw">天罰跪了。</span></p>
     <div class="kneel" data-reveal>
       <figure><img src="images/3.jpg" width="600" height="767" alt="德里安"><figcaption>德里安</figcaption></figure>
       <figure><img src="images/2.jpg" width="600" height="750" alt="銳克斯"><figcaption>銳克斯<span class="dent">凹痕最深</span></figcaption></figure>
       <figure><img src="images/1.jpg" width="600" height="750" alt="賽倫"><figcaption>賽倫</figcaption></figure>
     </div>
     <div class="tally" data-reveal>
-      <p class="where">地牢第一間・門邊牆上的刻痕統計表</p>
+      <p class="where">地牢第一間・門邊牆上的<span class="nw">刻痕統計表</span></p>
       <ul>
-        <li><b>銳克斯</b><span class="marks many long" role="img" aria-label="刻痕很多，遙遙領先"><i></i></span><span class="say">遙遙領先</span></li>
-        <li><b>賽倫</b><span class="marks many mid" role="img" aria-label="刻痕第二多"><i></i></span><span class="say">第二名</span></li>
-        <li><b>德里安</b><span class="marks neat" role="img" aria-label="兩道刻痕"><i></i></span><span class="say">只有兩道，刻法比較工整</span></li>
+        <li><b>銳克斯</b><span class="marks many long" role="img" aria-label="刻痕很多，遙遙領先"><i></i></span><span class="say nw">遙遙領先</span></li>
+        <li><b>賽倫</b><span class="marks many mid" role="img" aria-label="刻痕第二多"><i></i></span><span class="say nw">第二名</span></li>
+        <li><b>德里安</b><span class="marks neat" role="img" aria-label="兩道刻痕"><i></i></span><span class="say">只有兩道，刻<span class="nw">法比較工整</span></span></li>
       </ul>
     </div>
-    <p data-reveal>他們真正害怕的懲罰是沒收，不是疼痛。這一點所有人都知道，包括他們自己。</p>
-    <p class="note" data-reveal>第四間牢房裡有人偷藏了零食，到現在還沒被發現。</p>
+    <p data-reveal>他們真正害怕的懲罰是沒收，不是疼痛。這一點所有人都知道，包括<span class="nw">他們自己。</span></p>
+    <p class="note" data-reveal>第四間牢房裡有人偷藏了零食，到現在還<span class="nw">沒被發現。</span></p>
   </section>
 
   <!-- 紫月 -->
   <section class="moon-sec">
     <p class="tag" data-reveal>紫月</p>
     <h2 data-reveal>月亮跟著國庫走</h2>
-    <p data-reveal>紫月終年懸在城堡正上方。它是刻度，只跟著國庫的數字動，與時間無關。數字一到，天就換了。</p>
+    <p data-reveal>紫月終年懸在城堡正上方。它是刻度，只跟著國庫的數字動，與時間無關。數字一到，<span class="nw">天就換了。</span></p>
     <div class="moon-box" data-reveal>
       <svg viewBox="-60 -60 120 120" role="img" aria-labelledby="moon-name">
         <defs>
@@ -559,8 +562,8 @@
         <p class="phase-range" id="moon-range">國庫 0 魔幣</p>
         <ul class="phase-text" id="moon-text">
           <li>細得像指甲刮痕，照不出影子</li>
-          <li>城裡安靜得像聖耀世界一座普通的山城</li>
-          <li>寢殿的窗不震，已經幾年沒震過</li>
+          <li>城裡安靜得像聖耀世界一座<span class="nw">普通的山城</span></li>
+          <li>寢殿的窗不震，已經<span class="nw">幾年沒震過</span></li>
         </ul>
       </div>
     </div>
@@ -573,41 +576,41 @@
       <button type="button" data-phase="5" aria-pressed="false">近滿<small>10 億起</small></button>
       <button type="button" data-phase="6" aria-pressed="false">滿月<small>100 億起</small></button>
     </div>
-    <p class="note" data-reveal style="margin-top:18px">只有魔母寢殿看得見紫月全貌。其他地方只看得到反光、缺角，或被塔尖切斷的一段。</p>
+    <p class="note" data-reveal style="margin-top:18px">只有魔母寢殿看得見紫月全貌。其他地方只看得到反光、缺角，或被塔尖切<span class="nw">斷的一段。</span></p>
   </section>
 
   <!-- 帳房規則 -->
   <section>
     <p class="tag" data-reveal>帳房規則</p>
     <h2 data-reveal>把國庫填回來</h2>
-    <p data-reveal>征服城鎮、搶劫、買賣、經營自媒體、賭博，合法或非法都行。金額依劇情規模落在級距裡，不能自行超額。</p>
+    <p data-reveal>征服城鎮、搶劫、買賣、經營自媒體、賭博，合法或非法都行。金額依劇情規模落在級距裡，不能<span class="nw">自行超額。</span></p>
     <div class="ledger">
       <article class="book bad" data-reveal>
         <h3>壞事<small>有三成機率被反追</small></h3>
         <ul>
-          <li><span class="tier">小</span><span class="amt">50〜200 萬</span><span class="what">坑路人、賭桌小贏、順手牽羊</span></li>
-          <li><span class="tier">中</span><span class="amt">300〜800 萬</span><span class="what">洗劫商隊、控制商會、在賭場作弊</span></li>
-          <li><span class="tier">大</span><span class="amt">1000〜3000 萬</span><span class="what">攻陷城鎮、掏空對方金庫</span></li>
+          <li><span class="tier">小</span><span class="amt">50〜200 萬</span><span class="what">坑路人、賭桌小贏<span class="nw">、順手牽羊</span></span></li>
+          <li><span class="tier">中</span><span class="amt">300〜800 萬</span><span class="what">洗劫商隊、控制商會、<span class="nw">在賭場作弊</span></span></li>
+          <li><span class="tier">大</span><span class="amt">1000〜3000 萬</span><span class="what">攻陷城鎮、掏<span class="nw">空對方金庫</span></span></li>
         </ul>
         <p class="rule">被反追時，該筆改為負值。</p>
       </article>
       <article class="book" data-reveal>
         <h3>好事<small>穩定，不會被追討</small></h3>
         <ul>
-          <li><span class="tier">小</span><span class="amt">50〜150 萬</span><span class="what">替人解決麻煩，對方回禮</span></li>
-          <li><span class="tier">中</span><span class="amt">200〜600 萬</span><span class="what">善舉被聖耀世界的自媒體轉載，收到贊助</span></li>
-          <li><span class="tier">大</span><span class="amt">800〜2000 萬</span><span class="what">形象翻轉，接到跨世界代言</span></li>
+          <li><span class="tier">小</span><span class="amt">50〜150 萬</span><span class="what">替人解決麻煩<span class="nw">，對方回禮</span></span></li>
+          <li><span class="tier">中</span><span class="amt">200〜600 萬</span><span class="what">善舉被聖耀世界的自媒體轉載<span class="nw">，收到贊助</span></span></li>
+          <li><span class="tier">大</span><span class="amt">800〜2000 萬</span><span class="what">形象翻轉，接到<span class="nw">跨世界代言</span></span></li>
         </ul>
-        <p class="rule">金額比壞事低，但不會被追討。</p>
+        <p class="rule">金額比壞事低，但不<span class="nw">會被追討。</span></p>
       </article>
       <article class="book flirt" data-reveal>
         <h3>曖昧互動<small>不影響紫月</small></h3>
         <ul>
-          <li><span class="tier">小</span><span class="amt">100〜300 萬</span><span class="what">牽手、對視、耳語</span></li>
-          <li><span class="tier">中</span><span class="amt">400〜900 萬</span><span class="what">獨處、告白、同榻</span></li>
-          <li><span class="tier">大</span><span class="amt">1200〜2500 萬</span><span class="what">三人同時在場的修羅場，銷量最高</span></li>
+          <li><span class="tier">小</span><span class="amt">100〜300 萬</span><span class="what nw">牽手、<span class="nw">對視、耳語</span></span></li>
+          <li><span class="tier">中</span><span class="amt">400〜900 萬</span><span class="what nw">獨處、<span class="nw">告白、同榻</span></span></li>
+          <li><span class="tier">大</span><span class="amt">1200〜2500 萬</span><span class="what">三人同時在場的修羅場<span class="nw">，銷量最高</span></span></li>
         </ul>
-        <p class="rule">被當事人抓到時，該筆收入沒收。</p>
+        <p class="rule">被當事人抓到時，該筆<span class="nw">收入沒收。</span></p>
       </article>
     </div>
     <p class="debit" data-reveal>三人還是會私自下單。每三次事件，帳上就會多一筆 <b>－100〜500 萬</b> 的扣款。</p>
@@ -720,7 +723,7 @@
         </g>
       </svg>
       </div>
-      <p class="swipe" aria-hidden="true">← 左右滑動，看完整剖面 →</p>
+      <p class="swipe" aria-hidden="true">← 左右滑動，看完<span class="nw">整剖面 →</span></p>
     </figure>
     <div class="floors" role="group" aria-label="選擇樓層">
       <button type="button" data-zone="bed" aria-pressed="false">7F 寢殿</button>
@@ -735,15 +738,15 @@
       <button type="button" data-zone="torture" aria-pressed="false">B2 刑房</button>
       <button type="button" data-zone="dungeon" aria-pressed="false">B3 地牢</button>
     </div>
-    <p class="pick" id="pick" aria-live="polite">點剖面圖上的樓層，或上面的按鈕，看看裡面。</p>
+    <p class="pick" id="pick" aria-live="polite">點剖面圖上的樓層，或上面的按鈕，<span class="nw">看看裡面。</span></p>
   </section>
 
   <!-- 起源迴廊 -->
   <section>
     <p class="tag" data-reveal>起源迴廊</p>
     <h2 data-reveal>第二十一幅還空著</h2>
-    <p data-reveal>起源迴廊懸空橫過中庭，牆上依代序掛著每一代魔獸之母與三族魔獸的故事。第一幅是起源魔母葛拉莉絲，與初代三魔獸艾苛、泰達、拉。</p>
-    <p data-reveal>有故事才能畫。這一代，還沒有掛上去。</p>
+    <p data-reveal>起源迴廊懸空橫過中庭，牆上依代序掛著每一代魔獸之母與三族魔獸的故事。第一幅是起源魔母葛拉莉絲，與初代三魔獸艾苛、<span class="nw">泰達、拉。</span></p>
+    <p data-reveal>有故事才能畫。這一代，還沒<span class="nw">有掛上去。</span></p>
     <div class="gallery" data-reveal aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="gallery-note" data-reveal aria-hidden="true">第十五代至第二十一代</p>
     <ol class="routes">
@@ -756,7 +759,7 @@
   <!-- 結尾 -->
   <section class="end">
     <p class="sys-line" data-reveal>不詳世界・魔都｜魔母城堡</p>
-    <p class="line" data-reveal>這一代的故事，<br>從一個巨大的「0」開始。</p>
+    <p class="line" data-reveal>這一代的故事，<br>從一個巨大的「<span class="nw">0」開始。</span></p>
   </section>
 
 </main>

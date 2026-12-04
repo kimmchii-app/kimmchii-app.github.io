@@ -5,14 +5,14 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 
 # 卿卿我我 HTML
 
-卿卿我我 App 的角色可以放一段自訂 HTML。App 顯示前會先過濾內容，但沒有公開文件說明會擋掉什麼，所以這份 skill 整理的是實際貼進 App 測出來的結果。照這些規則寫，可以避開目前已知會被擋掉的寫法。
+卿卿我我 App 的角色可以放一段自訂 HTML。App 顯示前會先過濾內容。編輯頁的「可以用與不能用的」有一份簡短的官方清單（2026 年 12 月版，全文抄在 [references/support.md](references/support.md) 的「官方清單」），但只列了大類；這份 skill 另外整理實際貼進 App 測出來的結果。官方清單和實測結果原本不一致的地方，重測結果在下方「官方說法與實測」一節。
 
 ## 最重要的五條規則
 
 1. **整份最多 50,000 字元**：標籤、樣式、內嵌圖片的 base64 全部算在內，以字元數計算，不是位元組。
 2. **不能有 JavaScript**：`<script>` 和 `onclick` 這類屬性都會被拿掉。互動只能靠 `<details>`，或 `tabindex` 加 `:focus`。
 3. **`<style>` 的內容不能出現 `<`**：連 CSS 註解裡的也算。只要出現 `<` 後面接英文字母或數字（例如註解寫了 `<style>`、`@property` 的 `syntax:"<angle>"`、`@media (width<600px)`），App 會把整個 `<style>` 拿掉，頁面直接變成沒有樣式的純文字，看起來就是嚴重跑版。實測 `<` 前後留空格（`width < 600px`）不會被拿掉，但最保險還是完全不用 `<`。
-4. **外部資源一律用完整的 `https://` 網址**：相對路徑在 App 裡找不到檔案。字型只能從 Google Fonts 載入，或用 data: 內嵌。
+4. **外部資源一律用完整的 `https://` 網址**：相對路徑在 App 裡找不到檔案。字型只能從 Google Fonts 載入（用 `<style>` 裡的 `@import`），或用 data: 內嵌。其他網站的樣式表不要載入，官方列為會移除。
 5. **先照手機寬度設計**：讀者幾乎都在手機上看，版面要在 320px 到 390px 寬時也排得好。
 
 ## 工作流程
@@ -35,7 +35,9 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 </head>
 <body style="margin:0;background:#15121c">
 <div class="page">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&amp;text=標題用到的字">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&text=標題用到的字');
+</style>
 <style>
 .page{max-width:720px;margin:0 auto;padding:40px 20px;box-sizing:border-box;background:#15121c;color:#eee;font:15px/1.9 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 </style>
@@ -45,9 +47,25 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 </html>
 ```
 
-- `<style>` 放在 body 或 head 都有效。字型的 `<link>` 放在 body 裡實測有效，放在 head 還沒測過，所以骨架把兩者都放在 body。
+- `<head>` 裡的 `<meta>`、`<title>` 只是為了在瀏覽器預覽時排版正確。官方清單說 `<meta>` 會被移除，貼進 App 後不會有作用，也不會造成錯誤；字數緊的時候可以整段刪掉。
+- 字型用 `@import` 載入，單獨放一個 `<style>`：萬一 App 改變對 `@import` 的處理、把這段拿掉，也不會連累主要樣式。`<link>` 目前實測也有效，但官方列為會移除，之後可能失效，所以骨架不用它。
+- `<style>` 放在 body 或 head 都有效。
 - body 的背景色用 style 屬性再寫一次，樣式還沒套用前畫面才不會閃白。
 - 外層容器限制 `max-width`，寬螢幕上才不會拉得太開。
+
+## 官方說法與實測
+
+官方清單和早期實測有三處不一致，2026-12-03 用 [references/conflict-test.html](references/conflict-test.html) 在編輯角色頁的預覽重測，結果如下：
+
+| 寫法 | 官方清單 | 早期實測 | 2026-12-03 重測 | 建議 |
+|---|---|---|---|---|
+| `<link>` 載入 Google Fonts | 會被移除 | 有效 | 有效 | 能用，但官方說會移除，之後可能失效；首選 `@import` |
+| `@import` 載入 Google Fonts | 「外部 CSS @import」會被移除，但「Google Fonts」列為可以用 | 有效 | 有效 | 首選。Google Fonts 是例外；單獨放一個 `<style>` |
+| 單選按鈕、核取方塊做 CSS 分頁 | 可以用 | 點了沒反應 | 有效（`<label for>` 和 `<label>` 包住兩種都行，`<input>` 和 `for` 屬性都留著） | 可以用，寫法見 patterns.md 的「單選按鈕分頁」 |
+
+早期實測說單選、核取方塊沒反應，可能是 App 之後改過版。App 再改版、某個寫法突然失效時，可以再貼一次 conflict-test.html 確認。
+
+官方清單提到、這份 skill 原本沒列的標籤：`<meta>`、`<base>`、`<form>`、`<textarea>`、`<select>`、`<frame>`、`<object>`、`<embed>`、`<slot>`，都會被移除，不要用。
 
 ## 支援狀況
 
@@ -55,11 +73,12 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 
 | 類別 | 可以用 | 不能用 |
 |---|---|---|
-| 樣式 | `<style>`（放在 body 或 head 都可以）、class、id、CSS 變數、`@media`、`@supports`、`@container`、`::before`／`::after`、`:has()`、`backdrop-filter`、`writing-mode` 直排、`position:sticky`、scroll-snap | `<style>` 內容有 `<` 接英文字母或數字（整段失效）、`@property`、`position:fixed`（不會固定，跟著內容捲動） |
+| 樣式 | `<style>`（放在 body 或 head 都可以）、class、id、CSS 變數、`@media`、`@supports`、`@container`、`::before`／`::after`、`:has()`、`backdrop-filter`、`writing-mode` 直排、`position:sticky`、scroll-snap | `<style>` 內容有 `<` 接英文字母或數字（整段失效）、`@property`、`position:fixed`（不會固定，跟著內容捲動）、Google Fonts 以外的 `@import` |
 | 動畫 | `@keyframes`、`transition`、用 class 讓 inline SVG 元素動、SVG 的 `<set>` 和 `<animateMotion>`、`animation-timeline:view()` 捲動淡入、data: 內嵌的 GIF 和動態 WebP | SVG 的 `<animate>`、`<animateTransform>`，包在 data: 背景圖裡也不會動 |
-| 互動 | `<details>`／`<summary>`（加 `name` 可以一次只開一個）、`tabindex="0"` 加 `:focus`／`:focus-within`、`:active`、`::details-content` 展開動畫、外部連結（開新分頁） | JavaScript、勾選框和單選按鈕（`<input>`）、`<button>`、popover、`#錨點` 頁內連結、`<iframe>` |
-| 字型 | Google Fonts 的 `<link>` 或 `@import`、data: 內嵌的 woff2 | 指向其他網站的 `@font-face`（就算對方開了 CORS 也載不進來） |
-| 圖片與影音 | 完整 https 網址的 `<img>` 和背景圖、data: 圖片、inline SVG、SVG 用 `url(#id)` 參照漸層／濾鏡／clipPath／mask、`<picture>`、`srcset` | SVG 的 `<use>`、`<video>`、`<audio>` |
+| 互動 | `<details>`／`<summary>`（加 `name` 可以一次只開一個）、`tabindex="0"` 加 `:focus`／`:focus-within`、`:active`、`::details-content` 展開動畫、外部連結（開新分頁）、單選按鈕和核取方塊（搭配 `<label>` 做 CSS 分頁、切換） | JavaScript、`onclick` 這類屬性、`<button>`、`<form>`、`<textarea>`、`<select>`、popover、`#錨點` 頁內連結、`<iframe>`、`<frame>` |
+| 字型 | Google Fonts 的 `@import`（首選）、Google Fonts 的 `<link>`（實測有效，但官方列為會移除）、data: 內嵌的 woff2 | 指向其他網站的 `@font-face`（就算對方開了 CORS 也載不進來） |
+| 圖片與影音 | 完整 https 網址的 `<img>` 和背景圖、data: 圖片、inline SVG、SVG 用 `url(#id)` 參照漸層／濾鏡／clipPath／mask、`<picture>`、`srcset` | SVG 的 `<use>`、`<video>`、`<audio>`、`<object>`、`<embed>` |
+| 其他 | | `<meta>`、`<base>`、`<slot>`（官方列為會移除） |
 
 ## 互動：沒有 JavaScript 時怎麼做
 
@@ -69,8 +88,9 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 - **點一下顯示**：元素加 `tabindex="0"`，用 `:focus` 改它自己的樣式，用 `.外層:has(.按鈕:focus)` 控制頁面其他地方的內容，例如點平面圖上的房間，下方出現說明。點到別處會失去焦點、內容跟著收回，所以只適合「點了看一下」的效果；要停留的內容用 details。
 - **按住回饋**：`:active` 加 `transition`。
 - **左右滑動相簿**：`overflow-x:auto` 加 `scroll-snap-type:x mandatory`。
+- **分頁、開關切換**：單選按鈕加 `<label>` 做分頁，核取方塊加 `<label>` 做開關，用 `:checked` 加 `~` 或 `:has()` 控制內容。跟 `<details name>` 比，標籤列可以自由排版，而且永遠有一頁打開。做法見 patterns.md 的「單選按鈕分頁」。
 
-勾選框、單選按鈕、`<button>`、popover 在 App 裡點了沒反應，`#錨點` 連結和 iframe 也不能用。原網頁用這些做的效果，一律換成上面的寫法。
+`<button>`、`<form>`、`<textarea>`、`<select>` 官方列為會移除，popover 點了沒反應，`#錨點` 連結和 iframe 也不能用。原網頁用這些做的效果，一律換成上面的寫法。
 
 連到其他網站的 `<a href="https://…">` 可以用，點了會開新分頁。
 
@@ -85,7 +105,7 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 
 ## 字型
 
-- 首選 Google Fonts，網址加 `&text=` 只下載用到的字，載入快，也不佔檔案字數。`&text=` 要包含所有使用這個字型的字，之後改了文字就要一起更新網址，漏掉的字會退回系統字型。
+- 首選 Google Fonts，用 `<style>` 裡的 `@import url('https://fonts.googleapis.com/css2?…')` 載入。`<link>` 實測也有效，但官方列為會移除，之後可能失效。網址加 `&text=` 只下載用到的字，載入快，也不佔檔案字數。`&text=` 要包含所有使用這個字型的字，之後改了文字就要一起更新網址，漏掉的字會退回系統字型。
 - 標題要用特殊字型、又不想依賴外部網站時，可以把只含那幾個字的 woff2 用 data: 內嵌。一句十幾個字約 6,600 字元，只適合標題。取得方式見 [references/patterns.md](references/patterns.md) 的「把標題字型包進檔案」。
 - 字型堆疊最後一定要接系統字型，例如 `"Noto Serif TC","Songti TC",serif`，字型載不到時才不會變成預設字體。
 
@@ -118,11 +138,10 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「卿�
 
 下面這些還沒在 App 裡確認過。要用之前先做測試卡給使用者試，確認後補進 [references/support.md](references/support.md)：
 
-- 字型的 `<link>` 放在 `<head>` 裡
-- `@import` 其他網站的樣式表
 - `@font-face` 直接指向 fonts.gstatic.com
 - `<style>` 裡的 `<` 後面接空格以外的符號（例如 `<=`）或中文
 - `<details name>` 加絕對定位、標題排成一列的分頁（兩種寫法各自可用，合起來還沒測過）
+- `.外層:has(.按鈕:focus)` 控制頁面其他地方的內容（`:has()` 和 `:focus` 各自可用，合起來還沒測過）
 
 support.md 各表格標成「未測」的就是這些。
 
@@ -132,8 +151,9 @@ support.md 各表格標成「未測」的就是這些。
 
 只用 Python 標準函式庫。先印出字數，以及 `<style>`、style 屬性、data: 內嵌各佔多少，再列出：
 
-- **錯誤**（一定要改）：超過 50,000 字元、`<script>`、`on…=` 事件屬性、`javascript:` 網址、`<style>` 內容有 `<` 接英文字母、數字、底線、`/` 或 `!`、`@property`、`<input>`、`<button>`、popover、`<iframe>`、`<video>`、`<audio>`、SVG 的 `<use>`、`<animate>`、`<animateTransform>`（包在 data: 圖片裡的也算）、`#錨點` 連結、`:target`、`position:fixed`、相對路徑的資源。
-- **警告**（確認過再決定）：字數超過 45,000、`<style>` 內容有 `<` 接其他字元（接空格實測沒問題，其他沒測過）、`@font-face` 指向 data: 以外的網址、載入 Google Fonts 以外的樣式表、`http://` 資源，還有沒測過的寫法：放在 `<head>` 的 `<link>`、包在 data: 圖片裡的 `<set>`／`<animateMotion>`。
+- **錯誤**（一定要改）：超過 50,000 字元、`<script>`、`on…=` 事件屬性、`javascript:` 網址、`<style>` 內容有 `<` 接英文字母、數字、底線、`/` 或 `!`、`@property`、Google Fonts 以外的 `@import`、`<button>`、`<form>`、`<textarea>`、`<select>`、`<base>`、`<frame>`、`<object>`、`<embed>`、`<slot>`、popover、`<iframe>`、`<video>`、`<audio>`、SVG 的 `<use>`、`<animate>`、`<animateTransform>`（包在 data: 圖片裡的也算）、`#錨點` 連結、`:target`、`position:fixed`、相對路徑的資源。
+- **警告**（確認過再決定）：字數超過 45,000、`<link>`（實測有效，但官方列為會移除，建議改 `@import`）、`<style>` 內容有 `<` 接其他字元（接空格實測沒問題，其他沒測過）、`@font-face` 指向 data: 以外的網址、`http://` 資源、包在 data: 圖片裡的 `<set>`／`<animateMotion>`（沒測過）。
+- `<head>` 裡的 `<meta>` 不會列出：貼進 App 會被移除，但不影響顯示。
 - **參考**：2,000 字元以上的 data: 內嵌內容，方便找出最佔字數的地方。
 
 有錯誤時結束代碼是 1，沒有錯誤是 0。

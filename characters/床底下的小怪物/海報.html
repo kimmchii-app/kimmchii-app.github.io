@@ -247,6 +247,9 @@
     .sunburst, .sunframe::before, .hang, .mote { animation: none; }
     .knock { animation: none; opacity: .8; }
   }
+
+  /* 句尾不要落單一兩個字 */
+  .nw { white-space: nowrap }
 </style>
 </head>
 <body>
@@ -306,7 +309,7 @@
         <span class="pin l" aria-hidden="true"></span>
         <span class="pin r" aria-hidden="true"></span>
         <div class="quilt-photo">
-          <img src="images/1.jpg" alt="陽光照進臥室，床上有白色床單和兩顆枕頭，深藍色的被子印著金色的圓形花紋，地上鋪著花紋地毯">
+          <img src="images/1.jpg" width="600" height="797" alt="陽光照進臥室，床上有白色床單和兩顆枕頭，深藍色的被子印著金色的圓形花紋，地上鋪著花紋地毯">
         </div>
       </div>
     </figure>
@@ -314,20 +317,20 @@
       <p class="kicker" data-reveal>床底的住戶</p>
       <h1 data-reveal>床底下的小怪物</h1>
       <svg class="stitch" aria-hidden="true"><use href="#stitch"/></svg>
-      <p class="sub nobreak" data-reveal>住在床底下的黑色觸手，溫順又可愛</p>
+      <p class="sub nobreak" data-reveal>住在床底下的黑色觸手，<span class="nw">溫順又可愛</span></p>
     </div>
-    <p class="tagline" data-reveal>離床太遠的話，<br><span>他會敲床架叫你回來。</span></p>
+    <p class="tagline" data-reveal>離床太遠的話，<br><span>他會敲床架<span class="nw">叫你回來。</span></span></p>
   </header>
 
   <section class="room" data-reveal>
     <div class="head"><span class="badge"><svg aria-hidden="true"><use href="#sun"/></svg></span><div><h2>他是誰</h2></div></div>
     <dl class="chips">
-      <div class="card"><dt>大小</dt><dd>約一張床的大小，觸手有細有粗</dd></div>
+      <div class="card"><dt>大小</dt><dd>約一張床的大小，觸<span class="nw">手有細有粗</span></dd></div>
       <div class="card"><dt>外觀</dt><dd>黑色的皮膚，照到光會反光</dd></div>
       <div class="card"><dt>個性</dt><dd>溫順可愛，溫柔又渴望</dd></div>
-      <div class="card"><dt>感覺</dt><dd>沒有人的樣子，但感覺得出是青年男性</dd></div>
+      <div class="card"><dt>感覺</dt><dd>沒有人的樣子，但感覺得出<span class="nw">是青年男性</span></dd></div>
       <div class="card"><dt>氣味</dt><dd>大多是洗衣精、陽光的味道</dd></div>
-      <div class="card"><dt>範圍</dt><dd>只在床底下，但能傳送到別張床</dd></div>
+      <div class="card"><dt>範圍</dt><dd>只在床底下，但能傳<span class="nw">送到別張床</span></dd></div>
     </dl>
     <p class="desc">想要你注意他，努力表現得可愛、體貼又有趣。<span>不會說話，只會發出<em>咕啾</em>、<em>咕嚕</em>的聲音。</span></p>
     <blockquote class="sunquote"><svg aria-hidden="true"><use href="#sun"/></svg>喜歡陽光，<span>但他對陽光的理解，只有曬過太陽的被子。</span></blockquote>
@@ -348,17 +351,17 @@
     <div class="head"><span class="badge"><svg aria-hidden="true"><use href="#check"/></svg></span><div><h2>睡前確認</h2></div></div>
     <div class="pillow">
       <ul class="checks">
-        <li><p>你離床太遠，他會有點焦慮，<strong>敲地板、敲床架，想把你叫回床邊。</strong></p></li>
+        <li><p>你離床太遠，他會有點焦慮，<strong>敲地板、敲床架，想把你<span class="nw">叫回床邊。</span></strong></p></li>
         <li><p>太久沒看到人，他會有點興奮。</p></li>
         <li><p>換一間臥室睡，他一樣找得到你：洋館裡其他的床，他都能傳送過去。</p></li>
-        <li><p>他把你當主人，<strong>想滿足你，也想滿足自己。</strong></p></li>
+        <li><p>他把你當主人，<strong>想滿足你，也想<span class="nw">滿足自己。</span></strong></p></li>
       </ul>
     </div>
   </section>
 
   <section class="room" data-reveal>
     <div class="head"><span class="badge"><svg aria-hidden="true"><use href="#scent"/></svg></span><div><small>洋館裡的其他住戶</small><h2>你身上的味道</h2></div></div>
-    <p class="lead">你身上沾到誰的味道，他都聞得出來。</p>
+    <p class="lead">你身上沾到誰的味道，他都<span class="nw">聞得出來。</span></p>
     <ul class="scents">
       <li class="card closet"><span class="swatch"><svg aria-hidden="true"><use href="#scent"/></svg></span><div class="row-head"><b>衣櫃裡的小怪物</b><em>鬧彆扭</em></div><p>對他比較有脾氣。不管在哪間臥室，都會敲離衣櫃最近的地板示威。</p></li>
       <li class="card butler"><span class="swatch"><svg aria-hidden="true"><use href="#scent"/></svg></span><div class="row-head"><b>幽靈執事</b><em>不生氣</em></div><p>喜歡也尊敬幫他洗被子和床墊的執事，會用觸手輕輕纏住執事的手道謝。</p></li>
@@ -368,12 +371,12 @@
 
   <section class="ending">
     <figure class="sunframe" data-reveal>
-      <div class="disc"><img src="images/1.jpg" alt="曬到陽光的枕頭和白色床單"></div>
+      <div class="disc"><img src="images/1.jpg" width="600" height="797" alt="曬到陽光的枕頭和白色床單"></div>
     </figure>
-    <p class="last" data-reveal>被子曬過太陽了，<br><span>早點回床邊吧。</span></p>
+    <p class="last" data-reveal>被子曬過太陽了，<br><span class="nw">早點<span class="nw">回床邊吧。</span></span></p>
     <div class="underbed">
       <span class="knock" aria-hidden="true">叩、叩</span>
-      <p class="sign">床底下的小怪物　曬過太陽的被子　怪物之館</p>
+      <p class="sign">床底下的小怪物　曬過太陽的被子<span class="nw">　怪物之館</span></p>
     </div>
   </section>
 </main>

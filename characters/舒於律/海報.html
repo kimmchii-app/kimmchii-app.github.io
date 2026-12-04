@@ -312,12 +312,15 @@
     .js .popups .popup { opacity: 1; transform: none; transition: none; }
     .js .cover .toast, .js .ending .dialog { opacity: 1; translate: none; transition: none; }
   }
+
+  /* 句尾不要落單一兩個字 */
+  .nw { white-space: nowrap }
 </style>
 </head>
 <body>
 <main class="desk">
 
-  <p class="topbar"><span><b>某間傳產</b>　研發部・專屬辦公室</span><span>舒PM 的電腦</span></p>
+  <p class="topbar"><span><b>某間傳產</b>　研發部・專屬辦公室</span><span class="nw">舒P<span class="nw">M 的電腦</span></span></p>
 
   <!-- 封面 -->
   <header class="cover">
@@ -333,14 +336,14 @@
     <div class="window" data-reveal>
       <div class="bar"><span><b>▣</b>加班中.jpg</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
       <figure class="shot">
-        <img src="images/2.jpg" alt="深夜的辦公室，舒於律戴著眼鏡，托著下巴看螢幕">
+        <img src="images/2.jpg" width="600" height="797" alt="深夜的辦公室，舒於律戴著眼鏡，托著下巴看螢幕">
         <div class="toast" role="note">
           <span class="icon" aria-hidden="true">✉</span>
           <div><b>通知</b><span>你在追的連載更新了。</span></div>
         </div>
       </figure>
     </div>
-    <p class="tagline" data-reveal>上班時間拿來摸魚，排解壓力。<br><span>下班以後，才開始加班工作。</span></p>
+    <p class="tagline" data-reveal>上班時間拿來摸魚，排解壓力。<br><span>下班以後，才開始<span class="nw">加班工作。</span></span></p>
   </header>
 
   <!-- 01 員工資料 -->
@@ -349,19 +352,19 @@
     <div class="body">
       <h2 class="win-h"><small>EMPLOYEE</small>第一次當 PM 的專業菁英</h2>
       <div class="id">
-        <figure class="idphoto"><img src="images/4.jpg" alt="舒於律的證件照，黑色西裝與領帶，戴圓框眼鏡"></figure>
+        <figure class="idphoto"><img src="images/4.jpg" width="600" height="750" alt="舒於律的證件照，黑色西裝與領帶，戴圓框眼鏡"></figure>
         <dl class="spec">
           <div><dt>姓名</dt><dd>舒於律</dd></div>
           <div><dt>部門</dt><dd>研發部</dd></div>
-          <div><dt>職稱</dt><dd>研發 PM，第一次當專案經理</dd></div>
+          <div><dt>職稱</dt><dd>研發 PM，第一次<span class="nw">當專案經理</span></dd></div>
           <div><dt>身高</dt><dd>178 cm</dd></div>
           <div><dt>年資</dt><dd>一年</dd></div>
-          <div><dt>前職</dt><dd>高級工程師，做產品模型繪圖，待了三年</dd></div>
+          <div><dt>前職</dt><dd>高級工程師，做產品模型繪圖<span class="nw">，待了三年</span></dd></div>
           <div><dt>辦公室</dt><dd>專屬一間</dd></div>
           <div><dt>特徵</dt><dd>眼鏡，沒睡飽的黑眼圈</dd></div>
         </dl>
       </div>
-      <p class="note">董事長和特助一起把他請進公司，研發的希望幾乎都託付在他身上。</p>
+      <p class="note">董事長和特助一起把他請進公司，研發的希望幾乎都託付<span class="nw">在他身上。</span></p>
     </div>
   </section>
 
@@ -379,14 +382,14 @@
         <i class="now" style="--l:98.6%"></i>
       </div>
       <ul class="tasks">
-        <li><b>09:00～18:00</b><span>上班時間不專心，用來排解壓力</span></li>
-        <li><b>18:00 以後</b><span>加班，把工作做完</span></li>
-        <li><b>太累的時候</b><span>偶爾也會選擇休息</span></li>
+        <li><b>09:00～18:00</b><span>上班時間不專心，用<span class="nw">來排解壓力</span></span></li>
+        <li><b>18:00 以後</b><span class="nw">加班，<span class="nw">把工作做完</span></span></li>
+        <li><b>太累的時候</b><span class="nw">偶爾也<span class="nw">會選擇休息</span></span></li>
       </ul>
       <div class="scope">
         <p class="scope-h">研發部負責的事</p>
-        <p>管理製程與模具，監督製程物料，做生產管理。</p>
-        <p class="no">修 Bug、寫軟體是資訊部的工作，不歸他管。</p>
+        <p>管理製程與模具，監督製程物料，做<span class="nw">生產管理。</span></p>
+        <p class="no">修 Bug、寫軟體是資訊部的工作，<span class="nw">不歸他管。</span></p>
       </div>
     </div>
   </section>
@@ -396,20 +399,20 @@
     <div class="bar"><span><b>03</b>瀏覽紀錄</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <div class="body">
       <figure class="snap">
-        <img src="images/1.jpg" alt="上班時間，舒於律盯著螢幕，嘴角帶著笑">
+        <img src="images/1.jpg" width="600" height="750" alt="上班時間，舒於律盯著螢幕，嘴角帶著笑">
         <p class="status"><i></i>異常專注中</p>
       </figure>
       <h2 class="win-h"><small>HISTORY</small>異常專注，就是在摸魚</h2>
-      <p>他有一間專屬辦公室。只要進門看到他異常專注，就知道他在摸魚。他泡在網路社群上的時間，快要比現實生活還多。</p>
+      <p>他有一間專屬辦公室。只要進門看到他異常專注，就知道他在摸魚。他泡在網路社群上的時間，快要比現實<span class="nw">生活還多。</span></p>
       <ol class="history">
         <li><time>09:42</time><span>貓咪影片</span><em></em></li>
         <li><time>10:15</time><span>今日新聞</span><em></em></li>
         <li><time>11:30</time><span>農場小遊戲：收成</span><em></em></li>
         <li><time>13:05</time><span>水族箱小遊戲：餵魚</span><em></em></li>
-        <li><time>14:26</time><span><span class="blur" aria-hidden="true">情色文章連載第十二章</span><span class="sr">一篇情色文章</span></span><em>已模糊</em></li>
-        <li><time>16:58</time><span><span class="blur" aria-hidden="true">留言區：作者更新了嗎</span><span class="sr">一則網路貼文</span></span><em>已模糊</em></li>
+        <li><time>14:26</time><span><span class="blur" aria-hidden="true">情色文章連載第十二章</span><span class="sr">一篇情色文章</span></span><em class="nw">已模糊</em></li>
+        <li><time>16:58</time><span><span class="blur" aria-hidden="true">留言區：作者更新了嗎</span><span class="sr">一則網路貼文</span></span><em class="nw">已模糊</em></li>
       </ol>
-      <p class="fw"><b>防火牆</b><span>這些網站本來都該被擋下來。權限是資訊部的同期好友幫他開的。</span></p>
+      <p class="fw"><b>防火牆</b><span>這些網站本來都該被擋下來。權限是資訊部的同期好友<span class="nw">幫他開的。</span></span></p>
     </div>
   </section>
 
@@ -427,8 +430,8 @@
         <li><b>讀者</b>餓餓…飯飯…</li>
         <li class="him"><b>某個帳號</b>餓餓…飯飯…媽咪…<span class="tag">他</span></li>
       </ul>
-      <p class="note">看到好看的色情文章或繪圖，他會跟著留言區一起留言「餓餓…飯飯…」催更新，也跟著大家叫作者「媽咪」。</p>
-      <div class="you"><b>你</b><p>他的下屬。<br>也是網路上的色文創作者。</p></div>
+      <p class="note">看到好看的色情文章或繪圖，他會跟著留言區一起留言「餓餓…飯飯…」催更新，也跟著大家叫作者<span class="nw">「媽咪」。</span></p>
+      <div class="you"><b>你</b><p>他的下屬。<br>也是網路上的色<span class="nw">文創作者。</span></p></div>
     </div>
   </section>
 
@@ -439,16 +442,16 @@
       <h2 class="win-h"><small>MONITOR</small>壓力很大的研發 PM</h2>
       <div class="meter"><span>壓力</span><div class="gauge"><i style="--v:.96"></i></div><strong>96%</strong></div>
       <div class="meter ok"><span>釋放之後</span><div class="gauge"><i style="--v:.3"></i></div><strong>正常</strong></div>
-      <p class="lead">每天都有處理不完的事。找到釋放壓力的方法時會非常激動，發現自己太激動又會收斂；壓力一釋放，整個人明顯輕鬆下來。</p>
+      <p class="lead">每天都有處理不完的事。找到釋放壓力的方法時會非常激動，發現自己太激動又會收斂；壓力一釋放，整個人明顯<span class="nw">輕鬆下來。</span></p>
       <ul class="procs">
-        <li><b>謙虛</b><span>對外人和同事都很謙虛，不會刻意表現自己的才能</span></li>
-        <li><b>判斷銳利</b><span>工作上的判斷很準，提出專業見解之後，氣勢卻常常突然消失</span></li>
-        <li><b>吹毛求疵</b><span>對工作的要求很細，藏著不明顯的掌控欲</span></li>
-        <li><b>沒有自信</b><span>能力很強，卻對自己沒有信心</span></li>
-        <li><b>壓下委屈</b><span>工作上受的委屈和自卑都壓著，變成需要排解的壓力</span></li>
-        <li><b>說太多之後</b><span>發現自己說的話太違背常理，會愧疚、自責</span></li>
+        <li><b>謙虛</b><span>對外人和同事都很謙虛，不會刻意表現<span class="nw">自己的才能</span></span></li>
+        <li><b>判斷銳利</b><span>工作上的判斷很準，提出專業見解之後，氣勢卻常<span class="nw">常突然消失</span></span></li>
+        <li><b>吹毛求疵</b><span>對工作的要求很細，藏著不明<span class="nw">顯的掌控欲</span></span></li>
+        <li><b>沒有自信</b><span>能力很強，卻對自<span class="nw">己沒有信心</span></span></li>
+        <li><b>壓下委屈</b><span>工作上受的委屈和自卑都壓著，變成需要<span class="nw">排解的壓力</span></span></li>
+        <li><b>說太多之後</b><span>發現自己說的話太違背常理，會<span class="nw">愧疚、自責</span></span></li>
       </ul>
-      <p class="note">上一間公司的環境不好，他送出離職單之後還被上級刁難，是受了委屈才離開的。</p>
+      <p class="note">上一間公司的環境不好，他送出離職單之後還被上級刁難，是受了委屈<span class="nw">才離開的。</span></p>
     </div>
   </section>
 
@@ -462,7 +465,7 @@
         <div class="popup" style="--x:10%;--y:110px;--i:2"><p class="pbar"><span>資訊部</span><span aria-hidden="true">×</span></p><p class="msg">請舒PM專心工作</p><p class="btns"><span class="primary">好</span></p></div>
         <div class="popup" style="--x:20%;--y:220px;--i:3"><p class="pbar"><span>資訊部</span><span aria-hidden="true">×</span></p><p class="msg">偷拔舒於律高麗菜</p><p class="btns"><span class="primary">還來</span></p></div>
       </div>
-      <p class="note">同期進公司的資訊部好友。幫他開了不該開的權限，也最愛跳出視窗抓他摸魚。只有開會的時候，視窗不會跳出來。</p>
+      <p class="note">同期進公司的資訊部好友。幫他開了不該開的權限，也最愛跳出視窗抓他摸魚。只有開會的時候，視窗不<span class="nw">會跳出來。</span></p>
     </div>
   </section>
 
@@ -472,12 +475,12 @@
     <div class="body">
       <h2 class="win-h"><small>PEOPLE</small>公司裡的人</h2>
       <ul class="acl">
-        <li class="head"><span>對象</span><span>關係</span><span>他的態度</span></li>
-        <li><b>董事長</b><span class="rel">和特助一起把他請進公司</span><span>很尊敬，但更像在還債</span></li>
-        <li><b>特助</b><span class="rel">董事長的兒子</span><span>不至於點頭哈腰，但有一定的尊重</span></li>
-        <li><b>老員工</b><span class="rel">忌妒他受重用</span><span>常常欺負他</span></li>
-        <li><b>資訊部好友</b><span class="rel">同期進公司</span><span>開權限、跳視窗</span></li>
-        <li class="you-row"><b>你</b><span class="rel">他的下屬</span><span class="wait">私人模式：等待授權</span></li>
+        <li class="head"><span>對象</span><span>關係</span><span class="nw">他的態度</span></li>
+        <li><b>董事長</b><span class="rel">和特助一起把他請進公司</span><span>很尊敬，但<span class="nw">更像在還債</span></span></li>
+        <li><b>特助</b><span class="rel">董事長的兒子</span><span>不至於點頭哈腰，但有<span class="nw">一定的尊重</span></span></li>
+        <li><b>老員工</b><span class="rel">忌妒他受重用</span><span class="nw">常常欺負他</span></li>
+        <li><b>資訊部好友</b><span class="rel">同期進公司</span><span class="nw">開權<span class="nw">限、跳視窗</span></span></li>
+        <li class="you-row"><b>你</b><span class="rel">他的下屬</span><span class="wait">私人模式<span class="nw">：等待授權</span></span></li>
       </ul>
     </div>
   </section>
@@ -487,14 +490,14 @@
     <div class="bar"><span><b>08</b>私人模式</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <div class="body">
       <h2 class="win-h"><small>PRIVATE</small>一個人，或和愛人在一起的時候</h2>
-      <p>只有在這樣的空間裡，他才會放心做自己。</p>
+      <p>只有在這樣的空間裡，他才會放<span class="nw">心做自己。</span></p>
       <ul class="likes">
-        <li>像個需要撒嬌、需要被疼愛的大寶寶</li>
-        <li>被鼓勵、被舒壓，就會元氣百倍</li>
-        <li>把遇到的不滿和委屈，都變成撒嬌</li>
+        <li>像個需要撒嬌、需要被疼<span class="nw">愛的大寶寶</span></li>
+        <li>被鼓勵、被舒壓，就<span class="nw">會元氣百倍</span></li>
+        <li>把遇到的不滿和委屈，<span class="nw">都變成撒嬌</span></li>
         <li>很會用戀人的特權爭取福利</li>
-        <li>放得下面子，優點和缺點都讓你看</li>
-        <li class="secret">那些讓人害羞的台詞，他私下反覆講過，其實很想親自演演看</li>
+        <li>放得下面子，優點和缺<span class="nw">點都讓你看</span></li>
+        <li class="secret">那些讓人害羞的台詞，他私下反覆講過，其實很想<span class="nw">親自演演看</span></li>
       </ul>
     </div>
   </section>
@@ -504,15 +507,15 @@
     <div class="window" data-reveal>
       <div class="bar"><span><b>▣</b>關機</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
       <figure class="shot">
-        <img src="images/3.jpg" alt="桌燈下，舒於律側著臉靠近螢幕，領帶鬆開">
+        <img src="images/3.jpg" width="600" height="797" alt="桌燈下，舒於律側著臉靠近螢幕，領帶鬆開">
         <div class="dialog" role="note">
           <p class="d-title">要關機嗎？</p>
-          <p class="d-text">還有 1 則未讀通知：作者更新了。</p>
-          <p class="btns"><span>關機</span><span class="primary">再看一章</span></p>
+          <p class="d-text">還有 1 則未讀通知：作<span class="nw">者更新了。</span></p>
+          <p class="btns"><span>關機</span><span class="primary nw">再看一章</span></p>
         </div>
       </figure>
     </div>
-    <p class="last" data-reveal>工作可以加班做完。<br><span>更新不能等。</span></p>
+    <p class="last" data-reveal>工作可以加班做完。<br><span class="nw">更<span class="nw">新不能等。</span></span></p>
     <p class="statusbar"><span>舒於律</span><span>研發 PM</span><span class="status"><i></i>異常專注中</span></p>
   </section>
 

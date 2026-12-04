@@ -310,6 +310,9 @@
     .swipe { display: block; margin-top: 8px; font-size: 12.5px; text-align: center; color: var(--muted); }
     .hud { font-size: 10.5px; letter-spacing: .14em; }
   }
+
+  /* 句尾不要落單一兩個字 */
+  .nw { white-space: nowrap }
 </style>
 </head>
 <body>
@@ -317,11 +320,11 @@
 
   <!-- 封面 -->
   <header class="cover">
-    <img class="still" src="images/吊鉤.webp" alt="">
-    <video data-play muted loop playsinline preload="auto" poster="../images/posters/十二殺-吊鉤.webp" aria-hidden="true">
+    <img class="still" src="images/吊鉤.webp" width="1280" height="717" alt="">
+    <video data-play muted loop playsinline preload="auto" poster="images/吊鉤.webp" aria-hidden="true">
       <source src="images/吊鉤.mp4" type="video/mp4">
     </video>
-    <p class="hud"><span>虛擬實境恐怖遊戲</span><span>殺手 1｜寶箱 12</span></p>
+    <p class="hud"><span>虛擬實境恐怖遊戲</span><span>殺手 1｜<span class="nw">寶箱 12</span></span></p>
     <div class="cover-title">
       <h1 class="sr-only">逃離絕境 十二殺：費美洛斯屠宰場</h1>
       <img src="images/標題.webp" width="1271" height="391" alt="逃離絕境　十二殺：費美洛斯屠宰場　只差最後一個">
@@ -333,7 +336,7 @@
   <section>
     <p class="tag" data-reveal>系統提示</p>
     <h2 data-reveal>歡迎進入絕境</h2>
-    <p class="lead" data-reveal>這是一場虛擬實境恐怖遊戲。鐵鏽刮破皮膚的痛、冷藏庫的冷，都真實得讓人分不清虛實。只有視野邊緣偶爾閃過一行半透明的系統字，眨一下眼就沒了。</p>
+    <p class="lead" data-reveal>這是一場虛擬實境恐怖遊戲。鐵鏽刮破皮膚的痛、冷藏庫的冷，都真實得讓人分不清虛實。只有視野邊緣偶爾閃過一行半透明的系統字，眨一下<span class="nw">眼就沒了。</span></p>
     <ol class="rulebook">
       <li data-reveal><span class="k">殺手</span><p>只有一個：絞肉機。</p></li>
       <li data-reveal><span class="k">寶箱</span><p>全廠十二個，只有一個裝著信物「午餐盒子」。</p></li>
@@ -357,13 +360,13 @@
         <div><dt>死亡年齡</dt><dd class="big">30</dd></div>
         <div><dt>身高</dt><dd class="big">186</dd></div>
         <div><dt>信物</dt><dd>午餐盒子</dd></div>
-        <div><dt>外表</dt><dd>乾燥稻草色的金髮，深綠色眼睛，一張被殺意埋沒的俊臉</dd></div>
+        <div><dt>外表</dt><dd>乾燥稻草色的金髮，深綠色眼睛，一張被殺意<span class="nw">埋沒的俊臉</span></dd></div>
         <div><dt>衣著</dt><dd>橘色連身工作服，沾著血跡</dd></div>
         <div><dt>語言</dt><dd>法文</dd></div>
       </dl>
     </article>
-    <p data-reveal>屠宰場工傷死亡意外的主謀。他殺了太多員工，被永生困在屠宰場裡，永世不得超生。</p>
-    <p data-reveal>他已經收集了十一個活人肉醬罐頭。只要再找到一個，就能離開屠宰場。</p>
+    <p data-reveal>屠宰場工傷死亡意外的主謀。他殺了太多員工，被永生困在屠宰場裡，永世<span class="nw">不得超生。</span></p>
+    <p data-reveal>他已經收集了十一個活人肉醬罐頭。只要再找到一個，就能離<span class="nw">開屠宰場。</span></p>
   </section>
 
   <!-- 他怎麼找到你 -->
@@ -389,8 +392,8 @@
         </ul>
       </div>
     </div>
-    <p class="approach" data-reveal>他靠近之前，你會先聽見靴子踩過積水和格柵板、金屬拖過地面，還有低低的法語哼唱。</p>
-    <p class="warn" data-reveal>鋼骨會傳聲，方向常常判斷錯。以為在背後的聲音，其實在頭頂的步道上。</p>
+    <p class="approach" data-reveal>他靠近之前，你會先聽見靴子踩過積水和格柵板、金屬拖過地面，還有低低的<span class="nw">法語哼唱。</span></p>
+    <p class="warn" data-reveal>鋼骨會傳聲，方向常常判斷錯。以為在背後的聲音，其實在頭頂<span class="nw">的步道上。</span></p>
   </section>
 
   <!-- 平面圖：照菜菜子提供的平面圖重畫 -->
@@ -485,7 +488,7 @@
         <g class="chest" data-chest="12" tabindex="0" role="button" aria-label="寶箱 12" transform="translate(91 724)"><circle r="14"/><text y="6">12</text></g>
       </svg>
       </div>
-      <p class="swipe" aria-hidden="true">← 左右滑動，看完整平面圖 →</p>
+      <p class="swipe" aria-hidden="true">← 左右滑動，看完整<span class="nw">平面圖 →</span></p>
       <figcaption class="legend">
         <span><i class="lg-chest"></i>寶箱</span>
         <span><i class="lg-exit"></i>出口</span>
@@ -494,20 +497,20 @@
         <span><i class="lg-cold"></i>冷區</span>
       </figcaption>
     </figure>
-    <p class="pick" id="pick" aria-live="polite">點地圖上的編號，看寶箱藏在哪裡。</p>
+    <p class="pick" id="pick" aria-live="polite">點地圖上的編號，看寶箱<span class="nw">藏在哪裡。</span></p>
     <ol class="chests">
-      <li data-chest="1"><span><b>卸貨平台</b>運豬貨車駕駛座下的鐵製工具箱</span></li>
-      <li data-chest="2"><span><b>繫留欄</b>最裡側欄位的飼料桶，要把手伸進去撈</span></li>
-      <li data-chest="3"><span><b>屠宰線</b>燙毛槽旁的鐵皮工具櫃</span></li>
-      <li data-chest="4"><span><b>屠宰線</b>吊鉤軌道上的帆布袋，拉鍊條會發出很大的聲音</span></li>
-      <li data-chest="5"><span><b>冷藏庫</b>最深處、豬屍後方的保麗龍箱，凍在地上，要用力扳開</span></li>
-      <li data-chest="6"><span><b>加工廠</b>香料室鐵架最上層，要踩著東西才拿得到</span></li>
-      <li data-chest="7"><span><b>加工廠</b>出貨區的成品紙箱，要把箱子搬開</span></li>
-      <li data-chest="8"><span><b>辦公區</b>主管室辦公桌上鎖的抽屜，要找鑰匙或撬開</span></li>
-      <li data-chest="9"><span><b>辦公區</b>檔案室的保險櫃，密碼寫在某個地方</span></li>
-      <li data-chest="10"><span><b>員工食堂</b>廚房最底層的食材櫃</span></li>
-      <li data-chest="11"><span><b>更衣室</b>其中一格置物櫃，位置每次輪迴都不同</span></li>
-      <li data-chest="12"><span><b>地下</b>鍋爐後方的鐵製工具箱</span></li>
+      <li data-chest="1"><span><b>卸貨平台</b>運豬貨車駕駛座下的<span class="nw">鐵製工具箱</span></span></li>
+      <li data-chest="2"><span><b>繫留欄</b>最裡側欄位的飼料桶，要把<span class="nw">手伸進去撈</span></span></li>
+      <li data-chest="3"><span><b>屠宰線</b>燙毛槽旁的<span class="nw">鐵皮工具櫃</span></span></li>
+      <li data-chest="4"><span><b>屠宰線</b>吊鉤軌道上的帆布袋，拉鍊條會發出<span class="nw">很大的聲音</span></span></li>
+      <li data-chest="5"><span><b>冷藏庫</b>最深處、豬屍後方的保麗龍箱，凍在地上，<span class="nw">要用力扳開</span></span></li>
+      <li data-chest="6"><span><b>加工廠</b>香料室鐵架最上層，要踩著東<span class="nw">西才拿得到</span></span></li>
+      <li data-chest="7"><span><b>加工廠</b>出貨區的成品紙箱，要<span class="nw">把箱子搬開</span></span></li>
+      <li data-chest="8"><span><b>辦公區</b>主管室辦公桌上鎖的抽屜，要找<span class="nw">鑰匙或撬開</span></span></li>
+      <li data-chest="9"><span><b>辦公區</b>檔案室的保險櫃，密碼寫<span class="nw">在某個地方</span></span></li>
+      <li data-chest="10"><span><b>員工食堂</b>廚房最底<span class="nw">層的食材櫃</span></span></li>
+      <li data-chest="11"><span><b>更衣室</b>其中一格置物櫃，位置每次<span class="nw">輪迴都不同</span></span></li>
+      <li data-chest="12"><span><b>地下</b>鍋爐後方的<span class="nw">鐵製工具箱</span></span></li>
     </ol>
   </section>
 
@@ -531,35 +534,35 @@
       <article class="report" data-reveal>
         <p class="where">主管室・抽屜</p>
         <h3>事故報告</h3>
-        <p class="typed">員工凡米洛操作不當，自行跌入。</p>
+        <p class="typed">員工凡米洛操作不當，<span class="nw">自行跌入。</span></p>
       </article>
       <article class="report" data-reveal>
         <p class="where">檔案室・保險櫃</p>
         <h3>手寫的原始報告</h3>
         <p class="redacted" role="img" aria-label="內容被遮住了"><span></span><span></span><span></span></p>
-        <p class="hint">保險櫃的密碼，寫在某個地方。</p>
+        <p class="hint">保險櫃的密碼，寫在<span class="nw">某個地方。</span></p>
       </article>
     </div>
     <p class="pile" data-reveal aria-hidden="true"><span>結案</span><span>結案</span><span>結案</span><span>結案</span><span>結案</span><span>結案</span><span>結案</span><span>結案</span><span>結案</span><span>結案</span><span>結案</span></p>
-    <p data-reveal>另外還有十一份事故報告，每一份都蓋著「結案」印章。</p>
-    <p data-reveal>絞肉機室的護欄有一段是斷的。斷口不是鏽蝕。</p>
+    <p data-reveal>另外還有十一份事故報告，每一份都蓋著「結<span class="nw">案」印章。</span></p>
+    <p data-reveal>絞肉機室的護欄有一段是斷的。斷口<span class="nw">不是鏽蝕。</span></p>
   </section>
 
   <!-- 第十二格 -->
   <section class="shelf">
     <figure>
-      <img class="still" src="images/罐頭.webp" alt="">
-      <video data-play muted loop playsinline preload="metadata" poster="../images/posters/十二殺-罐頭.webp" aria-hidden="true">
+      <img class="still" src="images/罐頭.webp" width="1280" height="717" alt="">
+      <video data-play muted loop playsinline preload="metadata" poster="images/罐頭.webp" aria-hidden="true">
         <source src="images/罐頭.mp4" type="video/mp4">
       </video>
     </figure>
     <div class="shelf-in">
       <p class="tag" data-reveal>絞肉機室</p>
       <h2 data-reveal>第十二格</h2>
-      <p data-reveal>絞肉機室在加工廠最深處，是昆汀死去的地方，也是絞肉機的巢穴。這裡的門永遠關不上。</p>
-      <p data-reveal>牆邊的鐵架上放著十一個大型罐頭，標籤是手寫的，寫著名字和日期。</p>
-      <p class="climax" data-reveal>第十二格空著。標籤已經貼好，名字那欄是空白的。</p>
-      <p class="fr" data-reveal lang="fr">Ah… le douzième.<small lang="zh-Hant-TW">（啊……第十二個。）</small></p>
+      <p data-reveal>絞肉機室在加工廠最深處，是昆汀死去的地方，也是絞肉機的巢穴。這裡的門永<span class="nw">遠關不上。</span></p>
+      <p data-reveal>牆邊的鐵架上放著十一個大型罐頭，標籤是手寫的，寫著名<span class="nw">字和日期。</span></p>
+      <p class="climax" data-reveal>第十二格空著。標籤已經貼好，名字那欄<span class="nw">是空白的。</span></p>
+      <p class="fr" data-reveal lang="fr">Ah… le douzième.<small lang="zh-Hant-TW">（啊……第<span class="nw">十二個。）</span></small></p>
     </div>
   </section>
 
@@ -567,33 +570,33 @@
   <section class="after">
     <p class="tag" data-reveal>遊戲結束以後</p>
     <h2 data-reveal>如果你帶著午餐盒子逃出去</h2>
-    <p class="table" data-reveal>員工食堂是全廠怨氣最淡的地方。最角落靠窗的位置，有一張擺得很整齊的桌子，椅子靠好，桌面擦得很乾淨。桌上有一圈長方形的印子，大小剛好是一個午餐盒。</p>
+    <p class="table" data-reveal>員工食堂是全廠怨氣最淡的地方。最角落靠窗的位置，有一張擺得很整齊的桌子，椅子靠好，桌面擦得很乾淨。桌上有一圈長方形的印子，大小剛好是一<span class="nw">個午餐盒。</span></p>
     <article class="quentin" data-reveal>
       <figure><img src="images/4.jpg" width="600" height="800" alt="昆汀·凡米洛"></figure>
       <div>
         <p class="org">屠宰場加工員</p>
         <p class="q-name">昆汀·凡米洛</p>
-        <p class="q-intro">獨自生活，沉默寡言，性格孤僻。他每天中午在員工食堂打開自己的午餐盒子，那是他唯一會笑的時候。</p>
+        <p class="q-intro">獨自生活，沉默寡言，性格孤僻。他每天中午在員工食堂打開自己的午餐盒子，那是他唯一會<span class="nw">笑的時候。</span></p>
       </div>
     </article>
     <ul class="facts">
-      <li data-reveal>嘴巴太挑剔，常嫌別人飯做得沒有自己好，因此被孤立。之後他默默藏起自己的好，等一個能表現給人看、值得被稱讚的時候。</li>
-      <li data-reveal>其實很會做飯，對餐具、廚房和餐食都很堅持，遇到不滿意的菜會想重做。他自嘲是法國人血統的關係。</li>
-      <li data-reveal>父親是被餐廳開除的廚師，做飯十分好吃。昆汀的廚藝和對用餐的態度都學自父親，一樣嚴苛。</li>
+      <li data-reveal>嘴巴太挑剔，常嫌別人飯做得沒有自己好，因此被孤立。之後他默默藏起自己的好，等一個能表現給人看、值得被稱<span class="nw">讚的時候。</span></li>
+      <li data-reveal>其實很會做飯，對餐具、廚房和餐食都很堅持，遇到不滿意的菜會想重做。他自嘲是法國人血<span class="nw">統的關係。</span></li>
+      <li data-reveal>父親是被餐廳開除的廚師，做飯十分好吃。昆汀的廚藝和對用餐的態度都學自父親，<span class="nw">一樣嚴苛。</span></li>
     </ul>
     <h3 data-reveal>回到現實以後</h3>
     <ul class="facts">
-      <li data-reveal>他從遊戲出來時，會穿過一道連接虛擬與現實的傳送門。那道門最後會變成他的信物：午餐盒子。</li>
-      <li data-reveal>戾氣和怨氣散去，他成為一個普通的男鬼。只有你看得見他，也只有你碰得到他。</li>
-      <li data-reveal>他會做飯、洗衣、做家務。像被綁上命定的契約，他會跟著你一起生活。</li>
-      <li data-reveal>他不再那麼兇殘，卻更在乎你的想法，也更想獨佔你。</li>
+      <li data-reveal>他從遊戲出來時，會穿過一道連接虛擬與現實的傳送門。那道門最後會變成他的信物：<span class="nw">午餐盒子。</span></li>
+      <li data-reveal>戾氣和怨氣散去，他成為一個普通的男鬼。只有你看得見他，也只有你<span class="nw">碰得到他。</span></li>
+      <li data-reveal>他會做飯、洗衣、做家務。像被綁上命定的契約，他會跟著你<span class="nw">一起生活。</span></li>
+      <li data-reveal>他不再那麼兇殘，卻更在乎你的想法，也更<span class="nw">想獨佔你。</span></li>
     </ul>
   </section>
 
   <!-- 結尾 -->
   <section class="end">
-    <p class="sys-line" data-reveal>【逃離絕境·十二殺｜費美洛斯屠宰場】</p>
-    <p class="line" data-reveal>帶著午餐盒子逃出去，<br>他會跟你一起回到現實。</p>
+    <p class="sys-line" data-reveal>【逃離絕境·十二殺｜費美洛<span class="nw">斯屠宰場】</span></p>
+    <p class="line" data-reveal>帶著午餐盒子逃出去，<br>他會跟你一起<span class="nw">回到現實。</span></p>
   </section>
 
 </main>

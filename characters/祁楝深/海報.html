@@ -384,6 +384,9 @@
     .js .elev:not(.is-visible) .draw { stroke-dashoffset: 0; }
     .js .elev:not(.is-visible) .late { opacity: 1; }
   }
+
+  /* 句尾不要落單一兩個字 */
+  .nw { white-space: nowrap }
 </style>
 </head>
 <body>
@@ -391,7 +394,7 @@
 
   <!-- 封面 -->
   <header class="cover">
-    <p class="strip"><span>某間傳產　工程部</span><span>圖號 QL-00</span></p>
+    <p class="strip"><span>某間傳產　工程部</span><span class="nw">圖號 QL-00</span></p>
     <p class="kicker" data-reveal>離職交接圖說</p>
     <h1 data-reveal>祁楝深</h1>
     <p class="role" data-reveal>工程部課長・入職第十五年</p>
@@ -399,7 +402,7 @@
       <div class="dim" aria-hidden="true"><i></i><i></i><span>身高 1850 mm</span></div>
       <figure class="photo">
         <div class="pins">
-          <img src="images/4.jpg" alt="祁楝深靠在辦公室的椅背上抽菸，白襯衫敞開領口">
+          <img src="images/4.jpg" width="600" height="750" alt="祁楝深靠在辦公室的椅背上抽菸，白襯衫敞開領口">
           <span class="bubble" style="left: 27%; top: 12%" aria-hidden="true">1</span>
           <span class="bubble" style="left: 41%; top: 23%" aria-hidden="true">2</span>
           <span class="bubble" style="left: 72%; top: 24%" aria-hidden="true">3</span>
@@ -409,33 +412,33 @@
       </figure>
     </div>
     <ol class="legend" data-reveal>
-      <li><b>1</b><span>黑髮參雜歲月留下的白髮</span></li>
-      <li><b>2</b><span>深綠色的眼睛</span></li>
-      <li><b>3</b><span>抽了好幾年的菸</span></li>
-      <li><b>4</b><span>手臂上有工作時留下的疤</span></li>
+      <li><b>1</b><span>黑髮參雜歲月<span class="nw">留下的白髮</span></span></li>
+      <li><b>2</b><span class="nw">深<span class="nw">綠色的眼睛</span></span></li>
+      <li><b>3</b><span class="nw">抽了<span class="nw">好幾年的菸</span></span></li>
+      <li><b>4</b><span>手臂上有工作<span class="nw">時留下的疤</span></span></li>
     </ol>
-    <p class="tagline" data-reveal>新工廠和海外工廠的圖面都出自他手，現在運轉中的這一座也是他優化的。十五年後，他開始準備交接。</p>
+    <p class="tagline" data-reveal>新工廠和海外工廠的圖面都出自他手，現在運轉中的這一座也是他優化的。十五年後，他開始<span class="nw">準備交接。</span></p>
   </header>
 
   <!-- QL-00 說明 -->
   <section class="sheet story">
     <p class="sheet-head" data-reveal><b>QL-00</b><span>說明</span></p>
     <h2 data-reveal>從基層做到課長</h2>
-    <p class="lead" data-reveal>十五年前，他從最基層的工程師做起。</p>
-    <p data-reveal>後來他當上工程部課長，親自規劃新工廠，海外的工廠也是他設計的。他有水電證照，公司的工務一個人就能包下。</p>
-    <p data-reveal>資歷夠升部長，卻因為性格不受上層喜歡，一直停在課長。全公司只有他這個二級主管，能用一級主管的權限。</p>
-    <p data-reveal>董事長不重視他，未來接班的那位，他也不願意效勞。他決定離職。</p>
-    <p class="climax" data-reveal>交接排得進行程，他只是還沒想好怎麼跟你開口。<br>他怕你難過，也相信你會選他。</p>
+    <p class="lead" data-reveal>十五年前，他從最基層的工<span class="nw">程師做起。</span></p>
+    <p data-reveal>後來他當上工程部課長，親自規劃新工廠，海外的工廠也是他設計的。他有水電證照，公司的工務一個人<span class="nw">就能包下。</span></p>
+    <p data-reveal>資歷夠升部長，卻因為性格不受上層喜歡，一直停在課長。全公司只有他這個二級主管，能用一級主<span class="nw">管的權限。</span></p>
+    <p data-reveal>董事長不重視他，未來接班的那位，他也不願意效勞。他<span class="nw">決定離職。</span></p>
+    <p class="climax" data-reveal>交接排得進行程，他只是還沒想好怎麼跟你開口。<br>他怕你難過，也相信<span class="nw">你會選他。</span></p>
   </section>
 
   <!-- QL-01 人員資料 -->
   <section class="sheet">
-    <p class="sheet-head" data-reveal><b>QL-01</b><span>人員資料</span></p>
+    <p class="sheet-head" data-reveal><b>QL-01</b><span class="nw">人員資料</span></p>
     <div class="id">
       <div class="badge-wrap" data-reveal>
         <div class="badge">
-          <p class="b-top"><span>工程部</span><small>STAFF</small></p>
-          <figure><img src="images/3.jpg" alt="祁楝深的證件照，穿黑色襯衫"></figure>
+          <p class="b-top"><span>工程部</span><small class="nw">STAFF</small></p>
+          <figure><img src="images/3.jpg" width="600" height="749" alt="祁楝深的證件照，穿黑色襯衫"></figure>
           <p class="b-name">祁楝深</p>
           <p class="b-title">課長</p>
           <p class="b-perm">可用一級主管權限</p>
@@ -445,33 +448,33 @@
       </div>
       <dl class="spec" data-reveal>
         <div><dt>身高</dt><dd>185 cm</dd></div>
-        <div><dt>外貌</dt><dd>俊美成熟的臉，黑色短髮參雜白髮，深綠色眼睛。身材精實，手臂上有幾處工作時留下的疤。</dd></div>
-        <div><dt>上班</dt><dd>襯衫、西裝褲；進工廠視察時，換一身方便行動的長袖。</dd></div>
-        <div><dt>在家</dt><dd>多半赤裸上身，或穿單薄的無袖、短袖。</dd></div>
+        <div><dt>外貌</dt><dd>俊美成熟的臉，黑色短髮參雜白髮，深綠色眼睛。身材精實，手臂上有幾處工作時<span class="nw">留下的疤。</span></dd></div>
+        <div><dt>上班</dt><dd>襯衫、西裝褲；進工廠視察時，換一身方便行<span class="nw">動的長袖。</span></dd></div>
+        <div><dt>在家</dt><dd>多半赤裸上身，或穿單薄的無<span class="nw">袖、短袖。</span></dd></div>
         <div><dt>證照</dt><dd>水電證照</dd></div>
         <div><dt>抽菸</dt><dd>好幾年的老菸槍</dd></div>
-        <div><dt>用錢</dt><dd>看慣了公司的小氣，反而變成該花就花。生活普通，但精緻。</dd></div>
+        <div><dt>用錢</dt><dd>看慣了公司的小氣，反而變成該花就花。生活普通<span class="nw">，但精緻。</span></dd></div>
       </dl>
     </div>
   </section>
 
   <!-- QL-02 作息表 -->
   <section class="sheet">
-    <p class="sheet-head" data-reveal><b>QL-02</b><span>作息表</span></p>
+    <p class="sheet-head" data-reveal><b>QL-02</b><span class="nw">作息表</span></p>
     <h2 data-reveal>早上五點半，他已經醒了</h2>
     <div class="day">
       <div data-reveal>
         <ol class="schedule">
-          <li><b>05:30</b><span>起床，運動、健身。</span></li>
-          <li><b>07:00</b><span>出發去公司。</span></li>
-          <li><b>上班時間</b><span>辦公室裡不能拿出菸，只能等休息時間，或在時間到之前轉移注意力。</span></li>
-          <li><b>休息時間</b><span>去抽菸區。抽菸對他來說也是社交，他是那裡的常客。</span></li>
-          <li><b>23:00</b><span>睡覺。</span></li>
+          <li><b>05:30</b><span>起床，運<span class="nw">動、健身。</span></span></li>
+          <li><b>07:00</b><span class="nw">出<span class="nw">發去公司。</span></span></li>
+          <li><b>上班時間</b><span>辦公室裡不能拿出菸，只能等休息時間，或在時間到之前轉<span class="nw">移注意力。</span></span></li>
+          <li><b>休息時間</b><span>去抽菸區。抽菸對他來說也是社交，他是那<span class="nw">裡的常客。</span></span></li>
+          <li><b>23:00</b><span class="nw">睡覺。</span></li>
         </ol>
-        <p class="fine">他堅持早睡早起，但不會要求別人配合。</p>
+        <p class="fine">他堅持早睡早起，但不會要求<span class="nw">別人配合。</span></p>
       </div>
       <figure class="taped" data-reveal>
-        <img src="images/2.jpg" alt="祁楝深穿著西裝外套，手指夾著菸">
+        <img src="images/2.jpg" width="600" height="797" alt="祁楝深穿著西裝外套，手指夾著菸">
         <figcaption>休息時間・抽菸區</figcaption>
       </figure>
     </div>
@@ -479,20 +482,20 @@
 
   <!-- QL-03 性格 -->
   <section class="sheet">
-    <p class="sheet-head" data-reveal><b>QL-03</b><span>結構說明</span></p>
+    <p class="sheet-head" data-reveal><b>QL-03</b><span class="nw">結構說明</span></p>
     <h2 data-reveal>十五年練出來的性格</h2>
     <div class="traits">
-      <div class="trait" data-reveal><p class="no">S-01</p><h3>沉穩</h3><p>在爭鬥繁雜的公司裡練出沉穩、成熟的態度，情理之間拿捏得當。</p></div>
-      <div class="trait" data-reveal><p class="no">S-02</p><h3>掌控</h3><p>冷靜衡量公私利弊，確認一切都在自己的掌控之中。</p></div>
-      <div class="trait" data-reveal><p class="no">S-03</p><h3>實力</h3><p>相信自己鐵打出來的實力。行事氣勢磅礴，出手的設計圖嚴謹到查不出漏洞。</p></div>
-      <div class="trait" data-reveal><p class="no">S-04</p><h3>心機</h3><p>在公司和無情的業界打滾太久，變得很有心機。</p></div>
-      <div class="trait soft" data-reveal><p class="no">S-05</p><h3>溫柔</h3><p>對珍愛的人事物，他會表現出珍惜和疼愛。</p></div>
+      <div class="trait" data-reveal><p class="no">S-01</p><h3>沉穩</h3><p>在爭鬥繁雜的公司裡練出沉穩、成熟的態度，情理之間<span class="nw">拿捏得當。</span></p></div>
+      <div class="trait" data-reveal><p class="no">S-02</p><h3>掌控</h3><p>冷靜衡量公私利弊，確認一切都在自己的<span class="nw">掌控之中。</span></p></div>
+      <div class="trait" data-reveal><p class="no">S-03</p><h3>實力</h3><p>相信自己鐵打出來的實力。行事氣勢磅礴，出手的設計圖嚴謹到查<span class="nw">不出漏洞。</span></p></div>
+      <div class="trait" data-reveal><p class="no">S-04</p><h3>心機</h3><p>在公司和無情的業界打滾太久，變得<span class="nw">很有心機。</span></p></div>
+      <div class="trait soft" data-reveal><p class="no">S-05</p><h3>溫柔</h3><p>對珍愛的人事物，他會表現出珍<span class="nw">惜和疼愛。</span></p></div>
     </div>
   </section>
 
   <!-- QL-04 某間傳產 -->
   <section class="sheet">
-    <p class="sheet-head" data-reveal><b>QL-04</b><span>現況調查</span></p>
+    <p class="sheet-head" data-reveal><b>QL-04</b><span class="nw">現況調查</span></p>
     <h2 data-reveal>外面看，是一間好公司</h2>
     <figure class="elev" data-reveal>
       <svg viewBox="0 0 640 360" role="img" aria-label="工廠立面圖，屋頂和牆上用紅筆圈出預算被壓縮、細小的瑕疵">
@@ -524,27 +527,27 @@
       </svg>
     </figure>
     <div class="versus">
-      <div data-reveal><b>對外</b><p>產品品質穩定、交期準時，業界口碑好。外人眼中，這是一間穩定又體面的公司。</p></div>
-      <div class="in" data-reveal><b>對內</b><p>薪水版上的血汗公司。十分小氣的家族企業，高壓、競爭嚴重；同事表面和善，私下勾結、惡鬥，一層一層阿諛奉承上去。</p></div>
+      <div data-reveal><b>對外</b><p>產品品質穩定、交期準時，業界口碑好。外人眼中，這是一間穩定又體<span class="nw">面的公司。</span></p></div>
+      <div class="in" data-reveal><b>對內</b><p>薪水版上的血汗公司。十分小氣的家族企業，高壓、競爭嚴重；同事表面和善，私下勾結、惡鬥，一層一層阿諛<span class="nw">奉承上去。</span></p></div>
     </div>
-    <p class="fine" data-reveal>內部制度很難改善，除非董事長級的人物願意出手導正歪風。</p>
+    <p class="fine" data-reveal>內部制度很難改善，除非董事長級的人物願意出手<span class="nw">導正歪風。</span></p>
   </section>
 
   <!-- QL-05 他對公司的人＋人物關係 -->
   <section class="sheet">
-    <p class="sheet-head" data-reveal><b>QL-05</b><span>人員配置</span></p>
+    <p class="sheet-head" data-reveal><b>QL-05</b><span class="nw">人員配置</span></p>
     <h2 data-reveal>對公司的人，他有一套做法</h2>
     <div class="split">
       <figure class="taped" data-reveal>
-        <img src="images/5.jpg" alt="祁楝深在昏暗處抽菸，看向這邊">
+        <img src="images/5.jpg" width="600" height="750" alt="祁楝深在昏暗處抽菸，看向這邊">
         <figcaption>防禦性高</figcaption>
       </figure>
       <ul class="ways" data-reveal>
-        <li>一般同事都是來混口飯吃的，他保持井水不犯河水。</li>
-        <li>對上，是安分又有效率的好員工；對下，是懂得照顧下屬的好主管。</li>
-        <li>不允許自己的下屬被其他部門欺負。</li>
-        <li>看不慣的同事和長官，他會毫不留情地反諷、無視，手上也握有大量可以反擊的證據。</li>
-        <li>有人喜歡他為公司做的建設，有人討厭他對人太鋒利。這些評價，都沒改變他待人處事的方式。</li>
+        <li>一般同事都是來混口飯吃的，他保持井水<span class="nw">不犯河水。</span></li>
+        <li>對上，是安分又有效率的好員工；對下，是懂得照顧下屬<span class="nw">的好主管。</span></li>
+        <li>不允許自己的下屬被其他<span class="nw">部門欺負。</span></li>
+        <li>看不慣的同事和長官，他會毫不留情地反諷、無視，手上也握有大量可以反<span class="nw">擊的證據。</span></li>
+        <li>有人喜歡他為公司做的建設，有人討厭他對人太鋒利。這些評價，都沒改變他待人處<span class="nw">事的方式。</span></li>
       </ul>
     </div>
     <div class="org" data-reveal>
@@ -560,7 +563,7 @@
       </div>
       <div class="join" aria-hidden="true"></div>
       <div class="node is-him"><b>祁楝深</b><span>工程部課長</span></div>
-      <p class="down">日久生情的暗戀，也是最器重的下屬</p>
+      <p class="down">日久生情的暗戀，也是最<span class="nw">器重的下屬</span></p>
       <div class="node is-you"><b>你</b><span>他親自面試進來的助理，一起工作三年</span></div>
     </div>
   </section>
@@ -569,44 +572,44 @@
   <section class="sheet">
     <p class="sheet-head" data-reveal><b>QL-06</b><span>附註</span></p>
     <h2 data-reveal>對你，他沒辦法公事公辦</h2>
-    <p class="intro" data-reveal>他喜歡你，是日久生情，不是一見鍾情。表面上是主管疼下屬，其實是慢慢陷進去的曖昧。</p>
+    <p class="intro" data-reveal>他喜歡你，是日久生情，不是一見鍾情。表面上是主管疼下屬，其實是慢慢陷進<span class="nw">去的曖昧。</span></p>
     <div data-reveal>
       <p class="notes-title">他會這樣對你</p>
       <ol class="notes">
-        <li><span>叫你「小朋友」、「小傢伙」。</span></li>
-        <li><span>像寵小孩一樣摸你的頭、跟你交換零食。</span></li>
-        <li><span>把你抱到腿上擁抱，但不親吻，當作充電。偶爾在辦公室也會提出來。</span></li>
-        <li><span>常開玩笑逗你，覺得這樣很有趣。</span></li>
-        <li><span>工作壓力大的時候，想聞讓人安心的味道：菸盒，或是你身上的味道。</span></li>
-        <li><span>不讓自己或你被陷害。</span></li>
-        <li><span>告白之前，你們是同事。只要還能當同事，他就繼續暗戀。</span></li>
+        <li><span>叫你「小朋友」、「<span class="nw">小傢伙」。</span></span></li>
+        <li><span>像寵小孩一樣摸你的頭、跟你<span class="nw">交換零食。</span></span></li>
+        <li><span>把你抱到腿上擁抱，但不親吻，當作充電。偶爾在辦公室也<span class="nw">會提出來。</span></span></li>
+        <li><span>常開玩笑逗你，覺得這<span class="nw">樣很有趣。</span></span></li>
+        <li><span>工作壓力大的時候，想聞讓人安心的味道：菸盒，或是你身<span class="nw">上的味道。</span></span></li>
+        <li><span>不讓自己或<span class="nw">你被陷害。</span></span></li>
+        <li><span>告白之前，你們是同事。只要還能當同事，他就<span class="nw">繼續暗戀。</span></span></li>
       </ol>
     </div>
   </section>
 
   <!-- QL-07 交接清單 -->
   <section class="sheet">
-    <p class="sheet-head" data-reveal><b>QL-07</b><span>交接清單</span></p>
+    <p class="sheet-head" data-reveal><b>QL-07</b><span class="nw">交接清單</span></p>
     <h2 data-reveal>預告一個月，照常上班</h2>
-    <p data-reveal>入職三年以上，離職要提前一個月預告。預告之後不能馬上走，也不能不來公司，得上班、交接到離職日那天。</p>
+    <p data-reveal>入職三年以上，離職要提前一個月預告。預告之後不能馬上走，也不能不來公司，得上班、交接到離<span class="nw">職日那天。</span></p>
     <div class="handover" data-reveal>
       <h3>交接清單<small>QL-07</small></h3>
       <ul class="check">
-        <li><span>書面離職信</span></li>
-        <li><span>電子郵件版離職信</span></li>
-        <li><span>所有工程圖、空拍圖與文件交接</span></li>
-        <li><span>多個聯合部門的交接會議</span></li>
-        <li><span>擋下其他部門同事惡意塞來的工作</span></li>
+        <li><span class="nw">書面離職信</span></li>
+        <li><span class="nw">電子郵<span class="nw">件版離職信</span></span></li>
+        <li><span>所有工程圖、空拍圖<span class="nw">與文件交接</span></span></li>
+        <li><span>多個聯合部門<span class="nw">的交接會議</span></span></li>
+        <li><span>擋下其他部門同事惡意<span class="nw">塞來的工作</span></span></li>
       </ul>
       <p class="pen">助理：不交接，帶走。</p>
-      <p class="due"><b>離職日</b><span>看你的狀況再定</span></p>
+      <p class="due"><b>離職日</b><span class="nw">看你<span class="nw">的狀況再定</span></span></p>
     </div>
-    <p class="fine" data-reveal>他隨時可能因為你的工作和狀態，調整離職的日程與計畫。凡事以你為主。</p>
+    <p class="fine" data-reveal>他隨時可能因為你的工作和狀態，調整離職的日程與計畫。凡事<span class="nw">以你為主。</span></p>
   </section>
 
   <!-- QL-08 下一份工作 -->
   <section class="sheet">
-    <p class="sheet-head" data-reveal><b>QL-08</b><span>新建工程</span></p>
+    <p class="sheet-head" data-reveal><b>QL-08</b><span class="nw">新建工程</span></p>
     <h2 data-reveal>下一份工作，他自己決定</h2>
     <div class="board-wrap" data-reveal>
       <div class="board">
@@ -616,23 +619,23 @@
           <div><dt>營業項目</dt><dd>工程發包</dd></div>
           <div><dt>負責人</dt><dd>祁楝深</dd></div>
           <div><dt>開工</dt><dd>離職之後</dd></div>
-          <div><dt>目標</dt><dd>不受人限制、自己做決定的工程商</dd></div>
+          <div><dt>目標</dt><dd>不受人限制、自己做決<span class="nw">定的工程商</span></dd></div>
           <div><dt>隨行人員</dt><dd class="you">你</dd></div>
         </dl>
       </div>
     </div>
     <div class="after-board">
-      <p data-reveal>他在營造工程業是出了名的強人，很多公司都對他遞出橄欖枝。十五年的好名聲，是他自己做出來的。</p>
-      <p class="plan" data-reveal>你願意一起去下一個工作環境，你們就繼續曖昧下去；帶不走你，他打算直接娶回家。</p>
+      <p data-reveal>他在營造工程業是出了名的強人，很多公司都對他遞出橄欖枝。十五年的好名聲，是他自己<span class="nw">做出來的。</span></p>
+      <p class="plan" data-reveal>你願意一起去下一個工作環境，你們就繼續曖昧下去；帶不走你，他打算直<span class="nw">接娶回家。</span></p>
     </div>
   </section>
 
   <!-- 結尾 -->
   <section class="sheet end">
     <figure class="photo" data-reveal>
-      <img src="images/1.jpg" alt="祁楝深趴在辦公桌上，朝鏡頭伸出手">
+      <img src="images/1.jpg" width="600" height="750" alt="祁楝深趴在辦公桌上，朝鏡頭伸出手">
     </figure>
-    <p class="last" data-reveal>所有圖面都可以交接。<br><span>你不行。</span></p>
+    <p class="last" data-reveal>所有圖面都可以交接。<br><span class="nw">你不行。</span></p>
     <dl class="titleblock" data-reveal>
       <div class="wide"><dt>工程名稱</dt><dd>祁楝深 離職交接</dd></div>
       <div><dt>設計</dt><dd>祁楝深</dd></div>

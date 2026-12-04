@@ -45,7 +45,10 @@ body {
 .poster { max-width: 720px; margin: 0 auto; overflow: hidden; }
 
 /* 照片不給存 */
-img { display: block; max-width: 100%; pointer-events: none; -webkit-user-drag: none; }
+/* 句尾不要落單一兩個字：把最後幾個字包進 <span class="nw"> */
+.nw { white-space: nowrap }
+
+img { display: block; max-width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
 figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
 /* 一般區塊 */

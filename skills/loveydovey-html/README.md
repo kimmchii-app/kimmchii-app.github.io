@@ -33,9 +33,9 @@ Claude 會整理素材、寫成單一 HTML 檔、跑檢查腳本，再用手機�
 ## 五條主要規則
 
 1. 整份最多 50,000 字元，標籤、樣式、內嵌圖片的 base64 都算在內。
-2. 不能有 JavaScript。互動只能靠 `<details>`，或 `tabindex` 加 `:focus`。
+2. 不能有 JavaScript。互動要靠 `<details>`、單選按鈕和核取方塊加 `<label>`，或 `tabindex` 加 `:focus`。
 3. `<style>` 的內容不要用 `<`，連 CSS 註解也算。`<` 後面接英文字母或數字時（例如註解寫了 `<div>`，或 `@media (width<600px)`），App 會把整個 `<style>` 拿掉。實測 `<` 後面留空格不會被拿掉，但最保險還是完全不用。
-4. 圖片、字型等外部資源一律用完整的 `https://` 網址。字型只能從 Google Fonts 載入，或用 data: 內嵌。
+4. 圖片、字型等外部資源一律用完整的 `https://` 網址。字型只能從 Google Fonts 載入（用 `<style>` 裡的 `@import`），或用 data: 內嵌。
 5. 先照手機寬度設計，320px 到 390px 寬也要排得好。
 
 完整的支援狀況見 [references/support.md](references/support.md)。
@@ -44,11 +44,11 @@ Claude 會整理素材、寫成單一 HTML 檔、跑檢查腳本，再用手機�
 
 ![左邊是樣式被拿掉的頁面，只剩純文字和單選按鈕；右邊是改寫後的版本，有標題、光邊外框和分頁](docs/before-after.webp)
 
-左邊是模擬貼進 App 後的畫面：這份檔案的 CSS 註解裡寫了 `<div>`，`@property` 也寫了 `<angle>`，整段樣式被拿掉，只剩純文字和點了沒反應的單選按鈕。右邊是照規則改寫後的版本：分頁改用 `<details name>`，旋轉光邊改成轉動 `::before` 的漸層。
+左邊是模擬貼進 App 後的畫面：這份檔案的 CSS 註解裡寫了 `<div>`，`@property` 也寫了 `<angle>`，整段樣式被拿掉，只剩純文字和三顆沒有樣式的單選按鈕——分頁切不動，是因為 `:checked` 的規則也在那段樣式裡。右邊是照規則改寫後的版本：分頁改用 `<details name>`，旋轉光邊改成轉動 `::before` 的漸層。
 
 ## 檢查腳本
 
-![檢查腳本的輸出：broken.html 有 5 個錯誤，fixed.html 沒有錯誤](docs/checker.webp)
+![檢查腳本的輸出：broken.html 有 4 個錯誤，fixed.html 沒有錯誤](docs/checker.webp)
 
 ```
 python scripts/check_html.py 檔案.html
@@ -56,7 +56,7 @@ python scripts/check_html.py 檔案.html
 
 只用 Python 標準函式庫，不必另外安裝套件。它會算字數，列出 `<style>`、style 屬性、data: 內嵌各佔多少，再把問題分成三種：
 
-- 錯誤：一定要改，例如 `<script>`、`<style>` 裡像標籤的 `<`（後面接英文字母或數字）、`<input>`、`#錨點` 連結、超過 50,000 字元。
+- 錯誤：一定要改，例如 `<script>`、`<style>` 裡像標籤的 `<`（後面接英文字母或數字）、`<button>`、`<form>`、`#錨點` 連結、超過 50,000 字元。
 - 警告：確認過再決定，例如 `<style>` 裡其他的 `<`、還沒測過的寫法、Google Fonts 以外的字型來源。
 - 參考：2,000 字元以上的內嵌內容，方便找出最佔字數的地方。
 
@@ -68,15 +68,16 @@ python scripts/check_html.py 檔案.html
 |---|---|
 | `SKILL.md` | Claude 讀的主要說明：規則、工作流程、檔案骨架 |
 | `references/support.md` | 支援狀況總表，每種寫法標成可用、不能用或未測 |
-| `references/patterns.md` | 17 種寫法的程式碼範例，包含收合分頁、點一下顯示、旋轉光邊、只載用到的字 |
+| `references/patterns.md` | 18 種寫法的程式碼範例，包含收合分頁、單選按鈕分頁、點一下顯示、旋轉光邊、只載用到的字 |
+| `references/conflict-test.html` | 測試卡：官方清單和實測不一致的寫法，貼進 App 就能一次看出哪些有效 |
 | `scripts/check_html.py` | 檢查腳本 |
 | `README.md`、`docs/` | 給人看的說明和配圖，skill 本身用不到 |
 
 ## 注意
 
 - 支援狀況是測試當時的 App 版本和裝置測出來的，App 改版後結果可能不同。
-- App 沒有公開說明會過濾哪些內容，support.md 裡「App 怎麼過濾」一節是從測試結果推測的。
-- 標成「未測」的寫法，例如放在 `<head>` 的字型 `<link>`、其他網站的樣式表，要用之前先做測試卡貼進 App 確認。
+- App 編輯頁的「可以用與不能用的」有一份官方清單（2026 年 12 月版），全文抄在 support.md，但只列大類，細節還是靠實測補。support.md 裡「App 怎麼過濾」一節是從測試結果推測的。
+- 標成「未測」的寫法，例如 `@font-face` 直接指向 fonts.gstatic.com、`:has()` 搭配 `:focus` 控制頁面別處的內容，要用之前先做測試卡貼進 App 確認。
 
 ## 回報問題、提出修改
 
