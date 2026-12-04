@@ -1130,7 +1130,7 @@
 <script src="characters.js"></script>
 <script src="spells.js"></script>
 <script>
-  const characters = window.CHARACTERS || [];
+  const characters = (window.CHARACTERS || []).filter(c => !c.hidden);
   const tablist = document.querySelector('[role="tablist"]');
   const tabs = [...tablist.querySelectorAll('[role="tab"]')];
   const tabIds = tabs.map(t => t.getAttribute('aria-controls'));

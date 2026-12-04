@@ -15,6 +15,7 @@
 //   stories 可視故事清單（可省略），例如 "stories": [{"title": "故事標題", "file": "characters/櫆向/stories/說謊的代價.txt"}]。
 //          每篇一顆按鈕，點了開燈箱閱讀；檔案是 UTF-8 純文字，空一行算一段。沒有故事會顯示「尚未提供」
 //          加上 "spoiler": true 會顯示爆雷標籤，打開時先跳預警，按「繼續閱讀」才看得到內文
+//   hidden 加上 "hidden": true 會暫時隱藏這個角色（卡片和角色頁都看不到），公開時刪掉這欄就好
 window.CHARACTERS = [
   {"name": "十二殺：費美洛斯屠宰場", "adult": 1, "photos": ["characters/十二殺：費美洛斯屠宰場/images/5.jpg", "characters/十二殺：費美洛斯屠宰場/images/1.jpg", "characters/十二殺：費美洛斯屠宰場/images/2.jpg", "characters/十二殺：費美洛斯屠宰場/images/3.jpg", "characters/十二殺：費美洛斯屠宰場/images/4.jpg"], "age": "30 歲", "height": "186 cm", "job": "恐怖遊戲惡靈", "json": "characters/十二殺：費美洛斯屠宰場/十二殺：費美洛斯屠宰場.json", "caveduck": "characters/十二殺：費美洛斯屠宰場/鴨答版.json", "backend": "characters/十二殺：費美洛斯屠宰場/卿卿我我後台版.json", "drive": "", "app": "https://loveydovey.onelink.me/vs4G/mbdm6imc", "poster": "characters/十二殺：費美洛斯屠宰場/海報.html"},
   {"name": "轉生！成為魔獸之母", "adult": 1, "photos": ["characters/轉生！成為魔獸之母/images/4.jpg", "characters/轉生！成為魔獸之母/images/5.jpg", "characters/轉生！成為魔獸之母/images/6.jpg", "characters/轉生！成為魔獸之母/images/7.jpg", "characters/轉生！成為魔獸之母/images/1.jpg", "characters/轉生！成為魔獸之母/images/2.jpg", "characters/轉生！成為魔獸之母/images/3.jpg"], "age": "百歲以上", "height": "177〜197 cm", "job": "魔族首領", "json": "characters/轉生！成為魔獸之母/轉生！成為魔獸之母.json", "caveduck": "characters/轉生！成為魔獸之母/鴨答版.json", "backend": "characters/轉生！成為魔獸之母/卿卿我我後台版.json", "drive": "", "app": "https://loveydovey.onelink.me/vs4G/xj2gr6r1", "poster": "characters/轉生！成為魔獸之母/海報.html"},
@@ -74,5 +75,5 @@ window.CHARACTERS = [
   {"name": "蘭", "adult": 1, "photos": [], "age": "", "height": "", "job": "", "json": "", "caveduck": "", "drive": "", "app": "https://loveydovey.onelink.me/vs4G/wfpxbfir", "poster": ""},
   {"name": "逃離絕境", "adult": 1, "photos": [], "age": "", "height": "", "job": "", "json": "", "caveduck": "", "drive": "", "app": "", "poster": ""},
   {"name": "愛汪達", "adult": 0, "photos": [], "age": "", "height": "", "job": "", "json": "", "caveduck": "", "drive": "", "app": "", "poster": ""},
-  {"name": "尚川", "adult": 1, "photos": ["characters/尚川/images/2.jpg", "characters/尚川/images/1.jpg"], "age": "", "height": "180 cm", "job": "臨時工、擦邊社群帳號「小河老師」", "json": "characters/尚川/尚川.json", "caveduck": "characters/尚川/鴨答版.json", "backend": "characters/尚川/卿卿我我後台版.json", "drive": "", "app": "", "poster": "characters/尚川/海報.html"}
+  {"name": "尚川", "hidden": true, "adult": 1, "photos": ["characters/尚川/images/2.jpg", "characters/尚川/images/1.jpg"], "age": "", "height": "180 cm", "job": "臨時工、擦邊社群帳號「小河老師」", "json": "characters/尚川/尚川.json", "caveduck": "characters/尚川/鴨答版.json", "backend": "characters/尚川/卿卿我我後台版.json", "drive": "", "app": "", "poster": "characters/尚川/海報.html"}
 ];
