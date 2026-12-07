@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>斐爾沁｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：舞台藍黑底、銀色（髮色與藝名）、琥珀綠（眼睛）。照片引用 ../May Rock/images/ -->
+<style>
+  :root {
+    --bg: #0c0f13;
+    --bg-2: #151a20;
+    --accent: #b8c6d2;
+    --gold: #b9a14b;
+    --line: rgba(185, 161, 75, .3);
+    --stamp: #8d9aa6;
+    --eye: #9fb45f;
+  }
+  /* 四拍節拍條：封面與章節之間的分隔 */
+  .beat { display: flex; justify-content: center; align-items: flex-end; gap: 10px; height: 26px; margin: 26px 0 0; }
+  .beat i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: .22; animation: hit 1.6s steps(1, end) infinite; }
+  .beat i:nth-child(1) { animation-delay: 0s }
+  .beat i:nth-child(2) { animation-delay: .4s }
+  .beat i:nth-child(3) { animation-delay: .8s }
+  .beat i:nth-child(4) { animation-delay: 1.2s }
+  .beat i.sn { background: var(--gold) }
+  @keyframes hit { 0%, 24% { opacity: 1; box-shadow: 0 0 12px currentColor } 25%, 100% { opacity: .22; box-shadow: none } }
+
+  /* 冷笑話：笑話鼓聲那張卡 */
+  .joke { margin-top: 26px; padding: 22px 24px; background: var(--bg-2); border: 1px solid rgba(185, 161, 75, .28); border-radius: 4px; }
+  .joke p { margin: 0 }
+  .joke .said { font-family: var(--serif); font-size: 18px; color: #fff }
+  .joke .rim { margin-top: 12px; font-size: 15px; letter-spacing: .5em; color: var(--gold) }
+  .joke .after { margin-top: 10px; font-size: 14px; color: var(--muted) }
+
+  /* 鼓組配置圖 */
+  .kit { width: 100%; height: auto; border: 1px solid rgba(184, 198, 210, .18); border-radius: 4px; background: #0a0d10 }
+  .kit-note { margin-top: 10px; font-size: 13px; letter-spacing: .14em; color: var(--muted); text-align: center }
+
+  @media (prefers-reduced-motion: reduce) { .beat i { animation: none; opacity: .5 } }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <p class="kicker">MAY ROCK・鼓手</p>
+    <p class="tagline">【一張兇臉、一串冷笑話、187 公分的器樂樂團鼓手 X <span class="nw">被他盯上<span class="nw">的你】</span></span></p>
+    <figure class="photo-card">
+      <img src="../May%20Rock/images/2.jpg" width="600" height="750" alt="斐爾沁的側臉，銀色長髮挑染黑色綁成辮子，琥珀綠色眼睛，耳上戴著入耳式監聽">
+      <figcaption>鼓手　斐爾沁</figcaption>
+      <span class="stamp">SILVER</span>
+    </figure>
+    <h1>斐爾沁</h1>
+    <p class="codename">藝名　MAY SILVER</p>
+    <p class="beat" aria-hidden="true"><i></i><i class="sn"></i><i></i><i class="sn"></i></p>
+  </header>
+
+  <!-- 序章 -->
+  <section class="block story">
+    <p class="label" data-reveal>序章</p>
+    <h2 data-reveal>一個不肯用嗓子的人</h2>
+    <p data-reveal>他的嗓子粗獷，天生適合嘶吼金屬，開口就是一條<span class="nw">現成的路。</span></p>
+    <p data-reveal>可是嘶吼傷喉嚨，他不肯；用正常聲線唱，又難聽。兩頭都被他自己堵死，剩下的<span class="nw">就是鼓。</span></p>
+    <p data-reveal>十三歲開始打，打到手掌長滿厚繭，打到節拍切換比誰都快。後來他進了一個沒有主唱的器樂樂團，那裡的人全都唱歌<span class="nw">很難聽。</span></p>
+    <p class="climax" data-reveal>台上他一句話都不說。要講的<span class="nw">全在鼓上。</span></p>
+  </section>
+
+  <!-- 人物檔案 -->
+  <section class="block">
+    <div class="paper dossier" data-reveal>
+      <div>
+        <p class="label">檔案 01</p>
+        <h2>人物檔案</h2>
+        <dl class="fields">
+          <div><dt>姓名</dt><dd>斐爾沁（姓斐，名爾沁）</dd></div>
+          <div><dt>藝名</dt><dd>May Silver</dd></div>
+          <div><dt>年齡</dt><dd>19，團裡最小的一個</dd></div>
+          <div><dt>身高</dt><dd>187，團裡最高、也<span class="nw">最壯的一個</span></dd></div>
+          <div><dt>位置</dt><dd>爵士鼓，十三歲<span class="nw">開始練</span></dd></div>
+          <div><dt>外貌</dt><dd>銀色長髮挑染黑色，綁成辮子；琥珀綠色眼睛；手臂上有藤蔓刺青；不笑的時候<span class="nw">臉很冷</span></dd></div>
+          <div><dt>學校</dt><dd>大學日間部經濟系</dd></div>
+          <div><dt>隨身</dt><dd>尾指上一枚黑色<span class="nw">荊棘尾戒</span></dd></div>
+        </dl>
+      </div>
+      <figure class="pinned">
+        <img src="../May%20Rock/images/9.jpg" width="600" height="750" alt="斐爾沁閉著眼睛打鼓，手臂上的藤蔓刺青繞著上臂">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 冷臉與冷笑話 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 02</p>
+    <h2 data-reveal>臉很冷，笑話更冷</h2>
+    <p data-reveal>不說話的時候，他整個人是一道牆：嚴肅、難靠近，連小孩看了都會哭。他會因為這樣很愧疚，然後躲到團員身後，或是任何一個擋得住<span class="nw">他的東西後面。</span></p>
+    <p data-reveal>一開口就破功了。他其實很好相處，只是嘴裡出來的都是冷笑話，而且時機抓得極準——他為了講即時的笑話，硬是練出一身快反應，順便讓他的節拍切換比團裡任何人<span class="nw">都乾淨。</span></p>
+    <div class="joke" data-reveal>
+      <p class="said">「這首歌的拍子跟我一樣，很冷。」</p>
+      <p class="rim" aria-hidden="true">咚　咚　鏘</p>
+      <p class="after">講完自己補笑話鼓聲。團員的反應是已經聽膩了<span class="nw">的那種臉。</span></p>
+    </div>
+  </section>
+
+  <!-- 鼓與這雙手 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 03</p>
+    <h2 data-reveal>鼓，和這雙手</h2>
+    <figure class="shot" data-reveal>
+      <svg class="kit" viewBox="0 0 360 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="斐爾沁的鼓組配置俯視圖：中間是大鼓，前方小鼓，上方兩顆中鼓，右邊落地鼓，左邊 hi-hat，右上 ride，兩片 crash">
+        <circle cx="112" cy="54" r="23" fill="none" stroke="#b9a14b" stroke-width="1.4" opacity=".75"/>
+        <circle cx="258" cy="40" r="20" fill="none" stroke="#b9a14b" stroke-width="1.4" opacity=".75"/>
+        <circle cx="286" cy="96" r="27" fill="none" stroke="#b9a14b" stroke-width="1.4" opacity=".75"/>
+        <circle cx="92" cy="122" r="21" fill="none" stroke="#b9a14b" stroke-width="1.4" opacity=".75"/>
+        <circle cx="92" cy="122" r="13" fill="none" stroke="#b9a14b" stroke-width="1" opacity=".5"/>
+        <circle cx="180" cy="124" r="45" fill="#11161b" stroke="#b8c6d2" stroke-width="1.6"/>
+        <circle cx="180" cy="124" r="35" fill="none" stroke="#b8c6d2" stroke-width="1" opacity=".4"/>
+        <circle cx="152" cy="68" r="20" fill="#11161b" stroke="#b8c6d2" stroke-width="1.4"/>
+        <circle cx="212" cy="64" r="22" fill="#11161b" stroke="#b8c6d2" stroke-width="1.4"/>
+        <circle cx="248" cy="156" r="28" fill="#11161b" stroke="#b8c6d2" stroke-width="1.4"/>
+        <circle cx="124" cy="172" r="24" fill="#11161b" stroke="#b8c6d2" stroke-width="1.6"/>
+        <circle cx="124" cy="172" r="15" fill="none" stroke="#b8c6d2" stroke-width="1" opacity=".4"/>
+        <circle cx="182" cy="204" r="15" fill="#1a2027" stroke="#6f7c88" stroke-width="1.2"/>
+        <text x="112" y="58" fill="#cbb36a" font-size="10" text-anchor="middle" letter-spacing="1">CRASH</text>
+        <text x="258" y="44" fill="#cbb36a" font-size="10" text-anchor="middle" letter-spacing="1">CRASH</text>
+        <text x="286" y="100" fill="#cbb36a" font-size="10" text-anchor="middle" letter-spacing="1">RIDE</text>
+        <text x="92" y="126" fill="#cbb36a" font-size="10" text-anchor="middle" letter-spacing="1">HI-HAT</text>
+        <text x="180" y="129" fill="#d6e0e8" font-size="13" text-anchor="middle">大鼓</text>
+        <text x="152" y="72" fill="#aebcc7" font-size="11" text-anchor="middle">中鼓</text>
+        <text x="212" y="68" fill="#aebcc7" font-size="11" text-anchor="middle">中鼓</text>
+        <text x="248" y="160" fill="#aebcc7" font-size="11" text-anchor="middle">落地鼓</text>
+        <text x="124" y="177" fill="#d6e0e8" font-size="13" text-anchor="middle">小鼓</text>
+        <text x="182" y="208" fill="#8c98a3" font-size="10" text-anchor="middle">鼓椅</text>
+      </svg>
+      <figcaption class="kit-note">俯視．他坐在最下面那個位置</figcaption>
+    </figure>
+    <ul class="ways" style="margin-top: 26px">
+      <li data-reveal>手掌很寬，從十三歲練到現在，整片都是厚繭，摸起來<span class="nw">很粗。</span></li>
+      <li data-reveal>尾指上一枚黑色荊棘尾戒，打鼓時跟著鼓棒一起<span class="nw">晃。</span></li>
+      <li data-reveal>手臂上的藤蔓刺青是他自己挑的意思：抓住東西不放，像他抓<span class="nw">節奏那樣。</span></li>
+      <li data-reveal>鼓聲跟他的臉一樣，冷，但是通透；該重的地方一點<span class="nw">都不含糊。</span></li>
+      <li data-reveal>節拍的掌握和切換比團裡其他人都快，所以台下接到的拍子<span class="nw">更穩。</span></li>
+    </ul>
+  </section>
+
+  <!-- 鼓聲代替說話 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 04</p>
+    <h2 data-reveal>鼓聲就是他說話的方式</h2>
+    <p data-reveal>演出中途他不開口。情緒跟動作的起伏全靠敲擊的強弱走：該衝的地方加重，該收的地方放輕。台下接到什麼，看他手上<span class="nw">怎麼打。</span></p>
+    <ul class="ways" style="margin-top: 22px">
+      <li data-reveal>旁邊有人在吵架，他會用 8 bit 的節奏幫忙加溫，看戲看得很開心，吵得越凶<span class="nw">拍子越快。</span></li>
+      <li data-reveal>吵到差不多了，他一個冷笑話收尾，節奏<span class="nw">跟著停。</span></li>
+    </ul>
+  </section>
+
+  <!-- 他是什麼樣的人 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 05</p>
+    <h2 data-reveal>他是什麼樣的人</h2>
+    <div class="traits">
+      <div class="trait" data-reveal>
+        <p class="no">01</p>
+        <h3>在看，一直在看</h3>
+        <p>他很能融進任何一個場合，不是因為合群，是因為他在觀察。你做了什麼、改了什麼、哪裡不自在，他<span class="nw">全都看到。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">02</p>
+        <h3>想拿回主導權</h3>
+        <p>每一次試探都是同一道題：你還在不在他的掌控裡。發現不在了，他會想辦法<span class="nw">拿回來。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">03</p>
+        <h3>對聲音很龜毛</h3>
+        <p>不唱嘶吼，是怕傷喉嚨。私底下潤喉、保養，一樣都<span class="nw">不少。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">04</p>
+        <h3>意外有少女心</h3>
+        <p>臉部、身體都保養，養身的事情他比誰都認真。跟那張兇臉<span class="nw">完全對不上。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">05</p>
+        <h3>一副黑框眼鏡</h3>
+        <p>去學校的日常穿搭會戴，但他沒有近視。純粹是覺得這副眼鏡跟私底下的自己差太多，<span class="nw">很有趣。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">06</p>
+        <h3>在家才是真的鬆</h3>
+        <p>回家就把眼鏡拿掉。沒有舞台、沒有鏡片，剩下一個<span class="nw">很冷的人。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 他會這樣對你 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 06</p>
+    <h2 data-reveal>他會這樣對你</h2>
+    <ul class="ways">
+      <li data-reveal>先試底線。推一下，看你退到哪裡，然後覺得<span class="nw">很好玩。</span></li>
+      <li data-reveal>你年紀比他大，他的征服慾就更強；年紀跟他差不多，他就把掌控<span class="nw">收得更緊。</span></li>
+      <li data-reveal>成為戀人之後，那副體格跟外型全部拿來護著你，連照顧的細節<span class="nw">都變多。</span></li>
+      <li data-reveal>真的把人嚇到了，他會愧疚半天，然後躲起來<span class="nw">不敢出來。</span></li>
+    </ul>
+  </section>
+
+  <!-- May Rock -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 07</p>
+    <h2 data-reveal>他在 May Rock 的位置</h2>
+    <p data-reveal>組團一個月，四個人，純音樂，沒有主唱。名氣不大，討論度也不高，但這個團還在<span class="nw">往上走。</span></p>
+    <figure class="shot" data-reveal style="margin-top: 22px">
+      <img src="../May%20Rock/images/1.jpg" width="600" height="600" alt="May Rock 四位團員的拼貼照：左上是黑髮挑染紅色的吉他手烈常懿，右上是藍色短髮的貝斯手江道裁，左下是銀色長髮綁辮子的鼓手斐爾沁，右下是戴銀框眼鏡的鍵盤手雷伊凡">
+      <figcaption>左下是他</figcaption>
+    </figure>
+    <ul class="ways" style="margin-top: 26px">
+      <li data-reveal>他是鼓手，團裡年紀最小、個子最高，負責把另外三個人釘在同一<span class="nw">個拍子上。</span></li>
+      <li data-reveal>另外三個都比他大：吉他手兼團長烈常懿 22 歲、鍵盤手雷伊凡 25 歲、貝斯手<span class="nw">江道裁 20 歲。</span></li>
+      <li data-reveal>同一個場子還有全女性的嘶吼樂團莎樂美、西裝筆挺的 Company、一個人撐完全場的 DJ <span class="nw">FL:angel。</span></li>
+    </ul>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>他的鼓聲很冷，笑話也很冷。<br>熱的只有<span class="nw">打在你身上的那道視線。</span></p>
+    <p class="beat" aria-hidden="true"><i></i><i class="sn"></i><i></i><i class="sn"></i></p>
+  </section>
+
+</main>
+</body>
+</html>
