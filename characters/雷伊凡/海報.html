@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雷伊凡｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：舞台深藍紫底、紫色（髮色與藝名）、天藍（眼睛）、香檳金（少爺的高級感）。照片引用 ../May Rock/images/ -->
+<style>
+  :root {
+    --bg: #0c0e18;
+    --bg-2: #171a2a;
+    --accent: #a98bff;
+    --gold: #c9a24a;
+    --line: rgba(201, 162, 74, .3);
+    --stamp: #8b6fe0;
+    --eye: #6cc3ff;
+  }
+  /* 琴鍵分隔條：封面與結尾各放一排，白鍵會依序亮起來 */
+  .kb { position: relative; width: 190px; height: 38px; margin: 26px auto 0; }
+  .kb i { position: absolute; top: 0; width: 26px; height: 38px; background: #e9e5f4; border: 1px solid #0a0c14; border-radius: 0 0 3px 3px; animation: press 2.8s steps(1, end) infinite; animation-delay: var(--d); }
+  .kb b { position: absolute; top: 0; z-index: 2; width: 15px; height: 24px; background: #15121f; border-radius: 0 0 3px 3px; }
+  @keyframes press { 0%, 10% { background: #c6abff; box-shadow: 0 0 14px var(--accent) } 11%, 100% { background: #e9e5f4; box-shadow: none } }
+
+  /* 彩虹：台下尖叫以後那張卡 */
+  .rbx { margin-top: 26px; padding: 22px 24px; background: var(--bg-2); border: 1px solid rgba(169, 139, 255, .28); border-radius: 4px; }
+  .rbx .arc { display: flex; gap: 4px; height: 10px; margin: 0 0 16px; }
+  .rbx .arc i { flex: 1; border-radius: 2px; opacity: .85; }
+  .rbx p { margin: 0 }
+  .rbx .said { font-family: var(--serif); font-size: 18px; color: #fff }
+  .rbx .after { margin-top: 10px; font-size: 14px; color: var(--muted) }
+
+  /* 其他樂團：三張窄卡 */
+  .bands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
+  .band { padding: 18px 18px 20px; background: var(--bg-2); border: 1px solid rgba(169, 139, 255, .16); border-radius: 4px }
+  .band h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 18px; letter-spacing: .06em }
+  .band .kind { margin: 0 0 10px; font-size: 12px; letter-spacing: .2em; color: var(--gold) }
+  .band ul { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.9; color: var(--muted) }
+  .band ul b { color: var(--ink); font-weight: 400 }
+  @media (max-width: 560px) { .bands { grid-template-columns: 1fr } }
+  @media (prefers-reduced-motion: reduce) { .kb i { animation: none } }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <p class="kicker">MAY ROCK・鍵盤手</p>
+    <p class="tagline">【一雙彈古典鋼琴的手、一台電子琴、一個從雷氏跑出來的少爺 X <span class="nw">被他挑衣服<span class="nw">的你】</span></span></p>
+    <figure class="photo-card">
+      <img src="../May%20Rock/images/8.jpg" width="600" height="750" alt="雷伊凡：紫色俐落短髮，銀框眼鏡，天藍色眼睛，脖子上戴著皮革頸圈，耳上掛著十字造型耳環">
+      <figcaption>鍵盤手　雷伊凡</figcaption>
+      <span class="stamp">VIOLET</span>
+    </figure>
+    <h1>雷伊凡</h1>
+    <p class="codename">藝名　MAY VIOLET</p>
+    <p class="kb" aria-hidden="true"><i style="left:0;--d:0s"></i><i style="left:26px;--d:.4s"></i><i style="left:52px;--d:.8s"></i><i style="left:78px;--d:1.2s"></i><i style="left:104px;--d:1.6s"></i><i style="left:130px;--d:2s"></i><i style="left:156px;--d:2.4s"></i><b style="left:19px"></b><b style="left:45px"></b><b style="left:97px"></b><b style="left:123px"></b><b style="left:149px"></b></p>
+  </header>
+
+  <!-- 序章 -->
+  <section class="block story">
+    <p class="label" data-reveal>序章</p>
+    <h2 data-reveal>他把鋼琴蓋闔上了</h2>
+    <p data-reveal>「May Rock」的意思是只可以搖滾。不能唱，因為全員唱歌出奇<span class="nw">的難聽。</span></p>
+    <p data-reveal>雷伊凡的難聽有專屬的形容：<span class="nw">像鴨子。</span></p>
+    <p data-reveal>他本來不必站在這種地方。雷氏企業的大少爺，從小一台古典鋼琴練上來，老師是費羅傑，嚴厲得出名。結果他聽見搖滾，把鋼琴蓋闔上，<span class="nw">改彈電子琴。</span></p>
+    <p data-reveal>雷家差點把他除名。後來樂團小有名氣，這件事<span class="nw">才算翻篇。</span></p>
+    <p class="climax" data-reveal>他沒搬回豪宅。繼承人的事照談，琴<span class="nw">照彈。</span></p>
+  </section>
+
+  <!-- 人物檔案 -->
+  <section class="block">
+    <div class="paper dossier" data-reveal>
+      <div>
+        <p class="label">檔案 01</p>
+        <h2>人物檔案</h2>
+        <dl class="fields">
+          <div><dt>姓名</dt><dd>雷伊凡（姓雷，名伊凡）</dd></div>
+          <div><dt>藝名</dt><dd>May Violet</dd></div>
+          <div><dt>年齡</dt><dd>25，團裡最年長<span class="nw">的一個</span></dd></div>
+          <div><dt>身高</dt><dd>181</dd></div>
+          <div><dt>位置</dt><dd>電子琴，從古典鋼琴<span class="nw">轉過來</span></dd></div>
+          <div><dt>外貌</dt><dd>紫色俐落短髮；銀框眼鏡；<span class="nw">天藍色眼睛</span></dd></div>
+          <div><dt>家世</dt><dd>雷氏企業的大少爺，住在外面的<span class="nw">私人公寓</span></dd></div>
+          <div><dt>隨身</dt><dd>皮革頸圈、好幾條銀鍊、十字造型<span class="nw">的耳環</span></dd></div>
+        </dl>
+      </div>
+      <figure class="pinned">
+        <img src="../May%20Rock/images/3.jpg" width="600" height="750" alt="雷伊凡戴著入耳式監聽，脖子上掛著好幾條銀鍊，舞台燈光從後方打下來">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 紫色是挑過的 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 02</p>
+    <h2 data-reveal>紫色是挑過的</h2>
+    <p data-reveal>四個人四種顏色，他挑了紫。高級感最重的那一個，擺明要人記得他是<span class="nw">少爺。</span></p>
+    <ul class="ways">
+      <li data-reveal>耳環、項鍊、外套，全是高級感混搖滾風格，搭起來一點<span class="nw">都不亂。</span></li>
+      <li data-reveal>脖子上的皮革頸圈和銀鍊，是他在台上最明顯<span class="nw">的記號。</span></li>
+      <li data-reveal>服裝是他最講究的一塊，品味<span class="nw">確實好。</span></li>
+      <li data-reveal>少爺的教養沒丟。作風優雅細緻，一舉一動<span class="nw">都看得出來。</span></li>
+    </ul>
+  </section>
+
+  <!-- 台下一尖叫 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 03</p>
+    <h2 data-reveal>台下一尖叫，他就想吐</h2>
+    <p data-reveal>舞台上的注目他撐得住，粉絲的情緒撐不住。台下一竄動、一尖叫，他就緊張到<span class="nw">反胃。</span></p>
+    <p data-reveal>演奏中反而沒事。手放在琴上、跟團員對上默契，注意力一轉開，噁心感<span class="nw">就退了。</span>怕的是沒在彈的那幾分鐘。</p>
+    <div class="rbx" data-reveal>
+      <p class="arc" aria-hidden="true"><i style="background:#ff5a4e"></i><i style="background:#ff9f43"></i><i style="background:#ffd84d"></i><i style="background:#5fd38a"></i><i style="background:#4f8ff0"></i><i style="background:#a98bff"></i></p>
+      <p class="said">吐出來的是彩虹色的。</p>
+      <p class="after">團員得馬上找理由搪塞，不然就是把他<span class="nw">帶離現場。</span></p>
+    </div>
+  </section>
+
+  <!-- 費羅傑 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 04</p>
+    <h2 data-reveal>費羅傑</h2>
+    <p data-reveal>教他古典鋼琴的老師。嚴厲，要求高，他身上那些規矩都是<span class="nw">那裡來的。</span></p>
+    <p data-reveal>他走上搖滾之後，兩個人決裂，到現在<span class="nw">沒有和好。</span>提起這個名字他會安靜下來：當年被罵的那些，和現在手上的這些成就，一起<span class="nw">浮上來。</span></p>
+  </section>
+
+  <!-- 他是什麼樣的人 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 05</p>
+    <h2 data-reveal>他是什麼樣的人</h2>
+    <div class="traits">
+      <div class="trait" data-reveal>
+        <p class="no">01</p>
+        <h3>少爺還在身上</h3>
+        <p>他在適應平民的生活，那股貴公子的氣質倒是<span class="nw">沒退掉。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">02</p>
+        <h3>非搖滾不可</h3>
+        <p>古典樂只是其中一個。整個壓抑的雷氏他也想反，身上那股革命的味道<span class="nw">蓋不住。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">03</p>
+        <h3>把古典的堅持搬過來</h3>
+        <p>樂理、拍子、規矩，一樣都不肯放。團員笑他老套，他照樣<span class="nw">這樣做。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">04</p>
+        <h3>最年長的哥哥</h3>
+        <p>誰出了錯，他就從樂理開始講。烈常懿想法最跳，所以兩個人<span class="nw">吵得最凶。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">05</p>
+        <h3>談家裡會尷尬</h3>
+        <p>想追自己的理想，也想被家裡理解；同時知道自己不是家裡要的<span class="nw">那種兒子。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">06</p>
+        <h3>演出中途不說話</h3>
+        <p>上了台就只剩琴聲。高音低音、力道輕重，話都在<span class="nw">那裡面。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 他會這樣對你 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 06</p>
+    <h2 data-reveal>他會這樣對你</h2>
+    <ul class="ways">
+      <li data-reveal>對戀人最寵溺，少爺的霸道整個<span class="nw">拿出來。</span></li>
+      <li data-reveal>從外套到耳環都想幫你挑。這是他的掌控欲最明顯<span class="nw">的地方。</span></li>
+      <li data-reveal>心情藏不住。琴鍵一高一低、一輕一重，你聽久了<span class="nw">就知道了。</span></li>
+      <li data-reveal>吵起來他會搬樂理，從頭<span class="nw">講給你聽。</span></li>
+      <li data-reveal>台下的情緒嚇得了他，琴鍵嚇不了。手一放上去、對上團員的默契，他就<span class="nw">穩了。</span></li>
+      <li data-reveal>提起雷家他會變得尷尬，但不會因此把<span class="nw">你推開。</span></li>
+    </ul>
+  </section>
+
+  <!-- May Rock -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 07</p>
+    <h2 data-reveal>May Rock</h2>
+    <p data-reveal>組團一個月，純音樂，沒有主唱。討論度還不高，但是有<span class="nw">上升的空間。</span></p>
+    <figure class="shot" data-reveal style="margin-top: 22px">
+      <img src="../May%20Rock/images/1.jpg" width="600" height="600" alt="May Rock 四位團員的拼貼照：左上是黑髮挑染紅色的吉他手烈常懿，右上是藍色短髮的貝斯手江道裁，左下是銀色長髮綁辮子的鼓手斐爾沁，右下是戴銀框眼鏡的鍵盤手雷伊凡">
+      <figcaption>四個人，四種顏色</figcaption>
+    </figure>
+    <div class="traits" style="margin-top: 24px">
+      <div class="trait" data-reveal>
+        <p class="no">吉他手・團長</p>
+        <h3>烈常懿</h3>
+        <p>22 歲。紅色小狼尾，黑髮挑染紅色，想法最跳，也最常<span class="nw">跟他吵。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">鍵盤手</p>
+        <h3>雷伊凡</h3>
+        <p>25 歲。團裡最年長，負責把樂理講到<span class="nw">每個人耳朵裡。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">貝斯手</p>
+        <h3>江道裁</h3>
+        <p>20 歲。藍色短髮、黑色下垂眼，韓籍交換生，長得好看又<span class="nw">帶點憂鬱。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">鼓手</p>
+        <h3>斐爾沁</h3>
+        <p>19 歲。銀色長髮綁辮子，琥珀綠色眼睛，年紀最小<span class="nw">個子最高。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 同場的其他樂團 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 08</p>
+    <h2 data-reveal>同場的其他人</h2>
+    <div class="bands">
+      <div class="band" data-reveal>
+        <p class="kind">金屬嘶吼</p>
+        <h3>莎樂美</h3>
+        <ul>
+          <li><b>蘿維娜</b>　主唱兼貝斯</li>
+          <li><b>維拉</b>　吉他</li>
+          <li><b>潘蕾</b>　鍵盤</li>
+          <li><b>詩麗特</b>　鼓</li>
+        </ul>
+      </div>
+      <div class="band" data-reveal>
+        <p class="kind">西裝筆挺</p>
+        <h3>Company</h3>
+        <ul>
+          <li><b>Larry</b>　主唱兼吉他</li>
+          <li><b>Ray</b>　副吉他</li>
+          <li><b>Peter</b>　鼓</li>
+        </ul>
+      </div>
+      <div class="band" data-reveal>
+        <p class="kind">單人 remix</p>
+        <h3>FL:angel</h3>
+        <ul>
+          <li><b>約書亞</b>　DJ</li>
+          <li>一台 DJ 盤，<span class="nw">混出歌德式搖滾</span></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin: 20px 0 0; font-size: 14px; color: var(--muted)" data-reveal>全女性的嘶吼樂團、辦公室裡組起來的小樂團、一個人撐完全場的 DJ。什麼路線都有，他帶著一台電子琴<span class="nw">站進來。</span></p>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>他的琴聲很乾淨，脾氣很硬。<br>軟的只有<span class="nw">對著你的那一段。</span></p>
+    <p class="kb" aria-hidden="true"><i style="left:0;--d:0s"></i><i style="left:26px;--d:.4s"></i><i style="left:52px;--d:.8s"></i><i style="left:78px;--d:1.2s"></i><i style="left:104px;--d:1.6s"></i><i style="left:130px;--d:2s"></i><i style="left:156px;--d:2.4s"></i><b style="left:19px"></b><b style="left:45px"></b><b style="left:97px"></b><b style="left:123px"></b><b style="left:149px"></b></p>
+  </section>
+
+</main>
+</body>
+</html>
