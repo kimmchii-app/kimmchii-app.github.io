@@ -1539,6 +1539,7 @@
 
   const openCaveduck = c => openCopybox(c.name + '｜鴨答版', c.caveduck, res => res.json(), fillCopybox);
   const openBackend = c => openCopybox(c.name + '｜卿卿我我後台版', c.backend, res => res.json(), fillCopybox);
+  const openMymi = c => openCopybox(c.name + '｜MYMI 版', c.mymi, res => res.json(), fillCopybox);
   const openStory = (c, story) => openCopybox(`${c.name}｜${story.title}`, story.file, res => res.text(),
     text => (story.spoiler ? fillSpoiler(c.name, text) : fillStory(text)));
 
@@ -1935,7 +1936,7 @@
     box.classList.toggle('empty', !stories.length);
   }
 
-  // 下載角色卡：JSON 卡一鍵下載；鴨答版、卿卿我我後台版開燈箱；雲端硬碟、卿卿我我 App 版開新分頁
+  // 下載角色卡：JSON 卡一鍵下載；鴨答版、卿卿我我後台版、MYMI 版開燈箱；雲端硬碟、卿卿我我 App 版、MYMI 作品頁開新分頁
   function setDownloads(c) {
     const box = document.getElementById('detail-downloads');
     box.replaceChildren();
@@ -1946,7 +1947,8 @@
     }
     if (c.caveduck) box.append(dialogButton('i-copy', '鴨答版', () => openCaveduck(c)));
     if (c.backend) box.append(dialogButton('i-copy', '卿卿我我後台版', () => openBackend(c)));
-    for (const [href, icon, label] of [[c.drive, 'i-link', '雲端硬碟'], [c.app, 'i-phone', '卿卿我我 App 版']]) {
+    if (c.mymi) box.append(dialogButton('i-copy', 'MYMI 版', () => openMymi(c)));
+    for (const [href, icon, label] of [[c.drive, 'i-link', '雲端硬碟'], [c.app, 'i-phone', '卿卿我我 App 版'], [c.mymilink, 'i-phone', 'MYMI 作品頁']]) {
       if (!href) continue;
       const a = linkButton(href, icon, label);
       a.target = '_blank';

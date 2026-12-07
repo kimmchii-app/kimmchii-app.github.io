@@ -9,8 +9,10 @@
 //          或 Google 雲端硬碟的分享連結；兩種點了都會直接下載檔案
 //   caveduck 鴨答版（Caveduck）燈箱的內容檔路徑：點了會開燈箱，讓使用者逐欄複製
 //   backend 卿卿我我後台版燈箱的內容檔路徑（可省略）：點了會開燈箱，讓使用者逐欄複製
+//   mymi   MYMI 版燈箱的內容檔路徑（可省略）：格式跟 backend 一樣，點了會開燈箱逐欄複製
 //   drive  雲端硬碟連結：點了在新分頁開啟
 //   app    卿卿我我 App 版的角色連結：點了在新分頁開啟
+//   mymilink MYMI 作品介紹頁的連結：點了在新分頁開啟
 //   poster 宣傳長海報的 HTML 檔路徑（放在 characters/<角色>/海報.html），留空會顯示「宣傳海報還沒放上來」
 //   stories 可視故事清單（可省略），例如 "stories": [{"title": "故事標題", "file": "characters/櫆向/stories/說謊的代價.txt"}]。
 //          每篇一顆按鈕，點了開燈箱閱讀；檔案是 UTF-8 純文字，空一行算一段。沒有故事會顯示「尚未提供」
@@ -76,5 +78,5 @@ window.CHARACTERS = [
   {"name": "蘭", "adult": 1, "photos": [], "age": "", "height": "", "job": "", "tags": ["奇幻", "溫柔", "反差萌", "撒嬌", "長髮男", "體型差", "執著", "瘋批", "三角形", "黏人", "瘋狂", "偷人專家", "華憶斯", "科學家"], "json": "", "caveduck": "", "drive": "", "app": "https://loveydovey.onelink.me/vs4G/wfpxbfir", "poster": ""},
   {"name": "逃離絕境", "adult": 1, "photos": [], "age": "", "height": "", "job": "", "json": "", "caveduck": "", "drive": "", "app": "", "poster": ""},
   {"name": "愛汪達", "adult": 0, "photos": [], "age": "", "height": "", "job": "", "json": "", "caveduck": "", "drive": "", "app": "", "poster": ""},
-  {"name": "尚川", "hidden": true, "adult": 1, "photos": ["characters/尚川/images/2.jpg", "characters/尚川/images/1.jpg"], "age": "", "height": "180 cm", "job": "臨時工、擦邊社群帳號「小河老師」", "json": "characters/尚川/尚川.json", "caveduck": "characters/尚川/鴨答版.json", "backend": "characters/尚川/卿卿我我後台版.json", "drive": "", "app": "", "poster": "characters/尚川/海報.html"}
+  {"name": "尚川", "adult": 1, "photos": ["characters/尚川/images/2.jpg", "characters/尚川/images/1.jpg"], "age": "", "height": "180 cm", "job": "臨時工、擦邊社群帳號「小河老師」", "json": "characters/尚川/尚川.json", "caveduck": "characters/尚川/鴨答版.json", "backend": "characters/尚川/卿卿我我後台版.json", "mymi": "characters/尚川/MYMI版.json", "drive": "", "app": "https://loveydovey.onelink.me/vs4G/u1efyev7", "mymilink": "https://www.mymi.live/zh-TW/contents/6b158502f3f5fe684796c073/profile?utm_source=mymi_share&utm_medium=referral&utm_campaign=share_content&utm_content=app", "poster": "characters/尚川/海報.html"}
 ];
