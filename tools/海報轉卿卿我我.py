@@ -14,7 +14,7 @@
 自動處理：
   1. 圖片相對路徑           → https://kimmchii.net/... 的完整網址
   2. <script>              → 拿掉（App 會過濾，留著只佔字數）
-  3. 外部樣式表 <link>      → 拿掉；共用的 assets/poster.css 改成內嵌
+  3. 外部樣式表 <link>      → 拿掉；共用的 assets/poster.css 去掉註解後改成內嵌
   4. @property             → 拿掉（App 不支援，syntax 裡的 < 還會讓整段樣式消失）
   5. SVG <use>             → 展開成行內圖形（App 不支援 use，但吃行內 SVG）
   6. 頁內錨點 <a href="#">  → 純文字（App 裡點了沒反應）
@@ -38,10 +38,21 @@ WARN_AT = 45_000
 
 
 def abs_url(role, rel):
-    """images/城堡.webp → https://kimmchii.net/characters/<角色>/images/城堡.webp"""
-    rel = rel.lstrip("./")
-    parts = [urllib.parse.quote(p) for p in rel.split("/")]
-    return "%s/characters/%s/%s" % (BASE, urllib.parse.quote(role), "/".join(parts))
+    """images/城堡.webp              → https://kimmchii.net/characters/<角色>/images/城堡.webp
+       ../May%20Rock/images/1.jpg → https://kimmchii.net/characters/May%20Rock/images/1.jpg
+
+       海報裡借用別的角色的圖時會寫成 ../，要照資料夾結構往上退一層；
+       路徑本來就編碼過的（空白寫成 %20）先解碼，不然會被編成 %2520。"""
+    parts = ["characters", role]
+    for p in urllib.parse.unquote(rel).split("/"):
+        if p in ("", "."):
+            continue
+        if p == "..":
+            if parts:
+                parts.pop()
+        else:
+            parts.append(p)
+    return BASE + "/" + "/".join(urllib.parse.quote(p) for p in parts)
 
 
 def block_end(s, start, tag):
@@ -62,8 +73,14 @@ def block_end(s, start, tag):
 
 
 def strip_css(css):
-    """拿掉 @property，和永遠命中不到的 .js 規則"""
+    """拿掉註解、@property，和永遠命中不到的 .js 規則"""
     notes, dropped, used = [], 0, set()
+    n = len(re.findall(r"/\*.*?\*/", css, flags=re.S))
+    if n:
+        # 註解裡只要出現 <（poster.css 的說明就寫了 <style>），整段樣式會被 App 拿掉
+        css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+        css = re.sub(r"(?m)^[ \t]*\n", "", css)
+        notes.append("拿掉 %d 段註解" % n)
     while True:
         m = re.search(r"@property\s+(--[\w-]+)\s*\{", css)
         if not m:
@@ -257,6 +274,13 @@ def convert(role, poster):
                r"([^)\"']+?\.(?:jpg|jpeg|png|webp|gif|svg))[\"']?\)", fix_url, t, flags=re.I)
     if cnt[0]:
         notes.append("%d 個資源改完整網址" % cnt[0])
+
+    # 樣式套用前先有底色，App 裡才不會閃一下白的
+    # 取最後一個：共用 poster.css 的預設在前，海報自己改的 :root 在後
+    bg = re.findall(r"--bg:\s*(#[0-9a-fA-F]{3,8})", t)
+    if bg and "<body>" in t:
+        t = t.replace("<body>", '<body style="margin:0;background:%s">' % bg[-1], 1)
+        notes.append("body 補上底色")
 
     t = re.sub(r"\n{3,}", "\n\n", t).strip() + "\n"
     if len(t) > WARN_AT:          # 快撞上限才壓 CSS，不然留著縮排好讀
