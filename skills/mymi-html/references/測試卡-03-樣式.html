@@ -1,0 +1,60 @@
+<div style="max-width:560px;margin:0 auto;padding:16px;font-family:'PingFang TC','Noto Sans TC',sans-serif;color:#e8e8f5;line-height:1.7;background:#15151f;border-radius:14px;">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&amp;text=LINKOK">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&text=ImportOK');
+</style>
+<style>
+:root{--probe:#ffb86b}
+.m3-cls{color:#6bffa0;font-weight:800}
+#m3-id{text-decoration:underline;text-decoration-color:#6bd0ff;text-decoration-thickness:2px}
+.m3-parent > .m3-child{color:#6bd0ff}
+.m3-var{background:var(--probe);color:#15151f;padding:0 6px;border-radius:4px}
+.m3-before::before{content:"★ ";color:#ff6be6}
+.m3-anim{width:40px;height:40px;background:#9a7ae2;animation:m3spin 1.6s linear infinite}
+@keyframes m3spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.m3-trans{display:inline-block;padding:4px 12px;border:1px solid #f0c36a;border-radius:999px;color:#f0c36a;transition:background .4s,color .4s}
+.m3-trans:hover{background:#f0c36a;color:#15151f}
+@media (max-width:3000px){.m3-media{color:#ff6be6;font-weight:800}}
+.m3-has:has(.m3-seed){color:#6bffa0;font-weight:800}
+@supports (display:grid){.m3-sup{color:#6bffa0;font-weight:800}}
+details[open] .m3-open{color:#6bffa0;font-weight:800}
+.m3-sticky{position:sticky;top:0;background:#2a2338;padding:4px 8px;border-radius:4px}
+.m3-font-link{font-family:Monoton,"Courier New",monospace;font-size:28px}
+.m3-font-import{font-family:Pacifico,"Courier New",monospace;font-size:28px}
+.m3-tab{display:none;margin-top:8px;padding:8px;border-radius:4px;background:#ffffff12}
+#m3-r1:checked ~ .m3-tabrow [for=m3-r1],#m3-r2:checked ~ .m3-tabrow [for=m3-r2]{background:#f0c36a;color:#15151f}
+#m3-r1:checked ~ .m3-t1,#m3-r2:checked ~ .m3-t2{display:block}
+</style>
+
+<div style="font-size:20px;font-weight:800;margin-bottom:4px;">mymi 測試卡 03：樣式區塊</div><div style="font-size:13px;color:#8a8a9e;margin-bottom:14px;">貼進詳細說明欄位，點預覽，整張截圖回報就好。卡片外框的樣式還是寫在標籤上，所以就算 &lt;style&gt; 整段被拿掉，版面也還讀得懂。要動手的是 08 和 13 兩格。</div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">01　class 選擇器</div><div class="m3-cls">這行如果是綠色粗體，&lt;style&gt; 區塊和 class 都有效</div><div style="margin-top:8px;">這一格是總開關。這行還是普通白字，代表整段 &lt;style&gt; 被拿掉，下面每一格也都會失效，不用再一格一格看。</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">02　id 選擇器</div><div id="m3-id">這行如果有藍色底線，id 選擇器有效</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">03　子選擇器</div><div class="m3-parent"><div class="m3-child">這行如果變藍，大於符號的子選擇器有效</div></div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">04　CSS 變數</div><span class="m3-var">這幾個字如果有橘色底，CSS 變數有效</span></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">05　::before 裝飾</div><div class="m3-before">這行開頭如果多一顆粉紅星星，::before 有效</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">06　@media 查詢</div><div class="m3-media">這行如果是粉紅粗體，@media 有效</div><div style="margin-top:8px;">條件寫成 3000 像素以下，手機和電腦都該成立。</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">07　@keyframes 動畫</div><div class="m3-anim"></div><div style="margin-top:8px;">紫方塊要一直轉。不轉就是動畫沒效，截圖看不出來，請用眼睛看。</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">08　transition 與 :hover（要動手）</div><span class="m3-trans">滑鼠移到這顆上面</span><div style="margin-top:8px;">用電腦看的話，滑鼠移過去要慢慢變成金色底。手機沒有滑鼠，這格可以跳過。</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">09　:has() 與 @supports</div><div class="m3-has">這行如果是綠色粗體，:has() 有效<i class="m3-seed"></i></div><div class="m3-sup">這行如果是綠色粗體，@supports 有效</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">10　@import 載入 Google Fonts</div><div class="m3-font-import">Import OK</div><div style="margin-top:8px;">這行如果是圓潤的手寫草體，@import 有效；如果是普通的打字機字體，代表被拿掉。</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">11　link 載入 Google Fonts</div><div class="m3-font-link">LINK OK</div><div style="margin-top:8px;">這行如果是霓虹燈管那種多條細線的字，&lt;link&gt; 有效；如果是普通的打字機字體，代表被拿掉。</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">12　data: SVG 當背景圖</div><div style="width:44px;height:44px;background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTgiIGZpbGw9IiM5YTdhZTIiLz48cGF0aCBkPSJNMjAgOWwzIDhoOGwtNiA1IDIgOC03LTQtNyA0IDItOC02LTVoOHoiIGZpbGw9IiMxNTE1MWYiLz48L3N2Zz4=);background-size:cover;"></div><div style="margin-top:8px;">要出現紫色圓形裡一顆星。測試卡 02 已經測出 inline SVG 會被拿掉，但 data: 當背景圖可以用，這格看的是兩個合起來行不行。行的話，圖示就有辦法用向量的做。這格寫在標籤上，跟 &lt;style&gt; 無關。</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">13　position:sticky（要動手）</div><div style="height:120px;overflow-y:auto;border:1px dashed #555;padding:6px;"><div class="m3-sticky">往下捲時，這條要黏在框的上緣</div><div style="height:300px;padding-top:8px;">框裡面往下捲。</div></div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">14　這格跳過</div><div>原本要測單選按鈕做的 CSS 分頁。測試卡 02 已經測出 &lt;input&gt; 會被拿掉，分頁做不成，不用再試。</div></div>
+
+<div style="border:1px solid #1f7a4d;border-radius:8px;padding:10px 12px;background:#15241d;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">15　結尾標記</div><div style="font-size:18px;font-weight:800;color:#6bffa0;">END 03</div></div>
+</div>

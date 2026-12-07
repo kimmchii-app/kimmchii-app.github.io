@@ -1,0 +1,24 @@
+<div style="max-width:560px;margin:0 auto;padding:16px;font-family:'PingFang TC','Noto Sans TC',sans-serif;color:#e8e8f5;line-height:1.7;background:#15151f;border-radius:14px;">
+<style>
+.m5-a{color:#6bffa0;font-weight:800}
+</style>
+<style>
+/* 這則註解故意寫出一個標籤名：style */
+@media (width<3000px){.m5-b{color:#6bffa0;font-weight:800}}
+.m5-c{color:#6bffa0;font-weight:800}
+</style>
+<style>
+@property --m5-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.m5-d{color:#6bffa0;font-weight:800}
+</style>
+
+<div style="font-size:20px;font-weight:800;margin-bottom:4px;">mymi 測試卡 05：地雷</div><div style="font-size:13px;color:#8a8a9e;margin-bottom:14px;">這張很短，測一件事：樣式裡出現小於符號會不會讓整段樣式被拿掉。卿卿我我是會的，而且只拿掉出問題的那一段。四行字只要回報哪幾行是綠色粗體就好。</div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">A　第一段樣式，裡面沒有小於符號</div><div class="m5-a">A 這行該是綠色粗體</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">B　第二段樣式，註解提到標籤名，而且範圍查詢的小於符號沒留空格</div><div class="m5-b">B 這行該是綠色粗體</div><div class="m5-c" style="margin-top:4px;">C 這行跟 B 寫在同一段樣式裡，也該是綠色粗體</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;margin-bottom:8px;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">D　第三段樣式，用了 @property 和尖括號寫的型別</div><div class="m5-d">D 這行該是綠色粗體</div></div>
+
+<div style="border:1px solid #333344;border-radius:8px;padding:10px 12px;background:#1a1a24;"><div style="font-size:12px;color:#8a8a9e;letter-spacing:1px;margin-bottom:6px;">怎麼判讀</div><div>四行全綠：小於符號不影響，寫樣式不用避開。<br>只有 A 綠：有小於符號的那一段整段被拿掉，但不連累別段。<br>四行全白：一段出問題就全部陪葬，所有樣式都要避開小於符號。<br>A 和 D 綠、B 和 C 白：是範圍查詢那種寫法的問題，@property 沒事。</div></div>
+</div>

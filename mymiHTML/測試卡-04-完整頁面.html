@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mymi 測試卡 04</title>
+<style>
+body{margin:0;background:#2a1030;color:#e8e8f5;font-family:'PingFang TC','Noto Sans TC',sans-serif;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+.cell{border:1px solid #5a3a6a;border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#15151f}
+.tag{font-size:12px;color:#b89ac8;letter-spacing:1px;margin-bottom:6px}
+.head-ok{color:#6bffa0;font-weight:800}
+.fixedbar{position:fixed;top:0;left:0;right:0;background:#ff4d4d;color:#fff;text-align:center;padding:4px;z-index:9}
+.vhbox{height:100vh;background:linear-gradient(#9a7ae2,#15151f);border-radius:8px}
+.wide{width:900px;height:22px;background:linear-gradient(90deg,#9a7ae2,#ff6be6)}
+.endmark{font-size:18px;font-weight:800;color:#6bffa0}
+</style>
+</head>
+<body>
+<div class="fixedbar">這條紅色橫條寫了 position:fixed</div>
+<div class="wrap">
+<div style="font-size:20px;font-weight:800;margin:24px 0 4px;">mymi 測試卡 04：完整頁面</div>
+<div style="font-size:13px;color:#b89ac8;margin-bottom:14px;">這份是完整的 HTML 文件，有 &lt;!doctype&gt;、&lt;html&gt;、&lt;head&gt;、&lt;body&gt;。整份貼進詳細說明欄位，點預覽，截圖回報。如果預覽一片空白，或是只顯示一堆原始碼，那就是最重要的結果，直接回報就好。</div>
+
+<div class="cell"><div class="tag">01　整份有沒有被吃掉</div><div>看得到這一格，代表完整文件可以貼。</div></div>
+
+<div class="cell"><div class="tag">02　head 裡的 style</div><div class="head-ok">這行如果是綠色粗體，寫在 &lt;head&gt; 裡的 &lt;style&gt; 有效</div></div>
+
+<div class="cell"><div class="tag">03　body 的背景色</div><div>這份的 body 背景是深紫色。請回報三件事：介紹頁上這一區是不是深紫底、深紫色有沒有蓋到介紹頁其他區塊（像標題、按鈕、留言區），還是只留在這一塊裡面。</div></div>
+
+<div class="cell"><div class="tag">04　position:fixed</div><div>畫面最上面那條紅色橫條：往下捲的時候，它是一直黏在螢幕最上面，還是跟著內容捲走了？</div></div>
+
+<div class="cell"><div class="tag">05　100vh 的高度</div><div class="vhbox"></div><div style="margin-top:8px;">上面這個漸層方塊寫了 height:100vh。請回報它大概是一整個螢幕高，還是被壓成扁扁一條。</div></div>
+
+<div class="cell"><div class="tag">06　超寬元素</div><div class="wide"></div><div style="margin-top:8px;">上面那條寬 900 像素，而且沒寫橫向捲動。請回報整個介紹頁是不是可以左右拉，或是這條被切掉、被縮小。</div></div>
+
+<div class="cell"><div class="tag">07　結尾標記</div><div class="endmark">END 04</div></div>
+</div>
+</body>
+</html>
