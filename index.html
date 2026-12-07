@@ -978,6 +978,8 @@
         <div class="grid">
           <!-- 卿卿我我 HTML：點「看用途說明」把 #skill-guide 的內容倒進燈箱；skill 本體放在 skills/loveydovey-html -->
           <div class="card"><span class="tag">Skill</span><h3>卿卿我我 HTML</h3><p>給 Claude 用的 skill。照實測規則寫出能直接貼進卿卿我我的角色頁 HTML。</p><button type="button" class="btn" id="skill-open" aria-haspopup="dialog">看用途說明<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <!-- MYMI HTML：點「看用途說明」把 #mymi-guide 的內容倒進燈箱；skill 本體放在 skills/mymi-html -->
+          <div class="card"><span class="tag">Skill</span><h3>MYMI HTML</h3><p>給 Claude 用的 skill。照實測規則寫出能直接貼進 MYMI 詳細說明欄位的 HTML。</p><button type="button" class="btn" id="mymi-open" aria-haspopup="dialog">看用途說明<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <!-- 菜園廣播：點「看功能介紹」把 #bot-guide 的內容倒進燈箱 -->
           <div class="card"><span class="tag">機器人</span><h3>菜園廣播</h3><p>菜園宇宙的 Discord 機器人。發公告、查角色卡、送授權申請。</p><button type="button" class="btn" id="bot-open" aria-haspopup="dialog">看功能介紹<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <div class="card"><span class="tag">工具</span><h3>程式 C</h3><p>用途說明</p><a class="btn" href="#">開啟<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
@@ -1176,6 +1178,96 @@
   </div>
 
   <p class="bot-note"><strong>App 改版後可能會變。</strong>這份規則是測試當時的 App 版本和裝置測出來的。標成「未測」的寫法，要用之前先做測試卡貼進 App 確認。</p>
+</template>
+
+<!-- MYMI HTML 的用途說明：VIBE程式那張卡片點下去，整塊搬進燈箱。
+     完整說明在 skills/mymi-html/README.md（GitHub 上會直接顯示），這裡只放重點 -->
+<template id="mymi-guide">
+  <figure class="bot-hero">
+    <img src="skills/mymi-html/docs/hero.webp" alt="三支手機畫面：燈塔看守人的角色頁、雨夜當鋪的直排海報、夜班花店店員的角色頁" width="1600" height="1000" loading="lazy" draggable="false">
+    <figcaption><a href="https://github.com/kimmchii-app/kimmchii-app.github.io/tree/main/skills/mymi-html" target="_blank" rel="noopener" aria-label="在 GitHub 上看 mymi-html"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>mymi-html</a></figcaption>
+  </figure>
+
+  <p class="bot-lead">請 Claude 寫要貼進 MYMI 作品介紹頁「詳細說明」欄位的 HTML 時，它會照實際貼進去測出來的規則寫：樣式全部寫在標籤上，避開會被 MYMI 拿掉的標籤，寫完再用附的腳本檢查一遍。圖中的角色都是測試用的虛構範例。</p>
+
+  <div class="bot-cta">
+    <a class="btn" href="https://github.com/kimmchii-app/kimmchii-app.github.io/tree/main/skills/mymi-html" target="_blank" rel="noopener">到 GitHub 看<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn is-ghost" href="skills/mymi-html.skill" download>下載 .skill 檔<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+    <small>GitHub 上有完整的規則、程式碼範例、測試卡和檢查腳本。.skill 是打包好的檔案，可以直接上傳到 Claude。</small>
+  </div>
+
+  <figure class="skill-shot">
+    <img src="skills/mymi-html/docs/before-after.webp" alt="左邊是樣式被拿掉的頁面，只剩白色純文字和一個藍色連結；右邊是改寫後的版本，有標題、人物檔案表格和分區小標" width="1600" height="1120" loading="lazy" draggable="false">
+    <figcaption>左邊是模擬貼進 MYMI 後的畫面：樣式寫在 &lt;style&gt; 裡，整段被拿掉，只剩白色純文字；&lt;details&gt; 收合也被拿掉，標題和內容全部攤開。右邊照規則改寫，樣式寫在每個標籤的 style 上，收合改成分區小標，版面就回來了。</figcaption>
+  </figure>
+
+  <div class="bot-groups">
+    <div class="bot-group is-tomato">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg>用平常的話說就好</h3>
+      <dl>
+        <dt>「幫我把這份角色設定做成 MYMI 的詳細說明」</dt>
+        <dd>整理素材、樣式全部寫在標籤上，跑完檢查再用手機寬度預覽。</dd>
+        <dt>「貼進 MYMI 之後只剩一堆白字」</dt>
+        <dd>找出被拿掉的 &lt;style&gt; 和 class，改寫到每個標籤的 style 上。</dd>
+        <dt>「把卿卿我我的角色頁搬到 MYMI」</dt>
+        <dd>拆掉收合、分頁、動畫和自訂字型，樣式從 &lt;style&gt; 搬到標籤上。</dd>
+        <dt>「預覽裡的圖片破圖」</dt>
+        <dd>檢查是不是相對路徑或 {{URL}} 素材路徑，改成完整的 https 網址。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group is-leaf">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>它會照這六條規則寫</h3>
+      <dl>
+        <dt>最多 100,000 字元</dt>
+        <dd>標籤、inline 樣式、內嵌圖片的 base64 都算在內。</dd>
+        <dt>不能用 &lt;style&gt; 區塊</dt>
+        <dd>不管放在哪裡，整段都會被拿掉。樣式一律寫在每個標籤的 style 屬性上。</dd>
+        <dt>沒有選擇器</dt>
+        <dd>@media、:hover、動畫、::before、CSS 變數、Google Fonts 都做不到。窄螢幕版面靠 flex-wrap 和百分比寬度，字型只能用裝置內建的。CSS 屬性本身沒有限制。</dd>
+        <dt>沒有任何互動</dt>
+        <dd>&lt;details&gt;、&lt;button&gt;、頁內錨點都會被擋，沒有收合也沒有分頁，內容要一次攤開。</dd>
+        <dt>清單、表格可以直接寫</dt>
+        <dd>&lt;ul&gt;、&lt;table&gt;、&lt;blockquote&gt;、&lt;ruby&gt; 都能用。用錯標籤時，標籤被拿掉，裡面的文字會黏成一段。</dd>
+        <dt>寬度要自己收好</dt>
+        <dd>超寬的內容自己包一層 overflow-x:auto，不然整個介紹頁會左右拉。圖片只能用完整的 https 網址。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group is-bloom">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>附檢查腳本</h3>
+      <dl>
+        <dt>python scripts/check_html.py 檔案.html</dt>
+        <dd>算字數，列出會被 MYMI 拿掉的寫法和還沒測過的寫法。只用 Python 標準函式庫，不必另外安裝套件。</dd>
+      </dl>
+      <figure class="skill-shot">
+        <img src="skills/mymi-html/docs/checker.webp" alt="檢查腳本的輸出：broken.html 有 4 個錯誤、1 個警告，fixed.html 沒有錯誤" width="1920" height="847" loading="lazy" draggable="false">
+      </figure>
+    </div>
+
+    <div class="bot-group is-carrot">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>安裝</h3>
+      <dl>
+        <dt>Claude Code</dt>
+        <dd>把 mymi-html 資料夾放進 <code>~/.claude/skills/</code>，重開後提到 MYMI 的 HTML 就會自動套用，也可以輸入 <code>/mymi-html</code> 直接叫用。</dd>
+        <dt>Claude 網頁版、桌面 App</dt>
+        <dd>下載 .skill 檔，到 Claude 設定裡管理 Skills 的地方上傳。只接受 .zip 時，把副檔名改成 .zip。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>回報問題、提出修改</h3>
+      <dl>
+        <dt>GitHub Issues</dt>
+        <dd><a href="https://github.com/kimmchii-app/kimmchii-app.github.io/issues/new?title=%5Bmymi-html%5D%20&amp;body=%E6%83%B3%E5%9B%9E%E5%A0%B1%E7%9A%84%E6%98%AF%EF%BC%9A%EF%BC%88%E9%8C%AF%E8%AA%A4%E3%80%81%E6%96%B0%E7%9A%84%E6%B8%AC%E8%A9%A6%E7%B5%90%E6%9E%9C%E6%88%96%E4%BF%AE%E6%94%B9%E5%BB%BA%E8%AD%B0%EF%BC%89%0A%0A%E7%94%A8%E5%88%B0%E7%9A%84%E5%AF%AB%E6%B3%95%EF%BC%9A%0A%E5%9C%A8%20MYMI%20%E9%A0%90%E8%A6%BD%E8%A3%A1%E7%9C%8B%E5%88%B0%E7%9A%84%E7%B5%90%E6%9E%9C%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E8%A3%9D%E7%BD%AE%E5%92%8C%E7%80%8F%E8%A6%BD%E5%99%A8%EF%BC%9A%0A" target="_blank" rel="noopener">開一則新的 issue</a>，標題會自動加上 [mymi-html]。需要 GitHub 帳號。</dd>
+        <dt>私訊</dt>
+        <dd>Threads <a href="https://www.threads.com/@kimmchii.obg" target="_blank" rel="noopener">@kimmchii.obg</a>。</dd>
+      </dl>
+      <p>回報 MYMI 測試結果時，請附上用到的寫法、在預覽裡看到的結果，以及使用的裝置和瀏覽器。</p>
+    </div>
+  </div>
+
+  <p class="bot-note"><strong>MYMI 改版後可能會變。</strong>這份規則是 2026 年 12 月在詳細說明欄位的預覽裡測出來的，發布後的頁面跟預覽有沒有差別，還沒確認。標成「未測」的寫法，要用之前先做測試卡貼進預覽確認。</p>
 </template>
 
 <dialog class="copybox" id="copybox" aria-labelledby="copybox-title">
@@ -1886,7 +1978,7 @@
 
   document.getElementById('remind-open').addEventListener('click', openRemindGuide);
 
-  // 菜園廣播、卿卿我我 HTML：內容寫死在 template 裡，這裡只負責複製一份進燈箱
+  // 菜園廣播、卿卿我我 HTML、MYMI HTML：內容寫死在 template 裡，這裡只負責複製一份進燈箱
   function openTemplateGuide(title, templateId) {
     copyboxRequest++;
     removeContactWidget();
@@ -1899,6 +1991,7 @@
 
   document.getElementById('bot-open').addEventListener('click', () => openTemplateGuide('菜園廣播', 'bot-guide'));
   document.getElementById('skill-open').addEventListener('click', () => openTemplateGuide('卿卿我我 HTML', 'skill-guide'));
+  document.getElementById('mymi-open').addEventListener('click', () => openTemplateGuide('MYMI HTML', 'mymi-guide'));
 
   const contactOpen = document.getElementById('contact-open');
   const licenceOpen = document.getElementById('licence-open');
