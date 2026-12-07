@@ -962,7 +962,8 @@
                   <dt>職業</dt><dd id="detail-job"></dd>
                   <dt>標籤</dt><dd id="detail-tags" class="char-tags"></dd>
                   <dt>可視故事</dt><dd id="detail-stories" class="downloads"></dd>
-                  <dt>下載角色卡</dt><dd id="detail-downloads" class="downloads"></dd>
+                  <dt>角色連結</dt><dd id="detail-links" class="downloads"></dd>
+                  <dt>後台資訊</dt><dd id="detail-downloads" class="downloads"></dd>
                 </dl>
               </div>
             </aside>
@@ -1937,7 +1938,22 @@
     box.classList.toggle('empty', !stories.length);
   }
 
-  // 下載角色卡：JSON 卡一鍵下載；鴨答版、卿卿我我後台版、MYMI 版開燈箱；雲端硬碟、卿卿我我 App 版、MYMI 作品頁開新分頁
+  // 角色連結：鴨答角色頁、卿卿我我 App 版、MYMI 作品頁、雲端硬碟，點了都在新分頁開啟
+  function setLinks(c) {
+    const box = document.getElementById('detail-links');
+    box.replaceChildren();
+    for (const [href, icon, label] of [[c.caveducklink, 'i-phone', '鴨答角色頁'], [c.app, 'i-phone', '卿卿我我 App 版'], [c.mymilink, 'i-phone', 'MYMI 作品頁'], [c.drive, 'i-link', '雲端硬碟']]) {
+      if (!href) continue;
+      const a = linkButton(href, icon, label);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      box.append(a);
+    }
+    if (!box.children.length) box.textContent = '尚未提供';
+    box.classList.toggle('empty', !box.children.length);
+  }
+
+  // 後台資訊：JSON 卡一鍵下載；鴨答版、卿卿我我後台版、MYMI 版開燈箱，讓使用者逐欄複製
   function setDownloads(c) {
     const box = document.getElementById('detail-downloads');
     box.replaceChildren();
@@ -1949,13 +1965,6 @@
     if (c.caveduck) box.append(dialogButton('i-copy', '鴨答版', () => openCaveduck(c)));
     if (c.backend) box.append(dialogButton('i-copy', '卿卿我我後台版', () => openBackend(c)));
     if (c.mymi) box.append(dialogButton('i-copy', 'MYMI 版', () => openMymi(c)));
-    for (const [href, icon, label] of [[c.drive, 'i-link', '雲端硬碟'], [c.app, 'i-phone', '卿卿我我 App 版'], [c.mymilink, 'i-phone', 'MYMI 作品頁']]) {
-      if (!href) continue;
-      const a = linkButton(href, icon, label);
-      a.target = '_blank';
-      a.rel = 'noopener';
-      box.append(a);
-    }
     if (!box.children.length) box.textContent = '尚未提供';
     box.classList.toggle('empty', !box.children.length);
   }
@@ -1968,6 +1977,7 @@
     setField('detail-height', c.height);
     setField('detail-job', c.job);
     setTags(c);
+    setLinks(c);
     setDownloads(c);
     setStories(c);
     const poster = document.getElementById('detail-poster');
