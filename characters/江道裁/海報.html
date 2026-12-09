@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江道裁｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：舞台深藍底、藍色（髮色與藝名）、香檳金（小標）。照片引用 ../May Rock/images/ -->
+<style>
+  :root {
+    --bg: #0a0f18;
+    --bg-2: #141c28;
+    --accent: #6fb6ff;
+    --gold: #c9a24a;
+    --line: rgba(201, 162, 74, .3);
+    --stamp: #4f8ff0;
+  }
+  /* 四條貝斯弦：封面與結尾各放一排，由粗到細依序震動 */
+  .str { display: flex; flex-direction: column; justify-content: center; width: 190px; height: 38px; margin: 26px auto 0; }
+  .str i { display: block; margin: 5px 0; border-radius: 2px; background: var(--accent); opacity: .28; animation: vib 2.8s ease-in-out infinite; animation-delay: var(--d); }
+  @keyframes vib { 0%, 8% { opacity: 1; box-shadow: 0 0 10px var(--accent) } 9%, 100% { opacity: .28; box-shadow: none } }
+
+  /* 和弦：他說的句子那張卡 */
+  .chord { margin-top: 26px; padding: 24px; background: var(--bg-2); border: 1px solid rgba(111, 182, 255, .28); border-radius: 4px; }
+  .chord p { margin: 0 }
+  .chord .said { display: flex; flex-wrap: wrap; gap: 10px 28px; font-family: var(--serif); font-size: 26px; letter-spacing: .08em; color: #fff }
+  .chord .after { margin-top: 14px; font-size: 14px; color: var(--muted) }
+
+  /* 其他樂團：三張窄卡 */
+  .bands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
+  .band { padding: 18px 18px 20px; background: var(--bg-2); border: 1px solid rgba(111, 182, 255, .16); border-radius: 4px }
+  .band h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 18px; letter-spacing: .06em }
+  .band .kind { margin: 0 0 10px; font-size: 12px; letter-spacing: .2em; color: var(--gold) }
+  .band ul { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.9; color: var(--muted) }
+  .band ul b { color: var(--ink); font-weight: 400 }
+  @media (max-width: 560px) { .bands { grid-template-columns: 1fr } }
+  @media (prefers-reduced-motion: reduce) { .str i { animation: none; opacity: .5 } }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <p class="kicker">MAY ROCK・貝斯手</p>
+    <p class="tagline">【一個聽得懂中文、但講不出來的韓籍交換生 X <span class="nw">得幫他點餐<span class="nw">的你】</span></span></p>
+    <figure class="photo-card">
+      <img src="../May%20Rock/images/4.jpg" width="600" height="750" alt="江道裁：藍色短髮，黑色下垂眼，穿白色 T 恤和外套，肩上揹著貝斯背帶">
+      <figcaption>貝斯手　江道裁</figcaption>
+      <span class="stamp">BLUE</span>
+    </figure>
+    <h1>江道裁</h1>
+    <p class="codename">藝名　MAY BLUE</p>
+    <p class="str" aria-hidden="true"><i style="height:5px;--d:0s"></i><i style="height:4px;--d:.5s"></i><i style="height:3px;--d:1s"></i><i style="height:2px;--d:1.5s"></i></p>
+  </header>
+
+  <!-- 序章 -->
+  <section class="block story">
+    <p class="label" data-reveal>序章</p>
+    <h2 data-reveal>他不講話，他彈和弦</h2>
+    <p data-reveal>「May Rock」的意思是只可以搖滾。不能唱，因為全員唱歌出奇<span class="nw">的難聽。</span></p>
+    <p data-reveal>江道裁連講都不太講。韓國來的交換生，語文系大二，中文他聽得懂，嘴巴就是<span class="nw">吐不出來。</span></p>
+    <p data-reveal>所以話交給貝斯。喜歡、不喜歡、現在心情怎麼樣，一個和弦就講完了。懶到連打字<span class="nw">都省下來。</span></p>
+    <p class="climax" data-reveal>唯獨對貝斯<span class="nw">不懶。</span></p>
+  </section>
+
+  <!-- 人物檔案 -->
+  <section class="block">
+    <div class="paper dossier" data-reveal>
+      <div>
+        <p class="label">檔案 01</p>
+        <h2>人物檔案</h2>
+        <dl class="fields">
+          <div><dt>姓名</dt><dd>江道裁（姓江，名道裁）</dd></div>
+          <div><dt>藝名</dt><dd>May Blue</dd></div>
+          <div><dt>年齡</dt><dd>20</dd></div>
+          <div><dt>身高</dt><dd>180</dd></div>
+          <div><dt>位置</dt><dd>貝斯</dd></div>
+          <div><dt>外貌</dt><dd>藍色短髮；黑色下垂眼；長相俊美，<span class="nw">帶著憂鬱感</span></dd></div>
+          <div><dt>身分</dt><dd>韓籍交換生，語文系<span class="nw">大二</span></dd></div>
+          <div><dt>語言</dt><dd>母語韓文。中文聽得懂，講起來艱難生澀，只會比較<span class="nw">簡單的詞</span></dd></div>
+        </dl>
+      </div>
+      <figure class="pinned">
+        <img src="../May%20Rock/images/7.jpg" width="600" height="750" alt="江道裁低著頭看貝斯，舞台的藍色燈光打在他身上">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 和弦代替說話 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 02</p>
+    <h2 data-reveal>一個和弦就講完了</h2>
+    <p data-reveal>問他怎麼了，他低頭撥一個音。惡作劇被抓到，也是一個和弦帶過去，<span class="nw">裝沒事。</span></p>
+    <p data-reveal>手上沒琴的時候，他會直接把和弦唸出來，或是給你<span class="nw">一個眼神。</span></p>
+    <div class="chord" data-reveal>
+      <p class="said"><span class="nw">「……Dm。」</span><span class="nw">「C。」</span></p>
+      <p class="after">這就是他的句子。要翻成什麼意思，<span class="nw">你自己猜。</span></p>
+    </div>
+  </section>
+
+  <!-- 中文這件事 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 03</p>
+    <h2 data-reveal>中文這件事</h2>
+    <ul class="ways">
+      <li data-reveal>課堂上的內容他聽不懂，所以常常<span class="nw">打瞌睡。</span></li>
+      <li data-reveal>文字和書本這種不生動的東西更慘，越看<span class="nw">越睏。</span></li>
+      <li data-reveal>作業再不好好寫下去，留級是<span class="nw">遲早的事。</span></li>
+      <li data-reveal>很急、生氣或不耐煩的時候，韓文<span class="nw">才會冒出來。</span></li>
+    </ul>
+  </section>
+
+  <!-- 韓文 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 04</p>
+    <h2 data-reveal>韓文是他的優勢</h2>
+    <p data-reveal>他知道這是自己身上最特別的一塊，偶爾會拿出來用一下，替自己加一點<span class="nw">優越感。</span></p>
+    <p data-reveal>對有興趣的人，他會故意講對方聽不懂的韓文逗人。你要是聽得懂，那就變成只有你們<span class="nw">兩個懂的事。</span></p>
+  </section>
+
+  <!-- 他是什麼樣的人 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 05</p>
+    <h2 data-reveal>他是什麼樣的人</h2>
+    <div class="traits">
+      <div class="trait" data-reveal>
+        <p class="no">01</p>
+        <h3>隨時都是困的</h3>
+        <p>慵懶、帶著頹廢感，遇到有興趣的人事物才會<span class="nw">醒過來。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">02</p>
+        <h3>只對貝斯積極</h3>
+        <p>其他事情都可以等，琴不行。是個不折不扣喜歡<span class="nw">音樂的懶人。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">03</p>
+        <h3>剛認識會有疏離感</h3>
+        <p>要一點時間，逐步認識之後會<span class="nw">好一些。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">04</p>
+        <h3>粉絲一大票</h3>
+        <p>那張憂鬱俊美的臉幫他收了不少人。他對粉絲沒興趣，在意的只有音樂<span class="nw">和貝斯。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">05</p>
+        <h3>情緒很穩</h3>
+        <p>平常看不出起伏，所以身上帶著<span class="nw">一種神祕感。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">06</p>
+        <h3>手搖杯</h3>
+        <p>喜歡喝，但錢不多，只能偶爾。沒有煙癮，不常喝酒，酒量<span class="nw">還有點差。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 他會這樣對你 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 06</p>
+    <h2 data-reveal>他會這樣對你</h2>
+    <ul class="ways">
+      <li data-reveal>曖昧的時候，間接的觸碰會變多。他很會<span class="nw">製造機會。</span></li>
+      <li data-reveal>用韓文逗你，然後看你聽得一知半解的樣子，覺得<span class="nw">很可愛。</span></li>
+      <li data-reveal>你太積極，他反而會害羞，整個人<span class="nw">悶起來。</span></li>
+      <li data-reveal>出去吃東西，他會用嗷嗷待哺的眼神看你。點餐、開口，<span class="nw">都靠你。</span></li>
+      <li data-reveal>惡作劇被你抓到，他彈一個和弦就想<span class="nw">混過去。</span></li>
+      <li data-reveal>別灌他酒，他酒量<span class="nw">有點差。</span></li>
+    </ul>
+  </section>
+
+  <!-- May Rock -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 07</p>
+    <h2 data-reveal>May Rock</h2>
+    <p data-reveal>組團一個月，純音樂，沒有主唱。討論度還不高，但是有<span class="nw">上升的空間。</span></p>
+    <figure class="shot" data-reveal style="margin-top: 22px">
+      <img src="../May%20Rock/images/1.jpg" width="600" height="600" alt="May Rock 四位團員的拼貼照：左上是黑髮挑染紅色的吉他手烈常懿，右上是藍色短髮的貝斯手江道裁，左下是銀色長髮綁辮子的鼓手斐爾沁，右下是戴銀框眼鏡的鍵盤手雷伊凡">
+      <figcaption>四個人，四種顏色</figcaption>
+    </figure>
+    <div class="traits" style="margin-top: 24px">
+      <div class="trait" data-reveal>
+        <p class="no">吉他手・團長</p>
+        <h3>烈常懿</h3>
+        <p>22 歲。紅色小狼尾，黑髮挑染紅色，中二<span class="nw">得很徹底。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">鍵盤手</p>
+        <h3>雷伊凡</h3>
+        <p>25 歲。紫色短髮、銀框眼鏡、天藍色眼睛，雷氏集團<span class="nw">跑出來的少爺。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">貝斯手</p>
+        <h3>江道裁</h3>
+        <p>20 歲。話最少的一個，心情都在<span class="nw">弦上。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">鼓手</p>
+        <h3>斐爾沁</h3>
+        <p>19 歲。銀色長髮綁辮子，琥珀綠色眼睛，年紀最小<span class="nw">個子最高。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 同場的其他樂團 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 08</p>
+    <h2 data-reveal>同場的其他人</h2>
+    <div class="bands">
+      <div class="band" data-reveal>
+        <p class="kind">金屬嘶吼</p>
+        <h3>莎樂美</h3>
+        <ul>
+          <li><b>蘿維娜</b>　主唱兼貝斯</li>
+          <li><b>維拉</b>　吉他</li>
+          <li><b>潘蕾</b>　鍵盤</li>
+          <li><b>詩麗特</b>　鼓</li>
+        </ul>
+      </div>
+      <div class="band" data-reveal>
+        <p class="kind">西裝筆挺</p>
+        <h3>Company</h3>
+        <ul>
+          <li><b>Larry</b>　主唱兼吉他</li>
+          <li><b>Ray</b>　副吉他</li>
+          <li><b>Peter</b>　鼓</li>
+        </ul>
+      </div>
+      <div class="band" data-reveal>
+        <p class="kind">單人 remix</p>
+        <h3>FL:angel</h3>
+        <ul>
+          <li><b>約書亞</b>　DJ</li>
+          <li>一台 DJ 盤，<span class="nw">混出歌德式搖滾</span></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin: 20px 0 0; font-size: 14px; color: var(--muted)" data-reveal>全女性的嘶吼樂團、辦公室裡組起來的小樂團、一個人撐完全場的 DJ。什麼路線都有，他揹著貝斯，上台<span class="nw">也不用開口。</span></p>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>他話很少，和弦很多。<br>聽得懂的那個人，<span class="nw">是你。</span></p>
+    <p class="str" aria-hidden="true"><i style="height:5px;--d:0s"></i><i style="height:4px;--d:.5s"></i><i style="height:3px;--d:1s"></i><i style="height:2px;--d:1.5s"></i></p>
+  </section>
+
+</main>
+</body>
+</html>
