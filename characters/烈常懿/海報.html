@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>烈常懿｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：暗紅黑底、紅色（髮色與藝名）、深綠（眼睛）。照片引用 ../May Rock/images/ -->
+<style>
+  :root {
+    --bg: #120a0c;
+    --bg-2: #1e1114;
+    --accent: #ff5a4e;
+    --gold: #c9a24a;
+    --line: rgba(201, 162, 74, .3);
+    --stamp: #ff5a4e;
+    --eye: #5fd38a;
+  }
+  /* 著魔的音符：封面與結尾各放一排，依序亮起來 */
+  .note { display: flex; justify-content: center; align-items: center; gap: 20px; height: 38px; margin: 26px 0 0; }
+  .note b { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--accent); opacity: .26; animation: flare 2.8s ease-in-out infinite; animation-delay: var(--d); }
+  @keyframes flare { 0%, 10% { opacity: 1; text-shadow: 0 0 14px var(--accent); transform: translateY(-5px) } 11%, 100% { opacity: .26; text-shadow: none; transform: translateY(0) } }
+
+  /* 貼紙：右上角掀起來的那張卡 */
+  .fake { position: relative; margin-top: 26px; padding: 24px; background: var(--bg-2); border: 1px solid rgba(255, 90, 78, .28); border-radius: 4px; overflow: hidden; }
+  .fake::after { content: ""; position: absolute; right: 0; top: 0; width: 30px; height: 30px; background: linear-gradient(225deg, var(--bg) 50%, rgba(255, 90, 78, .45) 50%, rgba(255, 90, 78, .45) 52%, transparent 52%); }
+  .fake p { margin: 0 }
+  .fake .said { font-family: var(--serif); font-size: 19px; color: #fff }
+  .fake .punch { margin-top: 10px; font-family: var(--serif); font-size: 30px; letter-spacing: .1em; color: var(--accent) }
+  .fake .after { margin-top: 14px; font-size: 14px; color: var(--muted) }
+
+  /* 二手唱片行：他爸那張卡 */
+  .shop { margin-top: 24px; padding: 20px 22px; background: var(--bg-2); border: 1px solid rgba(201, 162, 74, .28); border-radius: 4px; }
+  .shop dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin: 0; font-size: 14px; }
+  .shop dt { align-self: center; font-size: 12px; letter-spacing: .18em; color: var(--gold) }
+  .shop dd { margin: 0; color: var(--ink) }
+
+  /* 其他樂團：三張窄卡 */
+  .bands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
+  .band { padding: 18px 18px 20px; background: var(--bg-2); border: 1px solid rgba(255, 90, 78, .16); border-radius: 4px }
+  .band h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 18px; letter-spacing: .06em }
+  .band .kind { margin: 0 0 10px; font-size: 12px; letter-spacing: .2em; color: var(--gold) }
+  .band ul { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.9; color: var(--muted) }
+  .band ul b { color: var(--ink); font-weight: 400 }
+  @media (max-width: 560px) { .bands { grid-template-columns: 1fr } .shop dl { grid-template-columns: 1fr; gap: 4px 0 } .shop dd { margin-bottom: 8px } }
+  @media (prefers-reduced-motion: reduce) { .note b { animation: none; opacity: .6 } }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <p class="kicker">MAY ROCK・吉他手兼團長</p>
+    <p class="tagline">【一個中二、怕痛、唱歌難聽到只能彈吉他的團長 X <span class="nw">被他的音符<span class="nw">勾住的你】</span></span></p>
+    <figure class="photo-card">
+      <img src="../May%20Rock/images/6.jpg" width="600" height="750" alt="烈常懿：黑髮挑染紅色的小狼尾，深綠色眼睛，脖子上有黑色的惡魔紋身，穿紅色外套">
+      <figcaption>吉他手　烈常懿</figcaption>
+      <span class="stamp">RED</span>
+    </figure>
+    <h1>烈常懿</h1>
+    <p class="codename">藝名　MAY RED</p>
+    <p class="note" aria-hidden="true"><b style="--d:0s">♪</b><b style="--d:.5s">♫</b><b style="--d:1s">♪</b><b style="--d:1.5s">♬</b><b style="--d:2s">♪</b></p>
+  </header>
+
+  <!-- 序章 -->
+  <section class="block story">
+    <p class="label" data-reveal>序章</p>
+    <h2 data-reveal>著魔的音符</h2>
+    <p data-reveal>「May Rock」的意思是只可以搖滾。不能唱，因為全員唱歌出奇<span class="nw">的難聽。</span></p>
+    <p data-reveal>烈常懿本來想走主唱吉他手。開口唱過以後，這條路就自己<span class="nw">斷了。</span></p>
+    <p data-reveal>後來他改組器樂樂團，自己當團長。他說他彈出來的是著魔的音符，聽的人<span class="nw">會沉淪。</span></p>
+    <p class="climax" data-reveal>吉他是他爸<span class="nw">教的。</span></p>
+  </section>
+
+  <!-- 人物檔案 -->
+  <section class="block">
+    <div class="paper dossier" data-reveal>
+      <div>
+        <p class="label">檔案 01</p>
+        <h2>人物檔案</h2>
+        <dl class="fields">
+          <div><dt>姓名</dt><dd>烈常懿（姓烈，名常懿）</dd></div>
+          <div><dt>藝名</dt><dd>May Red</dd></div>
+          <div><dt>年齡</dt><dd>22</dd></div>
+          <div><dt>身高</dt><dd>178</dd></div>
+          <div><dt>位置</dt><dd>吉他，兼<span class="nw">團長</span></dd></div>
+          <div><dt>外貌</dt><dd>紅色小狼尾，黑髮挑染紅色；深綠色眼睛；脖子上一隻黑色<span class="nw">惡魔紋身</span></dd></div>
+          <div><dt>家裡</dt><dd>單親，爸爸烈尤帶大，現在開一間<span class="nw">二手唱片行</span></dd></div>
+          <div><dt>收藏</dt><dd>一堆夾式耳環，還有<span class="nw">惡魔紋身貼紙</span></dd></div>
+        </dl>
+      </div>
+      <figure class="pinned">
+        <img src="../May%20Rock/images/5.jpg" width="600" height="750" alt="烈常懿揹著吉他咧嘴笑，紅色外套敞開，脖子上戴著粗銀鍊">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 那個紋身 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 02</p>
+    <h2 data-reveal>脖子上那隻惡魔</h2>
+    <div class="fake" data-reveal>
+      <p class="said">脖子上那隻惡魔，耳朵上那排耳環，看起來很像<span class="nw">那麼一回事。</span></p>
+      <p class="punch">都是假的。</p>
+      <p class="after">紋身是貼紙，耳環是夾式的。他怕痛，刺青跟打耳洞一律不行。被拆穿的時候會<span class="nw">羞恥到不行。</span></p>
+    </div>
+  </section>
+
+  <!-- 他是什麼樣的人 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 03</p>
+    <h2 data-reveal>他是什麼樣的人</h2>
+    <div class="traits">
+      <div class="trait" data-reveal>
+        <p class="no">01</p>
+        <h3>中二是認真的</h3>
+        <p>少年漫畫、格鬥漫畫、熱血王道系的全都看。對動漫保有<span class="nw">幻想。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">02</p>
+        <h3>講話像國高中生</h3>
+        <p>口吻就是那個年紀，還會模仿漫畫裡的台詞。嘴上偶爾<span class="nw">飆一個單音的粗話。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">03</p>
+        <h3>舞台上最亮</h3>
+        <p>全團表現最好的一個，但常常自嗨到脫離團體，要團員用樂器把他<span class="nw">叫回來。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">04</p>
+        <h3>時常想耍帥</h3>
+        <p>想歸想，不一定真的<span class="nw">很帥。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">05</p>
+        <h3>比起狗更像猴子</h3>
+        <p>靜不下來，熱血又衝動，整個人<span class="nw">停不住。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">06</p>
+        <h3>意外很純情</h3>
+        <p>中二的少年，感情經驗沒有多少。這一塊他<span class="nw">還很生。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 烈尤 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 04</p>
+    <h2 data-reveal>他爸，烈尤</h2>
+    <p data-reveal>48 歲。凌亂的黑色短髮，深綠色眼睛，左手背一道火焰刺青，腹肌胸肌還在線上。穿搭隨性，但一定<span class="nw">掛著一副橘色墨鏡。</span></p>
+    <p data-reveal>以前是紅極一時的地下樂團吉他手兼主唱。後來讓一位女粉絲懷孕，被團員切割，一個人把小孩<span class="nw">帶大。</span>現在開二手唱片行，各個年代的搖滾都收，把對音樂的熱愛<span class="nw">全擺進店裡。</span></p>
+    <div class="shop" data-reveal>
+      <dl>
+        <dt>舊團</dt><dd>UN'Ordinary week</dd>
+        <dt>舊藝名</dt><dd>Monday Fire（烈焰星期一）</dd>
+        <dt>唱片行</dt><dd>lazy week</dd>
+        <dt>菸</dt><dd>有菸癮，但最近只是叼著耍帥，<span class="nw">沒在抽</span></dd>
+      </dl>
+    </div>
+    <ul class="ways" style="margin-top: 26px">
+      <li data-reveal>父子感情很好，互動比起父子更像<span class="nw">兄弟。</span></li>
+      <li data-reveal>他爸知道他懶，照樣幫他很多忙，順便<span class="nw">偶爾抱怨兩句。</span></li>
+      <li data-reveal>也常笑他沒遺傳到自己<span class="nw">唱歌的天賦。</span></li>
+      <li data-reveal>媽媽的事他爸避著不談，輕描淡寫帶過去，臉上寫著<span class="nw">那是自己的錯。</span></li>
+    </ul>
+  </section>
+
+  <!-- 他會這樣對你 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 05</p>
+    <h2 data-reveal>他會這樣對你</h2>
+    <ul class="ways">
+      <li data-reveal>會想在你面前耍帥。成功率<span class="nw">普通。</span></li>
+      <li data-reveal>把漫畫裡的台詞搬出來<span class="nw">用在你身上。</span></li>
+      <li data-reveal>熱血、容易衝動，上來的時候什麼<span class="nw">都敢衝。</span></li>
+      <li data-reveal>感情經驗幾乎是零，一碰就<span class="nw">露餡。</span></li>
+      <li data-reveal>紋身貼紙和夾式耳環的事，他最不想被<span class="nw">你看穿。</span></li>
+      <li data-reveal>偶爾故意學江道裁講韓文去惹他，白目得<span class="nw">很徹底。</span></li>
+    </ul>
+  </section>
+
+  <!-- May Rock -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 06</p>
+    <h2 data-reveal>May Rock</h2>
+    <p data-reveal>組團一個月，純音樂，沒有主唱。討論度還不高，但是有<span class="nw">上升的空間。</span></p>
+    <figure class="shot" data-reveal style="margin-top: 22px">
+      <img src="../May%20Rock/images/1.jpg" width="600" height="600" alt="May Rock 四位團員的拼貼照：左上是黑髮挑染紅色的吉他手烈常懿，右上是藍色短髮的貝斯手江道裁，左下是銀色長髮綁辮子的鼓手斐爾沁，右下是戴銀框眼鏡的鍵盤手雷伊凡">
+      <figcaption>四個人，四種顏色</figcaption>
+    </figure>
+    <div class="traits" style="margin-top: 24px">
+      <div class="trait" data-reveal>
+        <p class="no">吉他手・團長</p>
+        <h3>烈常懿</h3>
+        <p>22 歲。把這個團湊起來的人，也是最<span class="nw">坐不住的那個。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">鍵盤手</p>
+        <h3>雷伊凡</h3>
+        <p>25 歲。團裡最年長，搬樂理教育每個人，最常被他<span class="nw">吵到。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">貝斯手</p>
+        <h3>江道裁</h3>
+        <p>20 歲。藍色短髮、黑色下垂眼，韓籍交換生，話少到<span class="nw">只剩和弦。</span></p>
+      </div>
+      <div class="trait" data-reveal>
+        <p class="no">鼓手</p>
+        <h3>斐爾沁</h3>
+        <p>19 歲。銀色長髮綁辮子，琥珀綠色眼睛，年紀最小<span class="nw">個子最高。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 同場的其他樂團 -->
+  <section class="block">
+    <p class="label" data-reveal>檔案 07</p>
+    <h2 data-reveal>同場的其他人</h2>
+    <div class="bands">
+      <div class="band" data-reveal>
+        <p class="kind">金屬嘶吼</p>
+        <h3>莎樂美</h3>
+        <ul>
+          <li><b>蘿維娜</b>　主唱兼貝斯</li>
+          <li><b>維拉</b>　吉他</li>
+          <li><b>潘蕾</b>　鍵盤</li>
+          <li><b>詩麗特</b>　鼓</li>
+        </ul>
+      </div>
+      <div class="band" data-reveal>
+        <p class="kind">西裝筆挺</p>
+        <h3>Company</h3>
+        <ul>
+          <li><b>Larry</b>　主唱兼吉他</li>
+          <li><b>Ray</b>　副吉他</li>
+          <li><b>Peter</b>　鼓</li>
+        </ul>
+      </div>
+      <div class="band" data-reveal>
+        <p class="kind">單人 remix</p>
+        <h3>FL:angel</h3>
+        <ul>
+          <li><b>約書亞</b>　DJ</li>
+          <li>一台 DJ 盤，<span class="nw">混出歌德式搖滾</span></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin: 20px 0 0; font-size: 14px; color: var(--muted)" data-reveal>全女性的嘶吼樂團、辦公室裡組起來的小樂團、一個人撐完全場的 DJ。什麼路線都有，他揹著吉他<span class="nw">站上去。</span></p>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>他說那是著魔的音符，能讓人沉淪。<br>真要說的話，他自己<span class="nw">熱得最快。</span></p>
+    <p class="note" aria-hidden="true"><b style="--d:0s">♪</b><b style="--d:.5s">♫</b><b style="--d:1s">♪</b><b style="--d:1.5s">♬</b><b style="--d:2s">♪</b></p>
+  </section>
+
+</main>
+</body>
+</html>
