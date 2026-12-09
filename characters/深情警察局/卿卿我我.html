@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情警察局｜角色宣傳</title>
+<style>
+:root {
+  --bg: #121018;
+  --bg-2: #1b1824;
+  --ink: #ece7f3;
+  --muted: #a59fb4;
+  --accent: #a58be0;
+  --gold: #c9a24a;
+  --line: rgba(201, 162, 74, .3);
+  --paper: #f2ede2;
+  --paper-ink: #2b2620;
+  --paper-muted: #6f6556;
+  --paper-accent: #8f6f2c;
+  --stamp: #b4413c;
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+.poster { max-width: 720px; margin: 0 auto; overflow: hidden; }
+.nw { white-space: nowrap }
+img { display: block; max-width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.block { padding: clamp(44px, 9vw, 76px) clamp(20px, 6vw, 52px); }
+.label {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 6px;
+  font-size: 12px; letter-spacing: .32em;
+  color: var(--gold);
+}
+.label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.block h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.hero {
+  padding: clamp(48px, 10vw, 80px) clamp(20px, 6vw, 52px) clamp(48px, 9vw, 72px);
+  text-align: center;
+  background: radial-gradient(80% 55% at 50% 38%, rgba(165, 139, 224, .2), transparent 70%), var(--bg);
+}
+.kicker { margin: 0; font-size: 12px; letter-spacing: .36em; color: var(--gold); }
+.tagline { max-width: 30em; margin: 14px auto 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.hero h1 {
+  margin: 34px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(52px, 13vw, 84px);
+  line-height: 1.1;
+  letter-spacing: .3em;
+  padding-left: .3em; 
+}
+.codename { margin: 10px 0 0; font-size: 14px; letter-spacing: .3em; color: var(--accent); }
+.photo-card {
+  position: relative;
+  width: min(300px, 72%);
+  margin: 34px auto 0;
+  padding: 12px 12px 42px;
+  background: var(--paper);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .75);
+  transform: rotate(-2deg);
+}
+.photo-card::before {
+  content: "";
+  position: absolute; top: -13px; left: 50%;
+  width: 96px; height: 26px; margin-left: -48px;
+  background: rgba(236, 226, 200, .55);
+  transform: rotate(3deg);
+}
+.photo-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.photo-card figcaption {
+  position: absolute; left: 0; right: 0; bottom: 10px;
+  font-family: var(--serif); font-size: 13px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.stamp {
+  position: absolute; right: -16px; bottom: 34px;
+  padding: 2px 12px;
+  font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .2em;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  transform: rotate(-12deg);
+  opacity: .85;
+}
+.story p { margin: 0 0 1.3em; }
+.story p:first-of-type { font-family: var(--serif); font-size: 19px; color: #fff; }
+.story .climax {
+  margin: 2em 0 0;
+  padding-left: 16px;
+  font-family: var(--serif); font-size: 18px;
+  color: #fff;
+  border-left: 2px solid var(--gold);
+}
+.paper {
+  padding: clamp(24px, 5vw, 36px);
+  color: var(--paper-ink);
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+}
+.paper .label { color: var(--paper-accent); }
+.paper .label::after { background: linear-gradient(90deg, rgba(143, 111, 44, .4), transparent); }
+.fields { margin: 0; }
+.dossier { display: grid; grid-template-columns: 1fr minmax(140px, 32%); gap: clamp(18px, 4vw, 30px); align-items: start; }
+.dossier > .pinned { order: 2; }
+.pinned {
+  position: relative;
+  margin-top: 6px;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .5);
+  transform: rotate(2.5deg);
+}
+.pinned::before {
+  content: "";
+  position: absolute; top: -11px; left: 50%;
+  width: 70px; height: 22px; margin-left: -35px;
+  background: rgba(214, 200, 166, .6);
+  transform: rotate(-4deg);
+}
+.pinned img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.fields > div {
+  display: grid; grid-template-columns: 4.5em 1fr; gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(43, 38, 32, .2);
+}
+.fields > div:last-child { border-bottom: 0; }
+.fields dt { font-size: 13px; letter-spacing: .15em; color: var(--paper-muted); }
+.fields dd { margin: 0; }
+.split { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(22px, 5vw, 40px); align-items: center; }
+.split figure {
+  padding: 10px 10px 34px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+  transform: rotate(1.5deg);
+  position: relative;
+}
+.split figcaption {
+  position: absolute; left: 0; right: 0; bottom: 6px;
+  text-align: center; font-family: var(--serif); font-size: 12px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.split p { margin: 0 0 1em; }
+.split p:last-child { margin-bottom: 0; }
+.shot img { width: 100%; }
+.shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.trait {
+  padding: 18px 20px;
+  background: var(--bg-2);
+  border: 1px solid rgba(165, 139, 224, .18);
+  border-radius: 4px;
+}
+.trait .no { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; color: var(--accent); }
+.trait h3 { margin: 2px 0 6px; font-family: var(--serif); font-size: 17px; letter-spacing: .05em; }
+.trait p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.relation { display: grid; justify-items: center; text-align: center; }
+.person {
+  width: min(100%, 360px);
+  padding: 16px 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.person strong { display: block; font-family: var(--serif); font-size: 20px; letter-spacing: .12em; }
+.person span { display: block; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.person.is-center { border-color: var(--accent); box-shadow: 0 0 40px -12px rgba(165, 139, 224, .55); }
+.bond { max-width: 24em; padding: 0 0 14px; font-size: 13px; line-height: 1.8; color: var(--accent); }
+.bond::before {
+  content: "";
+  display: block;
+  width: 1px; height: 30px;
+  margin: 0 auto 10px;
+  background: linear-gradient(var(--line), var(--accent));
+}
+.ways { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ways li { position: relative; padding-left: 26px; }
+.ways li::before {
+  content: "";
+  position: absolute; left: 4px; top: .78em;
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+}
+.ending {
+  text-align: center;
+  background: radial-gradient(70% 60% at 50% 100%, rgba(165, 139, 224, .18), transparent 70%), var(--bg);
+}
+.ending .line {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 4.6vw, 26px);
+  line-height: 1.8;
+}
+@media (max-width: 520px) {
+  .split { grid-template-columns: 1fr; }
+  .dossier { grid-template-columns: 1fr; }
+  .dossier > .pinned { order: 0; width: min(190px, 65%); margin: 6px auto 4px; }
+  .split figure { width: min(280px, 85%); margin: 0 auto; }
+  .traits { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+</style>
+
+<style>  :root {
+    --bg: #090c13;
+    --bg-2: #121825;
+    --ink: #e8ecf4;
+    --muted: #99a3b5;
+    --accent: #5b8ddb;
+    --gold: #d8a425;
+    --line: rgba(216, 164, 37, .32);
+    --paper: #f1ecde;
+    --paper-ink: #241f17;
+    --paper-muted: #6c6149;
+    --paper-accent: #8a6a1f;
+    --stamp: #b4413c;
+    --red: #d8453c;
+    --blue: #3f78d8;
+  }
+  .beacon { width: min(210px, 56%); margin: 0 auto 10px; }
+  .beacon svg { width: 100%; height: auto; overflow: visible; }
+  .cone { transform-box: fill-box; }
+  .c-red { fill: var(--red); opacity: .2; transform-origin: 100% 50%; animation: sweepA 3.4s ease-in-out infinite alternate; }
+  .c-blue { fill: var(--blue); opacity: .2; transform-origin: 0 50%; animation: sweepB 3.4s ease-in-out infinite alternate; }
+  @keyframes sweepA { from { transform: rotate(-20deg); } to { transform: rotate(16deg); } }
+  @keyframes sweepB { from { transform: rotate(20deg); } to { transform: rotate(-16deg); } }
+  .dome { fill: #10151f; stroke: var(--gold); stroke-width: 1.5; }
+  .base { fill: #1b2130; stroke: var(--gold); stroke-width: 1.5; }
+  .bulb { animation: bulb 1.7s steps(1, end) infinite; }
+  @keyframes bulb { 0%, 49% { fill: var(--red); } 50%, 100% { fill: var(--blue); } }
+  .siren { display: flex; justify-content: center; gap: 14px; margin: 28px 0 0; }
+  .siren i {
+    display: block; width: 10px; height: 10px;
+    background: currentColor; border-radius: 50%;
+    animation: flash 1.4s steps(1, end) infinite;
+  }
+  .siren i:nth-child(odd) { color: var(--red); }
+  .siren i:nth-child(even) { color: var(--blue); animation-delay: .7s; }
+  @keyframes flash {
+    0%, 49% { opacity: 1; box-shadow: 0 0 14px currentColor; }
+    50%, 100% { opacity: .18; box-shadow: none; }
+  }
+  .tape { margin: 0; padding: 10px 0; background: repeating-linear-gradient(135deg, var(--gold) 0 16px, #15110a 16px 32px); }
+  .tape span {
+    display: block; max-width: 26em; margin: 0 auto; padding: 9px 18px;
+    text-align: center; font-size: 12px; letter-spacing: .26em;
+    color: var(--gold); background: #0a0906;
+  }
+  .front { position: relative; margin: 0; }
+  .front img { width: 100%; height: clamp(260px, 62vw, 460px); object-fit: cover; object-position: center 42%; }
+  .front .flare { position: absolute; inset: 0; }
+  .front .fr { background: radial-gradient(56% 56% at 15% 30%, rgba(216, 69, 60, .5), transparent 70%); animation: alt 1.7s steps(1, end) infinite; }
+  .front .fb { background: radial-gradient(56% 56% at 85% 34%, rgba(63, 120, 216, .5), transparent 70%); animation: alt 1.7s steps(1, end) infinite reverse; }
+  @keyframes alt { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .12; } }
+  .front .fade {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(9, 12, 19, .5), rgba(9, 12, 19, .12) 38%, var(--bg));
+  }
+  .hero { padding-top: 0; margin-top: -46px; position: relative; }
+  .entries { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .entries li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center; }
+  .entries p { margin: 0; }
+  .ic {
+    display: grid; place-items: center;
+    width: 44px; height: 44px;
+    color: var(--gold); background: var(--bg-2);
+    border: 1px solid var(--line); border-radius: 50%;
+    animation: glow 5s ease-in-out infinite;
+  }
+  .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .entries li:nth-child(2) .ic { animation-delay: .5s; }
+  .entries li:nth-child(3) .ic { animation-delay: 1s; }
+  .entries li:nth-child(4) .ic { animation-delay: 1.5s; }
+  .entries li:nth-child(5) .ic { animation-delay: 2s; }
+  @keyframes glow {
+    0%, 84%, 100% { border-color: var(--line); box-shadow: none; }
+    90% { border-color: var(--gold); box-shadow: 0 0 16px rgba(216, 164, 37, .45); }
+  }
+  .plan { margin: 0 0 26px; }
+  .plan svg { width: 100%; height: auto; }
+  .wall { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .room { fill: #0e131d; stroke: rgba(91, 141, 219, .35); stroke-width: 1.2; }
+  .route { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-dasharray: 7 7; animation: flow 1.4s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -14; } }
+  .pin { fill: var(--accent); transform-box: fill-box; transform-origin: 50% 50%; animation: ping 3s ease-in-out infinite; }
+  .pin2 { animation-delay: 1s; }
+  .pin3 { animation-delay: 2s; }
+  @keyframes ping {
+    0%, 66%, 100% { opacity: .3; transform: scale(.75); }
+    22%, 44% { opacity: 1; transform: scale(1.25); }
+  }
+  .rm { fill: var(--ink); font-size: 13px; text-anchor: middle; letter-spacing: .12em; }
+  .plan figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+  .rooms { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .rooms li { display: grid; grid-template-columns: 4.6em 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px dashed rgba(216, 164, 37, .16); }
+  .rooms li:last-child { border-bottom: 0; }
+  .rooms b { font-family: var(--serif); font-weight: 400; letter-spacing: .1em; color: var(--gold); }
+  .rooms span { color: var(--muted); }
+  .inked { position: relative; }
+  .record { margin: 0; }
+  .record > div {
+    display: grid; grid-template-columns: 2.8em 1fr; gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px dashed rgba(36, 31, 23, .2);
+  }
+  .record > div:last-child { border-bottom: 0; }
+  .record dt { font-family: var(--serif); font-size: 13px; letter-spacing: .15em; color: var(--paper-accent); }
+  .record dd { margin: 0; }
+  .record .mutter { color: var(--paper-muted); }
+  .ink {
+    position: absolute; right: 18px; bottom: 16px;
+    padding: 3px 12px;
+    font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: .18em;
+    color: var(--stamp); border: 2px solid var(--stamp); border-radius: 4px;
+    animation: stamp 2.8s ease-out infinite;
+  }
+  @keyframes stamp {
+    0% { transform: rotate(-11deg) scale(2.4); opacity: 0; }
+    14% { transform: rotate(-11deg) scale(1); opacity: .95; }
+    86% { transform: rotate(-11deg) scale(1); opacity: .9; }
+    100% { transform: rotate(-11deg) scale(1); opacity: .9; }
+  }
+  .people { display: flex; justify-content: center; align-items: flex-end; gap: 26px; margin: 0 0 24px; }
+  .people figure { width: 70px; color: var(--muted); animation: spot 4.5s ease-in-out infinite; }
+  .people figure:nth-child(2) { width: 82px; animation-delay: 1.5s; }
+  .people figure:nth-child(3) { width: 62px; animation-delay: 3s; }
+  .people svg { width: 100%; height: auto; fill: currentColor; }
+  @keyframes spot {
+    0%, 70%, 100% { opacity: .3; }
+    12%, 44% { opacity: 1; }
+  }
+  .screen {
+    margin-top: 24px; padding: 18px 20px;
+    font-size: 14px;
+    background: var(--bg-2);
+    border: 1px solid rgba(91, 141, 219, .22); border-radius: 6px;
+  }
+  .screen .status {
+    margin: 0 0 15px; padding-bottom: 13px;
+    line-height: 2.1; color: var(--muted);
+    border-bottom: 1px solid rgba(91, 141, 219, .18);
+  }
+  .screen .status b { font-weight: 400; color: var(--ink); }
+  .screen ol { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+  .screen ol li { display: grid; grid-template-columns: 1.7em 1fr; gap: 10px; }
+  .screen em { font-style: normal; font-size: 13px; color: var(--accent); }
+  .note {
+    margin: 24px 0 0; padding: 14px 18px;
+    font-size: 13px; line-height: 1.85; color: var(--muted);
+    background: var(--bg-2); border-left: 2px solid var(--gold);
+  }
+  @media (max-width: 520px) {
+    .record > div { grid-template-columns: 2.6em 1fr; }
+    .rooms li { grid-template-columns: 4.2em 1fr; gap: 10px; }
+    .people { gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .siren i, .ic, .route, .pin, .ink, .people figure, .cone, .bulb, .front .flare { animation: none; }
+    .front .fb { opacity: .5; }
+    .ink { opacity: .9; transform: rotate(-11deg); }
+  }
+</style>
+</head>
+<body style="margin:0;background:#090c13">
+<main class="poster">
+
+  
+  <figure class="front">
+    <img src="https://kimmchii.net/characters/%E6%B7%B1%E6%83%85%E8%AD%A6%E5%AF%9F%E5%B1%80/images/1.jpg" width="768" height="768" alt="夜裡的警察局門口，玻璃門和招牌上映著紅藍交錯的燈光，門邊掛著星形警徽與公告欄">
+    <span class="flare fr" aria-hidden="true"></span>
+    <span class="flare fb" aria-hidden="true"></span>
+    <span class="fade" aria-hidden="true"></span>
+  </figure>
+
+  <header class="hero">
+    <figure class="beacon" aria-hidden="true">
+      <svg viewBox="0 0 160 76">
+        <path class="cone c-red" d="M80 44 L4 6 L4 76 Z"/>
+        <path class="cone c-blue" d="M80 44 L156 6 L156 76 Z"/>
+        <rect class="dome" x="64" y="20" width="32" height="34" rx="16"/>
+        <circle class="bulb" cx="80" cy="37" r="7"/>
+        <rect class="base" x="54" y="54" width="52" height="10" rx="4"/>
+      </svg>
+    </figure>
+    <p class="kicker">深情系列・場景角</p>
+    <p class="tagline">【抓進去的犯人紅著臉出來 X 為了好奇、假裝犯個罪<span class="nw">的你】</span></p>
+    <h1>深情警察局</h1>
+    <p class="codename">成人向・全性向・自訂開局</p>
+  </header>
+
+  <p class="tape"><span>POLICE LINE・偵訊中・請勿跨越</span></p>
+
+  
+  <section class="block story">
+    <p class="label">案由</p>
+    <h2>這家的警察好像不太一樣</h2>
+    <p>犯罪應當嚴懲，做錯事就該被嚴厲斥責。</p>
+    <p>這行字貼在大門旁邊。推開門以後，裡面每一樣東西都開始<span class="nw">不對。</span></p>
+    <p>犯人紅著臉出來，領口是歪的。來送遺失物的民眾也紅著臉出來，袋子<span class="nw">原封不動。</span></p>
+    <p class="climax">站在正義的立場做點色色的事，但也僅限色色。這裡不辦壞警察，<span class="nw">只辦你。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">入口</p>
+    <h2>你可以怎麼進來</h2>
+    <ul class="entries">
+      <li>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h12v18H5z"/><path d="M13 12h.01"/><path d="M17 21h2V7l-2-4"/></svg></span>
+        <p>推開那扇門，看今天輪到<span class="nw">誰值班。</span></p>
+      </li>
+      <li>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="12" r="4.2"/><circle cx="17.5" cy="12" r="4.2"/><path d="M10.7 12h2.6"/></svg></span>
+        <p>上街被抓，程序照跑，後面那段<span class="nw">另外有一套。</span></p>
+      </li>
+      <li>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4h5v3"/><path d="M6.5 7l1 13h9l1-13"/></svg></span>
+        <p>挑一條不痛不癢的罪，等著<span class="nw">被帶走。</span></p>
+      </li>
+      <li>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+        <p>撿到東西送來。你以為自己是好市民，他們以為你<span class="nw">來報到。</span></p>
+      </li>
+      <li>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="13" r="5"/><path d="M13 10h8l-2.5 4.5H13"/><path d="M8 8V4"/></svg></span>
+        <p>跳出來指正別人，結果兩個<span class="nw">一起被請進去。</span></p>
+      </li>
+    </ul>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">動線</p>
+    <h2>從大門走到偵訊室</h2>
+    <figure class="plan">
+      <svg viewBox="0 0 320 196" role="img" aria-label="警察局平面圖，由左到右是前台、拘留室、偵訊室，虛線標出動線">
+        <rect class="wall" x="6" y="6" width="308" height="152"/>
+        <rect class="room" x="18" y="18" width="88" height="128"/>
+        <rect class="room" x="116" y="18" width="88" height="128"/>
+        <rect class="room" x="214" y="18" width="88" height="128"/>
+        <circle class="pin" cx="62" cy="62" r="7"/>
+        <circle class="pin pin2" cx="160" cy="62" r="7"/>
+        <circle class="pin pin3" cx="258" cy="62" r="7"/>
+        <text class="rm" x="62" y="100">前台</text>
+        <text class="rm" x="160" y="100">拘留室</text>
+        <text class="rm" x="258" y="100">偵訊室</text>
+        <path class="route" d="M62 146 V176 H258 V146"/>
+        <path class="route" d="M160 146 V176"/>
+      </svg>
+      <figcaption>一進門就上了這條線</figcaption>
+    </figure>
+    <ul class="rooms">
+      <li><b>前台</b><span>問你今天是來交東西，還是<span class="nw">來交自己。</span></span></li>
+      <li><b>拘留室</b><span>鐵門很大聲，大到外面<span class="nw">聽不見裡面。</span></span></li>
+      <li><b>偵訊室</b><span>簽完筆錄才放人。中間那段寫不寫，<span class="nw">看他高興。</span></span></li>
+    </ul>
+  </section>
+
+  <p class="tape"><span>本局受理特別需求・請於櫃檯說明</span></p>
+
+  
+  <section class="block">
+    <p class="label">筆錄</p>
+    <h2>也有單純倒楣的那種</h2>
+    <div class="paper inked">
+      <p class="label">亂丟垃圾・現場開單</p>
+      <dl class="record">
+        <div><dt>問</dt><dd>知道自己為什麼被帶進來嗎？</dd></div>
+        <div><dt>答</dt><dd>⋯⋯亂丟垃圾。</dd></div>
+        <div><dt>問</dt><dd>罰單一千二，簽名。</dd></div>
+        <div><dt>答</dt><dd class="mutter">（怎麼哭紅的是我的眼睛，不見的<span class="nw">是我的錢？）</span></dd></div>
+        <div><dt>附註</dt><dd class="mutter">我也想要很害羞地走出來啊。</dd></div>
+      </dl>
+      <span class="ink" aria-hidden="true">已開單</span>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">人員</p>
+    <h2>今天值班的是誰</h2>
+    <div class="people" aria-hidden="true">
+      <figure>
+        <svg viewBox="0 0 52 86"><circle cx="26" cy="17" r="12"/><path d="M26 32c12 0 22 10 22 22v32H4V54c0-12 10-22 22-22z"/></svg>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 52 86"><path d="M8 16h36c0-7-8-12-18-12S8 9 8 16z"/><circle cx="26" cy="23" r="11"/><path d="M26 36c11 0 20 9 20 20v30H6V56c0-11 9-20 20-20z"/></svg>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 52 86"><path d="M12 20a14 14 0 0 1 28 0v15c0 5-4 9-9 10H21c-5-1-9-5-9-10z"/><path d="M26 45c10 0 18 8 18 18v23H8V63c0-10 8-18 18-18z"/></svg>
+      </figure>
+    </div>
+    <ul class="rooms">
+      <li><b>長相</b><span>18 到 60 歲，髮色、瞳色、刺青、鬍子各有各的樣子，共通點是體格和臉<span class="nw">都好看。</span></span></li>
+      <li><b>人數</b><span>可能只遇到一個，也可能一進門就被三個人<span class="nw">圍著。</span></span></li>
+      <li><b>身分</b><span>不一定是警察。民眾、小偷都算<span class="nw">在內。</span></span></li>
+    </ul>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">開局</p>
+    <h2>先設計一場自己要的劇情</h2>
+    <ul class="ways">
+      <li>你是抓人的那個，還是<span class="nw">被抓的那個？</span></li>
+      <li>從一個迷路的人<span class="nw">開始。</span></li>
+      <li>挑一條你願意認<span class="nw">的罪。</span></li>
+    </ul>
+    <p style="margin: 22px 0 0">地點、身分、時間、想遇到誰，都自己<span class="nw">定義。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">玩法</p>
+    <h2>玩起來是這樣</h2>
+    <div class="screen">
+      <p class="status">🚩 當前地點：<b>深情警察局・偵訊室</b><br>🕑 時間：<b>晚上十一點</b><br>👥 當前人物：<b>值班員警、你</b></p>
+      <ol>
+        <li><span>1️⃣</span><div>配合簽名 <em>（照程序走完）</em></div></li>
+        <li><span>2️⃣</span><div>問他為什麼別人出來都紅著臉 <em>（往那個方向探）</em></div></li>
+        <li><span>3️⃣</span><div>把罰單推回去 <em>（看他怎麼處理）</em></div></li>
+        <li><span>4️⃣</span><div>說自己還撿到別的東西 <em>（換一條線）</em></div></li>
+      </ol>
+    </div>
+    <p class="note">以上是格式示意，不是卡片裡的內容。簡易選項四選一，輕輕鬆鬆刷劇情。自測用 Luvi free ＋ 專屬 10，0 醬隨意玩，其他大家自己<span class="nw">隨意。</span></p>
+  </section>
+
+  
+  <section class="block ending">
+    <p class="line">「犯罪應當嚴懲。」<br>所以你走進了那間警察局，<br>而且是<span class="nw">自己走進去的。</span></p>
+    <p class="siren" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情狗狗公園｜角色宣傳</title>
+<style>
+:root {
+  --bg: #121018;
+  --bg-2: #1b1824;
+  --ink: #ece7f3;
+  --muted: #a59fb4;
+  --accent: #a58be0;
+  --gold: #c9a24a;
+  --line: rgba(201, 162, 74, .3);
+  --paper: #f2ede2;
+  --paper-ink: #2b2620;
+  --paper-muted: #6f6556;
+  --paper-accent: #8f6f2c;
+  --stamp: #b4413c;
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+.poster { max-width: 720px; margin: 0 auto; overflow: hidden; }
+.nw { white-space: nowrap }
+img { display: block; max-width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.block { padding: clamp(44px, 9vw, 76px) clamp(20px, 6vw, 52px); }
+.label {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 6px;
+  font-size: 12px; letter-spacing: .32em;
+  color: var(--gold);
+}
+.label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.block h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.hero {
+  padding: clamp(48px, 10vw, 80px) clamp(20px, 6vw, 52px) clamp(48px, 9vw, 72px);
+  text-align: center;
+  background: radial-gradient(80% 55% at 50% 38%, rgba(165, 139, 224, .2), transparent 70%), var(--bg);
+}
+.kicker { margin: 0; font-size: 12px; letter-spacing: .36em; color: var(--gold); }
+.tagline { max-width: 30em; margin: 14px auto 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.hero h1 {
+  margin: 34px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(52px, 13vw, 84px);
+  line-height: 1.1;
+  letter-spacing: .3em;
+  padding-left: .3em; 
+}
+.codename { margin: 10px 0 0; font-size: 14px; letter-spacing: .3em; color: var(--accent); }
+.photo-card {
+  position: relative;
+  width: min(300px, 72%);
+  margin: 34px auto 0;
+  padding: 12px 12px 42px;
+  background: var(--paper);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .75);
+  transform: rotate(-2deg);
+}
+.photo-card::before {
+  content: "";
+  position: absolute; top: -13px; left: 50%;
+  width: 96px; height: 26px; margin-left: -48px;
+  background: rgba(236, 226, 200, .55);
+  transform: rotate(3deg);
+}
+.photo-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.photo-card figcaption {
+  position: absolute; left: 0; right: 0; bottom: 10px;
+  font-family: var(--serif); font-size: 13px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.stamp {
+  position: absolute; right: -16px; bottom: 34px;
+  padding: 2px 12px;
+  font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .2em;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  transform: rotate(-12deg);
+  opacity: .85;
+}
+.story p { margin: 0 0 1.3em; }
+.story p:first-of-type { font-family: var(--serif); font-size: 19px; color: #fff; }
+.story .climax {
+  margin: 2em 0 0;
+  padding-left: 16px;
+  font-family: var(--serif); font-size: 18px;
+  color: #fff;
+  border-left: 2px solid var(--gold);
+}
+.paper {
+  padding: clamp(24px, 5vw, 36px);
+  color: var(--paper-ink);
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+}
+.paper .label { color: var(--paper-accent); }
+.paper .label::after { background: linear-gradient(90deg, rgba(143, 111, 44, .4), transparent); }
+.fields { margin: 0; }
+.dossier { display: grid; grid-template-columns: 1fr minmax(140px, 32%); gap: clamp(18px, 4vw, 30px); align-items: start; }
+.dossier > .pinned { order: 2; }
+.pinned {
+  position: relative;
+  margin-top: 6px;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .5);
+  transform: rotate(2.5deg);
+}
+.pinned::before {
+  content: "";
+  position: absolute; top: -11px; left: 50%;
+  width: 70px; height: 22px; margin-left: -35px;
+  background: rgba(214, 200, 166, .6);
+  transform: rotate(-4deg);
+}
+.pinned img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.fields > div {
+  display: grid; grid-template-columns: 4.5em 1fr; gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(43, 38, 32, .2);
+}
+.fields > div:last-child { border-bottom: 0; }
+.fields dt { font-size: 13px; letter-spacing: .15em; color: var(--paper-muted); }
+.fields dd { margin: 0; }
+.split { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(22px, 5vw, 40px); align-items: center; }
+.split figure {
+  padding: 10px 10px 34px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+  transform: rotate(1.5deg);
+  position: relative;
+}
+.split figcaption {
+  position: absolute; left: 0; right: 0; bottom: 6px;
+  text-align: center; font-family: var(--serif); font-size: 12px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.split p { margin: 0 0 1em; }
+.split p:last-child { margin-bottom: 0; }
+.shot img { width: 100%; }
+.shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.trait {
+  padding: 18px 20px;
+  background: var(--bg-2);
+  border: 1px solid rgba(165, 139, 224, .18);
+  border-radius: 4px;
+}
+.trait .no { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; color: var(--accent); }
+.trait h3 { margin: 2px 0 6px; font-family: var(--serif); font-size: 17px; letter-spacing: .05em; }
+.trait p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.relation { display: grid; justify-items: center; text-align: center; }
+.person {
+  width: min(100%, 360px);
+  padding: 16px 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.person strong { display: block; font-family: var(--serif); font-size: 20px; letter-spacing: .12em; }
+.person span { display: block; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.person.is-center { border-color: var(--accent); box-shadow: 0 0 40px -12px rgba(165, 139, 224, .55); }
+.bond { max-width: 24em; padding: 0 0 14px; font-size: 13px; line-height: 1.8; color: var(--accent); }
+.bond::before {
+  content: "";
+  display: block;
+  width: 1px; height: 30px;
+  margin: 0 auto 10px;
+  background: linear-gradient(var(--line), var(--accent));
+}
+.ways { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ways li { position: relative; padding-left: 26px; }
+.ways li::before {
+  content: "";
+  position: absolute; left: 4px; top: .78em;
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+}
+.ending {
+  text-align: center;
+  background: radial-gradient(70% 60% at 50% 100%, rgba(165, 139, 224, .18), transparent 70%), var(--bg);
+}
+.ending .line {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 4.6vw, 26px);
+  line-height: 1.8;
+}
+@media (max-width: 520px) {
+  .split { grid-template-columns: 1fr; }
+  .dossier { grid-template-columns: 1fr; }
+  .dossier > .pinned { order: 0; width: min(190px, 65%); margin: 6px auto 4px; }
+  .split figure { width: min(280px, 85%); margin: 0 auto; }
+  .traits { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+</style>
+
+<style>  :root {
+    --bg: #f3effa;
+    --bg-2: #fdfcff;
+    --ink: #33294d;
+    --muted: #776f92;
+    --accent: #d9483b;
+    --gold: #6a5bc0;
+    --line: rgba(106, 91, 192, .3);
+  }
+  .poster { overflow: clip; }
+  .poster > input { position: sticky; top: 0; display: block; width: 0; height: 0; margin: 0; opacity: 0; pointer-events: none; -webkit-appearance: none; appearance: none; }
+  .park {
+    --sky1: #f6cfd6; --sky2: #cfc4ee;
+    --orb: #ffe2ad; --board: #c99b62; --note: #fffdf2; --note-ink: #33294d; --sign: #a8483a;
+    color: var(--ink); background: var(--bg);
+    transition: background .6s, color .6s;
+  }
+  #pk-night:checked ~ .park {
+    --bg: #10131f; --bg-2: #1a1f31; --ink: #ebe8f4; --muted: #a09dba;
+    --accent: #ff6f91; --gold: #c4a7ff; --line: rgba(196, 167, 255, .3);
+    --sky1: #151a3a; --sky2: #2a1f45;
+    --orb: #f1ecff; --board: #2c2238; --note: #efe9f7; --note-ink: #241c33; --sign: #4a3256;
+  }
+  body:has(#pk-night:checked) { background: #10131f; }
+  #pk-day:checked ~ .park .pm,
+  #pk-night:checked ~ .park .am { display: none; }
+  .switch { position: sticky; top: 10px; z-index: 5; display: flex; justify-content: center; padding-top: 14px; }
+  .switch div { display: flex; padding: 4px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 99px; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .45); }
+  .switch label {
+    padding: 4px 18px; font-size: 14px; letter-spacing: .1em; border-radius: 99px;
+    cursor: pointer; transition: background .3s, color .3s;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  }
+  #pk-day:checked ~ .park [for=pk-day],
+  #pk-night:checked ~ .park [for=pk-night] { color: #fff; background: var(--accent); }
+  .hero { padding-top: 22px; background: none; }
+  .sky {
+    position: relative; max-width: 460px; aspect-ratio: 4 / 5; margin: 22px auto 0; overflow: hidden;
+    border-radius: 22px; background: linear-gradient(var(--sky1), var(--sky2));
+    transition: background .6s;
+  }
+  .sky img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .8s; }
+  #pk-night:checked ~ .park .sky img { filter: brightness(.5) saturate(.85) hue-rotate(-22deg); }
+  .veil { position: absolute; inset: 0; background: linear-gradient(rgba(14, 17, 48, .6), rgba(34, 16, 62, .3)); opacity: 0; transition: opacity .8s; }
+  #pk-night:checked ~ .park .veil { opacity: 1; }
+  .orb {
+    position: absolute; top: 26px; left: 16%; width: 54px; height: 54px;
+    background: var(--orb); border-radius: 50%;
+    box-shadow: 0 0 0 10px rgba(255, 226, 173, .3), 0 0 44px rgba(255, 214, 150, .8);
+    transition: left .8s cubic-bezier(.5, 0, .2, 1), background .6s, box-shadow .6s;
+  }
+  #pk-night:checked ~ .park .orb { left: 72%; box-shadow: inset -13px -5px 0 0 #b9aee0, 0 0 34px rgba(196, 167, 255, .55); }
+  .star { position: absolute; width: 4px; height: 4px; background: #fff; border-radius: 50%; opacity: 0; transition: opacity .6s; }
+  #pk-night:checked ~ .park .star { animation: twinkle 2.4s ease-in-out infinite; }
+  .star:nth-of-type(2) { animation-delay: .6s; }
+  .star:nth-of-type(3) { animation-delay: 1.2s; }
+  .star:nth-of-type(4) { animation-delay: 1.8s; }
+  .star:nth-of-type(5) { animation-delay: .9s; }
+  @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  .pet svg { width: 100%; height: auto; overflow: visible; }
+  .pet { position: absolute; z-index: 2; left: 7%; bottom: 20%; width: clamp(84px, 24vw, 120px); margin: 0; }
+  .dog { fill: var(--ink); animation: hop 1.2s ease-in-out infinite; }
+  .wag { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; transform-box: fill-box; transform-origin: 100% 100%; animation: wag .45s ease-in-out infinite alternate; }
+  @keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
+  @keyframes wag { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
+  .collar { fill: none; stroke: var(--accent); stroke-width: 7; }
+  .leash { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+  .tag { fill: var(--orb); transform-box: fill-box; transform-origin: 50% -60%; animation: dangle 2.2s ease-in-out infinite alternate; }
+  @keyframes dangle { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+  .gate {
+    position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%);
+    padding: 8px 15px 10px; white-space: nowrap;
+    color: #fff8e6; background: var(--sign); border: 3px solid rgba(0, 0, 0, .22); border-radius: 12px;
+    transition: background .6s;
+  }
+  .hero .gate h1 { margin: 0; padding: 0; font-size: clamp(21px, 5.6vw, 38px); letter-spacing: .08em; line-height: 1.3; }
+  .hint { margin: 16px 0 0; font-size: 13px; text-align: center; color: var(--muted); }
+  .clock { display: flex; gap: 4px; height: 38px; font-size: 12px; letter-spacing: .08em; }
+  .clock span { display: grid; place-items: center; color: #fff; border-radius: 8px; opacity: .3; transition: opacity .5s; }
+  .clock .seg-am { flex: 10; background: #e07a3a; }
+  .clock .seg-pm { flex: 11; background: #6b4bb5; }
+  .clock .gap { flex: 1.4; background: var(--muted); }
+  #pk-day:checked ~ .park .seg-am, #pk-night:checked ~ .park .seg-pm { opacity: 1; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  .ticks { display: flex; gap: 4px; margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+  .ticks span { display: flex; justify-content: space-between; }
+  .ticks i { font-style: normal; }
+  .t-am { flex: 10; }
+  .t-pm { flex: 11; }
+  .t-gap { flex: 1.4; }
+  .pa { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; margin-top: 24px; padding: 16px 18px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; }
+  .pa svg { width: 52px; height: 52px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .wave { opacity: 0; animation: shout 1.6s ease-out infinite; }
+  .wave2 { animation-delay: .35s; }
+  @keyframes shout { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+  .pa p { margin: 0; }
+  .folks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .folk { padding: 18px 16px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; }
+  .folk svg { width: 32px; height: 32px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .folk h3 { margin: 6px 0 4px; font-family: var(--serif); font-size: 17px; letter-spacing: .1em; }
+  .folk p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
+  .board { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 22px 18px; background: var(--board); border: 6px solid rgba(0, 0, 0, .22); border-radius: 8px; transition: background .6s; }
+  .memo { position: relative; padding: 22px 14px 14px; font-size: 14px; line-height: 1.75; color: var(--note-ink); background: var(--note); box-shadow: 0 8px 14px -8px rgba(0, 0, 0, .55); transform: rotate(-1.6deg); }
+  .memo:nth-child(even) { transform: rotate(1.8deg); }
+  .memo::before { content: ""; position: absolute; top: 7px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; background: var(--accent); border-radius: 50%; box-shadow: 0 2px 2px rgba(0, 0, 0, .35); }
+  .memo b { display: block; margin-bottom: 2px; font-family: var(--serif); letter-spacing: .12em; }
+  .memo p { margin: 0; }
+  .plate { padding: 18px 20px; font-size: 14px; background: var(--bg-2); border: 2px solid var(--gold); border-radius: 14px; }
+  .plate .status { margin: 0 0 13px; padding-bottom: 12px; line-height: 2.05; color: var(--muted); border-bottom: 1px dashed var(--line); }
+  .plate .status b { font-weight: 400; color: var(--ink); }
+  .plate ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .plate ol li { display: grid; grid-template-columns: 1.7em 1fr; gap: 10px; }
+  .plate em { font-style: normal; font-size: 13px; color: var(--accent); }
+  .note { margin: 24px 0 0; padding: 14px 18px; font-size: 13px; line-height: 1.85; color: var(--muted); background: var(--bg-2); border-left: 2px solid var(--accent); }
+  .ending { background: none; }
+  @media (max-width: 520px) {
+    .board { gap: 12px; padding: 18px 12px; }
+    .folk { padding: 16px 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dog, .wag, .tag, .wave, .seg-am, .seg-pm, .star { animation: none !important; }
+    .wave { opacity: 1; }
+    #pk-night:checked ~ .park .star { opacity: .8; }
+    .orb, .park, .sky, .sky img, .veil { transition: none; }
+  }
+</style>
+</head>
+<body style="margin:0;background:#10131f">
+<main class="poster">
+<input type="radio" name="pk" id="pk-day" checked>
+<input type="radio" name="pk" id="pk-night">
+<div class="park">
+
+  <div class="switch"><div><label for="pk-day">☀ 早上</label><label for="pk-night">☾ 晚上</label></div></div>
+
+  
+  <header class="hero">
+    <p class="kicker">深情系列・場景角</p>
+    <p class="tagline">【早上遛狗、晚上遛別的 X 還沒決定站在牽繩哪一端<span class="nw">的你】</span></p>
+    <div class="sky">
+      <img src="https://kimmchii.net/characters/%E6%B7%B1%E6%83%85%E7%8B%97%E7%8B%97%E5%85%AC%E5%9C%92/images/1.jpg" width="928" height="1160" alt="黃昏的公園，楓樹一片火紅，落葉鋪滿水池，池邊立著一座雕像和幾盞路燈">
+      <span class="veil" aria-hidden="true"></span>
+      <i class="star" style="left:12%;top:18%"></i><i class="star" style="left:30%;top:34%"></i><i class="star" style="left:47%;top:14%"></i><i class="star" style="left:58%;top:38%"></i><i class="star" style="left:90%;top:44%"></i>
+      <span class="orb" aria-hidden="true"></span>
+      <figure class="pet am" aria-hidden="true">
+        <svg viewBox="0 0 120 80"><path class="wag" d="M32 40 q-14 -6 -12 -22"/><g class="dog"><rect x="30" y="32" width="56" height="24" rx="12"/><circle cx="92" cy="28" r="13"/><rect x="98" y="26" width="17" height="10" rx="5"/><path d="M84 17 l-7 15 11 -2z"/><rect x="36" y="50" width="7" height="24" rx="3.5"/><rect x="48" y="50" width="7" height="24" rx="3.5"/><rect x="68" y="50" width="7" height="24" rx="3.5"/><rect x="79" y="50" width="7" height="24" rx="3.5"/></g></svg>
+      </figure>
+      <figure class="pet pm" aria-hidden="true">
+        <svg viewBox="0 0 120 80"><path class="leash" d="M80 40 Q102 22 118 2"/><ellipse class="collar" cx="52" cy="46" rx="30" ry="13"/><circle class="tag" cx="52" cy="67" r="7"/></svg>
+      </figure>
+      <div class="gate"><h1>深情狗狗公園</h1></div>
+    </div>
+    <p class="hint">點上面的「早上」或「晚上」，公園會換<span class="nw">一個樣子。</span></p>
+    <p class="codename">成人向・全性向・自訂開局</p>
+  </header>
+
+  
+  <section class="block">
+    <p class="label">廣播</p>
+    <h2 class="am">可愛、快樂、到處是口水</h2>
+    <h2 class="pm">曖昧、濕黏，而且大家都習慣了</h2>
+    <div>
+      <p class="clock" aria-hidden="true"><span class="seg-am">寵物公園</span><span class="gap"></span><span class="seg-pm">主寵公園</span><span class="gap"></span></p>
+      <p class="ticks" aria-hidden="true"><span class="t-am"><i>早上七點</i><i>傍晚五點</i></span><span class="t-gap"></span><span class="t-pm"><i>入夜</i><i>凌晨</i></span><span class="t-gap"></span></p>
+    </div>
+    <div class="pa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l6 4V6l-6 4z"/><path class="wave" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="wave wave2" d="M18 7a7 7 0 0 1 0 10"/></svg>
+      <p class="am">現在時間，上午十點整。請飼主留意自己的<span class="nw">毛孩。</span></p>
+      <p class="pm">現在時間，晚上十一點整。請主人牽好自己的<span class="nw">那一位。</span></p>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">入園</p>
+    <h2>草皮上有誰</h2>
+    <div class="folks">
+      <div class="folk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-8 8-8s8 3 8 8"/><path d="M7 6.5c1-4 9-4 10 0"/></svg>
+        <h3>工作人員</h3>
+        <p class="am">撿球、補水、整點報時。</p>
+        <p class="pm">時間一到，負責請人離場。</p>
+      </div>
+      <div class="folk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5" r="3"/><path d="M7 8v8"/><path d="M7 16l-3 6"/><path d="M7 16l3 6"/><path d="M7 11l5 2"/><path d="M12 13c4 0 6 3 9 7"/></svg>
+        <h3>遛狗的人</h3>
+        <p class="am">牽著自家毛孩來放電。</p>
+        <p class="pm">牽繩另一端，換成了人。</p>
+      </div>
+      <div class="folk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5" cy="10" r="2"/><circle cx="9.5" cy="6" r="2"/><circle cx="14.5" cy="6" r="2"/><circle cx="19" cy="10" r="2"/></svg>
+        <h3>寵物</h3>
+        <p class="am">真的貓貓狗狗，會追飛盤的那種。</p>
+        <p class="pm">白天是上班的人，天黑才戴上項圈。</p>
+      </div>
+      <div class="folk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4"/><path d="M12 18h.01"/><circle cx="12" cy="12" r="10"/></svg>
+        <h3>沒人認領的</h3>
+        <p class="am">在公告欄上等一個家。</p>
+        <p class="pm">還沒認主。有的很野，有的很怕。</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">公告欄</p>
+    <h2>角落貼著這些</h2>
+    <div class="board">
+      <div class="memo"><b>園方提醒</b><p>請飼主好好照顧自己的動物。</p></div>
+      <div class="memo">
+        <b>拾獲</b>
+        <p class="am">草叢裡撿到一隻，項圈上沒有名字。</p>
+        <p class="pm">草叢裡撿到一隻，不一定是真的動物。</p>
+      </div>
+      <div class="memo">
+        <b>領養</b>
+        <p class="am">毛孩在這裡登記，就能帶回家。</p>
+        <p class="pm">人不用登記，互換一件信物。沒換之前都還在試探。</p>
+      </div>
+      <div class="memo">
+        <b class="am">守則</b><b class="pm">家規</b>
+        <p class="am">牽繩、補水，玩累了記得回家。</p>
+        <p class="pm">認了主就忠誠。不聽話的，主人看著辦。</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">玩法</p>
+    <h2>玩起來是這樣</h2>
+    <div class="plate am">
+      <p class="status">🚩 當前地點：<b>深情狗狗公園・大草皮</b><br>🕑 時間：<b>上午十點</b><br>👥 當前人物：<b>遛狗的人、你</b></p>
+      <ol>
+        <li><span>1️⃣</span><div>把飛盤丟出去 <em>（普通地玩）</em></div></li>
+        <li><span>2️⃣</span><div>跟隔壁的飼主搭話 <em>（認識人）</em></div></li>
+        <li><span>3️⃣</span><div>去公告欄看領養啟事 <em>（帶一隻回家）</em></div></li>
+        <li><span>4️⃣</span><div>坐到樹下等天黑 <em>（等公園換面）</em></div></li>
+      </ol>
+    </div>
+    <div class="plate pm">
+      <p class="status">🚩 當前地點：<b>深情狗狗公園・休息區</b><br>🕑 時間：<b>晚上十一點</b><br>👥 當前人物：<b>主人、寵物、你</b></p>
+      <ol>
+        <li><span>1️⃣</span><div>握緊手上的牽繩 <em>（當主人）</em></div></li>
+        <li><span>2️⃣</span><div>把項圈遞出去 <em>（換到另一端）</em></div></li>
+        <li><span>3️⃣</span><div>走向草叢裡沒人認領的那隻 <em>（收養）</em></div></li>
+        <li><span>4️⃣</span><div>拿出準備好的信物 <em>（把關係定下來）</em></div></li>
+      </ol>
+    </div>
+    <p class="note">以上是格式示意，不是卡片裡的內容。旁白用第三人稱寫。開局前先決定早上來還是晚上來、用什麼身分來。簡易選項四選一，輕輕鬆鬆刷劇情。自測用 LP01，0 醬隨意玩，其他大家自己<span class="nw">隨意。</span></p>
+  </section>
+
+  
+  <section class="block ending">
+    <p class="line">你是早上來，還是晚上來？<br>這件事在這裡<span class="nw">很重要。</span></p>
+  </section>
+
+</div>
+</main>
+</body>
+</html>

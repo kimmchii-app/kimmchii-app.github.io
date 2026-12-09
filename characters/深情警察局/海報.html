@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情警察局｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：夜間警局的藍黑底、警示燈的紅藍、封鎖線的黃。
+     首圖是 images/1.jpg，做成封面滿版，底部用漸層收進背景色。
+     其他圖都是行內 SVG，動畫都是 CSS，貼進 App 也會動。 -->
+<style>
+  :root {
+    --bg: #090c13;
+    --bg-2: #121825;
+    --ink: #e8ecf4;
+    --muted: #99a3b5;
+    --accent: #5b8ddb;
+    --gold: #d8a425;
+    --line: rgba(216, 164, 37, .32);
+    --paper: #f1ecde;
+    --paper-ink: #241f17;
+    --paper-muted: #6c6149;
+    --paper-accent: #8a6a1f;
+    --stamp: #b4413c;
+    --red: #d8453c;
+    --blue: #3f78d8;
+  }
+
+  /* 封面頂端的警示燈：兩道光左右掃，燈泡紅藍交替 */
+  .beacon { width: min(210px, 56%); margin: 0 auto 10px; }
+  .beacon svg { width: 100%; height: auto; overflow: visible; }
+  .cone { transform-box: fill-box; }
+  .c-red { fill: var(--red); opacity: .2; transform-origin: 100% 50%; animation: sweepA 3.4s ease-in-out infinite alternate; }
+  .c-blue { fill: var(--blue); opacity: .2; transform-origin: 0 50%; animation: sweepB 3.4s ease-in-out infinite alternate; }
+  @keyframes sweepA { from { transform: rotate(-20deg); } to { transform: rotate(16deg); } }
+  @keyframes sweepB { from { transform: rotate(20deg); } to { transform: rotate(-16deg); } }
+  .dome { fill: #10151f; stroke: var(--gold); stroke-width: 1.5; }
+  .base { fill: #1b2130; stroke: var(--gold); stroke-width: 1.5; }
+  .bulb { animation: bulb 1.7s steps(1, end) infinite; }
+  @keyframes bulb { 0%, 49% { fill: var(--red); } 50%, 100% { fill: var(--blue); } }
+
+  /* 結尾的小燈排 */
+  .siren { display: flex; justify-content: center; gap: 14px; margin: 28px 0 0; }
+  .siren i {
+    display: block; width: 10px; height: 10px;
+    background: currentColor; border-radius: 50%;
+    animation: flash 1.4s steps(1, end) infinite;
+  }
+  .siren i:nth-child(odd) { color: var(--red); }
+  .siren i:nth-child(even) { color: var(--blue); animation-delay: .7s; }
+  @keyframes flash {
+    0%, 49% { opacity: 1; box-shadow: 0 0 14px currentColor; }
+    50%, 100% { opacity: .18; box-shadow: none; }
+  }
+
+  /* 封鎖線 */
+  .tape { margin: 0; padding: 10px 0; background: repeating-linear-gradient(135deg, var(--gold) 0 16px, #15110a 16px 32px); }
+  .tape span {
+    display: block; max-width: 26em; margin: 0 auto; padding: 9px 18px;
+    text-align: center; font-size: 12px; letter-spacing: .26em;
+    color: var(--gold); background: #0a0906;
+  }
+
+  /* 封面滿版場景圖：紅藍光輪流打在門口，底部收進背景色 */
+  .front { position: relative; margin: 0; }
+  .front img { width: 100%; height: clamp(260px, 62vw, 460px); object-fit: cover; object-position: center 42%; }
+  .front .flare { position: absolute; inset: 0; }
+  .front .fr { background: radial-gradient(56% 56% at 15% 30%, rgba(216, 69, 60, .5), transparent 70%); animation: alt 1.7s steps(1, end) infinite; }
+  .front .fb { background: radial-gradient(56% 56% at 85% 34%, rgba(63, 120, 216, .5), transparent 70%); animation: alt 1.7s steps(1, end) infinite reverse; }
+  @keyframes alt { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .12; } }
+  .front .fade {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(9, 12, 19, .5), rgba(9, 12, 19, .12) 38%, var(--bg));
+  }
+  .hero { padding-top: 0; margin-top: -46px; position: relative; }
+
+  /* 入口：圖示清單，光會一個一個亮過去 */
+  .entries { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .entries li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center; }
+  .entries p { margin: 0; }
+  .ic {
+    display: grid; place-items: center;
+    width: 44px; height: 44px;
+    color: var(--gold); background: var(--bg-2);
+    border: 1px solid var(--line); border-radius: 50%;
+    animation: glow 5s ease-in-out infinite;
+  }
+  .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .entries li:nth-child(2) .ic { animation-delay: .5s; }
+  .entries li:nth-child(3) .ic { animation-delay: 1s; }
+  .entries li:nth-child(4) .ic { animation-delay: 1.5s; }
+  .entries li:nth-child(5) .ic { animation-delay: 2s; }
+  @keyframes glow {
+    0%, 84%, 100% { border-color: var(--line); box-shadow: none; }
+    90% { border-color: var(--gold); box-shadow: 0 0 16px rgba(216, 164, 37, .45); }
+  }
+
+  /* 平面圖：虛線路徑會流動，三個點輪流亮 */
+  .plan { margin: 0 0 26px; }
+  .plan svg { width: 100%; height: auto; }
+  .wall { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .room { fill: #0e131d; stroke: rgba(91, 141, 219, .35); stroke-width: 1.2; }
+  .route { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-dasharray: 7 7; animation: flow 1.4s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -14; } }
+  .pin { fill: var(--accent); transform-box: fill-box; transform-origin: 50% 50%; animation: ping 3s ease-in-out infinite; }
+  .pin2 { animation-delay: 1s; }
+  .pin3 { animation-delay: 2s; }
+  @keyframes ping {
+    0%, 66%, 100% { opacity: .3; transform: scale(.75); }
+    22%, 44% { opacity: 1; transform: scale(1.25); }
+  }
+  .rm { fill: var(--ink); font-size: 13px; text-anchor: middle; letter-spacing: .12em; }
+  .plan figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  /* 三間房的一句話 */
+  .rooms { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .rooms li { display: grid; grid-template-columns: 4.6em 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px dashed rgba(216, 164, 37, .16); }
+  .rooms li:last-child { border-bottom: 0; }
+  .rooms b { font-family: var(--serif); font-weight: 400; letter-spacing: .1em; color: var(--gold); }
+  .rooms span { color: var(--muted); }
+
+  /* 偵訊筆錄：問一句答一句，右下角蓋章 */
+  .inked { position: relative; }
+  .record { margin: 0; }
+  .record > div {
+    display: grid; grid-template-columns: 2.8em 1fr; gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px dashed rgba(36, 31, 23, .2);
+  }
+  .record > div:last-child { border-bottom: 0; }
+  .record dt { font-family: var(--serif); font-size: 13px; letter-spacing: .15em; color: var(--paper-accent); }
+  .record dd { margin: 0; }
+  .record .mutter { color: var(--paper-muted); }
+  .ink {
+    position: absolute; right: 18px; bottom: 16px;
+    padding: 3px 12px;
+    font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: .18em;
+    color: var(--stamp); border: 2px solid var(--stamp); border-radius: 4px;
+    animation: stamp 2.8s ease-out infinite;
+  }
+  @keyframes stamp {
+    0% { transform: rotate(-11deg) scale(2.4); opacity: 0; }
+    14% { transform: rotate(-11deg) scale(1); opacity: .95; }
+    86% { transform: rotate(-11deg) scale(1); opacity: .9; }
+    100% { transform: rotate(-11deg) scale(1); opacity: .9; }
+  }
+
+  /* 值班的人：剪影輪流被打光 */
+  .people { display: flex; justify-content: center; align-items: flex-end; gap: 26px; margin: 0 0 24px; }
+  .people figure { width: 70px; color: var(--muted); animation: spot 4.5s ease-in-out infinite; }
+  .people figure:nth-child(2) { width: 82px; animation-delay: 1.5s; }
+  .people figure:nth-child(3) { width: 62px; animation-delay: 3s; }
+  .people svg { width: 100%; height: auto; fill: currentColor; }
+  @keyframes spot {
+    0%, 70%, 100% { opacity: .3; }
+    12%, 44% { opacity: 1; }
+  }
+
+  /* 玩法示意：狀態列加選項列 */
+  .screen {
+    margin-top: 24px; padding: 18px 20px;
+    font-size: 14px;
+    background: var(--bg-2);
+    border: 1px solid rgba(91, 141, 219, .22); border-radius: 6px;
+  }
+  .screen .status {
+    margin: 0 0 15px; padding-bottom: 13px;
+    line-height: 2.1; color: var(--muted);
+    border-bottom: 1px solid rgba(91, 141, 219, .18);
+  }
+  .screen .status b { font-weight: 400; color: var(--ink); }
+  .screen ol { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+  .screen ol li { display: grid; grid-template-columns: 1.7em 1fr; gap: 10px; }
+  .screen em { font-style: normal; font-size: 13px; color: var(--accent); }
+
+  /* 作者備註 */
+  .note {
+    margin: 24px 0 0; padding: 14px 18px;
+    font-size: 13px; line-height: 1.85; color: var(--muted);
+    background: var(--bg-2); border-left: 2px solid var(--gold);
+  }
+
+  @media (max-width: 520px) {
+    .record > div { grid-template-columns: 2.6em 1fr; }
+    .rooms li { grid-template-columns: 4.2em 1fr; gap: 10px; }
+    .people { gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .siren i, .ic, .route, .pin, .ink, .people figure, .cone, .bulb, .front .flare { animation: none; }
+    .front .fb { opacity: .5; }
+    .ink { opacity: .9; transform: rotate(-11deg); }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <figure class="front">
+    <img src="images/1.jpg" width="768" height="768" alt="夜裡的警察局門口，玻璃門和招牌上映著紅藍交錯的燈光，門邊掛著星形警徽與公告欄">
+    <span class="flare fr" aria-hidden="true"></span>
+    <span class="flare fb" aria-hidden="true"></span>
+    <span class="fade" aria-hidden="true"></span>
+  </figure>
+
+  <header class="hero">
+    <figure class="beacon" aria-hidden="true">
+      <svg viewBox="0 0 160 76">
+        <path class="cone c-red" d="M80 44 L4 6 L4 76 Z"/>
+        <path class="cone c-blue" d="M80 44 L156 6 L156 76 Z"/>
+        <rect class="dome" x="64" y="20" width="32" height="34" rx="16"/>
+        <circle class="bulb" cx="80" cy="37" r="7"/>
+        <rect class="base" x="54" y="54" width="52" height="10" rx="4"/>
+      </svg>
+    </figure>
+    <p class="kicker">深情系列・場景角</p>
+    <p class="tagline">【抓進去的犯人紅著臉出來 X 為了好奇、假裝犯個罪<span class="nw">的你】</span></p>
+    <h1>深情警察局</h1>
+    <p class="codename">成人向・全性向・自訂開局</p>
+  </header>
+
+  <p class="tape"><span>POLICE LINE・偵訊中・請勿跨越</span></p>
+
+  <!-- 案由 -->
+  <section class="block story">
+    <p class="label" data-reveal>案由</p>
+    <h2 data-reveal>這家的警察好像不太一樣</h2>
+    <p data-reveal>犯罪應當嚴懲，做錯事就該被嚴厲斥責。</p>
+    <p data-reveal>這行字貼在大門旁邊。推開門以後，裡面每一樣東西都開始<span class="nw">不對。</span></p>
+    <p data-reveal>犯人紅著臉出來，領口是歪的。來送遺失物的民眾也紅著臉出來，袋子<span class="nw">原封不動。</span></p>
+    <p class="climax" data-reveal>站在正義的立場做點色色的事，但也僅限色色。這裡不辦壞警察，<span class="nw">只辦你。</span></p>
+  </section>
+
+  <!-- 入口 -->
+  <section class="block">
+    <p class="label" data-reveal>入口</p>
+    <h2 data-reveal>你可以怎麼進來</h2>
+    <ul class="entries">
+      <li data-reveal>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h12v18H5z"/><path d="M13 12h.01"/><path d="M17 21h2V7l-2-4"/></svg></span>
+        <p>推開那扇門，看今天輪到<span class="nw">誰值班。</span></p>
+      </li>
+      <li data-reveal>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="12" r="4.2"/><circle cx="17.5" cy="12" r="4.2"/><path d="M10.7 12h2.6"/></svg></span>
+        <p>上街被抓，程序照跑，後面那段<span class="nw">另外有一套。</span></p>
+      </li>
+      <li data-reveal>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4h5v3"/><path d="M6.5 7l1 13h9l1-13"/></svg></span>
+        <p>挑一條不痛不癢的罪，等著<span class="nw">被帶走。</span></p>
+      </li>
+      <li data-reveal>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+        <p>撿到東西送來。你以為自己是好市民，他們以為你<span class="nw">來報到。</span></p>
+      </li>
+      <li data-reveal>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="13" r="5"/><path d="M13 10h8l-2.5 4.5H13"/><path d="M8 8V4"/></svg></span>
+        <p>跳出來指正別人，結果兩個<span class="nw">一起被請進去。</span></p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 動線 -->
+  <section class="block">
+    <p class="label" data-reveal>動線</p>
+    <h2 data-reveal>從大門走到偵訊室</h2>
+    <figure class="plan" data-reveal>
+      <svg viewBox="0 0 320 196" role="img" aria-label="警察局平面圖，由左到右是前台、拘留室、偵訊室，虛線標出動線">
+        <rect class="wall" x="6" y="6" width="308" height="152"/>
+        <rect class="room" x="18" y="18" width="88" height="128"/>
+        <rect class="room" x="116" y="18" width="88" height="128"/>
+        <rect class="room" x="214" y="18" width="88" height="128"/>
+        <circle class="pin" cx="62" cy="62" r="7"/>
+        <circle class="pin pin2" cx="160" cy="62" r="7"/>
+        <circle class="pin pin3" cx="258" cy="62" r="7"/>
+        <text class="rm" x="62" y="100">前台</text>
+        <text class="rm" x="160" y="100">拘留室</text>
+        <text class="rm" x="258" y="100">偵訊室</text>
+        <path class="route" d="M62 146 V176 H258 V146"/>
+        <path class="route" d="M160 146 V176"/>
+      </svg>
+      <figcaption>一進門就上了這條線</figcaption>
+    </figure>
+    <ul class="rooms">
+      <li data-reveal><b>前台</b><span>問你今天是來交東西，還是<span class="nw">來交自己。</span></span></li>
+      <li data-reveal><b>拘留室</b><span>鐵門很大聲，大到外面<span class="nw">聽不見裡面。</span></span></li>
+      <li data-reveal><b>偵訊室</b><span>簽完筆錄才放人。中間那段寫不寫，<span class="nw">看他高興。</span></span></li>
+    </ul>
+  </section>
+
+  <p class="tape"><span>本局受理特別需求・請於櫃檯說明</span></p>
+
+  <!-- 筆錄 -->
+  <section class="block">
+    <p class="label" data-reveal>筆錄</p>
+    <h2 data-reveal>也有單純倒楣的那種</h2>
+    <div class="paper inked" data-reveal>
+      <p class="label">亂丟垃圾・現場開單</p>
+      <dl class="record">
+        <div><dt>問</dt><dd>知道自己為什麼被帶進來嗎？</dd></div>
+        <div><dt>答</dt><dd>⋯⋯亂丟垃圾。</dd></div>
+        <div><dt>問</dt><dd>罰單一千二，簽名。</dd></div>
+        <div><dt>答</dt><dd class="mutter">（怎麼哭紅的是我的眼睛，不見的<span class="nw">是我的錢？）</span></dd></div>
+        <div><dt>附註</dt><dd class="mutter">我也想要很害羞地走出來啊。</dd></div>
+      </dl>
+      <span class="ink" aria-hidden="true">已開單</span>
+    </div>
+  </section>
+
+  <!-- 人員 -->
+  <section class="block">
+    <p class="label" data-reveal>人員</p>
+    <h2 data-reveal>今天值班的是誰</h2>
+    <div class="people" data-reveal aria-hidden="true">
+      <figure>
+        <svg viewBox="0 0 52 86"><circle cx="26" cy="17" r="12"/><path d="M26 32c12 0 22 10 22 22v32H4V54c0-12 10-22 22-22z"/></svg>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 52 86"><path d="M8 16h36c0-7-8-12-18-12S8 9 8 16z"/><circle cx="26" cy="23" r="11"/><path d="M26 36c11 0 20 9 20 20v30H6V56c0-11 9-20 20-20z"/></svg>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 52 86"><path d="M12 20a14 14 0 0 1 28 0v15c0 5-4 9-9 10H21c-5-1-9-5-9-10z"/><path d="M26 45c10 0 18 8 18 18v23H8V63c0-10 8-18 18-18z"/></svg>
+      </figure>
+    </div>
+    <ul class="rooms">
+      <li data-reveal><b>長相</b><span>18 到 60 歲，髮色、瞳色、刺青、鬍子各有各的樣子，共通點是體格和臉<span class="nw">都好看。</span></span></li>
+      <li data-reveal><b>人數</b><span>可能只遇到一個，也可能一進門就被三個人<span class="nw">圍著。</span></span></li>
+      <li data-reveal><b>身分</b><span>不一定是警察。民眾、小偷都算<span class="nw">在內。</span></span></li>
+    </ul>
+  </section>
+
+  <!-- 開局 -->
+  <section class="block">
+    <p class="label" data-reveal>開局</p>
+    <h2 data-reveal>先設計一場自己要的劇情</h2>
+    <ul class="ways">
+      <li data-reveal>你是抓人的那個，還是<span class="nw">被抓的那個？</span></li>
+      <li data-reveal>從一個迷路的人<span class="nw">開始。</span></li>
+      <li data-reveal>挑一條你願意認<span class="nw">的罪。</span></li>
+    </ul>
+    <p data-reveal style="margin: 22px 0 0">地點、身分、時間、想遇到誰，都自己<span class="nw">定義。</span></p>
+  </section>
+
+  <!-- 玩法 -->
+  <section class="block">
+    <p class="label" data-reveal>玩法</p>
+    <h2 data-reveal>玩起來是這樣</h2>
+    <div class="screen" data-reveal>
+      <p class="status">🚩 當前地點：<b>深情警察局・偵訊室</b><br>🕑 時間：<b>晚上十一點</b><br>👥 當前人物：<b>值班員警、你</b></p>
+      <ol>
+        <li><span>1️⃣</span><div>配合簽名 <em>（照程序走完）</em></div></li>
+        <li><span>2️⃣</span><div>問他為什麼別人出來都紅著臉 <em>（往那個方向探）</em></div></li>
+        <li><span>3️⃣</span><div>把罰單推回去 <em>（看他怎麼處理）</em></div></li>
+        <li><span>4️⃣</span><div>說自己還撿到別的東西 <em>（換一條線）</em></div></li>
+      </ol>
+    </div>
+    <p class="note" data-reveal>以上是格式示意，不是卡片裡的內容。簡易選項四選一，輕輕鬆鬆刷劇情。自測用 Luvi free ＋ 專屬 10，0 醬隨意玩，其他大家自己<span class="nw">隨意。</span></p>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>「犯罪應當嚴懲。」<br>所以你走進了那間警察局，<br>而且是<span class="nw">自己走進去的。</span></p>
+    <p class="siren" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p>
+  </section>
+
+</main>
+</body>
+</html>

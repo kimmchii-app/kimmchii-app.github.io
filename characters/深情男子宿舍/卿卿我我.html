@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情男子宿舍｜角色宣傳</title>
+<style>
+:root {
+  --bg: #121018;
+  --bg-2: #1b1824;
+  --ink: #ece7f3;
+  --muted: #a59fb4;
+  --accent: #a58be0;
+  --gold: #c9a24a;
+  --line: rgba(201, 162, 74, .3);
+  --paper: #f2ede2;
+  --paper-ink: #2b2620;
+  --paper-muted: #6f6556;
+  --paper-accent: #8f6f2c;
+  --stamp: #b4413c;
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+.poster { max-width: 720px; margin: 0 auto; overflow: hidden; }
+.nw { white-space: nowrap }
+img { display: block; max-width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.block { padding: clamp(44px, 9vw, 76px) clamp(20px, 6vw, 52px); }
+.label {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 6px;
+  font-size: 12px; letter-spacing: .32em;
+  color: var(--gold);
+}
+.label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.block h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.hero {
+  padding: clamp(48px, 10vw, 80px) clamp(20px, 6vw, 52px) clamp(48px, 9vw, 72px);
+  text-align: center;
+  background: radial-gradient(80% 55% at 50% 38%, rgba(165, 139, 224, .2), transparent 70%), var(--bg);
+}
+.kicker { margin: 0; font-size: 12px; letter-spacing: .36em; color: var(--gold); }
+.tagline { max-width: 30em; margin: 14px auto 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.hero h1 {
+  margin: 34px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(52px, 13vw, 84px);
+  line-height: 1.1;
+  letter-spacing: .3em;
+  padding-left: .3em; 
+}
+.codename { margin: 10px 0 0; font-size: 14px; letter-spacing: .3em; color: var(--accent); }
+.photo-card {
+  position: relative;
+  width: min(300px, 72%);
+  margin: 34px auto 0;
+  padding: 12px 12px 42px;
+  background: var(--paper);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .75);
+  transform: rotate(-2deg);
+}
+.photo-card::before {
+  content: "";
+  position: absolute; top: -13px; left: 50%;
+  width: 96px; height: 26px; margin-left: -48px;
+  background: rgba(236, 226, 200, .55);
+  transform: rotate(3deg);
+}
+.photo-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.photo-card figcaption {
+  position: absolute; left: 0; right: 0; bottom: 10px;
+  font-family: var(--serif); font-size: 13px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.stamp {
+  position: absolute; right: -16px; bottom: 34px;
+  padding: 2px 12px;
+  font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .2em;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  transform: rotate(-12deg);
+  opacity: .85;
+}
+.story p { margin: 0 0 1.3em; }
+.story p:first-of-type { font-family: var(--serif); font-size: 19px; color: #fff; }
+.story .climax {
+  margin: 2em 0 0;
+  padding-left: 16px;
+  font-family: var(--serif); font-size: 18px;
+  color: #fff;
+  border-left: 2px solid var(--gold);
+}
+.paper {
+  padding: clamp(24px, 5vw, 36px);
+  color: var(--paper-ink);
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+}
+.paper .label { color: var(--paper-accent); }
+.paper .label::after { background: linear-gradient(90deg, rgba(143, 111, 44, .4), transparent); }
+.fields { margin: 0; }
+.dossier { display: grid; grid-template-columns: 1fr minmax(140px, 32%); gap: clamp(18px, 4vw, 30px); align-items: start; }
+.dossier > .pinned { order: 2; }
+.pinned {
+  position: relative;
+  margin-top: 6px;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .5);
+  transform: rotate(2.5deg);
+}
+.pinned::before {
+  content: "";
+  position: absolute; top: -11px; left: 50%;
+  width: 70px; height: 22px; margin-left: -35px;
+  background: rgba(214, 200, 166, .6);
+  transform: rotate(-4deg);
+}
+.pinned img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.fields > div {
+  display: grid; grid-template-columns: 4.5em 1fr; gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(43, 38, 32, .2);
+}
+.fields > div:last-child { border-bottom: 0; }
+.fields dt { font-size: 13px; letter-spacing: .15em; color: var(--paper-muted); }
+.fields dd { margin: 0; }
+.split { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(22px, 5vw, 40px); align-items: center; }
+.split figure {
+  padding: 10px 10px 34px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+  transform: rotate(1.5deg);
+  position: relative;
+}
+.split figcaption {
+  position: absolute; left: 0; right: 0; bottom: 6px;
+  text-align: center; font-family: var(--serif); font-size: 12px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.split p { margin: 0 0 1em; }
+.split p:last-child { margin-bottom: 0; }
+.shot img { width: 100%; }
+.shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.trait {
+  padding: 18px 20px;
+  background: var(--bg-2);
+  border: 1px solid rgba(165, 139, 224, .18);
+  border-radius: 4px;
+}
+.trait .no { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; color: var(--accent); }
+.trait h3 { margin: 2px 0 6px; font-family: var(--serif); font-size: 17px; letter-spacing: .05em; }
+.trait p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.relation { display: grid; justify-items: center; text-align: center; }
+.person {
+  width: min(100%, 360px);
+  padding: 16px 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.person strong { display: block; font-family: var(--serif); font-size: 20px; letter-spacing: .12em; }
+.person span { display: block; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.person.is-center { border-color: var(--accent); box-shadow: 0 0 40px -12px rgba(165, 139, 224, .55); }
+.bond { max-width: 24em; padding: 0 0 14px; font-size: 13px; line-height: 1.8; color: var(--accent); }
+.bond::before {
+  content: "";
+  display: block;
+  width: 1px; height: 30px;
+  margin: 0 auto 10px;
+  background: linear-gradient(var(--line), var(--accent));
+}
+.ways { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ways li { position: relative; padding-left: 26px; }
+.ways li::before {
+  content: "";
+  position: absolute; left: 4px; top: .78em;
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+}
+.ending {
+  text-align: center;
+  background: radial-gradient(70% 60% at 50% 100%, rgba(165, 139, 224, .18), transparent 70%), var(--bg);
+}
+.ending .line {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 4.6vw, 26px);
+  line-height: 1.8;
+}
+@media (max-width: 520px) {
+  .split { grid-template-columns: 1fr; }
+  .dossier { grid-template-columns: 1fr; }
+  .dossier > .pinned { order: 0; width: min(190px, 65%); margin: 6px auto 4px; }
+  .split figure { width: min(280px, 85%); margin: 0 auto; }
+  .traits { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+</style>
+
+<style>  :root {
+    --bg: #1f3b33;
+    --bg-2: #274a40;
+    --ink: #f3f1e7;
+    --muted: #a9c2b8;
+    --accent: #ff7a7a;
+    --gold: #ffe27a;
+    --line: rgba(243, 241, 231, .3);
+    --pk: #ff9db0;
+    --bl: #8fd0ff;
+    --wood: #7b4f2c;
+  }
+  .poster { border: 12px solid var(--wood); border-radius: 6px; background: radial-gradient(60% 30% at 20% 12%, rgba(255, 255, 255, .06), transparent 70%), radial-gradient(50% 24% at 78% 58%, rgba(255, 255, 255, .05), transparent 70%), var(--bg); }
+  .label { font-weight: 700; }
+  .block h2 { font-family: var(--sans); font-weight: 900; letter-spacing: .06em; text-shadow: 0 0 1px rgba(243, 241, 231, .6); }
+  .chalk { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 340; animation: draw 5s ease-in-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 340; } 35%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 340; } }
+  .hero { position: relative; background: none; }
+  .hero .kicker { color: var(--gold); font-weight: 700; }
+  .hero h1 { margin-top: 20px; padding: 0; font-family: var(--sans); font-weight: 900; font-size: clamp(46px, 13vw, 82px); line-height: 1.25; letter-spacing: .1em; text-shadow: 0 0 2px rgba(243, 241, 231, .7); }
+  .under { display: block; width: min(300px, 70%); margin: 4px auto 0; }
+  .hero .codename { color: var(--muted); font-size: 12px; }
+  .hero .tagline { color: var(--ink); font-size: 15px; }
+  .snap { position: relative; width: min(300px, 82%); margin: 34px auto 0; padding: 9px; background: #f7f3e8; box-shadow: 0 16px 28px -12px rgba(0, 0, 0, .75); rotate: -2deg; }
+  .snap img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .snap::before, .snap::after { content: ""; position: absolute; top: -10px; left: 18%; z-index: 1; width: 22px; height: 22px; background: var(--bl); border-radius: 50%; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .2); }
+  .snap::after { left: auto; right: 18%; background: var(--gold); }
+  .snap figcaption { position: absolute; right: -8px; bottom: -34px; font-size: 16px; font-weight: 700; letter-spacing: .1em; color: var(--bl); rotate: 3deg; }
+  .duty { position: absolute; right: 14px; top: 20px; margin: 0; padding: 8px 5px; font-size: 12px; letter-spacing: .3em; writing-mode: vertical-rl; border: 2px solid var(--line); }
+  .duty b { color: var(--pk); }
+  .tray { display: flex; align-items: flex-end; gap: 8px; margin: 64px calc(clamp(20px, 6vw, 52px) * -1) calc(clamp(48px, 9vw, 72px) * -1); padding: 0 8% 0; height: 30px; border-bottom: 12px solid var(--wood); }
+  .tray i { width: 34px; height: 9px; background: var(--ink); border-radius: 3px; rotate: -4deg; }
+  .tray i + i { width: 22px; background: var(--gold); rotate: 6deg; } .tray i + i + i { width: 28px; background: var(--pk); rotate: 0deg; }
+  .tray b { width: 74px; height: 22px; margin-left: auto; background: linear-gradient(#c9a06a 0 45%, #3a3a3a 45%); border-radius: 4px; animation: wipe 5s ease-in-out infinite; }
+  @keyframes wipe { 0%, 60%, 100% { translate: 0; } 70% { translate: -30px; } 80% { translate: 6px; } 90% { translate: -16px; } }
+  .lines { margin: 0; font-size: clamp(17px, 4.6vw, 21px); font-weight: 700; line-height: 2.1; }
+  .lines span { position: relative; display: inline-block; }
+  .lines .x::after { content: ""; position: absolute; left: -2%; top: 52%; width: 104%; height: 4px; background: var(--accent); border-radius: 2px; transform-origin: 0 50%; animation: strike 5s var(--ease) infinite; }
+  @keyframes strike { 0%, 20% { transform: scaleX(0); } 36%, 100% { transform: scaleX(1); } }
+  .lines .r { color: var(--accent); }
+  .lines .y { color: var(--gold); }
+  .hint { margin: -14px 0 14px; font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .score { display: grid; grid-template-columns: 1fr 1fr; border: 3px solid var(--ink); border-radius: 4px; }
+  .score > div { position: relative; padding: 14px 16px 18px; }
+  .score > div + div { border-left: 3px solid var(--ink); }
+  .score b { display: block; margin-bottom: 10px; font-size: 16px; letter-spacing: .14em; color: var(--bl); }
+  .score > div + div b { color: var(--pk); }
+  .tally { display: flex; align-items: center; gap: 11px; height: 70px; padding-left: 6px; }
+  .tally input { position: absolute; opacity: 0; pointer-events: none; }
+  .tally label { width: 10px; height: 58px; border: 2px dashed rgba(243, 241, 231, .4); border-radius: 5px; rotate: 4deg; cursor: pointer; transition: background .2s, box-shadow .2s; }
+  .tally label:nth-of-type(5) { height: 84px; margin-left: -52px; rotate: -64deg; }
+  .tally input:checked + label { background: var(--ink); border-color: transparent; box-shadow: 0 0 6px rgba(255, 255, 255, .45); }
+  .verdict { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .sheet { position: relative; max-width: 480px; margin: 0 auto; padding: 26px 20px 16px; color: #2b2b2b; background: #f7f3e8; box-shadow: 0 14px 26px -12px rgba(0, 0, 0, .7); rotate: -1.2deg; }
+  .sheet::before, .sheet::after { content: ""; position: absolute; top: -9px; left: 16%; width: 22px; height: 22px; background: var(--accent); border-radius: 50%; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .2); }
+  .sheet::after { left: auto; right: 16%; background: var(--bl); }
+  .sheet h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: .3em; text-align: center; }
+  .sheet ol { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.7; }
+  .sheet li { position: relative; padding: 10px 62px 10px 0; border-top: 1px solid #c9c2ae; }
+  .sheet li b { display: block; }
+  .sheet li::after { content: "記點"; position: absolute; right: 2px; top: 14px; padding: 0 7px; font-size: 12px; font-weight: 900; color: #d63a3a; border: 2px solid #d63a3a; border-radius: 4px; rotate: -10deg; animation: thump 6s var(--ease) infinite; }
+  .sheet li:nth-child(2)::after { animation-delay: .5s; } .sheet li:nth-child(3)::after { animation-delay: 1s; } .sheet li:nth-child(4)::after { animation-delay: 1.5s; } .sheet li:nth-child(5)::after { animation-delay: 2s; }
+  @keyframes thump { 0%, 5% { scale: 1.8; opacity: 0; } 10%, 100% { scale: 1; opacity: 1; } }
+  .buf { display: inline-block; width: 13px; height: 13px; margin-right: 4px; vertical-align: -2px; border: 2px solid #b9b2a2; border-top-color: #2b2b2b; border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { rotate: 360deg; } }
+  .notice { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+  .yell { margin: 0; font-size: clamp(22px, 6.4vw, 32px); font-weight: 900; line-height: 1.5; color: var(--accent); animation: shake .35s linear infinite; }
+  @keyframes shake { 0%, 100% { translate: 0; } 25% { translate: -1.5px 1px; } 75% { translate: 1.5px -1px; } }
+  .wc { position: relative; width: 78px; height: 120px; margin: 0 10px 20px 0; border: 3px dashed var(--line); }
+  .wc i { position: absolute; inset: -3px; display: grid; place-items: center; font-style: normal; font-weight: 900; color: #3a2a18; background: #c98b4a; border: 3px solid var(--ink); transform-origin: 0 0; animation: hang 2.2s ease-in-out infinite alternate; }
+  @keyframes hang { from { rotate: 8deg; } to { rotate: 22deg; } }
+  .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; text-align: center; counter-reset: p; }
+  .pick li { padding: 14px 6px; font-weight: 700; line-height: 1.5; border: 2px solid var(--ink); border-radius: 4px; counter-increment: p; }
+  .pick li::before { content: counter(p) "."; display: block; font-size: 24px; color: var(--gold); }
+  .floors { margin: 24px 0 0; font-size: 14px; }
+  .floors dt { float: left; clear: left; width: 4.4em; font-weight: 900; color: var(--bl); }
+  .floors dd { margin: 0 0 6px 4.4em; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+  .memo { margin: 20px 0 0; font-size: 14px; color: var(--muted); }
+  .box { max-width: 460px; margin: 0 auto 28px; padding: 16px 18px; font-size: 13px; line-height: 1.9; border: 2px dashed var(--gold); border-radius: 4px; }
+  .box p { margin: 0; }
+  .box p + p { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .box em { color: var(--muted); }
+  .ways li::before { background: var(--gold); box-shadow: none; }
+  .ending { background: none; }
+  .ending .line { font-family: var(--sans); font-weight: 900; }
+  @media (max-width: 520px) {
+    .pick { grid-template-columns: 1fr; }
+    .pick li { display: grid; grid-template-columns: 40px 1fr; align-items: center; text-align: left; }
+    .tally { gap: 8px; }
+    .notice { grid-template-columns: 1fr; gap: 26px; }
+    .wc { margin: 0 0 34px 18%; }
+    .tally label:nth-of-type(5) { margin-left: -44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chalk, .tray b, .lines .x::after, .sheet li::after, .buf, .yell, .wc i { animation: none; }
+    .chalk { stroke-dasharray: none; }
+  }
+</style>
+</head>
+<body style="margin:0;background:#1f3b33">
+<main class="poster">
+
+  
+  <header class="hero">
+    <p class="duty" aria-hidden="true">值日生<b>　你</b></p>
+    <p class="kicker">深情系列・場景角</p>
+    <h1>深情<br>男子宿舍</h1>
+    <svg class="under" viewBox="0 0 300 20" aria-hidden="true"><path class="chalk" d="M4 12q36-10 72 0t72 0 72 0 72-2"/></svg>
+    <p class="codename">成人向・全性向・自訂開局</p>
+    <p class="tagline">正值青春、血氣方剛的男大生，回到宿舍到底都在做些什麼<span class="nw">事勒？</span></p>
+    <figure class="snap"><img src="https://kimmchii.net/characters/%E6%B7%B1%E6%83%85%E7%94%B7%E5%AD%90%E5%AE%BF%E8%88%8D/images/1.jpg" width="928" height="1160" alt="藍天底下一棟淺藍色的舊宿舍，二樓的窗邊曬著幾件襯衫和長褲，門口有一段樓梯，四周長滿了樹"><figcaption>↑ 我們宿舍</figcaption></figure>
+    <div class="tray" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  </header>
+
+  
+  <section class="block">
+    <p class="label">下課了</p>
+    <h2>回宿舍，<br>還是出去玩？</h2>
+    <p class="lines">
+      <span class="x">「哎呀，我女朋友找我去吃飯。」</span><br>
+      <span class="r">醒醒吧，你沒有女朋友。🫵</span><br>
+      <span class="y">你終究還是要回宿舍，繼續看 A 片的。</span>
+    </p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">今日賽事</p>
+    <h2>不太有意義<br>的競賽</h2>
+    <p class="hint">點虛線記一分</p>
+    <div class="score">
+      <div>
+        <b>上鋪的</b>
+        <p class="tally">
+          <input type="checkbox" id="a1" checked><label for="a1"></label>
+          <input type="checkbox" id="a2" checked><label for="a2"></label>
+          <input type="checkbox" id="a3" checked><label for="a3"></label>
+          <input type="checkbox" id="a4"><label for="a4"></label>
+          <input type="checkbox" id="a5"><label for="a5"></label>
+        </p>
+      </div>
+      <div>
+        <b>下鋪的</b>
+        <p class="tally">
+          <input type="checkbox" id="b1" checked><label for="b1"></label>
+          <input type="checkbox" id="b2" checked><label for="b2"></label>
+          <input type="checkbox" id="b3"><label for="b3"></label>
+          <input type="checkbox" id="b4"><label for="b4"></label>
+          <input type="checkbox" id="b5"><label for="b5"></label>
+        </p>
+      </div>
+    </div>
+    <p class="verdict">比賽項目：誰的比較大。身體哪個部位都能比。誰贏了？沒有人<span class="nw">在乎。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">宿舍日常</p>
+    <h2>一群精力<br>用不完的笨蛋</h2>
+    <div class="sheet">
+      <h3>違規紀錄</h3>
+      <ol>
+        <li><b>偷帶伴侶回來過夜</b>整間寢室幫忙把風，把風的比當事人還興奮。</li>
+        <li><b>聚眾看片</b><i class="buf" aria-hidden="true"></i>交換、分享，或是一群人擠在同一台螢幕前面。</li>
+        <li><b>不明所以的動作</b>經過就要拍一下門牌；突然抱住旁邊的室友；學室友伴侶的樣子去鬧他。</li>
+        <li><b>破壞公物</b>宿舍的東西和公共空間，壞掉的速度比修的快。</li>
+        <li><b>看對眼</b>男生跟男生、男生跟女生，都有可能。</li>
+      </ol>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">舍監公告</p>
+    <div class="notice">
+      <p class="yell">看片可以，但是不要拆家！<br>把手上的廁所門給我<span class="nw">放下！！</span></p>
+      <div class="wc" aria-hidden="true"><i>WC</i></div>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">身分</p>
+    <h2>你是……</h2>
+    <ul class="pick">
+      <li>舍監</li>
+      <li>外面偷偷帶回來的伴侶</li>
+      <li>其他</li>
+    </ul>
+    <dl class="floors">
+      <dt>2–5F</dt><dd>住宿房間，每層兩間公共浴室</dd>
+      <dt>1F</dt><dd>交誼廳、管理室</dd>
+      <dt>B1</dt><dd>網路機房、儲藏室</dd>
+    </dl>
+    <p class="memo">住的幾乎都是男大生，有的很熟練，有的很青澀。女生也會出現，只是一定比男生少；你想演女舍監或女朋友<span class="nw">也可以。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">玩法</p>
+    <h2>黑板角落<br>抄著這個</h2>
+    <div class="box">
+      <p>🚩當前地點：男宿三樓，走廊盡頭的寢室<br>🕑時間：晚上十一點多，剛熄燈<br>👥當前人物：你、三個還不想睡的室友</p>
+      <p>1️⃣ 加入他們的比賽 <em>（比就比）</em><br>2️⃣ 把筆電轉過去一起看 <em>（聚眾看片）</em><br>3️⃣ 傳訊息叫樓下的人上來 <em>（偷帶人）</em><br>4️⃣ 去浴室沖澡 <em>（裡面好像有人）</em></p>
+    </div>
+    <ul class="ways">
+      <li>開場先選你是誰，再補一點關係和環境。</li>
+      <li>選項有搞笑的、青春的、瑟瑟的，有時候跑不出瑟瑟很正常。想要的話自己改選項，或輸入 5 再繼續跑。</li>
+      <li>旁白用第三人稱寫，你的角色也會一起演；不想被代演的話，說一聲就只演別人。</li>
+      <li>對象 18 到 60 歲，身材都好，一次可以不只一個。</li>
+      <li>🚫 所有人都滿 18 歲，也不會有血腥、噁心的場面。</li>
+    </ul>
+  </section>
+
+  
+  <section class="block ending">
+    <p class="line">下課了。<br>該回宿舍<span class="nw">了吧？</span></p>
+  </section>
+
+</main>
+</body>
+</html>

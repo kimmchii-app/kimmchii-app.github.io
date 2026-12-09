@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情水樂園｜角色宣傳</title>
+<style>
+:root {
+  --bg: #121018;
+  --bg-2: #1b1824;
+  --ink: #ece7f3;
+  --muted: #a59fb4;
+  --accent: #a58be0;
+  --gold: #c9a24a;
+  --line: rgba(201, 162, 74, .3);
+  --paper: #f2ede2;
+  --paper-ink: #2b2620;
+  --paper-muted: #6f6556;
+  --paper-accent: #8f6f2c;
+  --stamp: #b4413c;
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+.poster { max-width: 720px; margin: 0 auto; overflow: hidden; }
+.nw { white-space: nowrap }
+img { display: block; max-width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.block { padding: clamp(44px, 9vw, 76px) clamp(20px, 6vw, 52px); }
+.label {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 6px;
+  font-size: 12px; letter-spacing: .32em;
+  color: var(--gold);
+}
+.label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.block h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.hero {
+  padding: clamp(48px, 10vw, 80px) clamp(20px, 6vw, 52px) clamp(48px, 9vw, 72px);
+  text-align: center;
+  background: radial-gradient(80% 55% at 50% 38%, rgba(165, 139, 224, .2), transparent 70%), var(--bg);
+}
+.kicker { margin: 0; font-size: 12px; letter-spacing: .36em; color: var(--gold); }
+.tagline { max-width: 30em; margin: 14px auto 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.hero h1 {
+  margin: 34px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(52px, 13vw, 84px);
+  line-height: 1.1;
+  letter-spacing: .3em;
+  padding-left: .3em; 
+}
+.codename { margin: 10px 0 0; font-size: 14px; letter-spacing: .3em; color: var(--accent); }
+.photo-card {
+  position: relative;
+  width: min(300px, 72%);
+  margin: 34px auto 0;
+  padding: 12px 12px 42px;
+  background: var(--paper);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .75);
+  transform: rotate(-2deg);
+}
+.photo-card::before {
+  content: "";
+  position: absolute; top: -13px; left: 50%;
+  width: 96px; height: 26px; margin-left: -48px;
+  background: rgba(236, 226, 200, .55);
+  transform: rotate(3deg);
+}
+.photo-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.photo-card figcaption {
+  position: absolute; left: 0; right: 0; bottom: 10px;
+  font-family: var(--serif); font-size: 13px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.stamp {
+  position: absolute; right: -16px; bottom: 34px;
+  padding: 2px 12px;
+  font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .2em;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  transform: rotate(-12deg);
+  opacity: .85;
+}
+.story p { margin: 0 0 1.3em; }
+.story p:first-of-type { font-family: var(--serif); font-size: 19px; color: #fff; }
+.story .climax {
+  margin: 2em 0 0;
+  padding-left: 16px;
+  font-family: var(--serif); font-size: 18px;
+  color: #fff;
+  border-left: 2px solid var(--gold);
+}
+.paper {
+  padding: clamp(24px, 5vw, 36px);
+  color: var(--paper-ink);
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+}
+.paper .label { color: var(--paper-accent); }
+.paper .label::after { background: linear-gradient(90deg, rgba(143, 111, 44, .4), transparent); }
+.fields { margin: 0; }
+.dossier { display: grid; grid-template-columns: 1fr minmax(140px, 32%); gap: clamp(18px, 4vw, 30px); align-items: start; }
+.dossier > .pinned { order: 2; }
+.pinned {
+  position: relative;
+  margin-top: 6px;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .5);
+  transform: rotate(2.5deg);
+}
+.pinned::before {
+  content: "";
+  position: absolute; top: -11px; left: 50%;
+  width: 70px; height: 22px; margin-left: -35px;
+  background: rgba(214, 200, 166, .6);
+  transform: rotate(-4deg);
+}
+.pinned img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.fields > div {
+  display: grid; grid-template-columns: 4.5em 1fr; gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(43, 38, 32, .2);
+}
+.fields > div:last-child { border-bottom: 0; }
+.fields dt { font-size: 13px; letter-spacing: .15em; color: var(--paper-muted); }
+.fields dd { margin: 0; }
+.split { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(22px, 5vw, 40px); align-items: center; }
+.split figure {
+  padding: 10px 10px 34px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+  transform: rotate(1.5deg);
+  position: relative;
+}
+.split figcaption {
+  position: absolute; left: 0; right: 0; bottom: 6px;
+  text-align: center; font-family: var(--serif); font-size: 12px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.split p { margin: 0 0 1em; }
+.split p:last-child { margin-bottom: 0; }
+.shot img { width: 100%; }
+.shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.trait {
+  padding: 18px 20px;
+  background: var(--bg-2);
+  border: 1px solid rgba(165, 139, 224, .18);
+  border-radius: 4px;
+}
+.trait .no { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; color: var(--accent); }
+.trait h3 { margin: 2px 0 6px; font-family: var(--serif); font-size: 17px; letter-spacing: .05em; }
+.trait p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.relation { display: grid; justify-items: center; text-align: center; }
+.person {
+  width: min(100%, 360px);
+  padding: 16px 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.person strong { display: block; font-family: var(--serif); font-size: 20px; letter-spacing: .12em; }
+.person span { display: block; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.person.is-center { border-color: var(--accent); box-shadow: 0 0 40px -12px rgba(165, 139, 224, .55); }
+.bond { max-width: 24em; padding: 0 0 14px; font-size: 13px; line-height: 1.8; color: var(--accent); }
+.bond::before {
+  content: "";
+  display: block;
+  width: 1px; height: 30px;
+  margin: 0 auto 10px;
+  background: linear-gradient(var(--line), var(--accent));
+}
+.ways { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ways li { position: relative; padding-left: 26px; }
+.ways li::before {
+  content: "";
+  position: absolute; left: 4px; top: .78em;
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+}
+.ending {
+  text-align: center;
+  background: radial-gradient(70% 60% at 50% 100%, rgba(165, 139, 224, .18), transparent 70%), var(--bg);
+}
+.ending .line {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 4.6vw, 26px);
+  line-height: 1.8;
+}
+@media (max-width: 520px) {
+  .split { grid-template-columns: 1fr; }
+  .dossier { grid-template-columns: 1fr; }
+  .dossier > .pinned { order: 0; width: min(190px, 65%); margin: 6px auto 4px; }
+  .split figure { width: min(280px, 85%); margin: 0 auto; }
+  .traits { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+</style>
+
+<style>  :root {
+    --bg: #f1f0fc;
+    --bg-2: #ffffff;
+    --ink: #2c2a6e;
+    --muted: #7673a6;
+    --accent: #e4589f;
+    --gold: #3f8fdc;
+    --line: rgba(90, 110, 220, .3);
+    --sun: #ffd166;
+    --deep: #5a5fd0;
+  }
+  .hero { position: relative; z-index: 0; min-height: clamp(560px, 122vw, 880px); padding-bottom: 96px; color: #fff; background: #2b2466; overflow: hidden; }
+  .shot { position: absolute; inset: 0; z-index: -1; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(34, 26, 96, .78), rgba(34, 26, 96, .3) 44%, transparent 66%); }
+  .petal { position: absolute; top: -14px; left: 14%; width: 10px; height: 10px; background: #ffb8e2; border-radius: 80% 0 80% 0; animation: petal 8s linear infinite; }
+  .petal:nth-of-type(2) { left: 38%; animation-delay: 2.2s; animation-duration: 9.5s; }
+  .petal:nth-of-type(3) { left: 66%; animation-delay: 4.1s; }
+  .petal:nth-of-type(4) { left: 86%; animation-delay: 6s; animation-duration: 10s; }
+  @keyframes petal { 0% { transform: none; opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(50px, 780px) rotate(420deg); opacity: 0; } }
+  .hero .kicker { color: #fff; }
+  .hero .tagline { color: rgba(255, 255, 255, .92); }
+  .hero h1 { font-size: clamp(40px, 11.5vw, 84px); letter-spacing: .16em; padding-left: .16em; white-space: nowrap; text-shadow: 0 4px 0 rgba(30, 20, 90, .55), 0 0 34px rgba(150, 110, 255, .7); }
+  .hero .codename { color: #fff; }
+  .band {
+    display: inline-flex; align-items: stretch; margin-top: 26px;
+    font-size: 13px; letter-spacing: .16em; color: #fff; background: var(--accent);
+    border-radius: 99px; overflow: hidden; transform: rotate(-3deg);
+    box-shadow: 0 10px 20px -8px rgba(30, 20, 90, .7);
+  }
+  .band b { padding: 6px 14px; font-weight: 700; color: var(--accent); background: #fff; }
+  .band span { padding: 6px 16px; border-left: 2px dashed rgba(255, 255, 255, .7); }
+  .ring { width: min(150px, 38%); margin: 26px auto 0; animation: bob 2.8s ease-in-out infinite alternate; }
+  .ring svg { width: 100%; height: auto; animation: spin 14s linear infinite; }
+  .ring .r1 { fill: none; stroke: #fff; stroke-width: 22; }
+  .ring .r2 { fill: none; stroke: var(--accent); stroke-width: 22; stroke-dasharray: 54.2 54.2; }
+  @keyframes bob { from { transform: translateY(-5px) rotate(-4deg); } to { transform: translateY(7px) rotate(4deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .waves { position: absolute; left: 0; right: 0; bottom: -1px; height: 70px; }
+  .waves svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; }
+  .waves .w1 { fill: rgba(255, 255, 255, .45); animation: flow 7s linear infinite; }
+  .waves .w2 { fill: var(--bg); animation: flow 4.5s linear infinite reverse; }
+  @keyframes flow { from { transform: translateX(0); } to { transform: translateX(-12.5%); } }
+  .ride { margin: 0 0 20px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .ride svg { display: block; width: 100%; height: auto; }
+  .tube { fill: none; stroke: var(--accent); stroke-width: 16; stroke-linecap: round; }
+  .tube-in { fill: none; stroke: #ffd3ea; stroke-width: 7; stroke-linecap: round; }
+  .tower { fill: var(--deep); }
+  .pool { fill: #7fdcf0; }
+  .rider { fill: var(--sun); stroke: var(--ink); stroke-width: 2; }
+  .splash { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; animation: splash 3.4s ease-out infinite; }
+  @keyframes splash { 0%, 80% { opacity: 0; } 90% { opacity: 1; } 100% { opacity: 0; } }
+  .zone { display: grid; grid-template-columns: 3.2em 1fr; gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .zone:last-child { border-bottom: 0; }
+  .zone b { margin-top: 2px; font-family: var(--serif); letter-spacing: .1em; color: var(--gold); }
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pills span { padding: 2px 13px; font-size: 14px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 99px; }
+  .queue { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; font-size: 14px; color: var(--muted); }
+  .queue .line { display: flex; gap: 6px; }
+  .queue i { display: block; width: 11px; height: 11px; background: var(--gold); border-radius: 50%; animation: shuffle 2.4s ease-in-out infinite; }
+  .queue i:nth-child(2) { animation-delay: .2s; }
+  .queue i:nth-child(3) { animation-delay: .4s; }
+  .queue i:nth-child(4) { animation-delay: .6s; }
+  .queue i:nth-child(5) { animation-delay: .8s; }
+  .queue i:nth-child(6) { animation-delay: 1s; background: var(--accent); }
+  @keyframes shuffle { 0%, 70%, 100% { transform: translateX(0); } 82% { transform: translateX(5px); } }
+  .picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pick { padding: 20px 10px 16px; text-align: center; background: var(--bg-2); border: 1px solid var(--line); border-radius: 22px; }
+  .pick svg { width: 40px; height: 40px; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; animation: wobble 3s ease-in-out infinite alternate; }
+  .pick:nth-child(2) svg { animation-delay: .5s; }
+  .pick:nth-child(3) svg { stroke: var(--accent); animation-delay: 1s; }
+  @keyframes wobble { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+  .pick h3 { margin: 6px 0 2px; font-family: var(--serif); font-size: 17px; letter-spacing: .08em; }
+  .pick p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .rules { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .rules li { display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center; }
+  .rules .sign { display: grid; place-items: center; width: 46px; height: 46px; color: #fff; background: var(--gold); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold); }
+  .rules li:nth-child(even) .sign { background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .rules svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .rules .num { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+  .squirt { animation: squirt 1.8s ease-out infinite; }
+  @keyframes squirt { 0%, 40% { opacity: 0; transform: translateX(-3px); } 60% { opacity: 1; } 100% { opacity: 0; transform: translateX(3px); } }
+  .bubbles { display: grid; gap: 12px; }
+  .bub { max-width: 84%; margin: 0; padding: 10px 20px; background: var(--bg-2); border: 1.5px solid var(--line); border-radius: 26px; animation: drift 4s ease-in-out infinite alternate; }
+  .bub:nth-child(odd) { justify-self: start; }
+  .bub:nth-child(even) { justify-self: end; animation-delay: 1.3s; }
+  .bub:nth-child(3) { animation-delay: 2.2s; }
+  @keyframes drift { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+  .who { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+  .who span { padding: 3px 15px; font-size: 14px; color: #fff; background: var(--gold); border-radius: 99px; }
+  .who span:last-child { background: var(--accent); }
+  .locker { padding: 18px 20px; font-size: 14px; background: var(--bg-2); border: 1px solid var(--line); border-top: 6px solid var(--gold); border-radius: 6px 6px 22px 22px; }
+  .locker .status { margin: 0 0 13px; padding-bottom: 12px; line-height: 2.05; color: var(--muted); border-bottom: 1px dashed var(--line); }
+  .locker .status b { font-weight: 400; color: var(--ink); }
+  .locker ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .locker ol li { display: grid; grid-template-columns: 1.7em 1fr; gap: 10px; }
+  .locker em { font-style: normal; font-size: 13px; color: var(--accent); }
+  .note { margin: 24px 0 0; padding: 14px 18px; font-size: 13px; line-height: 1.85; color: var(--muted); background: var(--bg-2); border-left: 2px solid var(--accent); }
+  .ending { position: relative; padding-top: 110px; color: #fff; background: linear-gradient(#5f7be6, #3a3aa6); overflow: hidden; }
+  .ending .waves { top: -1px; bottom: auto; transform: scaleY(-1); }
+  .drops { display: flex; justify-content: center; gap: 16px; margin-top: 26px; }
+  .drops i { display: block; width: 12px; height: 12px; background: #fff; border-radius: 0 50% 50% 50%; transform: rotate(45deg); animation: drip 1.8s ease-in infinite; }
+  .drops i:nth-child(2) { animation-delay: .4s; }
+  .drops i:nth-child(3) { animation-delay: .8s; }
+  @keyframes drip { 0% { opacity: 0; translate: 0 -10px; } 30% { opacity: 1; } 100% { opacity: 0; translate: 0 14px; } }
+  @media (max-width: 520px) {
+    .picks { grid-template-columns: 1fr; }
+    .pick { display: grid; grid-template-columns: 40px 1fr; column-gap: 16px; align-items: center; padding: 14px 18px; text-align: left; }
+    .pick svg { grid-row: span 2; }
+    .pick h3 { margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .petal, .ring, .ring svg, .waves svg, .splash, .queue i, .pick svg, .squirt, .bub, .drops i { animation: none; }
+    .splash, .squirt { opacity: 1; }
+  }
+</style>
+</head>
+<body style="margin:0;background:#f1f0fc">
+<main class="poster">
+
+  
+  <header class="hero">
+    <figure class="shot"><img src="https://kimmchii.net/characters/%E6%B7%B1%E6%83%85%E6%B0%B4%E6%A8%82%E5%9C%92/images/1.jpg" width="896" height="1120" alt="夜裡的室內水樂園，一座螺旋滑水道繞著柱子往下，四周開滿粉紫色的花樹，藍色的池水裡有兩個人靠在一起"></figure>
+    <i class="petal" aria-hidden="true"></i><i class="petal" aria-hidden="true"></i><i class="petal" aria-hidden="true"></i><i class="petal" aria-hidden="true"></i>
+    <p class="kicker">深情系列・場景角</p>
+    <p class="tagline">【新開幕、免門票、只收成年人 X 愛湊熱鬧、不濕不回家<span class="nw">的你】</span></p>
+    <figure class="ring" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><circle class="r1" cx="50" cy="50" r="34.5"/><circle class="r2" cx="50" cy="50" r="34.5"/></svg>
+    </figure>
+    <h1>深情水樂園</h1>
+    <p class="codename">成人向・全性向・自訂開局</p>
+    <p class="band"><b>FREE</b><span>新開幕　免門票</span></p>
+    <div class="waves" aria-hidden="true">
+      <svg class="w1" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 30 Q45 6 90 30 T180 30 T270 30 T360 30 T450 30 T540 30 T630 30 T720 30 T810 30 T900 30 T990 30 T1080 30 T1170 30 T1260 30 T1350 30 T1440 30 V70 H0z"/></svg>
+      <svg class="w2" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 42 Q45 22 90 42 T180 42 T270 42 T360 42 T450 42 T540 42 T630 42 T720 42 T810 42 T900 42 T990 42 T1080 42 T1170 42 T1260 42 T1350 42 T1440 42 V70 H0z"/></svg>
+    </div>
+  </header>
+
+  
+  <section class="block">
+    <p class="label">園區</p>
+    <h2>炎夏就是要來玩水</h2>
+    <p style="margin: -10px 0 22px; color: var(--muted)">室內、室外各一區，新開幕期間<span class="nw">免費入場。</span></p>
+    <figure class="ride">
+      <svg viewBox="0 0 320 190" role="img" aria-label="一條彎彎的滑水道，從高塔滑進水池">
+        <rect class="tower" x="22" y="26" width="14" height="150" rx="3"/>
+        <rect class="tower" x="52" y="26" width="14" height="150" rx="3"/>
+        <rect class="tower" x="14" y="18" width="60" height="12" rx="4"/>
+        <ellipse class="pool" cx="258" cy="168" rx="58" ry="16"/>
+        <path class="tube" d="M46 34 C150 18 70 112 176 112 S232 150 262 162"/>
+        <path class="tube-in" d="M46 34 C150 18 70 112 176 112 S232 150 262 162"/>
+        <circle class="rider" r="8"><animateMotion dur="3.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.82;1" calcMode="linear" path="M46 34 C150 18 70 112 176 112 S232 150 262 162"/></circle>
+        <path class="splash" d="M244 150 l-8 -12 M262 146 v-14 M280 150 l8 -12"/>
+      </svg>
+    </figure>
+    <div>
+      <div class="zone"><b>玩的</b><p class="pills"><span>溜滑梯</span><span>水雲霄飛車</span><span>海浪池</span><span>游泳池</span></p></div>
+      <div class="zone"><b>躺的</b><p class="pills"><span>桑拿</span><span>曬太陽的休息區</span></p></div>
+      <div class="zone"><b>其他</b><p class="pills"><span>更衣室</span><span>小吃區</span><span>水槍泡泡販賣部</span></p></div>
+    </div>
+    <p class="queue"><span class="line" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>熱門的那幾樣要排隊，最後一個是你。</p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">偏好</p>
+    <h2>你喜歡哪一個</h2>
+    <div class="picks">
+      <div class="pick">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18"/><path d="M9 3v18"/><path d="M5 7h4M5 12h4"/><path d="M9 5c8 0 4 12 12 13"/></svg>
+        <h3>溜滑梯</h3>
+        <p>排很久，滑三秒。</p>
+      </div>
+      <div class="pick">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11" r="8"/><circle cx="12" cy="11" r="3.5"/><path d="M2 21c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+        <h3>漂漂河</h3>
+        <p>躺著就好，水會帶你走。</p>
+      </div>
+      <div class="pick">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21l2-12h6l2 12"/><path d="M8 15h8"/><path d="M8 9V5h8v4"/><path d="M12 5V2"/></svg>
+        <h3>救生員？</h3>
+        <p>坐很高，什麼都看得到。</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">守則</p>
+    <h2>入園前請先看</h2>
+    <ul class="rules">
+      <li>
+        <span class="sign num" aria-hidden="true">18+</span>
+        <p>只收成年人。</p>
+      </li>
+      <li>
+        <span class="sign" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6M9 13h6"/></svg></span>
+        <p>設施旁和公共區的盒子可以自取。空了，請工作人員<span class="nw">來補。</span></p>
+      </li>
+      <li>
+        <span class="sign" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h10v4H9l-1 5H5z"/><path d="M14 10h3"/><path class="squirt" d="M19 9l2-1M19 11h2.5M19 13l2 1"/></svg></span>
+        <p>小心水槍。調皮的遊客會噴人，不要臉的工作人員<span class="nw">也會。</span></p>
+      </li>
+      <li>
+        <span class="sign" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></span>
+        <p>不濕，不可以<span class="nw">回家。</span></p>
+      </li>
+    </ul>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">池邊</p>
+    <h2>你跟誰來，又聽到什麼</h2>
+    <p class="who"><span>陌生人</span><span>情侶</span><span>朋友</span><span>夫妻</span><span>救生員和清潔人員</span></p>
+    <div class="bubbles">
+      <p class="bub">一支熱狗賣這個價錢，是鑲金<span class="nw">了嗎？</span></p>
+      <p class="bub">那個救生員的態度也<span class="nw">太差。</span></p>
+      <p class="bub">欸，那邊的盒子<span class="nw">又空了。</span></p>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">玩法</p>
+    <h2>玩起來是這樣</h2>
+    <div class="locker">
+      <p class="status">🚩 當前地點：<b>深情水樂園・室外滑梯區</b><br>🕑 時間：<b>下午兩點</b><br>👥 當前人物：<b>救生員、排隊的遊客、你</b></p>
+      <ol>
+        <li><span>1️⃣</span><div>乖乖排隊 <em>（先玩設施）</em></div></li>
+        <li><span>2️⃣</span><div>偷聽前面那對在吵什麼 <em>（聽八卦）</em></div></li>
+        <li><span>3️⃣</span><div>拿水槍噴旁邊的人 <em>（惹事）</em></div></li>
+        <li><span>4️⃣</span><div>去跟救生員說盒子空了 <em>（找工作人員）</em></div></li>
+      </ol>
+    </div>
+    <p class="note">以上是格式示意，不是卡片裡的內容。旁白用第三人稱寫。開局前先設定自己的情境和偏好的 NPC 性別。簡易選項四選一，輕輕鬆鬆刷劇情。自測用 LP01，0 醬隨意玩，其他大家自己<span class="nw">隨意。</span></p>
+  </section>
+
+  
+  <section class="block ending">
+    <div class="waves" aria-hidden="true">
+      <svg class="w2" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 42 Q45 22 90 42 T180 42 T270 42 T360 42 T450 42 T540 42 T630 42 T720 42 T810 42 T900 42 T990 42 T1080 42 T1170 42 T1260 42 T1350 42 T1440 42 V70 H0z"/></svg>
+    </div>
+    <p class="line">暑假結束了，天氣還在熱。<br>不濕，不可以<span class="nw">回家喔。</span></p>
+    <p class="drops" aria-hidden="true"><i></i><i></i><i></i></p>
+  </section>
+
+</main>
+</body>
+</html>

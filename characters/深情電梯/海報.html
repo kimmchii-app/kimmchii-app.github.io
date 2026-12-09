@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情電梯｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：電梯車廂裡。髮絲紋的不鏽鋼、深灰的面板，樓層燈跟著首圖用粉紅色；緊急停止是正紅，停住的時候數字變琥珀色。
+     招牌互動是那顆緊急停止：checkbox 加 label。樓層燈一直往上跳，只有快到目標樓層（最後三層以內）按鈕才會亮、才按得下去；
+     按下去用 animation-play-state 把樓層、車門、按鈕一起停住，再按一次才繼續走。
+     首圖是一台門開著、裡面透出粉紅色光的電梯，放在封面那兩片鋼門後面，門打開的時候才看得到。 -->
+<style>
+  :root {
+    --bg: #c3c7cc;
+    --bg-2: #e6e8eb;
+    --ink: #1e2126;
+    --muted: #555a63;
+    --accent: #c8102e;
+    --gold: #8a1f3a;
+    --line: rgba(30, 33, 38, .28);
+    --led: #ff6b7d;
+    --steel: linear-gradient(100deg, #eef0f2, #b4b8be 38%, #dfe2e5 60%, #a9adb3);
+  }
+  .poster { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .1) 0 1px, transparent 1px 3px), linear-gradient(#d3d6da, #b6babf); }
+  .label { font-weight: 700; }
+  .block h2 { font-family: var(--sans); font-weight: 900; letter-spacing: .04em; }
+  .fl { display: inline-block; height: 1.3em; line-height: 1.3; overflow: hidden; vertical-align: bottom; }
+  .fl i { display: block; font-style: normal; animation: ride 12s steps(10) infinite; }
+  @keyframes ride { to { transform: translateY(-100%); } }
+  @keyframes blink { 50% { opacity: .2; } }
+
+  /* 封面：樓層燈、兩片門 */
+  .hero { padding-top: 26px; background: none; }
+  .ind { display: inline-flex; align-items: center; gap: 12px; padding: 6px 20px; font: 900 34px/1.3 ui-monospace, Menlo, Consolas, monospace; color: var(--led); background: #15161a; border-radius: 10px; text-shadow: 0 0 12px rgba(255, 107, 125, .8); box-shadow: inset 0 0 0 3px #3a3d44; }
+  .ind span { font-size: 22px; animation: blink 1s steps(1) infinite; }
+  .hero .kicker { margin-top: 22px; color: var(--gold); font-weight: 700; }
+  .hero h1 { margin-top: 10px; padding: 0; font-family: var(--sans); font-weight: 900; font-size: clamp(50px, 14vw, 88px); letter-spacing: .16em; padding-left: .16em; color: var(--ink); text-shadow: 0 2px 0 rgba(255, 255, 255, .7); }
+  .hero .codename { color: var(--muted); font-size: 12px; }
+  .doors { position: relative; display: flex; height: clamp(300px, 84vw, 520px); margin: 26px auto 0; max-width: 460px; background: #2a1420; border: 6px solid #6f747c; border-bottom-width: 10px; overflow: hidden; }
+  .doors i { flex: 1; background: var(--steel); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25); animation: openL 9s var(--ease) infinite; }
+  .doors i + i { animation-name: openR; }
+  @keyframes openL { 0%, 22%, 86%, 100% { translate: 0; } 34%, 76% { translate: -92%; } }
+  @keyframes openR { 0%, 22%, 86%, 100% { translate: 0; } 34%, 76% { translate: 92%; } }
+  .doors img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+  .doors i { position: relative; }
+  .hero .tagline { color: var(--ink); font-size: 15px; margin-top: 26px; }
+
+  /* 面板：緊急停止 */
+  .hint { margin: -14px 0 14px; font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .panel { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 16px 20px; align-items: center; max-width: 440px; margin: 0 auto; padding: 22px; color: #e9eaec; background: #26292f; border-radius: 16px; box-shadow: inset 0 0 0 2px #4a4e57, 0 18px 30px -14px rgba(0, 0, 0, .6); }
+  .panel > input { position: absolute; opacity: 0; pointer-events: none; }
+  .lcd { display: grid; grid-template-columns: auto auto; gap: 2px 14px; align-items: baseline; padding: 12px 16px; font-size: 12px; letter-spacing: .14em; color: #c9a3a8; background: #101114; border-radius: 10px; }
+  .lcd b { font: 900 30px/1.3 ui-monospace, Menlo, Consolas, monospace; color: var(--led); text-shadow: 0 0 10px rgba(255, 107, 125, .8); text-align: right; }
+  .stopbtn { display: grid; place-items: center; width: 92px; height: 92px; font-weight: 900; line-height: 1.3; text-align: center; letter-spacing: .1em; color: #fff; background: var(--accent); border: 5px solid #e9eaec; border-radius: 50%; cursor: pointer; animation: arm 12s steps(1) infinite; }
+  @keyframes arm { 0%, 90% { opacity: .3; pointer-events: none; box-shadow: none; } 70% { opacity: 1; pointer-events: auto; box-shadow: 0 0 0 6px rgba(200, 16, 46, .35), 0 0 26px rgba(255, 60, 80, .9); } }
+  .car { grid-column: 1 / -1; position: relative; display: flex; height: 54px; background: #ff9aa8; border: 3px solid #5a5e66; overflow: hidden; }
+  .car i { flex: 1; background: var(--steel); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3); animation: arrL 12s var(--ease) infinite; }
+  .car i + i { animation-name: arrR; }
+  @keyframes arrL { 0%, 90%, 100% { translate: 0; } 93%, 98% { translate: -90%; } }
+  @keyframes arrR { 0%, 90%, 100% { translate: 0; } 93%, 98% { translate: 90%; } }
+  .state { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.75; }
+  .halt { display: none; color: #ffc94d; }
+  #es:checked ~ .lcd .fl i, #es:checked ~ .car i, #es:checked ~ .stopbtn { animation-play-state: paused; }
+  #es:checked ~ .lcd b { color: #ffc94d; text-shadow: 0 0 10px rgba(255, 201, 77, .9); animation: blink .8s steps(1) infinite; }
+  #es:checked ~ .run { display: none; }
+  #es:checked ~ .halt { display: block; }
+
+  /* 哪一棟的電梯：鋼牌 */
+  .plates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .plates li { position: relative; padding: 20px 18px 18px; font-size: 13px; line-height: 1.7; color: var(--muted); background: radial-gradient(circle at 10px 10px, #7b8088 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 10px) 10px, #7b8088 2.5px, transparent 3px), var(--steel); border: 1px solid #8d9197; border-radius: 6px; box-shadow: inset 0 1px 0 #fff, 0 8px 16px -10px rgba(0, 0, 0, .6); }
+  .plates b { display: block; font-size: 17px; letter-spacing: .1em; color: var(--ink); }
+  .plates .ghost { color: #c9dcff; background: linear-gradient(140deg, #2a3350, #151a2c); border-color: #46506e; box-shadow: none; animation: flick 5s steps(1) infinite; overflow: hidden; }
+  .plates .ghost b { color: #e6f0ff; }
+  .plates .ghost::after { content: ""; position: absolute; right: 14px; top: 12px; width: 26px; height: 34px; background: rgba(200, 225, 255, .5); border-radius: 13px 13px 4px 4px; animation: float 3s ease-in-out infinite alternate; }
+  @keyframes flick { 0%, 100% { opacity: 1; } 46% { opacity: .55; } 48% { opacity: 1; } 51% { opacity: .7; } 53% { opacity: 1; } }
+  @keyframes float { from { translate: 0 4px; opacity: .25; } to { translate: -8px -6px; opacity: .7; } }
+
+  /* 電梯井 */
+  .shaft { position: relative; margin: 0; padding: 0 0 0 64px; list-style: none; }
+  .shaft::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 30px; border: solid #5a5e66; border-width: 0 4px; background: repeating-linear-gradient(transparent 0 26px, rgba(30, 33, 38, .25) 26px 28px); }
+  .shaft::after { content: ""; position: absolute; left: 14px; top: 0; width: 30px; height: 40px; background: #26292f; border: 2px solid var(--led); border-radius: 3px; box-shadow: 0 0 12px rgba(255, 107, 125, .6); animation: lift 12s ease-in-out infinite; }
+  @keyframes lift { 0%, 8% { top: calc(100% - 40px); } 26%, 34% { top: 64%; } 52%, 60% { top: 34%; } 64%, 70% { top: 40%; } 88%, 96% { top: 0; } 100% { top: calc(100% - 40px); } }
+  .shaft li { padding: 14px 0; font-size: 14px; line-height: 1.75; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .shaft li:last-child { border: 0; }
+  .shaft b { display: block; font-size: 17px; color: var(--ink); }
+
+  /* 玩法 */
+  .lcd2 { max-width: 440px; margin: 0 auto 28px; padding: 16px 18px; font-size: 13px; line-height: 1.9; color: #ffd6da; background: #15161a; border-radius: 12px; box-shadow: inset 0 0 0 3px #3a3d44, 0 16px 28px -14px rgba(0, 0, 0, .6); }
+  .lcd2 p { margin: 0; }
+  .lcd2 p + p { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255, 214, 218, .35); }
+  .lcd2 em { color: #c9a3a8; }
+  .ways li::before { background: var(--ink); box-shadow: none; }
+
+  /* 結尾 */
+  .ending { background: none; }
+  .ending .line { font-family: var(--sans); font-weight: 900; }
+  .ding { margin: 0 0 14px; font-size: 22px; font-weight: 900; letter-spacing: .3em; color: var(--gold); animation: blink 2s steps(1) infinite; }
+
+  @media (max-width: 520px) {
+    .plates { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fl i, .ind span, .doors i, .stopbtn, .car i, .plates .ghost, .plates .ghost::after, .shaft::after, .ding { animation: none; }
+    .stopbtn { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <p class="ind" aria-hidden="true"><span>▲</span><b class="fl"><i>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10</i></b></p>
+    <p class="kicker">深情系列・場景角</p>
+    <h1>深情電梯</h1>
+    <p class="codename">成人向・全性向・自訂開局</p>
+    <div class="doors"><img src="images/1.jpg" width="705" height="880" alt="走廊盡頭一台門開著的電梯，車廂裡透出粉紅色的光，牆上的按鈕面板亮著紅燈，旁邊是往上的樓梯"><i aria-hidden="true"></i><i aria-hidden="true"></i></div>
+    <p class="tagline">四面密閉，只有一條路可以出去。<br>你有沒有想過，在這裡會發生一些不可描述<span class="nw">的事？</span></p>
+  </header>
+
+  <!-- 面板 -->
+  <section class="block">
+    <p class="label" data-reveal>緊急停止</p>
+    <h2 data-reveal>快到了，<br>要不要多待一下</h2>
+    <p class="hint" data-reveal>紅色按鈕亮的時候才按得下去</p>
+    <div class="panel" data-reveal>
+      <input type="checkbox" id="es">
+      <p class="lcd"><span>當前樓層</span><b class="fl"><i>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10</i></b><span>目標樓層</span><b>10</b></p>
+      <label class="stopbtn" for="es">緊急<br>停止</label>
+      <div class="car" aria-hidden="true"><i></i><i></i></div>
+      <p class="state run">電梯走得很慢。離目標樓層不到三層的時候，緊急停止才有用。</p>
+      <p class="state halt">電梯停住了，門沒有開。再按一次，才會繼續往上。</p>
+    </div>
+  </section>
+
+  <!-- 哪一棟 -->
+  <section class="block">
+    <p class="label" data-reveal>場景</p>
+    <h2 data-reveal>哪一棟的電梯，<br>你決定</h2>
+    <ul class="plates" data-reveal>
+      <li><b>擠滿人的電梯</b>肩膀貼著肩膀，誰的手在哪裡，沒有人看得到。</li>
+      <li><b>辦公大樓</b>襯衫、西裝、識別證。門一關，同事就不只是同事。</li>
+      <li><b>醫院</b>穿著醫師袍的人按了關門鍵，沒有按樓層。</li>
+      <li class="ghost"><b>鬧鬼的校園電梯</b>你指定靈異場景，才會有不是人的東西進來。它的手是冰的。</li>
+    </ul>
+  </section>
+
+  <!-- 電梯井 -->
+  <section class="block">
+    <p class="label" data-reveal>這一趟</p>
+    <h2 data-reveal>一趟電梯，<br>可以發生這些</h2>
+    <ul class="shaft" data-reveal>
+      <li><b>快到了</b>最後幾層樓的衝刺。來不及的話，還有緊急停止。</li>
+      <li><b>它自己停了</b>這台電梯走得慢，動不動就停擺再重開，好像知道接下來要發生什麼事。</li>
+      <li><b>中途開門</b>門隨時可能打開，外面站著要進來的人。</li>
+      <li><b>門關上</b>裡面可能擠滿了人，有人趁亂伸手；也可能只有兩三個人，那就更不用忍了。</li>
+    </ul>
+  </section>
+
+  <!-- 玩法 -->
+  <section class="block">
+    <p class="label" data-reveal>玩法</p>
+    <h2 data-reveal>車廂裡的<br>那塊螢幕</h2>
+    <div class="lcd2" data-reveal>
+      <p>🚩當前樓層：7 樓<br>🏁目標樓層：12 樓<br>🕑時間：10月03日 08:52</p>
+      <p>1️⃣ 往角落退一步 <em>（讓後面那個人貼上來）</em><br>2️⃣ 抓住那隻手 <em>（看是誰的）</em><br>3️⃣ 等到 10 樓，按下緊急停止 <em>（把時間拉長）</em><br>4️⃣ 假裝沒事，盯著樓層燈 <em>（忍到開門）</em></p>
+    </div>
+    <ul class="ways" data-reveal>
+      <li>開場先說是哪裡的電梯，再選偏好的 NPC 性別。</li>
+      <li>旁白用第三人稱寫，你的角色也會一起演。</li>
+      <li>對象 18 到 60 歲，穿著跟著場所走，一次可以不只一個。1 醬就能輕鬆玩。</li>
+      <li>🚫 所有人都成年，也不會有恐怖、噁心的描寫。</li>
+    </ul>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="ding" aria-hidden="true">叮——</p>
+    <p class="line" data-reveal>電梯門要關了。<br>請問，<span class="nw">到幾樓？</span></p>
+  </section>
+
+</main>
+</body>
+</html>

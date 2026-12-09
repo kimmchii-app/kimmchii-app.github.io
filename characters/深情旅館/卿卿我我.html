@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情旅館｜角色宣傳</title>
+<style>
+:root {
+  --bg: #121018;
+  --bg-2: #1b1824;
+  --ink: #ece7f3;
+  --muted: #a59fb4;
+  --accent: #a58be0;
+  --gold: #c9a24a;
+  --line: rgba(201, 162, 74, .3);
+  --paper: #f2ede2;
+  --paper-ink: #2b2620;
+  --paper-muted: #6f6556;
+  --paper-accent: #8f6f2c;
+  --stamp: #b4413c;
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+.poster { max-width: 720px; margin: 0 auto; overflow: hidden; }
+.nw { white-space: nowrap }
+img { display: block; max-width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.block { padding: clamp(44px, 9vw, 76px) clamp(20px, 6vw, 52px); }
+.label {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 6px;
+  font-size: 12px; letter-spacing: .32em;
+  color: var(--gold);
+}
+.label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.block h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.hero {
+  padding: clamp(48px, 10vw, 80px) clamp(20px, 6vw, 52px) clamp(48px, 9vw, 72px);
+  text-align: center;
+  background: radial-gradient(80% 55% at 50% 38%, rgba(165, 139, 224, .2), transparent 70%), var(--bg);
+}
+.kicker { margin: 0; font-size: 12px; letter-spacing: .36em; color: var(--gold); }
+.tagline { max-width: 30em; margin: 14px auto 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.hero h1 {
+  margin: 34px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(52px, 13vw, 84px);
+  line-height: 1.1;
+  letter-spacing: .3em;
+  padding-left: .3em; 
+}
+.codename { margin: 10px 0 0; font-size: 14px; letter-spacing: .3em; color: var(--accent); }
+.photo-card {
+  position: relative;
+  width: min(300px, 72%);
+  margin: 34px auto 0;
+  padding: 12px 12px 42px;
+  background: var(--paper);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .75);
+  transform: rotate(-2deg);
+}
+.photo-card::before {
+  content: "";
+  position: absolute; top: -13px; left: 50%;
+  width: 96px; height: 26px; margin-left: -48px;
+  background: rgba(236, 226, 200, .55);
+  transform: rotate(3deg);
+}
+.photo-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.photo-card figcaption {
+  position: absolute; left: 0; right: 0; bottom: 10px;
+  font-family: var(--serif); font-size: 13px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.stamp {
+  position: absolute; right: -16px; bottom: 34px;
+  padding: 2px 12px;
+  font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .2em;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  transform: rotate(-12deg);
+  opacity: .85;
+}
+.story p { margin: 0 0 1.3em; }
+.story p:first-of-type { font-family: var(--serif); font-size: 19px; color: #fff; }
+.story .climax {
+  margin: 2em 0 0;
+  padding-left: 16px;
+  font-family: var(--serif); font-size: 18px;
+  color: #fff;
+  border-left: 2px solid var(--gold);
+}
+.paper {
+  padding: clamp(24px, 5vw, 36px);
+  color: var(--paper-ink);
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+}
+.paper .label { color: var(--paper-accent); }
+.paper .label::after { background: linear-gradient(90deg, rgba(143, 111, 44, .4), transparent); }
+.fields { margin: 0; }
+.dossier { display: grid; grid-template-columns: 1fr minmax(140px, 32%); gap: clamp(18px, 4vw, 30px); align-items: start; }
+.dossier > .pinned { order: 2; }
+.pinned {
+  position: relative;
+  margin-top: 6px;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .5);
+  transform: rotate(2.5deg);
+}
+.pinned::before {
+  content: "";
+  position: absolute; top: -11px; left: 50%;
+  width: 70px; height: 22px; margin-left: -35px;
+  background: rgba(214, 200, 166, .6);
+  transform: rotate(-4deg);
+}
+.pinned img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.fields > div {
+  display: grid; grid-template-columns: 4.5em 1fr; gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(43, 38, 32, .2);
+}
+.fields > div:last-child { border-bottom: 0; }
+.fields dt { font-size: 13px; letter-spacing: .15em; color: var(--paper-muted); }
+.fields dd { margin: 0; }
+.split { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(22px, 5vw, 40px); align-items: center; }
+.split figure {
+  padding: 10px 10px 34px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+  transform: rotate(1.5deg);
+  position: relative;
+}
+.split figcaption {
+  position: absolute; left: 0; right: 0; bottom: 6px;
+  text-align: center; font-family: var(--serif); font-size: 12px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.split p { margin: 0 0 1em; }
+.split p:last-child { margin-bottom: 0; }
+.shot img { width: 100%; }
+.shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.trait {
+  padding: 18px 20px;
+  background: var(--bg-2);
+  border: 1px solid rgba(165, 139, 224, .18);
+  border-radius: 4px;
+}
+.trait .no { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; color: var(--accent); }
+.trait h3 { margin: 2px 0 6px; font-family: var(--serif); font-size: 17px; letter-spacing: .05em; }
+.trait p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.relation { display: grid; justify-items: center; text-align: center; }
+.person {
+  width: min(100%, 360px);
+  padding: 16px 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.person strong { display: block; font-family: var(--serif); font-size: 20px; letter-spacing: .12em; }
+.person span { display: block; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.person.is-center { border-color: var(--accent); box-shadow: 0 0 40px -12px rgba(165, 139, 224, .55); }
+.bond { max-width: 24em; padding: 0 0 14px; font-size: 13px; line-height: 1.8; color: var(--accent); }
+.bond::before {
+  content: "";
+  display: block;
+  width: 1px; height: 30px;
+  margin: 0 auto 10px;
+  background: linear-gradient(var(--line), var(--accent));
+}
+.ways { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ways li { position: relative; padding-left: 26px; }
+.ways li::before {
+  content: "";
+  position: absolute; left: 4px; top: .78em;
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+}
+.ending {
+  text-align: center;
+  background: radial-gradient(70% 60% at 50% 100%, rgba(165, 139, 224, .18), transparent 70%), var(--bg);
+}
+.ending .line {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 4.6vw, 26px);
+  line-height: 1.8;
+}
+@media (max-width: 520px) {
+  .split { grid-template-columns: 1fr; }
+  .dossier { grid-template-columns: 1fr; }
+  .dossier > .pinned { order: 0; width: min(190px, 65%); margin: 6px auto 4px; }
+  .split figure { width: min(280px, 85%); margin: 0 auto; }
+  .traits { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+</style>
+
+<style>  :root {
+    --bg: #1d1640;
+    --bg-2: #2a2058;
+    --ink: #f3ecff;
+    --muted: #b3a6d6;
+    --accent: #ff6b5c;
+    --gold: #ffd66b;
+    --line: rgba(255, 214, 107, .3);
+  }
+  .label { font-weight: 700; }
+  .block h2 { font-family: var(--sans); font-weight: 900; letter-spacing: .04em; }
+  @keyframes chase { 50% { background-position: 9px 9px; } }
+  @keyframes neon { 0%, 100% { opacity: 1; } 46% { opacity: .45; } 49% { opacity: 1; } 53% { opacity: .7; } 56% { opacity: 1; } }
+  .hero { background: linear-gradient(#ff9a5c, #e0507a 42%, #5a2f8a 76%, var(--bg)); }
+  .hero .kicker { color: #fff; font-weight: 700; }
+  .pylon { position: relative; display: inline-block; margin-top: 26px; padding: 11px; background: radial-gradient(circle, var(--gold) 3px, transparent 3.5px) 0 0 / 18px 18px, #2a1c52; border-radius: 22px; box-shadow: 0 20px 40px -14px rgba(20, 10, 50, .8); animation: chase 1s steps(1) infinite; }
+  .pylon::after { content: ""; position: absolute; left: 50%; top: 100%; width: 16px; height: 70px; margin-left: -8px; background: #2a1c52; }
+  .board { padding: 16px 26px 14px; background: #1d1640; border-radius: 14px; }
+  .hero h1 { margin: 0; padding: 0; font-family: var(--sans); font-weight: 900; font-size: clamp(42px, 12vw, 78px); letter-spacing: .1em; padding-left: .1em; color: #fff; text-shadow: 0 0 10px #ff6b5c, 0 0 28px #ff6b5c, 0 0 2px #fff; animation: neon 6s linear infinite; }
+  .vac { margin: 6px 0 0; font-size: 14px; font-weight: 900; letter-spacing: .4em; color: #6ff7d0; text-shadow: 0 0 10px #6ff7d0; animation: neon 4s linear 1s infinite; }
+  .hero .codename { margin-top: 96px; color: var(--muted); font-size: 12px; }
+  .hero .tagline { color: var(--ink); font-size: 15px; }
+  .suite { position: relative; width: min(400px, 92%); margin: 30px auto 0; border: 3px solid var(--accent); border-radius: 16px; overflow: hidden; box-shadow: 0 0 22px rgba(255, 107, 92, .7), 0 0 70px rgba(255, 107, 92, .3); }
+  .suite img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .suite figcaption { position: absolute; left: 12px; top: 12px; padding: 1px 14px; font-size: 13px; font-weight: 900; letter-spacing: .2em; color: #1d1640; background: var(--gold); border-radius: 20px; box-shadow: 0 0 14px rgba(255, 214, 107, .8); animation: neon 5s linear infinite; }
+  .cars { margin: 18px 0 0; font-size: 26px; letter-spacing: .3em; }
+  .cars span { display: inline-block; animation: park 5s var(--ease) infinite; }
+  .cars span + span { animation-delay: 1.6s; }
+  @keyframes park { 0% { translate: -70px; opacity: 0; } 25%, 100% { translate: 0; opacity: 1; } }
+  .hint { margin: -14px 0 14px; font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .desk { position: relative; }
+  .desk > input { position: absolute; opacity: 0; pointer-events: none; }
+  .rooms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; background: #120d2b; border: 2px solid #3a2f6e; border-radius: 16px; }
+  .rooms label { position: relative; display: block; padding-top: 62%; border-radius: 10px; overflow: hidden; background: linear-gradient(var(--c1), var(--c2)); opacity: .32; cursor: pointer; transition: opacity .4s, box-shadow .4s; }
+  .rooms label::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: 14%; height: 30%; background: rgba(255, 255, 255, .88); border-radius: 40px 40px 8px 8px; box-shadow: 0 -16px 0 -6px rgba(255, 255, 255, .5); }
+  .rooms b { position: absolute; left: 10px; top: 8px; font-size: 15px; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
+  .rooms i { position: absolute; right: 10px; top: 10px; width: 14px; height: 14px; background: #3a2f6e; border: 2px solid #fff; border-radius: 50%; }
+  .r1 { --c1: #ff8fb8; --c2: #c2417a; } .r2 { --c1: #7b6cff; --c2: #3a2a9a; } .r3 { --c1: #ffc46b; --c2: #b8742a; } .r4 { --c1: #ff5a4c; --c2: #7a1420; }
+  #rm1:checked ~ .rooms .r1, #rm2:checked ~ .rooms .r2, #rm3:checked ~ .rooms .r3, #rm4:checked ~ .rooms .r4 { opacity: 1; box-shadow: 0 0 26px var(--c1); }
+  #rm1:checked ~ .rooms .r1 i, #rm2:checked ~ .rooms .r2 i, #rm3:checked ~ .rooms .r3 i, #rm4:checked ~ .rooms .r4 i { background: #6ff7d0; box-shadow: 0 0 10px #6ff7d0; }
+  .keycard { display: none; margin: 16px 0 0; padding: 16px 18px; background: var(--bg-2); border: 1px solid var(--line); border-left: 6px solid var(--gold); border-radius: 12px; }
+  #rm1:checked ~ .k1, #rm2:checked ~ .k2, #rm3:checked ~ .k3, #rm4:checked ~ .k4 { display: block; }
+  .keycard b { display: block; font-size: 18px; letter-spacing: .08em; color: var(--gold); }
+  .keycard p { margin: 4px 0 0; font-size: 14px; line-height: 1.8; }
+  .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; padding: 26px 0 0; list-style: none; }
+  .keys li { position: relative; padding: 46px 14px 18px; text-align: center; font-size: 13px; line-height: 1.7; color: #3a2414; background: var(--gold); border-radius: 60px 60px 14px 14px; transform-origin: 50% -20px; animation: swing 3.4s ease-in-out infinite alternate; }
+  .keys li + li { color: #fff; background: var(--accent); animation-delay: .9s; }
+  .keys li::before { content: ""; position: absolute; left: 50%; top: 14px; width: 16px; height: 16px; margin-left: -8px; background: var(--bg); border-radius: 50%; }
+  .keys li::after { content: ""; position: absolute; left: 50%; top: -22px; width: 26px; height: 40px; margin-left: -13px; border: 3px solid #cfcbe0; border-radius: 13px; }
+  .keys b { display: block; font-size: 22px; letter-spacing: .14em; }
+  @keyframes swing { from { rotate: -3deg; } to { rotate: 3deg; } }
+  .memo { margin: 20px 0 0; font-size: 14px; color: var(--muted); }
+  .book { margin: 0; color: #2b2233; background: repeating-linear-gradient(#f6f0e2 0 43px, #cfc6ae 43px 44px); border-left: 10px solid #7a1f3a; box-shadow: 0 18px 30px -14px #000; }
+  .book div { display: grid; grid-template-columns: 6.6em 1fr; min-height: 44px; align-items: center; font-size: 14px; }
+  .book dt { padding: 0 12px; font-weight: 900; white-space: nowrap; }
+  .book dd { margin: 0; padding: 4px 12px 4px 0; line-height: 1.5; }
+  .book s { display: inline-block; width: 4.5em; height: 1em; margin-right: 8px; vertical-align: -2px; background: #2b2233; border-radius: 2px; text-decoration: none; animation: redact 6s var(--ease) infinite; transform-origin: 0 50%; }
+  .book div:nth-child(2) s { animation-delay: .5s; } .book div:nth-child(3) s { animation-delay: 1s; } .book div:nth-child(4) s { animation-delay: 1.5s; }
+  @keyframes redact { 0%, 6% { scale: 0 1; } 14%, 100% { scale: 1 1; } }
+  .kit { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+  .kit li { padding: 2px 16px; border: 2px solid var(--gold); border-radius: 30px; box-shadow: 0 0 12px rgba(255, 214, 107, .35), inset 0 0 8px rgba(255, 214, 107, .2); animation: neon 5s linear infinite; }
+  .kit li:nth-child(2n) { border-color: var(--accent); box-shadow: 0 0 12px rgba(255, 107, 92, .45), inset 0 0 8px rgba(255, 107, 92, .2); animation-delay: 1.4s; }
+  .kit li:nth-child(3n) { animation-delay: 2.7s; }
+  .sub { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .3em; color: var(--muted); }
+  .kit + .sub { margin-top: 26px; }
+  .slip { max-width: 440px; margin: 0 auto 28px; padding: 16px 18px; font-size: 13px; line-height: 1.9; background: #120d2b; border: 2px solid var(--gold); border-radius: 12px; box-shadow: 0 0 24px rgba(255, 214, 107, .2); }
+  .slip p { margin: 0; }
+  .slip p + p { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .slip em { color: var(--muted); }
+  .ways li::before { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+  .ending { background: radial-gradient(70% 60% at 50% 100%, rgba(255, 107, 92, .25), transparent 70%); }
+  .hanger { position: relative; display: inline-block; margin: 0 0 26px; padding: 54px 18px 18px; font-weight: 900; font-size: 18px; letter-spacing: .2em; line-height: 1.5; color: #fff; background: var(--accent); border-radius: 44px 44px 10px 10px; transform-origin: 50% 20px; animation: swing 2.6s ease-in-out infinite alternate; }
+  .hanger::before { content: ""; position: absolute; left: 50%; top: 12px; width: 30px; height: 30px; margin-left: -15px; background: var(--bg); border-radius: 50%; }
+  .ending .line { font-family: var(--sans); font-weight: 900; }
+  @media (max-width: 520px) {
+    .book div { font-size: 13px; }
+    .book s { width: 2.2em; margin-right: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pylon, .hero h1, .vac, .suite figcaption, .cars span, .keys li, .book s, .kit li, .hanger { animation: none; }
+  }
+</style>
+</head>
+<body style="margin:0;background:#1d1640">
+<main class="poster">
+
+  
+  <header class="hero">
+    <p class="kicker">深情系列・場景角</p>
+    <div class="pylon"><div class="board"><h1>深情旅館</h1><p class="vac" aria-hidden="true">有空房</p></div></div>
+    <p class="codename">成人向・全性向・自訂開局</p>
+    <p class="tagline">這是一間旅館。<br>你們都知道情趣旅館是幹嘛<span class="nw">的。</span></p>
+    <figure class="suite"><img src="https://kimmchii.net/characters/%E6%B7%B1%E6%83%85%E6%97%85%E9%A4%A8/images/1.jpg" width="928" height="1160" alt="一間很暗的房間，鋪著紅色床單的大床，天花板和牆上亮著紫紅色的霓虹燈，落地窗外是城市的夜景"><figcaption>今晚的房間</figcaption></figure>
+    <p class="cars" aria-hidden="true"><span>🚗</span><span>🤌</span></p>
+  </header>
+
+  
+  <section class="block">
+    <p class="label">大廳</p>
+    <h2>每間房，<br>燈光都不一樣</h2>
+    <p class="hint">按一間，燈就亮</p>
+    <div class="desk">
+      <input type="radio" name="rm" id="rm1" checked>
+      <input type="radio" name="rm" id="rm2">
+      <input type="radio" name="rm" id="rm3">
+      <input type="radio" name="rm" id="rm4">
+      <div class="rooms">
+        <label for="rm1" class="r1"><b>201</b><i></i></label>
+        <label for="rm2" class="r2"><b>305</b><i></i></label>
+        <label for="rm3" class="r3"><b>408</b><i></i></label>
+        <label for="rm4" class="r4"><b>520</b><i></i></label>
+      </div>
+      <div class="keycard k1"><b>201｜粉紅色的燈</b><p>一張大圓床，四面都是鏡子。躺下去，每個角度都看得到<span class="nw">自己。</span></p></div>
+      <div class="keycard k2"><b>305｜藍紫色的燈</b><p>天花板垂著一座情趣鞦韆，輕輕一推就會<span class="nw">晃。</span></p></div>
+      <div class="keycard k3"><b>408｜暖黃色的燈</b><p>房間正中央擺著一張八爪椅，旁邊的說明牌沒有人會<span class="nw">認真看。</span></p></div>
+      <div class="keycard k4"><b>520｜全紅的燈</b><p>整面牆是一櫃一櫃的情趣用品，想用哪樣自己<span class="nw">拿。</span></p></div>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">身分</p>
+    <h2>櫃檯上<br>有兩把鑰匙</h2>
+    <ul class="keys">
+      <li><b>房客</b>開一間房，或是走錯一間房。</li>
+      <li><b>工作人員</b>櫃檯、房務、送東西進房間的人。</li>
+    </ul>
+    <p class="memo">員工和房客沒有預設是男是女。開局前先說你偏好男的還是<span class="nw">女的。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">住房登記</p>
+    <h2>什麼身分的人<br>都會來</h2>
+    <dl class="book">
+      <div><dt>一般民眾</dt><dd><s></s>下班順路來的，專程來的。</dd></div>
+      <div><dt>政府官員</dt><dd><s></s>名字那一格，永遠是塗掉的。</dd></div>
+      <div><dt>企業家</dt><dd><s></s>一次開好幾間。</dd></div>
+      <div><dt>工作人員</dt><dd><s></s>送個毛巾，就被留下來了。</dd></div>
+    </dl>
+    <p class="memo">不管什麼階級，房客跟房客、房客跟工作人員，都可能發生關係。年紀從 18 到 <span class="nw">60 歲。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">房內</p>
+    <h2>房間裡有的，<br>身上穿的</h2>
+    <p class="sub">設備</p>
+    <ul class="kit">
+      <li>八爪椅</li><li>情趣鞦韆</li><li>各式情趣用品</li><li>曖昧的燈</li>
+    </ul>
+    <p class="sub">穿著</p>
+    <ul class="kit">
+      <li>制服</li><li>襯衫</li><li>外套</li><li>情趣內衣</li><li>情趣服裝</li><li>泳裝</li>
+    </ul>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">玩法</p>
+    <h2>入住之後，<br>畫面長這樣</h2>
+    <div class="slip">
+      <p>目前地點：408 號房<br>時間：2026-07-18, 23:10<br>當前人物：送毛巾來的房務人員</p>
+      <p>1️⃣ 接過毛巾，請他進來坐 <em>（把人留下）</em><br>2️⃣ 問他那張椅子怎麼用 <em>（請他示範）</em><br>3️⃣ 打內線叫櫃檯再送一樣東西 <em>（多一個人）</em><br>4️⃣ 走去隔壁敲門 <em>（換個對象）</em></p>
+    </div>
+    <ul class="ways">
+      <li>開局先輸入身分：1 是房客，2 是工作人員。</li>
+      <li>選項直接按 1、2、3、4。不滿意可以自己加、自己改，要複選也行。</li>
+      <li>🔞 成人向，尺度偏重。未成年以後再來。</li>
+    </ul>
+  </section>
+
+  
+  <section class="block ending">
+    <p class="hanger" aria-hidden="true">請勿<br>打擾</p>
+    <p class="line">在這裡，有一件事<br>你永遠逃<span class="nw">不過。🚗</span></p>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情汽修中心｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：夜裡的儀表板。近黑的底、白色刻度，指針和重點是過熱的橘，紅線區是紅。
+     作品名的「汽」其實是生氣的「氣」，所以主角是一顆怒氣轉速表。
+     招牌互動是三段開關：radio 加 label，冷戰、對嗆、紅線，指針跟著甩過去，紅線時整顆表會抖。
+     首圖是夜裡一台飛馳的車，橘色和藍色的光拖成一條一條。放在封面上半當擋風玻璃外的景色，上面有幾道光掠過去；下面一道弧形的儀表台，轉速表放在台子上。 -->
+<style>
+  :root {
+    --bg: #131416;
+    --bg-2: #1d1f23;
+    --ink: #eceae4;
+    --muted: #9a9da6;
+    --accent: #ff6a1a;
+    --gold: #ff6a1a;
+    --line: rgba(236, 234, 228, .2);
+    --red: #ff3b2f;
+  }
+  .label { font-weight: 700; }
+  .block h2 { font-family: var(--sans); font-weight: 900; letter-spacing: .04em; }
+  .dial { display: block; width: 100%; overflow: visible; }
+  .dial .arc { fill: none; stroke: var(--ink); stroke-width: 3; }
+  .dial .tick { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  .dial .hot { fill: none; stroke: var(--red); stroke-width: 9; }
+  .dial text { fill: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+  .dial .needle { stroke: var(--accent); stroke-width: 5; stroke-linecap: round; transform-origin: 120px 130px; filter: drop-shadow(0 0 5px rgba(255, 106, 26, .8)); }
+  .dial .hub { fill: var(--bg-2); stroke: var(--accent); stroke-width: 4; }
+
+  /* 封面：轉速表 */
+  .hero { padding: 0 0 clamp(48px, 9vw, 72px); background: none; }
+  .view { position: relative; height: clamp(320px, 86vw, 560px); overflow: hidden; }
+  .view img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+  .view i { position: absolute; left: -40%; top: 18%; width: 34%; height: 3px; background: linear-gradient(90deg, transparent, #7fe0ff, transparent); rotate: -14deg; animation: streak 1.8s linear infinite; }
+  .view i + i { top: 52%; height: 2px; background: linear-gradient(90deg, transparent, #ffb066, transparent); animation-delay: .7s; animation-duration: 1.3s; }
+  .view i + i + i { top: 74%; animation-delay: 1.1s; animation-duration: 2.2s; }
+  @keyframes streak { to { translate: 440% 0; } }
+  .dash { position: relative; margin-top: -74px; padding: 34px clamp(20px, 6vw, 52px) 0; background: radial-gradient(70% 50% at 50% 34%, rgba(255, 106, 26, .2), transparent 72%), var(--bg); border-radius: 50% 50% 0 0 / 74px 74px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .6); }
+  .hero .kicker { color: var(--accent); font-weight: 700; }
+  .gauge { width: min(300px, 78%); margin: 14px auto 0; }
+  .gauge .needle { animation: rev 4.6s cubic-bezier(.4, 0, .2, 1) infinite; }
+  @keyframes rev { 0%, 100% { transform: rotate(-74deg); } 18% { transform: rotate(10deg); } 30% { transform: rotate(-24deg); } 52% { transform: rotate(60deg); } 58% { transform: rotate(72deg); } 64% { transform: rotate(66deg); } 70% { transform: rotate(74deg); } 84% { transform: rotate(70deg); } }
+  .hero h1 { margin-top: 10px; padding: 0; font-family: var(--sans); font-weight: 900; font-size: clamp(36px, 10.5vw, 68px); line-height: 1.5; letter-spacing: .06em; }
+  .swap { position: relative; display: inline-block; color: var(--muted); }
+  .swap::before { content: ""; position: absolute; left: -6%; top: 52%; width: 112%; height: 5px; background: var(--red); rotate: -14deg; }
+  .swap b { position: absolute; left: 50%; top: -.72em; font-size: .62em; color: var(--accent); translate: -50%; rotate: -8deg; text-shadow: 0 0 14px rgba(255, 106, 26, .8); animation: thump 4.6s var(--ease) infinite; }
+  @keyframes thump { 0%, 50% { scale: 1; } 56% { scale: 1.35; } 64% { scale: 1; } }
+  .hero .codename { color: var(--muted); font-size: 12px; }
+  .hero .tagline { color: var(--ink); font-size: 15px; }
+  .lamps { display: flex; justify-content: center; gap: 18px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .lamps li { display: grid; place-items: center; width: 46px; height: 46px; font-size: 13px; font-weight: 900; color: var(--accent); border: 2px solid var(--accent); border-radius: 10px; box-shadow: 0 0 14px rgba(255, 106, 26, .5), inset 0 0 10px rgba(255, 106, 26, .25); animation: lamp 2.4s steps(1) infinite; }
+  .lamps li:nth-child(2) { animation-delay: .8s; color: var(--red); border-color: var(--red); box-shadow: 0 0 14px rgba(255, 59, 47, .6), inset 0 0 10px rgba(255, 59, 47, .25); }
+  .lamps li:nth-child(3) { animation-delay: 1.6s; }
+  @keyframes lamp { 0% { opacity: 1; } 60% { opacity: .25; } }
+
+  /* 三段開關 */
+  .hint { margin: -14px 0 14px; font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .rev { position: relative; max-width: 440px; margin: 0 auto; padding: 22px 20px 20px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; }
+  .rev > input { position: absolute; opacity: 0; pointer-events: none; }
+  .rev .needle { transform: rotate(-72deg); transition: transform .8s cubic-bezier(.3, 1.7, .5, 1); }
+  #rv2:checked ~ .dial .needle { transform: rotate(-6deg); }
+  #rv3:checked ~ .dial .needle { transform: rotate(72deg); }
+  #rv3:checked ~ .dial { animation: rattle .12s linear infinite; }
+  @keyframes rattle { 0%, 100% { translate: 0; } 25% { translate: -1.5px 1px; } 75% { translate: 1.5px -1px; } }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .keys label { padding: 9px 0; text-align: center; font-weight: 900; letter-spacing: .2em; color: var(--muted); background: #101113; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; transition: color .3s, border-color .3s, box-shadow .3s; }
+  #rv1:checked ~ .keys [for=rv1], #rv2:checked ~ .keys [for=rv2] { color: var(--accent); border-color: var(--accent); box-shadow: 0 0 14px rgba(255, 106, 26, .45); }
+  #rv3:checked ~ .keys [for=rv3] { color: var(--red); border-color: var(--red); box-shadow: 0 0 16px rgba(255, 59, 47, .6); }
+  .stage { display: none; margin: 16px 0 0; font-size: 14px; line-height: 1.8; }
+  #rv1:checked ~ .g1, #rv2:checked ~ .g2, #rv3:checked ~ .g3 { display: block; }
+  .stage b { display: block; font-size: 17px; letter-spacing: .1em; color: var(--accent); }
+
+  /* 送修原因 */
+  .why { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .why li { position: relative; padding: 16px 16px 14px 58px; font-size: 13px; line-height: 1.7; color: var(--muted); background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; }
+  .why b { display: block; font-size: 16px; color: var(--ink); }
+  .why li::before { content: "!"; position: absolute; left: 16px; top: 18px; width: 28px; height: 28px; font-weight: 900; line-height: 26px; text-align: center; color: var(--accent); border: 2px solid var(--accent); border-radius: 50%; animation: lamp 2.4s steps(1) infinite; }
+  .why li:nth-child(2n)::before { animation-delay: 1.2s; }
+  .memo { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* 施工項目 */
+  .fix { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fix div { padding: 16px 18px; border-radius: 14px; }
+  .fix h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: .2em; }
+  .fix ul { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.9; }
+  .do { color: #1a0f08; background: var(--accent); }
+  .dont { border: 2px dashed var(--line); color: var(--muted); }
+  .dont li::before { content: "✕ "; font-weight: 900; color: var(--red); }
+
+  /* 工單 */
+  .order { position: relative; max-width: 440px; margin: 0 auto 28px; padding: 0 0 16px; color: #26221c; background: #f3ecdb; box-shadow: 8px 8px 0 #e9a0a0, 0 20px 30px -14px #000; rotate: -1deg; }
+  .order h3 { margin: 0; padding: 8px 18px; font-size: 17px; letter-spacing: .4em; color: #f3ecdb; background: #b3261c; }
+  .order dl { margin: 0; padding: 4px 18px 0; font-size: 14px; line-height: 1.75; }
+  .order dt { margin-top: 10px; font-size: 12px; font-weight: 700; letter-spacing: .2em; color: #b3261c; }
+  .order dd { margin: 0; padding-bottom: 8px; color: #1d3a8a; border-bottom: 1px solid #c9bfa6; }
+  .order i { position: absolute; right: 14px; bottom: 16px; padding: 0 10px; font-style: normal; font-size: 18px; font-weight: 900; letter-spacing: .2em; color: #d62f1f; border: 3px solid #d62f1f; border-radius: 6px; rotate: -12deg; animation: thump 4s var(--ease) infinite; }
+
+  /* 玩法：行車電腦 */
+  .trip { max-width: 440px; margin: 0 auto 28px; padding: 16px 18px; font-size: 13px; line-height: 1.9; color: #ffd7b0; background: #0b0b0c; border: 2px solid #33363d; border-radius: 12px; box-shadow: inset 0 0 26px rgba(255, 106, 26, .14); }
+  .trip p { margin: 0; }
+  .trip p + p { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255, 215, 176, .35); }
+  .trip em { color: #b98a63; }
+  .ways li::before { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+  /* 警示 */
+  .warn { border: 3px solid var(--red); border-radius: 16px; padding: 20px 22px; background: rgba(255, 59, 47, .08); }
+  .warn h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: .3em; color: var(--red); animation: lamp 1.6s steps(1) infinite; }
+  .warn .ways { gap: 8px; font-size: 14px; }
+  .warn .ways li { padding-left: 0; }
+  .warn .ways li::before { display: none; }
+
+  /* 結尾 */
+  .ending { background: radial-gradient(70% 60% at 50% 100%, rgba(255, 106, 26, .22), transparent 70%); }
+  .ending .line { font-family: var(--sans); font-weight: 900; }
+
+  @media (max-width: 520px) {
+    .why, .fix { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .view i, .gauge .needle, .swap b, .lamps li, .why li::before, .order i, .warn h3 { animation: none; }
+    #rv3:checked ~ .dial { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <figure class="view"><img src="images/1.jpg" width="928" height="1160" alt="夜裡一台黑色的跑車貼著濕濕的路面飛馳，車身映著橘色和藍色的霓虹，四周的燈光被速度拉成一條一條的光"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></figure>
+    <div class="dash">
+    <p class="kicker">深情系列・場景角</p>
+    <div class="gauge" aria-hidden="true">
+      <svg class="dial" viewBox="0 0 240 150">
+        <path class="arc" d="M20 130A100 100 0 0 1 220 130"/>
+        <path class="hot" d="M190.7 59.3A100 100 0 0 1 220 130"/>
+        <path class="tick" d="M20 130h12M27.6 91.7l11.1 4.6M49.3 59.3l8.5 8.5M81.7 37.6l4.6 11.1M120 30v12M158.3 37.6l-4.6 11.1M190.7 59.3l-8.5 8.5M212.4 91.7l-11.1 4.6M220 130h-12"/>
+        <text x="120" y="92" text-anchor="middle">怒氣 ×1000</text>
+        <path class="needle" d="M120 130V46"/>
+        <circle class="hub" cx="120" cy="130" r="10"/>
+      </svg>
+    </div>
+    <h1>深情<span class="swap">汽<b>氣</b></span>修中心</h1>
+    <p class="codename">成人向・全性向・自訂開局</p>
+    <p class="tagline">這裡不是讓你修車子用的。<br>是生氣氣的<span class="nw">「氣」。</span></p>
+    <ul class="lamps" aria-hidden="true"><li>氣</li><li>!</li><li>熱</li></ul>
+    </div>
+  </header>
+
+  <!-- 三段開關 -->
+  <section class="block">
+    <p class="label" data-reveal>怒氣轉速表</p>
+    <h2 data-reveal>氣得要死，<br>然後呢</h2>
+    <p class="hint" data-reveal>按下面三顆</p>
+    <div class="rev" data-reveal>
+      <input type="radio" name="rv" id="rv1" checked>
+      <input type="radio" name="rv" id="rv2">
+      <input type="radio" name="rv" id="rv3">
+      <svg class="dial" viewBox="0 0 240 150" aria-hidden="true">
+        <path class="arc" d="M20 130A100 100 0 0 1 220 130"/>
+        <path class="hot" d="M190.7 59.3A100 100 0 0 1 220 130"/>
+        <path class="tick" d="M20 130h12M27.6 91.7l11.1 4.6M49.3 59.3l8.5 8.5M81.7 37.6l4.6 11.1M120 30v12M158.3 37.6l-4.6 11.1M190.7 59.3l-8.5 8.5M212.4 91.7l-11.1 4.6M220 130h-12"/>
+        <path class="needle" d="M120 130V46"/>
+        <circle class="hub" cx="120" cy="130" r="10"/>
+      </svg>
+      <div class="keys"><label for="rv1">冷戰</label><label for="rv2">對嗆</label><label for="rv3">紅線</label></div>
+      <p class="stage g1"><b>誰也不理誰</b>已讀不回、擦肩而過當沒看到。光是想到對方的臉就煩。</p>
+      <p class="stage g2"><b>終於開口，一開口就吵</b>一句比一句難聽，誰都不肯先退。兩個人卻越站越近。</p>
+      <p class="stage g3"><b>氣到極點</b>嘴上還在罵，手已經先動了。所有的火氣和怨氣，全部發洩在對方身上。</p>
+    </div>
+  </section>
+
+  <!-- 送修原因 -->
+  <section class="block">
+    <p class="label" data-reveal>送修原因</p>
+    <h2 data-reveal>討厭得要命，<br>偏偏還有感覺</h2>
+    <ul class="why" data-reveal>
+      <li><b>前任</b>吵到分開的前夫前妻、前男女友。</li>
+      <li><b>同事或上司</b>工作上最討人厭的那一個。</li>
+      <li><b>絕交的朋友</b>發過誓再也不跟對方講話。</li>
+      <li><b>死對頭</b>不管在哪個圈子，永遠站在你對面那一邊。</li>
+    </ul>
+    <p class="memo" data-reveal>不是只有男生會動手。女生也可以反過來，故意把對方<span class="nw">激怒。</span></p>
+  </section>
+
+  <!-- 施工項目 -->
+  <section class="block">
+    <p class="label" data-reveal>施工範圍</p>
+    <h2 data-reveal>粗暴，<br>但不是殘忍</h2>
+    <div class="fix" data-reveal>
+      <div class="do"><h3>會做的</h3><ul><li>打巴掌、打屁股</li><li>掐大腿、扯頭髮</li><li>身體承受得住的調教</li><li>又氣又想要的複雜情緒</li></ul></div>
+      <div class="dont"><h3>不做的</h3><ul><li>拿會傷人的工具往身上用</li><li>見血、殘忍的傷害</li><li>恐怖、噁心的描寫</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 工單 -->
+  <section class="block">
+    <p class="label" data-reveal>開場設定</p>
+    <h2 data-reveal>先開一張<br>維修工單</h2>
+    <div class="order" data-reveal>
+      <h3>維修工單</h3>
+      <dl>
+        <dt>設定場景</dt><dd>工作上跟你吵過的同事，把你們兩個鎖在會議室裡</dd>
+        <dt>或是</dt><dd>冷戰三個禮拜的伴侶，突然找上門</dd>
+        <dt>NPC 性別</dt><dd>男／女</dd>
+      </dl>
+      <i aria-hidden="true">急件</i>
+    </div>
+    <div class="trip" data-reveal>
+      <p>🕑時間：09月12日 21:50<br>👥當前人物：冷戰三週的伴侶</p>
+      <p>1️⃣ 堵在門口不讓他進來 <em>（繼續吵）</em><br>2️⃣ 轉身就走，被他一把拉回來 <em>（讓他先動手）</em><br>3️⃣ 把這三個禮拜的帳一次算清楚 <em>（你先動手）</em><br>4️⃣ 一句話戳他最痛的地方 <em>（故意激怒他）</em></p>
+    </div>
+    <ul class="ways" data-reveal>
+      <li>場景隨你設，寫完就會開始演。</li>
+      <li>好感度大概是上不去了。別管那個數字，專心看文。</li>
+      <li>1 醬就能輕鬆玩。</li>
+    </ul>
+  </section>
+
+  <!-- 警示 -->
+  <section class="block">
+    <div class="warn" data-reveal>
+      <h3>⚠️ 注意</h3>
+      <ul class="ways">
+        <li>粗暴式的描寫，可能造成身心不適。請先評估自己的狀況再玩。</li>
+        <li>過程跟溫柔向幾乎沒有關係。</li>
+        <li>對象 18 到 60 歲，男女都有，一次可以不只一個。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>好痛，<br>但是<span class="nw">好色。</span></p>
+  </section>
+
+</main>
+</body>
+</html>

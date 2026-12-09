@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情中藥行｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：深胡桃木底、宣紙色的字、銅色線條、朱砂紅、藥草青。古風，標題直排。
+     百子櫃用單選按鈕加 label 切換，沒有 JavaScript，貼進 App 也點得動。
+     首圖 images/1.jpg 裱成掛軸，放在直排匾額右邊。 -->
+<style>
+  :root {
+    --bg: #1c130d;
+    --bg-2: #2a1d14;
+    --ink: #efe4cf;
+    --muted: #b5a48b;
+    --accent: #86a67f;
+    --gold: #c79a4b;
+    --line: rgba(199, 154, 75, .32);
+    --red: #b3382c;
+    --paper: #efe4cf;
+    --paper-ink: #2a1d14;
+    --wood: #3a2617;
+  }
+
+  /* 封面：直排匾額、直排標語、冒煙的藥罐 */
+  .hero { background: radial-gradient(70% 50% at 50% 46%, rgba(199, 154, 75, .14), transparent 70%), var(--bg); }
+  .front { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 5vw, 34px); margin-top: 30px; }
+  .plaque {
+    padding: 22px 14px; background: linear-gradient(90deg, #2b1a10, #3d2515 50%, #2b1a10);
+    border: 2px solid var(--gold); outline: 1px solid var(--gold); outline-offset: 4px;
+    box-shadow: 0 24px 44px -18px rgba(0, 0, 0, .8);
+  }
+  .hero .plaque h1 {
+    margin: 0; padding: 0;
+    writing-mode: vertical-rl;
+    font-size: clamp(40px, 11vw, 60px); line-height: 1.15; letter-spacing: .14em;
+    color: #e9c988;
+  }
+  .couplet { margin: 0; writing-mode: vertical-rl; font-family: var(--serif); font-size: 15px; line-height: 2; letter-spacing: .22em; color: var(--muted); }
+  /* 首圖裱成掛軸，掛在匾額旁邊；燈籠的位置疊一層會呼吸的紅光 */
+  .scroll { position: relative; flex: 0 1 300px; min-width: 0; margin: 0; padding: 12px; background: var(--paper); box-shadow: 0 26px 46px -20px rgba(0, 0, 0, .85); }
+  .scroll::before, .scroll::after { content: ""; position: absolute; left: -9px; right: -9px; height: 9px; background: linear-gradient(#e6c279, #8a6427); border-radius: 5px; }
+  .scroll::before { top: -5px; }
+  .scroll::after { bottom: -5px; }
+  .scroll img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .scroll .glow { position: absolute; inset: 12px; background: radial-gradient(42% 24% at 36% 33%, rgba(255, 70, 60, .42), transparent 70%); animation: breathe 3.2s ease-in-out infinite; }
+  .under { display: flex; justify-content: center; align-items: center; gap: clamp(14px, 4vw, 26px); margin-top: 30px; }
+  .pot { width: clamp(72px, 20vw, 100px); margin: 0; }
+  .pot svg { width: 100%; height: auto; overflow: visible; }
+  .pot .clay { fill: #6a3f25; }
+  .pot .dark { fill: #4a2a17; }
+  .pot .rim { fill: none; stroke: #8a5a36; stroke-width: 2; }
+  .steam { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; opacity: 0; animation: steam 3s ease-in-out infinite; }
+  .steam2 { animation-delay: 1s; }
+  .steam3 { animation-delay: 2s; }
+  @keyframes steam {
+    0% { opacity: 0; transform: translateY(6px); }
+    35% { opacity: .65; }
+    100% { opacity: 0; transform: translateY(-12px); }
+  }
+  .flame { fill: var(--red); transform-box: fill-box; transform-origin: 50% 100%; animation: flick .9s ease-in-out infinite alternate; }
+  .flame2 { fill: #e0a23c; animation-duration: .7s; }
+  @keyframes flick { from { transform: scale(1, .82); } to { transform: scale(.9, 1.12); } }
+  .seal {
+    display: inline-block; margin-top: 26px; padding: 4px 9px;
+    font-family: var(--serif); font-size: 13px; letter-spacing: .3em; text-indent: .3em;
+    color: #fff; background: var(--red); border-radius: 3px; transform: rotate(-4deg);
+  }
+
+  /* 藥方箋：直排、朱絲欄 */
+  .slipwrap { display: flex; justify-content: center; }
+  .rx {
+    position: relative; margin: 0; padding: 22px 20px;
+    writing-mode: vertical-rl; height: 250px;
+    font-family: var(--serif); font-size: 17px; line-height: 2.5; letter-spacing: .16em;
+    color: var(--paper-ink);
+    background: repeating-linear-gradient(270deg, transparent 0 19px, rgba(179, 56, 44, .4) 19px 20.5px, transparent 20.5px 42.5px), var(--paper);
+    box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .8);
+  }
+  .rx span { display: block; }
+  .rx .last { color: var(--red); }
+  .rx-note { margin: 26px 0 0; text-align: center; color: var(--muted); }
+
+  /* 百子櫃：點抽屜，下面換一張籤 */
+  .cab > input { position: absolute; opacity: 0; pointer-events: none; }
+  .drawers {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
+    padding: 12px; background: var(--wood); border: 2px solid #5d3f24; border-radius: 6px;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, .45);
+  }
+  .drawers > label {
+    position: relative; padding: 15px 4px 26px;
+    text-align: center; font-family: var(--serif); font-size: 17px; letter-spacing: .22em; text-indent: .22em;
+    background: linear-gradient(#4d321d, #3b2415); border: 1px solid #6d4b2b; border-radius: 3px;
+    cursor: pointer; transition: transform .25s, background .25s, box-shadow .25s;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  }
+  .drawers > label::after {
+    content: ""; position: absolute; left: 50%; bottom: 8px;
+    width: 11px; height: 11px; margin-left: -7.5px;
+    border: 2px solid var(--gold); border-radius: 50%;
+  }
+  #hd1:checked ~ .drawers > [for=hd1],
+  #hd2:checked ~ .drawers > [for=hd2],
+  #hd3:checked ~ .drawers > [for=hd3],
+  #hd4:checked ~ .drawers > [for=hd4],
+  #hd5:checked ~ .drawers > [for=hd5],
+  #hd6:checked ~ .drawers > [for=hd6] {
+    color: #fff; background: linear-gradient(#8a5a2e, #6a4322);
+    transform: translateY(5px); box-shadow: 0 8px 14px -4px rgba(0, 0, 0, .7);
+  }
+  .tip { margin: 12px 0 0; font-size: 12px; letter-spacing: .2em; text-align: center; color: var(--muted); animation: breathe 2.6s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+  .lot { display: none; margin-top: 16px; padding: 18px 22px; color: var(--paper-ink); background: var(--paper); border-left: 5px solid var(--red); }
+  .lot b { display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 17px; letter-spacing: .14em; color: var(--red); }
+  #hd1:checked ~ .l1, #hd2:checked ~ .l2, #hd3:checked ~ .l3,
+  #hd4:checked ~ .l4, #hd5:checked ~ .l5, #hd6:checked ~ .l6 { display: block; }
+
+  /* 三進：從店面往裡走 */
+  .depth { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .depth li { position: relative; padding: 0 0 26px 58px; border-left: 1px dashed var(--line); margin-left: 21px; }
+  .depth li:last-child { padding-bottom: 0; border-left-color: transparent; }
+  .depth .no {
+    position: absolute; left: -22px; top: -4px;
+    display: grid; place-items: center; width: 42px; height: 42px;
+    font-family: var(--serif); font-size: 15px;
+    color: var(--bg); background: var(--gold); border-radius: 50%;
+  }
+  .depth h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 18px; letter-spacing: .14em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chips span { padding: 1px 11px; font-size: 13px; border: 1px solid var(--line); border-radius: 99px; }
+  .depth p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* 街坊：四個方向來的人 */
+  .town { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .ward { padding: 18px 16px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 4px; }
+  .ward svg { width: 34px; height: 34px; fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .ward h3 { margin: 6px 0 2px; font-family: var(--serif); font-size: 17px; letter-spacing: .14em; }
+  .ward .where { margin: 0 0 6px; font-size: 12px; letter-spacing: .06em; color: var(--accent); }
+  .ward p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
+  .sway { transform-box: fill-box; transform-origin: 50% 0; animation: sway 2.8s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+  /* 人手：一個點一個人 */
+  .crew { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .crew li { display: grid; grid-template-columns: 5.2em auto 1fr; gap: 14px; align-items: center; }
+  .crew b { font-family: var(--serif); font-weight: 400; letter-spacing: .12em; color: var(--gold); }
+  .heads { display: flex; gap: 6px; }
+  .heads i { position: relative; display: block; width: 14px; height: 15px; margin-top: 11px; background: currentColor; border-radius: 7px 7px 2px 2px; animation: nod 3.2s ease-in-out infinite; }
+  .heads i::before { content: ""; position: absolute; left: 2px; top: -11px; width: 10px; height: 10px; background: currentColor; border-radius: 50%; }
+  .heads i:nth-child(2) { animation-delay: .3s; }
+  .heads i:nth-child(3) { animation-delay: .6s; }
+  .heads i:nth-child(4) { animation-delay: .9s; }
+  .heads i:nth-child(5) { animation-delay: 1.2s; }
+  @keyframes nod { 0%, 80%, 100% { transform: translateY(0); } 88% { transform: translateY(-4px); } }
+  .c-doc { color: var(--accent); }
+  .c-run { color: var(--gold); }
+  .c-boss { color: var(--red); }
+  .crew span.say { font-size: 14px; color: var(--muted); }
+  .you { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; }
+  .you span { padding: 3px 14px; font-size: 14px; color: var(--paper-ink); background: var(--paper); border-radius: 3px; }
+
+  /* 玩法示意：狀態列加選項列，朱絲欄的帳頁 */
+  .ledger { padding: 18px 20px; font-size: 14px; color: var(--paper-ink); background: var(--paper); border-top: 4px solid var(--red); border-bottom: 4px solid var(--red); }
+  .ledger .status { margin: 0 0 13px; padding-bottom: 12px; line-height: 2.05; border-bottom: 1px solid rgba(179, 56, 44, .4); }
+  .ledger ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .ledger ol li { display: grid; grid-template-columns: 1.7em 1fr; gap: 10px; }
+  .ledger em { font-style: normal; font-size: 13px; color: var(--red); }
+  .note { margin: 24px 0 0; padding: 14px 18px; font-size: 13px; line-height: 1.85; color: var(--muted); background: var(--bg-2); border-left: 2px solid var(--gold); }
+
+  .ending { background: radial-gradient(70% 60% at 50% 100%, rgba(199, 154, 75, .16), transparent 70%), var(--bg); }
+
+  @media (max-width: 520px) {
+    .drawers > label { font-size: 15px; letter-spacing: .14em; text-indent: .14em; }
+    .crew li { grid-template-columns: 5.2em 1fr; }
+    .crew span.say { grid-column: 1 / -1; margin-top: -8px; }
+    .depth li { padding-left: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .steam, .flame, .tip, .sway, .heads i, .scroll .glow { animation: none; }
+    .steam { opacity: .5; }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <p class="kicker">深情系列・古風場景角</p>
+    <p class="tagline">【正經的、不正經的藥都抓得到 X 說自己只是來買胡椒<span class="nw">的你】</span></p>
+    <div class="front">
+      <div class="plaque"><h1>深情中藥行</h1></div>
+      <figure class="scroll">
+        <img src="images/1.jpg" width="928" height="1160" alt="夜裡的中藥行，屋頂垂下一整片紅燈籠，木頭長櫃檯後面是成排的藥櫃，石板地上曬著紅色的藥材">
+        <span class="glow" aria-hidden="true"></span>
+      </figure>
+    </div>
+    <div class="under">
+      <p class="couplet">藥理之本</p>
+      <figure class="pot" aria-hidden="true">
+        <svg viewBox="0 0 120 150">
+          <path class="steam" d="M44 46c-8-10 8-16 0-28"/>
+          <path class="steam steam2" d="M60 42c-8-10 8-16 0-28"/>
+          <path class="steam steam3" d="M76 46c-8-10 8-16 0-28"/>
+          <path class="dark" d="M38 58h44v7H38z"/>
+          <circle class="clay" cx="60" cy="55" r="6"/>
+          <path class="clay" d="M24 68h72c6 14 6 34-8 48H32C18 102 18 82 24 68z"/>
+          <path class="rim" d="M26 80c20 6 48 6 68 0"/>
+          <path class="dark" d="M96 76c16-2 22 6 20 16l-7-1c1-5-3-8-11-7z"/>
+          <path class="dark" d="M24 78L6 66l-3 6 18 14z"/>
+          <path class="flame" d="M48 142c-8-8 0-14 2-22 6 6 10 12 4 22z"/>
+          <path class="flame flame2" d="M62 142c-9-9 1-16 2-26 8 8 12 16 4 26z"/>
+          <path class="flame" d="M76 142c-7-7 0-13 2-20 6 6 9 11 4 20z"/>
+        </svg>
+      </figure>
+      <p class="couplet">調理為先</p>
+    </div>
+    <p class="seal">成人向・全性向・自訂開局</p>
+  </header>
+
+  <!-- 藥方 -->
+  <section class="block">
+    <p class="label" data-reveal>藥方</p>
+    <h2 data-reveal>客官今日抓什麼</h2>
+    <div class="slipwrap" data-reveal>
+      <p class="rx"><span>薑母鴨　一帖</span><span>酸梅湯　一帖</span><span>胡椒　　二兩</span><span class="last">還有一味　客官自己說</span></p>
+    </div>
+    <p class="rx-note" data-reveal>才不是什麼不正經的藥材。<br>不過你真要問，掌櫃也<span class="nw">答得出來。</span></p>
+  </section>
+
+  <!-- 百子櫃 -->
+  <section class="block">
+    <p class="label" data-reveal>百子櫃</p>
+    <h2 data-reveal>每一格都有事</h2>
+    <div class="cab" data-reveal>
+      <input type="radio" name="herb" id="hd1" checked>
+      <input type="radio" name="herb" id="hd2">
+      <input type="radio" name="herb" id="hd3">
+      <input type="radio" name="herb" id="hd4">
+      <input type="radio" name="herb" id="hd5">
+      <input type="radio" name="herb" id="hd6">
+      <div class="drawers">
+        <label for="hd1">當歸</label>
+        <label for="hd2">黃連</label>
+        <label for="hd3">人參</label>
+        <label for="hd4">甘草</label>
+        <label for="hd5">雪蓮</label>
+        <label for="hd6">相思子</label>
+      </div>
+      <p class="tip">點抽屜　看裡面</p>
+      <p class="lot l1"><b>尋常的一天</b>望聞問切，照方抓藥。藥香裡人來人往，熱鬧得很。</p>
+      <p class="lot l2"><b>不講理的客人</b>藥裡多添一味黃連。很苦，但對身體好，他挑不出毛病。</p>
+      <p class="lot l3"><b>真假難辨</b>上山的採藥人、外地來的藥商都會上門賣貨，貨真不真得自己驗。</p>
+      <p class="lot l4"><b>八卦</b>抓藥的、等藥的、煎藥的，嘴都沒閒著。門口還蹲著乞丐和算命的。</p>
+      <p class="lot l5"><b>太醫院來人</b>宮裡缺的那一味，偶爾得到坊間來找。</p>
+      <p class="lot l6"><b>沒病也來</b>脈象平穩，卻天天來掛號。想聊天、想找碴，還是想順手摸走什麼，都有可能。</p>
+    </div>
+  </section>
+
+  <!-- 三進 -->
+  <section class="block">
+    <p class="label" data-reveal>格局</p>
+    <h2 data-reveal>越往裡走，人越少</h2>
+    <ul class="depth">
+      <li data-reveal>
+        <span class="no">一</span>
+        <h3>前堂</h3>
+        <p class="chips"><span>藥櫃</span><span>診間</span><span>收藥處</span><span>帳房</span></p>
+        <p>抓藥、把脈、談價錢。診間只隔一道<span class="nw">竹簾。</span></p>
+      </li>
+      <li data-reveal>
+        <span class="no">二</span>
+        <h3>後場</h3>
+        <p class="chips"><span>炮製房</span><span>煎藥房</span><span>藥庫</span><span>藥浴間</span></p>
+        <p>爐火不斷。夜裡總有人守著<span class="nw">藥爐。</span></p>
+      </li>
+      <li data-reveal>
+        <span class="no">三</span>
+        <h3>院落</h3>
+        <p class="chips"><span>藥圃</span><span>留宿廂房</span></p>
+        <p>種藥、晒藥，也留人<span class="nw">過夜。</span></p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 街坊 -->
+  <section class="block">
+    <p class="label" data-reveal>街坊</p>
+    <h2 data-reveal>上門的都是些什麼人</h2>
+    <div class="town">
+      <div class="ward" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c4-6 12-6 16 0-4 6-12 6-16 0z"/><path d="M18 12l4-3.5v7z"/><path d="M7 11h.01"/></svg>
+        <h3>市井</h3>
+        <p class="where"><span class="nw">魚市</span>・<span class="nw">肉鋪</span>・<span class="nw">早點攤</span>・<span class="nw">鐵匠鋪</span></p>
+        <p>魚刺扎的、刀劃的、爐火燙的。</p>
+      </div>
+      <div class="ward" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v3"/><g class="sway"><path d="M8.5 4h7"/><path d="M12 4c-8 2-8 12 0 14 8-2 8-12 0-14z"/><path d="M8.5 18h7"/><path d="M12 18v5"/></g></svg>
+        <h3>風月</h3>
+        <p class="where"><span class="nw">青樓</span>・<span class="nw">戲班</span>・<span class="nw">賭坊</span>・<span class="nw">酒樓</span></p>
+        <p>鴇母是大主顧，伶人要養嗓子。</p>
+      </div>
+      <div class="ward" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v13l-5 7-5-7z"/><path d="M10 7h4"/><path d="M10 11h4"/></svg>
+        <h3>官府</h3>
+        <p class="where"><span class="nw">縣衙</span>・<span class="nw">兵營</span>・<span class="nw">驛站</span></p>
+        <p>捕快來查案，軍醫來搬金創藥。</p>
+      </div>
+      <div class="ward" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21l7-13 4 7 3-4 8 10z"/><path d="M17 5h.01"/></svg>
+        <h3>城郊</h3>
+        <p class="where"><span class="nw">渡口</span>・<span class="nw">古寺</span>・<span class="nw">義莊</span>・<span class="nw">藥農村</span></p>
+        <p>進貨在碼頭，義診在破廟。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 人手 -->
+  <section class="block">
+    <p class="label" data-reveal>人手</p>
+    <h2 data-reveal>店裡有誰，你又是誰</h2>
+    <ul class="crew">
+      <li data-reveal><b>大夫</b><span class="heads c-doc" aria-hidden="true"><i></i><i></i><i></i></span><span class="say">三位，坐診把脈</span></li>
+      <li data-reveal><b>醫女小廝</b><span class="heads c-run" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="say">五個上下，忙進忙出</span></li>
+      <li data-reveal><b>掌櫃</b><span class="heads c-boss" aria-hidden="true"><i></i></span><span class="say">一位，鑰匙都在他手上</span></li>
+    </ul>
+    <p class="you" data-reveal><span>藥行的人</span><span>來抓藥的客人</span><span>異域藥商</span><span>採藥人</span><span>其他</span></p>
+  </section>
+
+  <!-- 玩法 -->
+  <section class="block">
+    <p class="label" data-reveal>玩法</p>
+    <h2 data-reveal>玩起來是這樣</h2>
+    <div class="ledger" data-reveal>
+      <p class="status">🚩 當前地點：前堂藥櫃<br>🕑 時間：辰時<br>👥 當前人物：掌櫃、你</p>
+      <ol>
+        <li><span>1️⃣</span><div>說要抓一帖薑母鴨 <em>（先當個正經客人）</em></div></li>
+        <li><span>2️⃣</span><div>伸手讓大夫把脈 <em>（進診間）</em></div></li>
+        <li><span>3️⃣</span><div>打聽櫃檯後面那罐是什麼 <em>（往不正經的問）</em></div></li>
+        <li><span>4️⃣</span><div>掏出一包山裡採的藥材 <em>（改當賣藥的）</em></div></li>
+      </ol>
+    </div>
+    <p class="note" data-reveal>以上是格式示意，不是卡片裡的內容。旁白用第三人稱寫，全程古風。簡易選項四選一，輕輕鬆鬆刷劇情。自測用 Luvi free，0 醬隨意玩，其他大家自己<span class="nw">隨意。</span></p>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>你說你只是來買胡椒的。<br>掌櫃看了你一眼，<br>拉開了最上層<span class="nw">那格抽屜。</span></p>
+  </section>
+
+</main>
+</body>
+</html>

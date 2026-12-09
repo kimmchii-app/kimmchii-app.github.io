@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情支付｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：行動支付 App 的上線頁。淺灰白的底、白色圓角卡片，品牌色是桃紅到橘的漸層，成功是綠色。
+     招牌互動是「支方／收方」的切換：radio 加 label，像 App 裡的分段按鈕，切過去換一個畫面。
+     首圖是深色底上幾隻泛著粉光的手在交換卡片，放進封面那支手機的畫面上半，下面一張白色的「付款成功」。 -->
+<style>
+  :root {
+    --bg: #f3f4f8;
+    --bg-2: #ffffff;
+    --ink: #191a23;
+    --muted: #6d7080;
+    --accent: #ff3d77;
+    --gold: #ff3d77;
+    --line: rgba(25, 26, 35, .16);
+    --grad: linear-gradient(135deg, #ff3d77, #ff8a3d);
+    --ok: #19b36b;
+  }
+  .label { font-weight: 700; }
+  .block h2 { font-family: var(--sans); font-weight: 900; letter-spacing: .03em; }
+  .card { background: #fff; border-radius: 18px; box-shadow: 0 12px 30px -16px rgba(25, 26, 35, .35); }
+
+  /* 封面：App 圖示、手機、付款成功 */
+  .hero { color: #fff; background: var(--grad); border-radius: 0 0 36px 36px; overflow: hidden; }
+  .hero .kicker { color: #fff; }
+  .icon { display: grid; place-items: center; width: 84px; height: 84px; margin: 26px auto 0; background: #fff; border-radius: 22px; box-shadow: 0 14px 30px -10px rgba(120, 20, 40, .6); animation: float 3s ease-in-out infinite alternate; }
+  .icon svg { width: 52px; }
+  @keyframes float { to { translate: 0 -6px; } }
+  .hero h1 { margin-top: 16px; padding: 0; font-family: var(--sans); font-weight: 900; font-size: clamp(46px, 13vw, 76px); letter-spacing: .06em; }
+  .hero .codename { color: #fff; font-size: 12px; opacity: .9; }
+  .hero .tagline { color: #fff; font-size: 15px; }
+  .live { display: inline-block; margin: 10px 0 0; padding: 1px 14px; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--accent); background: #fff; border-radius: 20px; }
+  .phone { position: relative; width: 264px; margin: 34px auto -90px; padding: 10px 10px 0; background: var(--ink); border-radius: 34px 34px 0 0; box-shadow: 0 -10px 40px -10px rgba(120, 20, 40, .55); }
+  .scr { position: relative; height: 410px; padding: 0; color: var(--ink); text-align: center; background: #fff; border-radius: 26px 26px 0 0; overflow: hidden; }
+  .scr::before { content: ""; position: absolute; left: 50%; top: 8px; width: 70px; height: 16px; margin-left: -35px; background: var(--ink); border-radius: 10px; }
+  .scr img { width: 100%; height: 214px; object-fit: cover; object-position: 50% 44%; }
+  .sheet { position: relative; margin-top: -24px; padding: 1px 18px 0; background: #fff; border-radius: 24px 24px 0 0; }
+  .okc { display: block; width: 62px; margin: -30px auto 2px; background: #fff; border-radius: 50%; }
+  .okc circle { fill: none; stroke: var(--ok); stroke-width: 5; stroke-dasharray: 190; animation: ring 4s var(--ease) infinite; }
+  .okc path { fill: none; stroke: var(--ok); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 50; animation: tick 4s var(--ease) infinite; }
+  @keyframes ring { 0% { stroke-dashoffset: 190; } 30%, 100% { stroke-dashoffset: 0; } }
+  @keyframes tick { 0%, 28% { stroke-dashoffset: 50; } 45%, 100% { stroke-dashoffset: 0; } }
+  .scr b { display: block; font-size: 20px; letter-spacing: .1em; }
+  .scr dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; margin: 14px 0 0; padding-top: 12px; font-size: 12px; text-align: right; border-top: 1px dashed var(--line); }
+  .scr dt { text-align: left; color: var(--muted); }
+  .scr dd { margin: 0; font-weight: 700; }
+  .toast { position: absolute; left: 8px; right: 8px; top: 32px; padding: 8px 12px; font-size: 12px; line-height: 1.5; text-align: left; color: #fff; background: rgba(25, 26, 35, .92); border-radius: 14px; animation: toast 6s var(--ease) infinite; }
+  @keyframes toast { 0%, 45% { translate: 0 -90px; opacity: 0; } 55%, 90% { translate: 0; opacity: 1; } 100% { translate: 0 -90px; opacity: 0; } }
+  .after-hero { height: 30px; }
+
+  /* 運作方式：支方／收方 */
+  .app { position: relative; max-width: 400px; margin: 0 auto; padding: 14px; }
+  .app > input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--bg); border-radius: 14px; }
+  .seg label { padding: 6px 0; text-align: center; font-weight: 700; letter-spacing: .1em; color: var(--muted); border-radius: 11px; cursor: pointer; transition: color .3s, background .3s; }
+  #sd1:checked ~ .seg [for=sd1], #sd2:checked ~ .seg [for=sd2] { color: #fff; background: var(--grad); }
+  .view { display: none; padding: 16px 6px 4px; font-size: 14px; }
+  #sd1:checked ~ .v1, #sd2:checked ~ .v2 { display: block; }
+  .view h3 { margin: 0; font-size: 17px; letter-spacing: .06em; }
+  .view p { margin: 4px 0 0; color: var(--muted); line-height: 1.75; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; }
+  .chips li { padding: 0 12px; border: 1.5px solid var(--accent); color: var(--accent); border-radius: 20px; }
+  .chips .on { color: #fff; background: var(--accent); }
+  .btn { display: block; margin: 16px 0 0; padding: 8px 0; text-align: center; font-weight: 700; letter-spacing: .2em; color: #fff; background: var(--grad); border-radius: 14px; animation: press 2s ease-in-out infinite; }
+  .two { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .two .btn { animation: none; }
+  .two .no { color: var(--ink); background: var(--bg); }
+  @keyframes press { 50% { scale: .96; box-shadow: 0 0 0 8px rgba(255, 61, 119, .16); } }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); margin: 34px 0 0; padding: 0; list-style: none; text-align: center; font-size: 12px; line-height: 1.5; counter-reset: s; }
+  .steps li { position: relative; padding-top: 44px; counter-increment: s; }
+  .steps li::before { content: counter(s); position: absolute; left: 50%; top: 0; z-index: 1; width: 32px; height: 32px; margin-left: -16px; font-weight: 900; line-height: 32px; color: #fff; background: var(--accent); border-radius: 50%; animation: step 6s linear infinite; }
+  .steps li::after { content: ""; position: absolute; left: 50%; top: 14px; width: 100%; height: 4px; background: var(--line); }
+  .steps li:last-child::after { display: none; }
+  .steps li:nth-child(2)::before { animation-delay: 1.5s; } .steps li:nth-child(3)::before { animation-delay: 3s; } .steps li:nth-child(4)::before { animation-delay: 4.5s; }
+  @keyframes step { 0%, 24% { scale: 1.25; background: var(--ok); } 25%, 100% { scale: 1; background: var(--accent); } }
+
+  /* 使用範圍 */
+  .use { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .use li { padding: 16px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .use svg { display: block; width: 44px; height: 44px; margin-bottom: 8px; padding: 9px; background: var(--grad); border-radius: 13px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .use b { display: block; font-size: 16px; color: var(--ink); }
+
+  /* 條款：開關 */
+  .terms { margin: 0; padding: 6px 18px; list-style: none; font-size: 14px; }
+  .terms li { display: grid; grid-template-columns: 1fr 46px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .terms li:last-child { border: 0; }
+  .terms i { position: relative; height: 26px; background: var(--ok); border-radius: 13px; animation: swon 9s ease-in-out infinite; }
+  .terms i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: #fff; border-radius: 50%; translate: 20px; animation: knob 9s ease-in-out infinite; }
+  .terms li:nth-child(2) i, .terms li:nth-child(2) i::after { animation-delay: .5s; } .terms li:nth-child(3) i, .terms li:nth-child(3) i::after { animation-delay: 1s; }
+  .terms li:nth-child(4) i, .terms li:nth-child(4) i::after { animation-delay: 1.5s; }
+  .terms .off, .terms .off::after { animation: none; }
+  .terms .off { background: #c9cbd6; }
+  .terms .off::after { translate: 0; }
+  @keyframes swon { 0%, 4% { background: #c9cbd6; } 9%, 100% { background: var(--ok); } }
+  @keyframes knob { 0%, 4% { translate: 0; } 9%, 100% { translate: 20px; } }
+
+  /* 協調：天平 */
+  .dark { color: #fff; background: var(--ink); border-radius: 36px; }
+  .dark .label { color: #ff8a3d; }
+  .scale { display: block; width: min(260px, 70%); margin: 0 auto 10px; overflow: visible; }
+  .scale * { stroke: #fff; stroke-width: 4; stroke-linecap: round; fill: none; }
+  .scale .beam { transform-box: fill-box; transform-origin: 50% 0; animation: level 5s ease-in-out infinite; }
+  .scale .pan { fill: var(--accent); stroke: none; }
+  .scale .eye { stroke: #ff8a3d; animation: blink 3s steps(1) infinite; }
+  @keyframes level { 0%, 15% { transform: rotate(-11deg); } 55%, 100% { transform: none; } }
+  @keyframes blink { 92% { opacity: 0; } 96% { opacity: 1; } }
+  .dark .ways li::before { background: #ff8a3d; box-shadow: none; }
+
+  /* 用戶回饋 */
+  .rev { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .rev li { padding: 14px 18px; font-size: 14px; }
+  .rev li:nth-child(2) { margin-left: 8%; } .rev li:nth-child(3) { margin-right: 8%; }
+  .rev b { display: block; font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+  .rev span { color: #ffb400; letter-spacing: 2px; }
+
+  /* 玩法：通知 */
+  .push { display: grid; gap: 8px; max-width: 420px; margin: 0 auto 26px; }
+  .push p { margin: 0; padding: 12px 16px; font-size: 13px; line-height: 1.8; animation: drop 8s var(--ease) infinite; }
+  .push p:nth-child(2) { animation-delay: .4s; }
+  .push small { display: block; font-size: 11px; letter-spacing: .1em; color: var(--accent); font-weight: 700; }
+  .push em { color: var(--muted); }
+  @keyframes drop { 0% { translate: 0 -14px; opacity: 0; } 8%, 100% { translate: 0; opacity: 1; } }
+  .ways li::before { background: var(--accent); box-shadow: none; }
+
+  /* 結尾 */
+  .ending { background: none; }
+  .ending .line { font-family: var(--sans); font-weight: 900; }
+  .ending .btn { max-width: 300px; margin: 26px auto 0; padding: 12px 0; font-size: 16px; border-radius: 30px; }
+
+  @media (max-width: 520px) {
+    .use { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .icon, .okc *, .toast, .btn, .steps li::before, .terms i, .terms i::after, .scale *, .push p { animation: none; }
+    .toast { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <p class="kicker">深情系列・場景角</p>
+    <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 43C9 31 4 24 4 16A10 10 0 0 1 24 12 10 10 0 0 1 44 16c0 8-5 15-20 27z" fill="#ff3d77"/><path d="M17 17l7 8 7-8M24 25v10M18 27h12M18 32h12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1>深情支付</h1>
+    <p class="live">深情 Pay 正式上線</p>
+    <p class="codename">成人向・全性向・自訂開局</p>
+    <p class="tagline">你今天為自己付款了嗎？<br>還沒？沒有錢？沒關係，深情支付懂你想買的<span class="nw">決心。</span></p>
+    <div class="phone">
+      <div class="scr">
+        <img src="images/1.jpg" width="928" height="1160" alt="深色的背景上，幾隻泛著粉紅色光的手正在交換幾張卡片，四周散著粉色的碎花">
+        <div class="sheet">
+        <svg class="okc" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="30" transform="rotate(-90 35 35)"/><path d="M21 36l10 10 19-21"/></svg>
+        <b>付款成功</b>
+        <dl><dt>品項</dt><dd>新手機</dd><dt>支付方式</dt><dd>身體</dd><dt>狀態</dt><dd>雙方已同意</dd></dl>
+        </div>
+        <p class="toast" aria-hidden="true">深情支付<br>有人願意幫你代付，去看看他開的條件。</p>
+      </div>
+    </div>
+  </header>
+  <div class="after-hero"></div>
+
+  <!-- 運作方式 -->
+  <section class="block">
+    <p class="label" data-reveal>運作方式</p>
+    <h2 data-reveal>你是支方，<br>還是收方？</h2>
+    <div class="app card" data-reveal>
+      <input type="radio" name="side" id="sd1" checked>
+      <input type="radio" name="side" id="sd2">
+      <div class="seg"><label for="sd1">我是支方</label><label for="sd2">我是收方</label></div>
+      <div class="view v1">
+        <h3>想買東西，手上沒錢</h3>
+        <p>發出付款請求，勾好你願意拿什麼來付，等願意的人接手。</p>
+        <ul class="chips"><li class="on">用手</li><li class="on">擺出動作</li><li>自慰</li><li>做愛</li></ul>
+        <span class="btn">送出請求</span>
+      </div>
+      <div class="view v2">
+        <h3>有人請你代付</h3>
+        <p>你出現金，換他約好的那一項。條件由你提，他按下同意才算成立；談不攏可以喊價，也可以不接。</p>
+        <p class="two"><span class="btn">接受</span><span class="btn no">再喊價</span><span class="btn no">拒絕</span></p>
+      </div>
+    </div>
+    <ol class="steps" data-reveal>
+      <li>連結雙方的手機</li><li>開條件、喊價</li><li>兩邊都按同意</li><li>完成支付</li>
+    </ol>
+  </section>
+
+  <!-- 使用範圍 -->
+  <section class="block">
+    <p class="label" data-reveal>使用範圍</p>
+    <h2 data-reveal>哪裡可以刷</h2>
+    <ul class="use" data-reveal>
+      <li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg><b>網路交易</b>線上談好，線下私約見面支付。</li>
+      <li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l2-5h12l2 5M4 9v11h16V9M4 9h16M10 20v-6h4v6"/></svg><b>合作商店</b>超商、服裝店、飲料店這類小店。有人願意幫你付現，你再跟他履約。</li>
+      <li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/></svg><b>小公司發薪</b>五人以下的公司。員工指定要什麼，老闆照著支付。</li>
+      <li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z"/></svg><b>政府規費</b>路邊被攔下的罰單可以當場繳清，文書費直接繳給臨櫃的櫃員。</li>
+    </ul>
+  </section>
+
+  <!-- 條款 -->
+  <section class="block">
+    <p class="label" data-reveal>使用條款</p>
+    <h2 data-reveal>雙方同意才算交易，<br>不然就是強買強賣</h2>
+    <ul class="terms card" data-reveal>
+      <li>每一筆都要兩邊按下同意<i></i></li>
+      <li>可以討價還價，可以拒絕，也可以棄買<i></i></li>
+      <li>不限次數，雙方同意就能再來<i></i></li>
+      <li>想照常用錢付也行，不強制<i></i></li>
+      <li>綁定信用卡或其他支付方式<i class="off"></i></li>
+      <li>約定以外、更深入的部分算進費用<i class="off"></i></li>
+    </ul>
+  </section>
+
+  <!-- 協調 -->
+  <section class="block dark">
+    <p class="label" data-reveal>交易糾紛</p>
+    <h2 data-reveal>談不攏，<br>請協調人員到場</h2>
+    <svg class="scale" viewBox="0 0 200 130" data-reveal aria-hidden="true">
+      <path d="M100 24v92M70 118h60"/>
+      <g class="beam"><path d="M30 24h140M30 24l-14 34M30 24l14 34M170 24l-14 34M170 24l14 34"/><path class="pan" d="M12 58h36a18 12 0 0 1-36 0zM152 58h36a18 12 0 0 1-36 0z"/></g>
+      <path class="eye" d="M88 8q12-10 24 0-12 10-24 0zM100 8v.01"/>
+    </svg>
+    <ul class="ways" data-reveal>
+      <li>協調人員當場判斷，交易在他們的注視下完成。</li>
+      <li>哪一方要得太多，就得反過來補給對方，一直補到兩邊扯平。</li>
+      <li>有的協調人員只是看，有的看著看著自己也忍不住。偏心的極少，但不是沒有。</li>
+    </ul>
+  </section>
+
+  <!-- 用戶回饋 -->
+  <section class="block">
+    <p class="label" data-reveal>用戶回饋</p>
+    <h2 data-reveal>明明是正規的<br>支付工具</h2>
+    <ul class="rev" data-reveal>
+      <li class="card"><b>第一次使用 <span>★★★★☆</span></b>有點困惑，有點丟臉，然後發現自己其實很興奮。</li>
+      <li class="card"><b>認真派 <span>★★★★★</span></b>付款就是付款。我很正經地完成了。</li>
+      <li class="card"><b>常客 <span>★★★★★</span></b>等於多了一個可以一直做的理由，今天又買了三樣。</li>
+    </ul>
+  </section>
+
+  <!-- 玩法 -->
+  <section class="block">
+    <p class="label" data-reveal>玩法</p>
+    <h2 data-reveal>先設定<br>一場交易</h2>
+    <div class="push" data-reveal>
+      <p class="card"><small>狀態列</small>🚩當前地點：巷口的飲料店櫃檯<br>🕑時間：下午三點多，店裡沒別的客人<br>👥當前人物：你、願意代付的店員</p>
+      <p class="card"><small>四個選項</small>1️⃣ 照他開的條件按下同意 <em>（直接成交）</em><br>2️⃣ 嫌他開太高，往下喊 <em>（討價還價）</em><br>3️⃣ 申請協調人員到場 <em>（讓第三個人看著）</em><br>4️⃣ 算了，改付現金 <em>（棄買）</em></p>
+    </div>
+    <ul class="ways" data-reveal>
+      <li>開場先說你是收方還是支方，再寫這一場要買什麼、跟誰交易。</li>
+      <li>選項可以自己改，也可以輸入「繼續劇情」。</li>
+      <li>對象 18 到 60 歲，男女都有，都長得好看，一次可以不只一個。</li>
+      <li>🚫 不會有未滿 18 歲的對象，也不會有血腥、噁心的場面。</li>
+    </ul>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>你今天，<br>為自己付款<span class="nw">了嗎？</span></p>
+    <span class="btn" aria-hidden="true">設定一場交易</span>
+  </section>
+
+</main>
+</body>
+</html>

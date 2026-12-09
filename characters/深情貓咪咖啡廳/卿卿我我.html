@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情貓咪咖啡廳｜角色宣傳</title>
+<style>
+:root {
+  --bg: #121018;
+  --bg-2: #1b1824;
+  --ink: #ece7f3;
+  --muted: #a59fb4;
+  --accent: #a58be0;
+  --gold: #c9a24a;
+  --line: rgba(201, 162, 74, .3);
+  --paper: #f2ede2;
+  --paper-ink: #2b2620;
+  --paper-muted: #6f6556;
+  --paper-accent: #8f6f2c;
+  --stamp: #b4413c;
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+.poster { max-width: 720px; margin: 0 auto; overflow: hidden; }
+.nw { white-space: nowrap }
+img { display: block; max-width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.block { padding: clamp(44px, 9vw, 76px) clamp(20px, 6vw, 52px); }
+.label {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 6px;
+  font-size: 12px; letter-spacing: .32em;
+  color: var(--gold);
+}
+.label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.block h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.hero {
+  padding: clamp(48px, 10vw, 80px) clamp(20px, 6vw, 52px) clamp(48px, 9vw, 72px);
+  text-align: center;
+  background: radial-gradient(80% 55% at 50% 38%, rgba(165, 139, 224, .2), transparent 70%), var(--bg);
+}
+.kicker { margin: 0; font-size: 12px; letter-spacing: .36em; color: var(--gold); }
+.tagline { max-width: 30em; margin: 14px auto 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.hero h1 {
+  margin: 34px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(52px, 13vw, 84px);
+  line-height: 1.1;
+  letter-spacing: .3em;
+  padding-left: .3em; 
+}
+.codename { margin: 10px 0 0; font-size: 14px; letter-spacing: .3em; color: var(--accent); }
+.photo-card {
+  position: relative;
+  width: min(300px, 72%);
+  margin: 34px auto 0;
+  padding: 12px 12px 42px;
+  background: var(--paper);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .75);
+  transform: rotate(-2deg);
+}
+.photo-card::before {
+  content: "";
+  position: absolute; top: -13px; left: 50%;
+  width: 96px; height: 26px; margin-left: -48px;
+  background: rgba(236, 226, 200, .55);
+  transform: rotate(3deg);
+}
+.photo-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.photo-card figcaption {
+  position: absolute; left: 0; right: 0; bottom: 10px;
+  font-family: var(--serif); font-size: 13px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.stamp {
+  position: absolute; right: -16px; bottom: 34px;
+  padding: 2px 12px;
+  font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .2em;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  transform: rotate(-12deg);
+  opacity: .85;
+}
+.story p { margin: 0 0 1.3em; }
+.story p:first-of-type { font-family: var(--serif); font-size: 19px; color: #fff; }
+.story .climax {
+  margin: 2em 0 0;
+  padding-left: 16px;
+  font-family: var(--serif); font-size: 18px;
+  color: #fff;
+  border-left: 2px solid var(--gold);
+}
+.paper {
+  padding: clamp(24px, 5vw, 36px);
+  color: var(--paper-ink);
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+}
+.paper .label { color: var(--paper-accent); }
+.paper .label::after { background: linear-gradient(90deg, rgba(143, 111, 44, .4), transparent); }
+.fields { margin: 0; }
+.dossier { display: grid; grid-template-columns: 1fr minmax(140px, 32%); gap: clamp(18px, 4vw, 30px); align-items: start; }
+.dossier > .pinned { order: 2; }
+.pinned {
+  position: relative;
+  margin-top: 6px;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .5);
+  transform: rotate(2.5deg);
+}
+.pinned::before {
+  content: "";
+  position: absolute; top: -11px; left: 50%;
+  width: 70px; height: 22px; margin-left: -35px;
+  background: rgba(214, 200, 166, .6);
+  transform: rotate(-4deg);
+}
+.pinned img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.fields > div {
+  display: grid; grid-template-columns: 4.5em 1fr; gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(43, 38, 32, .2);
+}
+.fields > div:last-child { border-bottom: 0; }
+.fields dt { font-size: 13px; letter-spacing: .15em; color: var(--paper-muted); }
+.fields dd { margin: 0; }
+.split { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(22px, 5vw, 40px); align-items: center; }
+.split figure {
+  padding: 10px 10px 34px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+  transform: rotate(1.5deg);
+  position: relative;
+}
+.split figcaption {
+  position: absolute; left: 0; right: 0; bottom: 6px;
+  text-align: center; font-family: var(--serif); font-size: 12px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.split p { margin: 0 0 1em; }
+.split p:last-child { margin-bottom: 0; }
+.shot img { width: 100%; }
+.shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.trait {
+  padding: 18px 20px;
+  background: var(--bg-2);
+  border: 1px solid rgba(165, 139, 224, .18);
+  border-radius: 4px;
+}
+.trait .no { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; color: var(--accent); }
+.trait h3 { margin: 2px 0 6px; font-family: var(--serif); font-size: 17px; letter-spacing: .05em; }
+.trait p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.relation { display: grid; justify-items: center; text-align: center; }
+.person {
+  width: min(100%, 360px);
+  padding: 16px 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.person strong { display: block; font-family: var(--serif); font-size: 20px; letter-spacing: .12em; }
+.person span { display: block; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.person.is-center { border-color: var(--accent); box-shadow: 0 0 40px -12px rgba(165, 139, 224, .55); }
+.bond { max-width: 24em; padding: 0 0 14px; font-size: 13px; line-height: 1.8; color: var(--accent); }
+.bond::before {
+  content: "";
+  display: block;
+  width: 1px; height: 30px;
+  margin: 0 auto 10px;
+  background: linear-gradient(var(--line), var(--accent));
+}
+.ways { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ways li { position: relative; padding-left: 26px; }
+.ways li::before {
+  content: "";
+  position: absolute; left: 4px; top: .78em;
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+}
+.ending {
+  text-align: center;
+  background: radial-gradient(70% 60% at 50% 100%, rgba(165, 139, 224, .18), transparent 70%), var(--bg);
+}
+.ending .line {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 4.6vw, 26px);
+  line-height: 1.8;
+}
+@media (max-width: 520px) {
+  .split { grid-template-columns: 1fr; }
+  .dossier { grid-template-columns: 1fr; }
+  .dossier > .pinned { order: 0; width: min(190px, 65%); margin: 6px auto 4px; }
+  .split figure { width: min(280px, 85%); margin: 0 auto; }
+  .traits { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+</style>
+
+<style>  :root {
+    --bg: #f7eedf;
+    --bg-2: #fffaf0;
+    --ink: #3a2a20;
+    --muted: #8a7462;
+    --accent: #c9517f;
+    --gold: #b8763a;
+    --line: rgba(184, 118, 58, .35);
+    --pink: #c9517f;
+    --cream: #fff6ea;
+    --cocoa: #4a2c3a;
+  }
+  .awning { height: 46px; background: repeating-linear-gradient(90deg, var(--pink) 0 36px, var(--cream) 36px 72px); }
+  .scallop {
+    height: 18px;
+    background:
+      radial-gradient(circle at 18px 0, var(--pink) 17.5px, transparent 18px) 0 0 / 72px 18px repeat-x,
+      radial-gradient(circle at 18px 0, var(--cream) 17.5px, transparent 18px) 36px 0 / 72px 18px repeat-x;
+    filter: drop-shadow(0 3px 3px rgba(90, 61, 43, .2));
+  }
+  .sign {
+    position: relative; width: 124px; margin: 0 auto; padding-top: 24px;
+    transform-origin: 50% 0; animation: swing 3.2s ease-in-out infinite alternate;
+  }
+  .sign::before, .sign::after {
+    content: ""; position: absolute; top: 0; width: 1.5px; height: 30px;
+    background: var(--cocoa); transform-origin: 50% 0;
+  }
+  .sign::before { left: 50%; transform: rotate(52deg); }
+  .sign::after { left: 50%; transform: rotate(-52deg); }
+  .sign span {
+    position: relative; z-index: 1; display: block; padding: 5px 0;
+    font-size: 13px; letter-spacing: .32em; text-indent: .32em; text-align: center;
+    color: var(--cream); background: var(--cocoa); border-radius: 8px;
+  }
+  @keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+  .hero { padding-top: 34px; background: var(--bg); }
+  .arch { position: relative; width: min(330px, 78%); margin: 64px auto 28px; }
+  .arch-ears { position: absolute; left: 0; top: 0; width: 100%; height: auto; overflow: visible; transform: translateY(-40%); }
+  .arch img {
+    position: relative; width: 100%; aspect-ratio: 4 / 5;
+    object-fit: cover; object-position: 38% 50%;
+    border: 6px solid var(--cocoa); border-radius: 50% 50% 16px 16px / 40% 40% 16px 16px;
+    box-shadow: 0 26px 46px -22px rgba(74, 44, 58, .65);
+  }
+  .ear { fill: var(--cocoa); transform-box: fill-box; transform-origin: 50% 100%; animation: twitch 4.2s ease-in-out infinite; }
+  .ear-r { animation-delay: .35s; }
+  .ear-in { fill: var(--pink); }
+  @keyframes twitch {
+    0%, 84%, 100% { transform: rotate(0); }
+    88% { transform: rotate(-11deg); }
+    93% { transform: rotate(7deg); }
+  }
+  .hero h1 {
+    margin-top: 0;
+    font-size: clamp(38px, 10.5vw, 68px); letter-spacing: .14em; padding-left: .14em;
+    color: var(--cocoa);
+  }
+  .hero h1 small { display: block; margin-bottom: 4px; font-size: .4em; letter-spacing: .6em; padding-left: .6em; color: var(--pink); }
+  .chat { display: grid; gap: 12px; }
+  .bubble { max-width: 82%; margin: 0; padding: 10px 17px; border-radius: 20px; }
+  .me { justify-self: end; color: #fff; background: var(--pink); border-bottom-right-radius: 5px; }
+  .cat { justify-self: start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+  .point { margin: 4px 0; font-size: 13px; text-align: center; color: var(--muted); }
+  .hunk { width: min(210px, 54%); margin: 2px auto 0; }
+  .hunk svg { width: 100%; height: auto; overflow: visible; }
+  .hunk .body { fill: var(--cocoa); }
+  .hunk .tail { fill: none; stroke: var(--cocoa); stroke-width: 8; stroke-linecap: round; transform-box: fill-box; transform-origin: 0 100%; animation: swish 2.6s ease-in-out infinite alternate; }
+  .hunk .bell { fill: #e0b04a; }
+  @keyframes swish { from { transform: rotate(-9deg); } to { transform: rotate(13deg); } }
+  .rules { display: grid; gap: 15px; margin: 0; padding: 0; list-style: none; }
+  .rules li { position: relative; padding-left: 34px; }
+  .rules li::before {
+    content: ""; position: absolute; left: 8px; top: .95em;
+    width: 9px; height: 8px; border-radius: 50%;
+    background: var(--pink);
+    box-shadow: -7px -6px 0 -2px var(--pink), -2.5px -10px 0 -2px var(--pink), 2.5px -10px 0 -2px var(--pink), 7px -6px 0 -2px var(--pink);
+  }
+  .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .role { padding: 20px 12px 18px; text-align: center; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; }
+  .role .ic { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 10px; color: var(--cocoa); background: var(--cream); border: 1.5px solid var(--cocoa); border-radius: 50%; }
+  .role svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .role h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 17px; letter-spacing: .1em; }
+  .role p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .st { animation: steam 2.4s ease-in-out infinite; }
+  .st2 { animation-delay: 1.2s; }
+  @keyframes steam {
+    0% { opacity: 0; transform: translateY(2px); }
+    40% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-4px); }
+  }
+  .key { transform-box: fill-box; transform-origin: 30% 30%; animation: jingle 3s ease-in-out infinite; }
+  @keyframes jingle {
+    0%, 70%, 100% { transform: rotate(0); }
+    78% { transform: rotate(-14deg); }
+    86% { transform: rotate(10deg); }
+    93% { transform: rotate(-5deg); }
+  }
+  .role .ear { fill: none; }
+  .menu-card {
+    position: relative; padding: clamp(24px, 5vw, 34px);
+    background: #fffdf7; border: 1px solid var(--line); border-radius: 6px;
+    box-shadow: 0 14px 30px -18px rgba(90, 61, 43, .45);
+  }
+  .menu-card .head { margin: 0 0 14px; font-family: var(--serif); font-size: 13px; letter-spacing: .4em; color: var(--gold); }
+  .menu { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .menu li { display: flex; flex-wrap: wrap; align-items: baseline; }
+  .menu b { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: .08em; }
+  .menu i { flex: 1; min-width: 20px; margin: 0 10px; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
+  .menu span { font-size: 13px; color: var(--muted); }
+  .wand { position: absolute; right: 14px; top: -30px; width: 76px; transform-origin: 14% 92%; animation: wave 1.9s ease-in-out infinite alternate; }
+  .wand svg { width: 100%; height: auto; overflow: visible; }
+  .wand .stick { stroke: var(--cocoa); stroke-width: 3; stroke-linecap: round; }
+  .wand .string { fill: none; stroke: var(--cocoa); stroke-width: 1.2; }
+  .wand .puff { fill: var(--pink); }
+  @keyframes wave { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
+  .receipt {
+    position: relative; margin: 0 auto; padding: 20px 22px 16px; max-width: 420px;
+    font-size: 14px; background: #fffdf7;
+    box-shadow: 0 14px 28px -16px rgba(90, 61, 43, .5);
+  }
+  .receipt::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;
+    background:
+      linear-gradient(135deg, #fffdf7 50%, transparent 50%) 0 0 / 12px 8px repeat-x,
+      linear-gradient(225deg, #fffdf7 50%, transparent 50%) 0 0 / 12px 8px repeat-x;
+  }
+  .receipt .shop { margin: 0; text-align: center; font-family: var(--serif); letter-spacing: .3em; }
+  .receipt .status { margin: 12px 0; padding: 11px 0; line-height: 2; color: var(--muted); border-top: 1.5px dashed var(--line); border-bottom: 1.5px dashed var(--line); }
+  .receipt .status b { font-weight: 400; color: var(--ink); }
+  .receipt ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .receipt ol li { display: grid; grid-template-columns: 1.7em 1fr; gap: 10px; }
+  .receipt em { font-style: normal; font-size: 13px; color: var(--pink); }
+  .note { margin: 34px 0 0; padding: 14px 18px; font-size: 13px; line-height: 1.85; color: var(--muted); background: var(--bg-2); border-left: 2px solid var(--pink); }
+  .ending { background: radial-gradient(70% 60% at 50% 100%, rgba(216, 116, 138, .22), transparent 70%), var(--bg); }
+  .trail { width: min(320px, 82%); margin: 26px auto 0; }
+  .trail svg { width: 100%; height: auto; }
+  .trail g { fill: var(--pink); animation: step 4s ease-in-out infinite; }
+  .trail g:nth-child(2) { animation-delay: .5s; }
+  .trail g:nth-child(3) { animation-delay: 1s; }
+  .trail g:nth-child(4) { animation-delay: 1.5s; }
+  .trail g:nth-child(5) { animation-delay: 2s; }
+  @keyframes step {
+    0%, 100% { opacity: .12; }
+    18%, 55% { opacity: 1; }
+  }
+  @media (max-width: 520px) {
+    .roles { grid-template-columns: 1fr; }
+    .role { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; align-items: center; padding: 14px 16px; text-align: left; }
+    .role .ic { grid-row: span 2; margin: 0; }
+    .menu span { flex-basis: 100%; margin-top: 2px; }
+    .wand { width: 62px; right: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sign, .ear, .hunk .tail, .st, .key, .wand, .trail g { animation: none; }
+    .trail g { opacity: .7; }
+  }
+</style>
+</head>
+<body style="margin:0;background:#f7eedf">
+<main class="poster">
+
+  
+  <div class="awning" aria-hidden="true"></div>
+  <div class="scallop" aria-hidden="true"></div>
+  <p class="sign" aria-hidden="true"><span>OPEN</span></p>
+
+  <header class="hero">
+    <p class="kicker">深情系列・場景角</p>
+    <p class="tagline">【招牌寫貓咪咖啡廳、裡面喵喵叫的都是人 X 只是想來摸貓<span class="nw">的你】</span></p>
+    <figure class="arch">
+      <svg class="arch-ears" viewBox="0 -40 340 100" aria-hidden="true">
+        <g class="ear"><path d="M44 60 L58 -30 L124 12 Z"/><path class="ear-in" d="M66 28 L70 -6 L102 14 Z"/></g>
+        <g class="ear ear-r"><path d="M296 60 L282 -30 L216 12 Z"/><path class="ear-in" d="M274 28 L270 -6 L238 14 Z"/></g>
+      </svg>
+      <img src="https://kimmchii.net/characters/%E6%B7%B1%E6%83%85%E8%B2%93%E5%92%AA%E5%92%96%E5%95%A1%E5%BB%B3/images/1.jpg" width="928" height="928" alt="傍晚的咖啡廳一角，紫紅色的光從大拱窗照進來，絨布沙發上睡著一隻貓，圓桌上擺著咖啡和蛋糕">
+    </figure>
+    <h1><small>深情</small>貓咪咖啡廳</h1>
+    <p class="codename">成人向・全性向・自訂開局</p>
+  </header>
+
+  
+  <section class="block">
+    <p class="label">進門</p>
+    <h2>貓呢？</h2>
+    <div class="chat">
+      <p class="bubble me">我就是來跟貓咪互動的。<span class="nw">貓呢？</span></p>
+      <p class="point">店員伸手，指了指你身後。</p>
+      <figure class="hunk" aria-hidden="true">
+        <svg viewBox="0 0 170 140">
+          <path class="tail" d="M138 132 q32 -14 16 -52"/>
+          <path class="body" d="M52 40 L56 6 L80 26 Z"/>
+          <path class="body" d="M118 40 L114 6 L90 26 Z"/>
+          <circle class="body" cx="85" cy="46" r="25"/>
+          <path class="body" d="M85 74c36 0 64 22 64 50v16H21v-16c0-28 28-50 64-50z"/>
+          <circle class="bell" cx="85" cy="80" r="6"/>
+        </svg>
+      </figure>
+      <p class="bubble cat">喵喵，主人<span class="nw">找我嗎？</span></p>
+      <p class="point">聲音很粗，耳朵很軟。他真的是這間店的貓。</p>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">店規</p>
+    <h2>這裡的貓都是人</h2>
+    <ul class="rules">
+      <li>耳朵、尾巴、可愛的制服都是穿上去的，裡面<span class="nw">是人。</span></li>
+      <li>但舉止是貓。會蹭、會踩，不高興就把你的杯子<span class="nw">推下桌。</span></li>
+      <li>店員有男有女，18 到 60 歲，各有各的<span class="nw">毛色。</span></li>
+      <li>你是主人。這句話在這裡不只是<span class="nw">客套。</span></li>
+    </ul>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">入座</p>
+    <h2>你今天是誰</h2>
+    <div class="roles">
+      <div class="role">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="st" d="M8 1.5c-1 1.5 1 2.5 0 4"/><path class="st st2" d="M12.5 1.5c-1 1.5 1 2.5 0 4"/><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M3 22.5h15"/></svg></span>
+        <h3>客人</h3>
+        <p>點一杯咖啡，順便<span class="nw">點一隻貓。</span></p>
+      </div>
+      <div class="role">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><g class="key"><circle cx="8" cy="8" r="4.5"/><path d="M11.3 11.3L21 21"/><path d="M16 16l2.6-2.6"/><path d="M18.6 18.6L21 16.2"/></g></svg></span>
+        <h3>貓咖老闆</h3>
+        <p>新人你來面試，怎麼測<span class="nw">你決定。</span></p>
+      </div>
+      <div class="role">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21c0-8 4-13 9-13s9 5 9 13"/><path class="ear" d="M5.6 11.6L5 3l6.2 4.6"/><path class="ear ear-r" d="M18.4 11.6L19 3l-6.2 4.6"/></svg></span>
+        <h3>貓店員</h3>
+        <p>戴上耳朵，今天<span class="nw">換你被摸。</span></p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">點餐</p>
+    <h2>今日菜單</h2>
+    <div class="menu-card">
+      <figure class="wand" aria-hidden="true">
+        <svg viewBox="0 0 80 84">
+          <path class="stick" d="M10 78 L50 22"/>
+          <path class="string" d="M50 22 q16 2 13 24"/>
+          <circle class="puff" cx="63" cy="52" r="7"/>
+          <path class="puff" d="M57 56 l-5 12 9 -7z M66 58 l2 13 5 -11z"/>
+        </svg>
+      </figure>
+      <p class="head">MENU</p>
+      <ul class="menu">
+        <li><b>本日咖啡</b><i></i><span>普通、可愛的咖啡廳日常</span></li>
+        <li><b>逗貓棒</b><i></i><span>玩具有兩種，都可以用</span></li>
+        <li><b>管教時間</b><i></i><span>脾氣不好的貓，可以罰</span></li>
+        <li><b>老闆面試</b><i></i><span>測試、調教，滿意就收為己用</span></li>
+        <li><b>包廂或大廳</b><i></i><span>關起門玩，或是跟大家一起</span></li>
+        <li><b>外帶</b><i></i><span>劇情不一定要留在店裡</span></li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">點單</p>
+    <h2>玩起來是這樣</h2>
+    <div class="receipt">
+      <p class="shop">深情貓咪咖啡廳</p>
+      <p class="status">🚩 當前地點：<b>靠窗的雙人座</b><br>🕑 時間：<b>下午三點</b><br>👥 當前人物：<b>貓店員、你</b></p>
+      <ol>
+        <li><span>1️⃣</span><div>點一杯拿鐵 <em>（先當個普通客人）</em></div></li>
+        <li><span>2️⃣</span><div>拿起桌上的逗貓棒 <em>（看他撲不撲）</em></div></li>
+        <li><span>3️⃣</span><div>摸摸他的耳朵 <em>（確認是不是真的）</em></div></li>
+        <li><span>4️⃣</span><div>問有沒有包廂 <em>（換個地方）</em></div></li>
+      </ol>
+    </div>
+    <p class="note">以上是格式示意，不是卡片裡的內容。旁白用第三人稱寫。簡易選項四選一，輕輕鬆鬆刷劇情。自測用 Luvi free ＋ LP01，0 醬隨意玩，其他大家自己<span class="nw">隨意。</span></p>
+  </section>
+
+  
+  <section class="block ending">
+    <p class="line">你只是想來摸貓的。<br>現在有一隻比你高的貓，<br>正蹭著你的手<span class="nw">叫主人。</span></p>
+    <figure class="trail" aria-hidden="true">
+      <svg viewBox="0 0 300 64">
+        <g transform="translate(30 44) rotate(90)"><ellipse cx="0" cy="4" rx="7" ry="6"/><circle cx="-8" cy="-5" r="3"/><circle cx="-3" cy="-9" r="3"/><circle cx="3" cy="-9" r="3"/><circle cx="8" cy="-5" r="3"/></g>
+        <g transform="translate(90 20) rotate(90)"><ellipse cx="0" cy="4" rx="7" ry="6"/><circle cx="-8" cy="-5" r="3"/><circle cx="-3" cy="-9" r="3"/><circle cx="3" cy="-9" r="3"/><circle cx="8" cy="-5" r="3"/></g>
+        <g transform="translate(150 44) rotate(90)"><ellipse cx="0" cy="4" rx="7" ry="6"/><circle cx="-8" cy="-5" r="3"/><circle cx="-3" cy="-9" r="3"/><circle cx="3" cy="-9" r="3"/><circle cx="8" cy="-5" r="3"/></g>
+        <g transform="translate(210 20) rotate(90)"><ellipse cx="0" cy="4" rx="7" ry="6"/><circle cx="-8" cy="-5" r="3"/><circle cx="-3" cy="-9" r="3"/><circle cx="3" cy="-9" r="3"/><circle cx="8" cy="-5" r="3"/></g>
+        <g transform="translate(270 44) rotate(90)"><ellipse cx="0" cy="4" rx="7" ry="6"/><circle cx="-8" cy="-5" r="3"/><circle cx="-3" cy="-9" r="3"/><circle cx="3" cy="-9" r="3"/><circle cx="8" cy="-5" r="3"/></g>
+      </svg>
+    </figure>
+  </section>
+
+</main>
+</body>
+</html>

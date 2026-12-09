@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情餐廳｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：一間燈光很暖的小餐館。米白的桌巾、濃縮咖啡色的字、赤陶橘、牆面的灰藍綠（跟著首圖），吊燈是芥末黃。
+     招牌互動是出菜口的點菜單：radio 加 label，點一張單，下面那個銀色餐蓋就掀開，端出來的是幾個人、說什麼話，都照規則變。
+     首圖是一間沒有人的小餐館，木桌椅、銅鍋、亮著燈的料理台。裝進封面那扇四格木窗裡，窗台上有代表人聲的長條在跳：聽得到聲音，看進去沒有人。 -->
+<style>
+  :root {
+    --bg: #f6ecdc;
+    --bg-2: #fffaf0;
+    --ink: #3a2418;
+    --muted: #7d6656;
+    --accent: #c8553d;
+    --gold: #3f6f68;
+    --line: rgba(58, 36, 24, .25);
+    --lamp: #e9b949;
+  }
+  .label { font-weight: 700; }
+  .block h2 { letter-spacing: .06em; }
+  @keyframes sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+  @keyframes steam { 0% { transform: translateY(6px); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-12px); opacity: 0; } }
+
+  /* 封面：三盞吊燈、一個餐蓋 */
+  .hero { position: relative; padding-top: 0; background: radial-gradient(60% 34% at 50% 20%, rgba(233, 185, 73, .38), transparent 72%); }
+  .lamps { display: flex; justify-content: center; gap: clamp(46px, 16vw, 110px); height: 96px; }
+  .lamps i { position: relative; width: 2px; height: 56px; background: var(--ink); transform-origin: 50% 0; animation: sway 4s ease-in-out infinite alternate; }
+  .lamps i:nth-child(2) { height: 74px; animation-delay: 1s; } .lamps i:nth-child(3) { animation-delay: 2s; }
+  .lamps i::after { content: ""; position: absolute; left: -22px; top: 100%; width: 46px; height: 24px; background: var(--accent); border-radius: 23px 23px 4px 4px; box-shadow: 0 18px 30px 6px rgba(233, 185, 73, .75); }
+  .hero .kicker { margin-top: 20px; color: var(--gold); font-weight: 700; }
+  .hero h1 { margin-top: 14px; padding: 0; font-size: clamp(50px, 14vw, 88px); letter-spacing: .16em; padding-left: .16em; color: var(--ink); }
+  .hero .codename { color: var(--muted); font-size: 12px; }
+  .hero .tagline { color: var(--ink); font-size: 15px; }
+  .ask { display: inline-block; margin: 24px 0 0; padding: 8px 22px; font-family: var(--serif); font-size: 20px; letter-spacing: .1em; color: #fff; background: var(--ink); border-radius: 30px; animation: sway 3s ease-in-out infinite alternate; }
+
+  /* 封面那扇窗、路過那張空白菜單 */
+  .win { position: relative; width: min(380px, 90%); margin: 26px auto 0; border: 9px solid #5a3a26; border-radius: 8px; overflow: hidden; box-shadow: 0 0 60px rgba(233, 185, 73, .7); }
+  .win img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .win::before, .win::after { content: ""; position: absolute; z-index: 1; background: #5a3a26; }
+  .win::before { left: 50%; top: 0; bottom: 0; width: 7px; margin-left: -3.5px; }
+  .win::after { top: 46%; left: 0; right: 0; height: 7px; }
+  .win span { position: absolute; z-index: 2; bottom: 12px; left: 12%; display: flex; align-items: flex-end; gap: 4px; height: 46px; }
+  .win span + span { left: auto; right: 12%; }
+  .win b { width: 6px; height: 40%; background: rgba(255, 236, 190, .9); border-radius: 3px; box-shadow: 0 0 6px rgba(255, 220, 140, .9); animation: talk 1s ease-in-out infinite alternate; }
+  .win b:nth-child(2n) { animation-delay: .2s; } .win b:nth-child(3n) { animation-delay: .45s; }
+  @keyframes talk { from { height: 20%; } to { height: 100%; } }
+  .blank { position: relative; width: 190px; margin: 0 auto; padding: 16px 18px 20px; text-align: center; background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 22px -12px rgba(58, 36, 24, .6); rotate: -3deg; }
+  .blank b { display: block; margin-bottom: 14px; font-family: var(--serif); font-size: 18px; letter-spacing: .6em; padding-left: .6em; }
+  .blank i { display: block; height: 14px; border-bottom: 1px dashed var(--line); }
+  .blank::after { content: "？"; position: absolute; right: -16px; top: -18px; font-size: 40px; font-weight: 900; line-height: 1; color: var(--accent); animation: sway 1.6s ease-in-out infinite alternate; }
+  .tale { margin: 18px 0 0; font-size: 15px; line-height: 2; }
+  .tale b { color: var(--accent); }
+
+  /* 點菜單和餐蓋 */
+  .hint { margin: -14px 0 14px; font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .pass { position: relative; }
+  .pass > input { position: absolute; opacity: 0; pointer-events: none; }
+  .rail { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 10px 0; border-top: 8px solid #9aa0a6; }
+  .rail label { padding: 8px 12px 12px; font-weight: 700; font-size: 14px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--accent); box-shadow: 0 6px 10px -6px rgba(58, 36, 24, .5); rotate: -2deg; cursor: pointer; transition: translate .3s, rotate .3s, background .3s; }
+  .rail label:nth-child(2n) { rotate: 2deg; }
+  #od1:checked ~ .rail [for=od1], #od2:checked ~ .rail [for=od2], #od3:checked ~ .rail [for=od3], #od4:checked ~ .rail [for=od4], #od5:checked ~ .rail [for=od5] { translate: 0 8px; rotate: 0deg; color: #fff; background: var(--accent); }
+  .dish { display: none; margin-top: 26px; padding: 20px 20px 18px; text-align: center; background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px; }
+  #od1:checked ~ .d1, #od2:checked ~ .d2, #od3:checked ~ .d3, #od4:checked ~ .d4, #od5:checked ~ .d5 { display: block; }
+  .cloche { position: relative; width: 170px; height: 112px; margin: 0 auto 14px; }
+  .cloche::before { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 10px; background: #c9ccd1; border-radius: 5px; box-shadow: 0 6px 12px -4px rgba(58, 36, 24, .5); }
+  .cloche::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 120px; height: 120px; margin-left: -60px; background: radial-gradient(circle, rgba(255, 233, 160, .95), rgba(255, 233, 160, 0) 68%); animation: glow 2s ease-in-out infinite alternate; }
+  @keyframes glow { from { scale: .8; opacity: .6; } to { scale: 1.15; opacity: 1; } }
+  .cloche i { position: absolute; left: 16px; right: 16px; bottom: 10px; z-index: 1; height: 70px; background: linear-gradient(100deg, #f1f3f5, #aab0b6 45%, #e3e6e9 70%, #9aa0a6); border-radius: 70px 70px 0 0; transform-origin: 100% 100%; animation: lift .9s var(--ease) both; }
+  .cloche i::after { content: ""; position: absolute; left: 50%; top: -10px; width: 16px; height: 12px; margin-left: -8px; background: #9aa0a6; border-radius: 8px 8px 0 0; }
+  @keyframes lift { from { rotate: 0deg; } to { translate: 26px -34px; rotate: 32deg; } }
+  .dish h3 { margin: 0; font-family: var(--serif); font-size: 22px; letter-spacing: .1em; }
+  .heads { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 10px 0 8px; }
+  .heads u { width: 20px; height: 26px; background: radial-gradient(circle at 50% 30%, var(--accent) 0 6px, transparent 6.5px), linear-gradient(transparent 55%, var(--accent) 55%); border-radius: 0 0 4px 4px; text-decoration: none; animation: pop .5s var(--ease) both; }
+  .heads u:nth-child(2) { animation-delay: .1s; } .heads u:nth-child(3) { animation-delay: .2s; } .heads u:nth-child(4) { animation-delay: .3s; } .heads u:nth-child(5) { animation-delay: .4s; }
+  .heads u:nth-child(6) { animation-delay: .5s; } .heads u:nth-child(7) { animation-delay: .6s; } .heads u:nth-child(8) { animation-delay: .7s; } .heads u:nth-child(n+9) { animation-delay: .8s; opacity: .45; }
+  @keyframes pop { from { scale: 0; } to { scale: 1; } }
+  .dish p { margin: 0; font-size: 14px; line-height: 1.8; }
+  .dish small { display: block; font-size: 12px; letter-spacing: .14em; color: var(--muted); }
+  .d5 { color: #fff; background: #7a1f16; border-color: #7a1f16; animation: shake .3s linear 3; }
+  .d5 small { color: #ffc9b8; }
+  .d5 .heads u { background: radial-gradient(circle at 50% 46%, #fff 0 6px, transparent 6.5px), linear-gradient(#fff 0 38%, transparent 38% 62%, #fff 62%); border-radius: 8px 8px 4px 4px; }
+  @keyframes shake { 0%, 100% { translate: 0; } 25% { translate: -3px 1px; } 75% { translate: 3px -1px; } }
+
+  /* 規則 */
+  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .rules li { padding: 16px 16px 14px; font-size: 13px; line-height: 1.75; color: var(--muted); background: var(--bg-2); border-left: 5px solid var(--gold); border-radius: 0 12px 12px 0; }
+  .rules b { display: block; font-size: 16px; color: var(--ink); }
+
+  /* 今日推薦：轉盤 */
+  .reel { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 16px; font-weight: 700; }
+  .reel span { height: 56px; padding: 0 26px; overflow: hidden; font-family: var(--serif); font-size: 26px; line-height: 56px; color: #fff; background: var(--gold); border-radius: 12px; box-shadow: inset 0 6px 8px -4px rgba(0, 0, 0, .35), inset 0 -6px 8px -4px rgba(0, 0, 0, .35); }
+  .reel i { display: block; font-style: normal; animation: spin 7.5s steps(5) infinite; }
+  @keyframes spin { to { transform: translateY(-100%); } }
+  .note { margin: 18px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
+
+  /* 廚師長 */
+  .chef { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; padding: 20px 22px; color: #fff; background: #7a1f16; border-radius: 18px; }
+  .hat { position: relative; width: 70px; height: 62px; animation: shake .4s linear infinite; }
+  .hat::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 40px; background: #fff; border-radius: 30px 30px 10px 10px; box-shadow: -14px 8px 0 -6px #fff, 14px 8px 0 -6px #fff; }
+  .hat::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 26px; background: #fff; border-top: 3px solid #d9d9d9; }
+  .chef b { display: block; font-size: 19px; letter-spacing: .08em; }
+  .chef p { margin: 4px 0 0; font-size: 14px; line-height: 1.8; }
+
+  /* 玩法：點菜單 */
+  .chit { max-width: 400px; margin: 0 auto 28px; padding: 18px 20px 16px; font-size: 13px; line-height: 1.9; background: #fff; border-top: 6px solid var(--accent); box-shadow: 0 16px 28px -14px rgba(58, 36, 24, .6); rotate: -1deg; }
+  .chit p { margin: 0; }
+  .chit p + p { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .chit em { color: var(--muted); }
+  .ways li::before { background: var(--accent); box-shadow: none; }
+
+  /* 結尾 */
+  .ending { background: radial-gradient(70% 60% at 50% 100%, rgba(233, 185, 73, .4), transparent 70%); }
+
+  @media (max-width: 520px) {
+    .rules { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lamps i, .ask, .win b, .blank::after, .cloche::after, .cloche i, .heads u, .d5, .reel i, .hat { animation: none; }
+    .cloche i { translate: 26px -34px; rotate: 32deg; }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="kicker">深情系列・場景角</p>
+    <h1>深情餐廳</h1>
+    <p class="codename">成人向・全性向・食物擬人</p>
+    <figure class="win"><img src="images/1.jpg" width="928" height="1160" alt="一間沒有人的小餐館，幾張木桌和木椅，拱窗外看得到街燈，右邊的料理台亮著暖黃的燈，牆上掛滿銅鍋"><span aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span aria-hidden="true"><b></b><b></b><b></b><b></b></span></figure>
+    <p class="tagline">色香味俱全、百味人生、飲食男女。<br>肚子餓了？這裡一次填飽你所有<span class="nw">的嘴。</span></p>
+    <p class="ask">「想來點什麼？」</p>
+  </header>
+
+  <!-- 路過 -->
+  <section class="block">
+    <p class="label" data-reveal>路過</p>
+    <h2 data-reveal>街上新開了<br>一間餐廳</h2>
+    <div class="blank" data-reveal aria-hidden="true"><b>菜單</b><i></i><i></i><i></i></div>
+    <p class="tale" data-reveal>裡面傳來熱鬧的人聲，從窗戶看進去，卻<b>一個人也沒有</b>，連廚師都沒有。<br>裝潢很溫馨，空氣裡有一股說不上來的甜膩。<br>桌上<b>沒有菜單</b>，只有一個座位，像在吃高級的無菜單料理。你還是坐下了。</p>
+  </section>
+
+  <!-- 點菜 -->
+  <section class="block">
+    <p class="label" data-reveal>點菜</p>
+    <h2 data-reveal>你點什麼，<br>端出來的就是那樣的人</h2>
+    <p class="hint" data-reveal>點一張單</p>
+    <div class="pass" data-reveal>
+      <input type="radio" name="od" id="od1" checked>
+      <input type="radio" name="od" id="od2">
+      <input type="radio" name="od" id="od3">
+      <input type="radio" name="od" id="od4">
+      <input type="radio" name="od" id="od5">
+      <div class="rail"><label for="od1">麻婆豆腐</label><label for="od2">巧克力牛奶</label><label for="od3">壽司</label><label for="od4">火鍋</label><label for="od5">夏威夷披薩</label></div>
+      <div class="dish d1"><div class="cloche" aria-hidden="true"><i></i></div><small>🧑‍🤝‍🧑人數：1</small><h3>麻婆豆腐</h3><p class="heads" aria-hidden="true"><u></u></p><p>又麻又辣的脾氣，嘴上不饒人，偏偏整個人滑嫩得很。個性和長相，都跟這道菜<span class="nw">一個樣。</span></p></div>
+      <div class="dish d2"><div class="cloche" aria-hidden="true"><i></i></div><small>🧑‍🤝‍🧑人數：2</small><h3>巧克力牛奶</h3><p class="heads" aria-hidden="true"><u></u><u></u></p><p>兩種東西做成的，就來兩個人。一個濃得化不開，一個溫溫順順，兩個<span class="nw">一起上桌。</span></p></div>
+      <div class="dish d3"><div class="cloche" aria-hidden="true"><i></i></div><small>🧑‍🤝‍🧑人數：1</small><h3>壽司</h3><p class="heads" aria-hidden="true"><u></u></p><p>「いらっしゃいませ。」<br>有國家代表性的料理，會說那個國家的話。吉拿棒、義大利麵<span class="nw">也一樣。</span></p></div>
+      <div class="dish d4"><div class="cloche" aria-hidden="true"><i></i></div><small>🧑‍🤝‍🧑人數：8 到 10</small><h3>火鍋</h3><p class="heads" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></p><p>料多的菜，常見的食材一樣變一個人。火鍋、八寶冰這種，整桌<span class="nw">坐滿。</span></p></div>
+      <div class="dish d5"><div class="cloche" aria-hidden="true"><i></i></div><small>這個不能吃</small><h3>夏威夷披薩</h3><p class="heads" aria-hidden="true"><u></u></p><p>點了不能吃的東西，出來的是廚師長。他很生氣，而且打算親自<span class="nw">教訓你。</span></p></div>
+    </div>
+  </section>
+
+  <!-- 規則 -->
+  <section class="block">
+    <p class="label" data-reveal>用餐須知</p>
+    <h2 data-reveal>怎樣才算<br>吃完了</h2>
+    <ul class="rules" data-reveal>
+      <li><b>登場</b>一扇門打開，耀眼的光照出來。每道菜上桌都要有排場。</li>
+      <li><b>一道菜，一個人</b>男的女的都有可能。開動之前可以先說你偏好哪一種。</li>
+      <li><b>吃完的定義</b>你和這道菜都到了，才算食用完畢。</li>
+      <li><b>店裡的燈</b>暖暖的、很溫馨，底下卻一直有什麼在湧動。</li>
+    </ul>
+  </section>
+
+  <!-- 今日推薦 -->
+  <section class="block">
+    <p class="label" data-reveal>今日推薦</p>
+    <h2 data-reveal>不知道吃什麼，<br>就讓他挑</h2>
+    <p class="reel" data-reveal>隨機來一份<span><i>正餐<br>飲料<br>配餐<br>甜點<br>廚師長</i></span></p>
+    <p class="note" data-reveal>餐點應有盡有，各國料理都點得到。你想得到的，應該……都<span class="nw">點得到。</span></p>
+  </section>
+
+  <!-- 廚師長 -->
+  <section class="block">
+    <div class="chef" data-reveal>
+      <div class="hat" aria-hidden="true"></div>
+      <div><b>附贈：生氣的廚師長</b><p>點不能吃的東西，廚師長會親自出來懲罰你，手段很粗暴，直到兩個人都到了才<span class="nw">算數。</span></p></div>
+    </div>
+  </section>
+
+  <!-- 玩法 -->
+  <section class="block">
+    <p class="label" data-reveal>玩法</p>
+    <h2 data-reveal>廚房收到的<br>那張單</h2>
+    <div class="chit" data-reveal>
+      <p>🍽️餐點：【麻婆豆腐】<br>🧑‍🤝‍🧑人數：1</p>
+      <p>1️⃣ 說「太辣了」 <em>（看他怎麼回嘴）</em><br>2️⃣ 拿起湯匙 <em>（直接開動）</em><br>3️⃣ 問他能不能加點 <em>（再叫一道）</em><br>4️⃣ 請他推薦甜點 <em>（讓他挑）</em></p>
+    </div>
+    <ul class="ways" data-reveal>
+      <li>輸入選項的數字，劇情就往那個方向走。</li>
+      <li>對選項不滿意、想多說幾句，都可以編輯修改，或直接輸入補充。</li>
+      <li>🔞 成人向，尺度偏重。未成年以後再來。</li>
+    </ul>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>喜歡辣的、甜的，<br>還是酸的？<br>請<span class="nw">入座。</span></p>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情中毒｜角色宣傳</title>
+<style>
+:root {
+  --bg: #121018;
+  --bg-2: #1b1824;
+  --ink: #ece7f3;
+  --muted: #a59fb4;
+  --accent: #a58be0;
+  --gold: #c9a24a;
+  --line: rgba(201, 162, 74, .3);
+  --paper: #f2ede2;
+  --paper-ink: #2b2620;
+  --paper-muted: #6f6556;
+  --paper-accent: #8f6f2c;
+  --stamp: #b4413c;
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+.poster { max-width: 720px; margin: 0 auto; overflow: hidden; }
+.nw { white-space: nowrap }
+img { display: block; max-width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.block { padding: clamp(44px, 9vw, 76px) clamp(20px, 6vw, 52px); }
+.label {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 6px;
+  font-size: 12px; letter-spacing: .32em;
+  color: var(--gold);
+}
+.label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.block h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.hero {
+  padding: clamp(48px, 10vw, 80px) clamp(20px, 6vw, 52px) clamp(48px, 9vw, 72px);
+  text-align: center;
+  background: radial-gradient(80% 55% at 50% 38%, rgba(165, 139, 224, .2), transparent 70%), var(--bg);
+}
+.kicker { margin: 0; font-size: 12px; letter-spacing: .36em; color: var(--gold); }
+.tagline { max-width: 30em; margin: 14px auto 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.hero h1 {
+  margin: 34px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(52px, 13vw, 84px);
+  line-height: 1.1;
+  letter-spacing: .3em;
+  padding-left: .3em; 
+}
+.codename { margin: 10px 0 0; font-size: 14px; letter-spacing: .3em; color: var(--accent); }
+.photo-card {
+  position: relative;
+  width: min(300px, 72%);
+  margin: 34px auto 0;
+  padding: 12px 12px 42px;
+  background: var(--paper);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .75);
+  transform: rotate(-2deg);
+}
+.photo-card::before {
+  content: "";
+  position: absolute; top: -13px; left: 50%;
+  width: 96px; height: 26px; margin-left: -48px;
+  background: rgba(236, 226, 200, .55);
+  transform: rotate(3deg);
+}
+.photo-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.photo-card figcaption {
+  position: absolute; left: 0; right: 0; bottom: 10px;
+  font-family: var(--serif); font-size: 13px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.stamp {
+  position: absolute; right: -16px; bottom: 34px;
+  padding: 2px 12px;
+  font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .2em;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  transform: rotate(-12deg);
+  opacity: .85;
+}
+.story p { margin: 0 0 1.3em; }
+.story p:first-of-type { font-family: var(--serif); font-size: 19px; color: #fff; }
+.story .climax {
+  margin: 2em 0 0;
+  padding-left: 16px;
+  font-family: var(--serif); font-size: 18px;
+  color: #fff;
+  border-left: 2px solid var(--gold);
+}
+.paper {
+  padding: clamp(24px, 5vw, 36px);
+  color: var(--paper-ink);
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+}
+.paper .label { color: var(--paper-accent); }
+.paper .label::after { background: linear-gradient(90deg, rgba(143, 111, 44, .4), transparent); }
+.fields { margin: 0; }
+.dossier { display: grid; grid-template-columns: 1fr minmax(140px, 32%); gap: clamp(18px, 4vw, 30px); align-items: start; }
+.dossier > .pinned { order: 2; }
+.pinned {
+  position: relative;
+  margin-top: 6px;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .5);
+  transform: rotate(2.5deg);
+}
+.pinned::before {
+  content: "";
+  position: absolute; top: -11px; left: 50%;
+  width: 70px; height: 22px; margin-left: -35px;
+  background: rgba(214, 200, 166, .6);
+  transform: rotate(-4deg);
+}
+.pinned img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.fields > div {
+  display: grid; grid-template-columns: 4.5em 1fr; gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(43, 38, 32, .2);
+}
+.fields > div:last-child { border-bottom: 0; }
+.fields dt { font-size: 13px; letter-spacing: .15em; color: var(--paper-muted); }
+.fields dd { margin: 0; }
+.split { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(22px, 5vw, 40px); align-items: center; }
+.split figure {
+  padding: 10px 10px 34px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+  transform: rotate(1.5deg);
+  position: relative;
+}
+.split figcaption {
+  position: absolute; left: 0; right: 0; bottom: 6px;
+  text-align: center; font-family: var(--serif); font-size: 12px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.split p { margin: 0 0 1em; }
+.split p:last-child { margin-bottom: 0; }
+.shot img { width: 100%; }
+.shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.trait {
+  padding: 18px 20px;
+  background: var(--bg-2);
+  border: 1px solid rgba(165, 139, 224, .18);
+  border-radius: 4px;
+}
+.trait .no { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; color: var(--accent); }
+.trait h3 { margin: 2px 0 6px; font-family: var(--serif); font-size: 17px; letter-spacing: .05em; }
+.trait p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.relation { display: grid; justify-items: center; text-align: center; }
+.person {
+  width: min(100%, 360px);
+  padding: 16px 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.person strong { display: block; font-family: var(--serif); font-size: 20px; letter-spacing: .12em; }
+.person span { display: block; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.person.is-center { border-color: var(--accent); box-shadow: 0 0 40px -12px rgba(165, 139, 224, .55); }
+.bond { max-width: 24em; padding: 0 0 14px; font-size: 13px; line-height: 1.8; color: var(--accent); }
+.bond::before {
+  content: "";
+  display: block;
+  width: 1px; height: 30px;
+  margin: 0 auto 10px;
+  background: linear-gradient(var(--line), var(--accent));
+}
+.ways { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ways li { position: relative; padding-left: 26px; }
+.ways li::before {
+  content: "";
+  position: absolute; left: 4px; top: .78em;
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+}
+.ending {
+  text-align: center;
+  background: radial-gradient(70% 60% at 50% 100%, rgba(165, 139, 224, .18), transparent 70%), var(--bg);
+}
+.ending .line {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 4.6vw, 26px);
+  line-height: 1.8;
+}
+@media (max-width: 520px) {
+  .split { grid-template-columns: 1fr; }
+  .dossier { grid-template-columns: 1fr; }
+  .dossier > .pinned { order: 0; width: min(190px, 65%); margin: 6px auto 4px; }
+  .split figure { width: min(280px, 85%); margin: 0 auto; }
+  .traits { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+</style>
+
+<style>  :root {
+    --bg: #160d16;
+    --bg-2: #21131f;
+    --ink: #f1e6ee;
+    --muted: #b09aa9;
+    --accent: #ff4fa3;
+    --gold: #d9b876;
+    --line: rgba(217, 184, 118, .3);
+    --cure: #4db8ff;
+    --paper: #f1ead8;
+    --paper-ink: #2b1c27;
+  }
+  .poster { background: radial-gradient(rgba(217, 184, 118, .12) 1px, transparent 1.4px) 0 0 / 22px 22px, var(--bg); }
+  .block h2 { font-family: var(--sans); font-weight: 900; letter-spacing: .06em; }
+  .hero { background: radial-gradient(62% 36% at 50% 40%, rgba(255, 79, 163, .24), transparent 72%); }
+  .shot { position: relative; width: min(330px, 82%); margin: 26px auto 0; padding: 7px; border: 1px solid var(--gold); border-radius: 10px; box-shadow: 0 0 60px -6px rgba(255, 79, 163, .45); }
+  .shot img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 5px; }
+  .shot i { position: absolute; left: 18%; top: 22%; width: 5px; height: 5px; background: #fff; border-radius: 50%; box-shadow: 0 0 10px 3px rgba(255, 200, 235, .9); animation: twinkle 2.6s ease-in-out infinite; }
+  .shot i:nth-of-type(2) { left: 80%; top: 12%; animation-delay: .7s; }
+  .shot i:nth-of-type(3) { left: 44%; top: 71%; animation-delay: 1.3s; }
+  .shot i:nth-of-type(4) { left: 72%; top: 56%; animation-delay: 1.9s; }
+  .shot::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 11px; height: 11px; margin-left: -5px; background: var(--accent); border-radius: 0 50% 50% 50%; rotate: 45deg; animation: drip 2.6s ease-in infinite; }
+  @keyframes twinkle { 0%, 100% { scale: .2; opacity: 0; } 50% { scale: 1; opacity: 1; } }
+  @keyframes drip { 0% { translate: 0 -8px; scale: .3; opacity: 0; } 30% { translate: 0; scale: 1; opacity: 1; } 100% { translate: 0 30px; opacity: 0; } }
+  @keyframes rise { 0% { transform: none; opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-40px); opacity: 0; } }
+  .tag { position: relative; width: min(340px, 90%); margin: 30px auto 0; padding: 14px 18px 10px; text-align: left; color: var(--paper-ink); background: var(--paper); border-left: 14px solid var(--accent); border-radius: 4px; rotate: -2deg; box-shadow: 0 16px 34px -12px #000; }
+  .tag h1 { margin: 0; padding: 0; font-family: var(--sans); font-weight: 900; font-size: clamp(40px, 11vw, 58px); line-height: 1.2; letter-spacing: .08em; }
+  .tag p { display: flex; justify-content: space-between; margin: 6px 0 0; padding-top: 6px; font-size: 11px; letter-spacing: .16em; border-top: 2px solid var(--paper-ink); }
+  .hero .codename { margin-top: 28px; color: var(--gold); font-size: 12px; }
+  .hero .tagline { color: var(--ink); }
+  .hero .tagline b { display: inline-block; margin-bottom: 8px; padding: 2px 10px; font-weight: 700; color: var(--accent); border: 2px solid var(--accent); border-radius: 4px; rotate: -1deg; }
+  .hint { margin: -14px 0 0; font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .rack { position: relative; }
+  .rack > input { position: absolute; opacity: 0; pointer-events: none; }
+  .tubes { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(16px, 6.5vw, 38px); height: 206px; border-bottom: 10px solid #4a2f45; border-radius: 0 0 6px 6px; }
+  .tubes::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: 74px; height: 8px; background: #4a2f45; border-radius: 4px; }
+  .tubes label { position: relative; display: flex; align-items: flex-end; width: 46px; height: 152px; overflow: hidden; background: rgba(255, 255, 255, .05); border: 3px solid var(--gold); border-top-width: 7px; border-radius: 4px 4px 23px 23px; box-shadow: 0 0 26px -6px var(--c); cursor: pointer; transition: translate .45s var(--ease), box-shadow .45s; }
+  .tubes i { position: relative; display: block; width: 100%; height: 62%; background: var(--c); }
+  .tubes i::before { content: ""; position: absolute; left: 32%; bottom: 8px; width: 7px; height: 7px; background: rgba(255, 255, 255, .75); border-radius: 50%; animation: rise 2.2s ease-in infinite; }
+  .tubes b { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font-size: 16px; }
+  .t1, .s1 { --c: #ff4fa3; } .t2, .s2 { --c: #b86bff; } .t3, .s3 { --c: #c8f542; } .t4, .s4 { --c: #4db8ff; }
+  .t2 i { height: 40%; animation: unstable 1.7s steps(1) infinite; }
+  .t3 i { height: 52%; animation: guess 5s linear infinite; }
+  .t4 i { height: 70%; }
+  @keyframes unstable { 0%, 100% { opacity: 1; } 30% { opacity: .35; } 36% { opacity: 1; } 62% { opacity: .2; } 70% { opacity: .9; } }
+  @keyframes guess { 0%, 100% { background: #c8f542; } 33% { background: #ffb347; } 66% { background: #7de3d0; } }
+  #tb1:checked ~ .tubes .t1, #tb2:checked ~ .tubes .t2, #tb3:checked ~ .tubes .t3, #tb4:checked ~ .tubes .t4 { translate: 0 -34px; box-shadow: 0 0 34px 0 var(--c); }
+  .slip { display: none; max-width: 460px; margin: 22px auto 0; padding: 14px 18px 16px; color: var(--paper-ink); background: var(--paper); border-left: 14px solid var(--c); border-radius: 4px; }
+  #tb1:checked ~ .s1, #tb2:checked ~ .s2, #tb3:checked ~ .s3, #tb4:checked ~ .s4 { display: block; }
+  .slip b { font-size: 20px; letter-spacing: .1em; }
+  .slip p { margin: 4px 0 0; font-size: 14px; line-height: 1.8; }
+  .meter { display: flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 11px; letter-spacing: .2em; }
+  .meter u { width: 24px; height: 8px; background: #cfc7b2; text-decoration: none; }
+  .meter .on { background: var(--paper-ink); }
+  .meter .on.wk { animation: unstable 1.7s steps(1) infinite; }
+  .meter em { margin-left: 6px; font-style: normal; }
+  .mon { padding: 14px 16px 12px; background: repeating-linear-gradient(transparent 0 3px, rgba(217, 184, 118, .06) 3px 4px), #0d060c; border: 2px solid var(--gold); border-radius: 14px; }
+  .mon svg { display: block; width: 100%; }
+  .ecg { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 760; animation: trace 2.8s linear infinite; }
+  @keyframes trace { from { stroke-dashoffset: 760; } to { stroke-dashoffset: 0; } }
+  .read { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0 0; font-size: 12px; letter-spacing: .14em; color: var(--muted); }
+  .read b { display: block; font-size: 15px; letter-spacing: .1em; color: var(--accent); animation: blink 1.2s steps(1) infinite; }
+  .read .lo { color: var(--cure); }
+  @keyframes blink { 50% { opacity: .35; } }
+  .sym { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .sym li { padding: 1px 14px; color: #1a0b13; background: var(--accent); border-radius: 20px; animation: throb 2.4s ease-in-out infinite; }
+  .sym li:nth-child(2n) { animation-delay: .6s; } .sym li:nth-child(3n) { animation-delay: 1.2s; }
+  .sym .alt { color: var(--ink); background: none; border: 2px dashed var(--gold); animation: none; }
+  @keyframes throb { 50% { box-shadow: 0 0 16px rgba(255, 79, 163, .8); } }
+  .cast { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .cast li { padding: 16px 16px 14px; font-size: 13px; line-height: 1.75; color: var(--muted); background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; }
+  .cast svg { display: block; width: 34px; margin-bottom: 8px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .cast b { display: block; font-size: 16px; letter-spacing: .1em; color: var(--ink); }
+  .twist { margin: 22px 0 0; padding: 14px 18px; font-size: 14px; border-left: 4px solid var(--cure); background: rgba(77, 184, 255, .08); }
+  .twist b { color: var(--cure); animation: blink 2.2s steps(1) infinite; }
+  .bag { max-width: 440px; margin: 0 auto 28px; color: #4a1c3c; background: #f8f4f1; border-radius: 3px; rotate: 1.2deg; box-shadow: 0 18px 36px -14px #000; }
+  .bag .hd { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding: 8px 18px; color: #fff; background: #7a2c62; }
+  .bag .hd b { font-size: 20px; letter-spacing: .5em; }
+  .bag .hd span { font-size: 11px; letter-spacing: .2em; }
+  .bag dl { display: grid; grid-template-columns: auto 1fr; margin: 0; padding: 6px 18px 14px; font-size: 13px; line-height: 1.7; }
+  .bag dt, .bag dd { margin: 0; padding: 9px 0; border-bottom: 1px solid rgba(122, 44, 98, .35); }
+  .bag dt { padding-right: 16px; font-weight: 700; letter-spacing: .1em; }
+  .bag dd i { display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; border: 2px solid #7a2c62; }
+  .bag .ln::after { content: ""; display: inline-block; width: 2px; height: 1.1em; vertical-align: -3px; background: #7a2c62; animation: blink 1s steps(1) infinite; }
+  .ways li::before { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+  .haz { display: flex; justify-content: center; gap: clamp(30px, 9vw, 52px); margin: 18px 0 44px; padding: 0; list-style: none; }
+  .haz li { display: grid; place-items: center; width: 74px; height: 74px; background: var(--c); border: 3px solid #160d16; outline: 2px solid var(--c); rotate: 45deg; animation: pulse 3s ease-in-out infinite; }
+  .haz li:nth-child(2) { animation-delay: .5s; } .haz li:nth-child(3) { animation-delay: 1s; }
+  .haz span { rotate: -45deg; font-size: 13px; font-weight: 900; line-height: 1.25; text-align: center; color: #160d16; }
+  @keyframes pulse { 50% { scale: 1.08; } }
+  .safe .ways li { padding-left: 0; }
+  .safe .ways li::before { display: none; }
+  .ending { background: radial-gradient(70% 60% at 50% 100%, rgba(77, 184, 255, .2), transparent 70%); }
+  .meet { position: relative; width: 130px; height: 40px; margin: 0 auto 26px; }
+  .meet i { position: absolute; top: 0; left: 0; width: 36px; height: 36px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 20px var(--accent); animation: meet 4s ease-in-out infinite; }
+  .meet i + i { left: auto; right: 0; background: var(--cure); box-shadow: 0 0 20px var(--cure); animation-name: meet2; }
+  @keyframes meet { 0%, 15%, 100% { translate: 0; opacity: 1; } 55% { translate: 47px; opacity: 1; } 70%, 85% { translate: 47px; opacity: 0; } }
+  @keyframes meet2 { 0%, 15%, 100% { translate: 0; scale: 1; } 55% { translate: -47px; scale: 1; } 70%, 85% { translate: -47px; scale: 1.5; } }
+  @media (max-width: 520px) {
+    .cast { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shot i, .shot::after, .tubes i, .tubes i::before, .meter .on.wk, .ecg, .read b, .sym li, .twist b, .bag .ln::after, .haz li, .meet i { animation: none; }
+  }
+</style>
+</head>
+<body style="margin:0;background:#160d16">
+<main class="poster">
+
+  
+  <header class="hero">
+    <p class="kicker">深情系列・場景角</p>
+    <figure class="shot"><img src="https://kimmchii.net/characters/%E6%B7%B1%E6%83%85%E4%B8%AD%E6%AF%92/images/1.jpg" width="928" height="1232" alt="一支倒在泛黃信紙上的紫色玻璃藥水瓶，瓶裡封著一朵紫玫瑰，瓶頸繫著金色緞帶，四周散著深紫色的花瓣"><i></i><i></i><i></i><i></i></figure>
+    <div class="tag"><h1>深情中毒</h1><p><span>媚藥・試作品</span><span>僅供劇情使用</span></p></div>
+    <p class="codename">成人向・全性向・自訂開局</p>
+    <p class="tagline"><b>不是什麼值得宣傳的題材，所以就不宣傳了</b><br>一個自己設定對象和背景的下藥劇情<span class="nw">模擬器。</span></p>
+  </header>
+
+  
+  <section class="block">
+    <p class="label">藥品</p>
+    <h2>架上四支，<br>抽一支起來看</h2>
+    <p class="hint">點試管</p>
+    <div class="rack">
+      <input type="radio" name="tb" id="tb1" checked>
+      <input type="radio" name="tb" id="tb2">
+      <input type="radio" name="tb" id="tb3">
+      <input type="radio" name="tb" id="tb4">
+      <div class="tubes">
+        <label for="tb1" class="t1"><i></i><b>α</b></label>
+        <label for="tb2" class="t2"><i></i><b>β</b></label>
+        <label for="tb3" class="t3"><i></i><b>？</b></label>
+        <label for="tb4" class="t4"><i></i><b>解</b></label>
+      </div>
+      <div class="slip s1"><b>α 版</b><p>最穩、最基礎的通用款。效果好預料，要解也不難，緩一緩就<span class="nw">過去了。</span></p><p class="meter"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><em>穩定度</em></p></div>
+      <div class="slip s2"><b>β 版</b><p>比 α 便宜，穩定度差了一截。常常進行到一半，藥效自己<span class="nw">就斷了。</span></p><p class="meter"><u class="on"></u><u class="on wk"></u><u></u><u></u><u></u><em>穩定度</em></p></div>
+      <div class="slip s3"><b>其他代號</b><p>還在測試的試作品。喝下去會怎樣，連做的人都<span class="nw">說不準。</span></p><p class="meter"><u></u><u></u><u></u><u></u><u></u><em>穩定度不明</em></p></div>
+      <div class="slip s4"><b>解藥</b><p>正式的解藥是藍色的。喝下去一陣清涼，整個人鬆下來，藥效退得乾乾淨淨。解藥也不一定是藥：可能是下藥那個人的體液；有些藥乾脆不用解，一兩個小時內發作，過了<span class="nw">就退。</span></p></div>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">藥效</p>
+    <h2>同一支藥，<br>每個人反應不同</h2>
+    <div class="mon">
+      <svg viewBox="0 0 320 90" aria-hidden="true"><path class="ecg" d="M0 50h36l8-6 8 6h18l6-34 8 60 6-26h30l8-6 8 6h18l6-34 8 60 6-26h30l8-6 8 6h18l6-34 8 60 6-26h26"/></svg>
+      <p class="read"><span>體溫<b>上升中</b></span><span>心跳<b>偏快</b></span><span>理智<b class="lo">下降中</b></span></p>
+    </div>
+    <ul class="sym">
+      <li>身體發熱</li><li>發抖</li><li>一直想要解藥</li><li>變得依賴、聽話</li>
+      <li class="alt">也可能反過來纏上下藥的人</li><li class="alt">極少數人完全沒事</li>
+    </ul>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">角色</p>
+    <h2>這一場，<br>你站哪個位置</h2>
+    <ul class="cast">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-2 18H8zM7 9h10"/></svg><b>喝下去的人</b>已經中了，或是那一杯還沒碰。誤食也算。</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l7 7-3 1-8 8H6v-4l8-8zM4 21h.01"/></svg><b>下藥的人</b>可以是你，也可以是對方。親友、陌生人、醫生都有可能。</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/></svg><b>藥頭</b>賣藥的。不公開做生意，得靠打聽、追線索才找得到。</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4 20h16L14 9V3M7 15h10"/></svg><b>實驗人員</b>做藥的。一般人接觸不到，實驗也會失敗。</li>
+    </ul>
+    <p class="twist">身邊的人可能是加害者、受害者、旁觀者，也可能是推一把的那個。<br>還有人說他手上有解藥。<b>真的有嗎？</b></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">玩法</p>
+    <h2>領藥之前，<br>先填藥袋</h2>
+    <div class="bag">
+      <p class="hd"><b>藥袋</b><span>劇情用</span></p>
+      <dl>
+        <dt>NPC 偏好</dt><dd><i></i>男性　<i></i>女性</dd>
+        <dt>地點</dt><dd class="ln"></dd>
+        <dt>背景</dt><dd class="ln"></dd>
+        <dt>用法</dt><dd>選 1️⃣2️⃣3️⃣4️⃣ 讓劇情走下一步</dd>
+        <dt>備註</dt><dd>AI 寫太長、選項沒跑出來時，輸入 <span class="nw">*(繼續劇情)*</span></dd>
+      </dl>
+    </div>
+    <ul class="ways">
+      <li>旁白用第三人稱，你的角色也會一起演。</li>
+      <li>NPC 偶爾會漏出心聲，像這樣：💭 他：怎麼還沒發作。</li>
+      <li>沒想法的話，私密物語和場景開局裡有幾個預設場景，拿去改就能玩。</li>
+      <li>有附 Grok 4.1 專屬模式。作者自己是先用 Gemini 10 醬，再混搭 Grok：劇情 Gemini 強，車是 Grok 強，比例自己調。</li>
+    </ul>
+  </section>
+
+  
+  <section class="block safe">
+    <p class="label">安全標示</p>
+    <ul class="haz" aria-hidden="true">
+      <li style="--c:#ff4fa3"><span>不會<br>致死</span></li>
+      <li style="--c:#ffd84d"><span>不會<br>傷身</span></li>
+      <li style="--c:#4db8ff"><span>一定<br>有解</span></li>
+    </ul>
+    <ul class="ways">
+      <li>⚠️ 本作是下藥題材。藥只有情慾向的，沒有會致命或傷身的。</li>
+      <li>💧 每一場都有解法：喝解藥，或是靠行為緩解。</li>
+      <li>🚫 對象一律滿 18 歲，也不會有血腥、噁心的場面。</li>
+    </ul>
+  </section>
+
+  
+  <section class="block ending">
+    <p class="meet" aria-hidden="true"><i></i><i></i></p>
+    <p class="line">解藥是藍色的。<br>在誰手上，就<span class="nw">不一定了。</span></p>
+  </section>
+
+</main>
+</body>
+</html>
