@@ -1,0 +1,90 @@
+<div style="max-width:560px;margin:0 auto;padding:16px;font-family:'PingFang TC','Noto Sans TC',sans-serif;color:#e8e8f5;line-height:1.7;background:#15151f;border-radius:14px;">
+<div style="font-size:20px;font-weight:800;margin-bottom:4px;">鴨答 HTML 測試卡 04：Markdown</div>
+<div style="font-size:13px;color:#8a8a9e;margin-bottom:14px;">已知 **粗體** 在 div 裡面有效，這張看列表、表格、程式碼區塊這些「區塊級」的語法行不行。<br>A 區在有樣式的 div 裡面，B 區在 div 外面，比對兩邊差在哪。整張截圖回報。</div>
+
+<div style="font-size:15px;font-weight:800;color:#c9a24a;margin:16px 0 8px;">A 區：在 div 裡面</div>
+
+A01 列表（要有圓點和分行）
+
+- 第一項
+- 第二項
+
+A02 編號列表（要有 1. 2.）
+
+1. 第一項
+2. 第二項
+
+A03 標題（要變大變粗）
+
+## 這行是 H2
+
+A04 引用（要有左邊的線或縮排）
+
+> 這行是引用
+
+A05 表格（要排成格子）
+
+| 欄一 | 欄二 |
+|---|---|
+| A1 | B1 |
+| A2 | B2 |
+
+A06 程式碼區塊（要有等寬字和深色底，而且保留縮排）
+
+```
+第一行
+    有縮排的第二行
+```
+
+A07 行內程式：這是 `行內程式` 要有深色底
+
+A08 分隔線（下一行要出現一條線）
+
+---
+
+A09 連結：[點我開 example](https://example.com)
+
+A10 圖片：![測試圖](https://kimmchii.net/characters/%E6%AB%86%E5%90%91/images/7.jpg)
+
+A11 強調：*這幾個字要斜* 和 **這幾個字要粗**
+
+A12 刪除線：~~這幾個字要有橫線~~
+
+A13 Markdown 能不能套樣式：下面那組列表包在一個寫了 color:#ff6be6 的 div 裡
+
+<div style="color:#ff6be6;">
+
+- 這兩項要變粉紅色
+- 變色代表外層 div 的樣式吃得到
+
+</div>
+
+A14 同一行混寫：這句有 **Markdown 粗體** 也有 <strong style="color:#6bd0ff;">HTML 粗體加藍色</strong>
+
+</div>
+
+**B 區：下面全部在 div 外面**
+
+B01 列表
+
+- 第一項
+- 第二項
+
+B02 標題
+
+## 這行是 H2
+
+B03 表格
+
+| 欄一 | 欄二 |
+|---|---|
+| A1 | B1 |
+
+B04 程式碼區塊
+
+```
+第一行
+    有縮排的第二行
+```
+
+B05 粗體：**這幾個字要粗**
