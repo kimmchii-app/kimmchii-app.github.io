@@ -984,6 +984,8 @@
           <div class="card"><span class="tag">Skill</span><h3>鴨答 HTML</h3><p>給 Claude 用的 skill。照實測規則寫出能直接貼進鴨答介紹欄的 HTML。</p><button type="button" class="btn" id="caveduck-open" aria-haspopup="dialog">看用途說明<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <!-- 菜園廣播：點「看功能介紹」把 #bot-guide 的內容倒進燈箱 -->
           <div class="card"><span class="tag">機器人</span><h3>菜園廣播</h3><p>菜園宇宙的 Discord 機器人。發公告、查角色卡、送授權申請。</p><button type="button" class="btn" id="bot-open" aria-haspopup="dialog">看功能介紹<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <!-- 種菜：點「看玩法」把 #garden-guide 的內容倒進燈箱；指令本體在菜園廣播機器人裡 -->
+          <div class="card"><span class="tag">小遊戲</span><h3>種菜</h3><p>菜園廣播的小遊戲。五格菜園，隨機種、每天澆水，澆滿那格就能收成。</p><button type="button" class="btn" id="garden-open" aria-haspopup="dialog">看玩法<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <div class="card"><span class="tag">工具</span><h3>程式 C</h3><p>用途說明</p><a class="btn" href="#">開啟<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </div>
       </section>
@@ -1092,6 +1094,67 @@
   </div>
 
   <p class="bot-note"><strong>收不到私訊？</strong>Discord 不讓機器人被加好友，它只能私訊「跟它有共同伺服器」的人。所以要先待在菜園宇宙DC裡，再點伺服器名稱，打開「隱私設定」，確認「私人訊息」是開啟的。在 Discord 裡打 /說明 可以看所有指令。</p>
+</template>
+
+<!-- 種菜的玩法：VIBE程式那張卡片點下去，整塊搬進燈箱。
+     指令本體在菜園廣播機器人（另一個專案），這裡只寫玩的人要知道的 -->
+<template id="garden-guide">
+  <figure class="bot-hero">
+    <img src="images/bot-garden-shot.webp" alt="Discord 裡 /菜園 的回覆：五個格子分別種著高麗菜、小白菜、馬鈴薯、玉米和一個空格，下面是採收統計" width="1520" height="948" loading="lazy" draggable="false">
+    <figcaption><a href="https://discord.com/oauth2/authorize?client_id=1548947513082511451&amp;scope=bot+applications.commands&amp;permissions=19456" target="_blank" rel="noopener" aria-label="菜園廣播電臺：邀請機器人到你的伺服器"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg>菜園廣播電臺</a></figcaption>
+  </figure>
+
+  <p class="bot-lead">菜園廣播附的小遊戲。一人五格，<code>/種菜</code> 隨機給你一種菜，每天最多澆十次水，澆滿那格就能收。進度跟著 Discord 帳號走，換伺服器也還在。</p>
+
+  <div class="bot-cta">
+    <a class="btn" href="https://discord.gg/2vAfyc8fkt" target="_blank" rel="noopener">加入菜園宇宙DC<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <small>機器人住在這個伺服器裡，進來就能種。在輸入框打一個斜線，清單會自己跳出來。</small>
+  </div>
+
+  <div class="bot-groups">
+    <div class="bot-group is-leaf">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg>四個指令</h3>
+      <dl>
+        <dt>/種菜</dt>
+        <dd>隨機種一棵到空格子。一人五格，滿了要先收成才能再種。</dd>
+        <dt>/澆水 &lt;格子&gt;</dt>
+        <dd>澆其中一格，每人每天 10 次。格子有自動完成，看得到那格種什麼、澆到第幾次。</dd>
+        <dt>/收菜 &lt;格子&gt;</dt>
+        <dd>收澆滿的那格，收完空出來可以再種。</dd>
+        <dt>/菜園</dt>
+        <dd>五格現況、今天還剩幾次澆水、每種菜收過幾棵。只有自己看得到。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group is-tomato">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg>七種菜，照澆水次數分三級</h3>
+      <dl>
+        <dt>澆 3 次</dt>
+        <dd>🌱 小白菜、🥔 馬鈴薯。長得快，種下去很快就能收。</dd>
+        <dt>澆 4 次</dt>
+        <dd>🥦 青花菜、🥕 紅蘿蔔、🍆 茄子。</dd>
+        <dt>澆 5 次</dt>
+        <dd>🥬 高麗菜、🌽 玉米。最花時間的兩種。</dd>
+      </dl>
+      <p>種什麼是隨機的，抽到哪種就決定你要照顧它多久。</p>
+    </div>
+
+    <div class="bot-group is-carrot">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>幾件要知道的事</h3>
+      <dl>
+        <dt>澆水次數每天重來</dt>
+        <dd>跨日就回到 10 次，照台北時間算。</dd>
+        <dt>五格滿了就不能種</dt>
+        <dd>先收掉一格空出位置。</dd>
+        <dt>只有自己看得到</dt>
+        <dd>四個指令的回覆都只有你看得到，不會洗頻道。</dd>
+        <dt>採收統計一種菜一欄</dt>
+        <dd>收過的每種菜分開記，看得出還缺哪幾種沒收過。</dd>
+      </dl>
+    </div>
+  </div>
+
+  <p class="bot-note"><strong>進度存在菜菜子的試算表裡。</strong>五個格子、澆水次數和採收統計都記在「菜園」那一頁，跟著 Discord 帳號走。在 Discord 裡打 /說明 可以看機器人的所有指令。</p>
 </template>
 
 <!-- 卿卿我我 HTML 的用途說明：VIBE程式那張卡片點下去，整塊搬進燈箱。
@@ -2080,6 +2143,7 @@
   }
 
   document.getElementById('bot-open').addEventListener('click', () => openTemplateGuide('菜園廣播', 'bot-guide'));
+  document.getElementById('garden-open').addEventListener('click', () => openTemplateGuide('種菜', 'garden-guide'));
   document.getElementById('skill-open').addEventListener('click', () => openTemplateGuide('卿卿我我 HTML', 'skill-guide'));
   document.getElementById('mymi-open').addEventListener('click', () => openTemplateGuide('MYMI HTML', 'mymi-guide'));
   document.getElementById('caveduck-open').addEventListener('click', () => openTemplateGuide('鴨答 HTML', 'caveduck-guide'));
