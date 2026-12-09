@@ -980,6 +980,8 @@
           <div class="card"><span class="tag">Skill</span><h3>卿卿我我 HTML</h3><p>給 Claude 用的 skill。照實測規則寫出能直接貼進卿卿我我的角色頁 HTML。</p><button type="button" class="btn" id="skill-open" aria-haspopup="dialog">看用途說明<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <!-- MYMI HTML：點「看用途說明」把 #mymi-guide 的內容倒進燈箱；skill 本體放在 skills/mymi-html -->
           <div class="card"><span class="tag">Skill</span><h3>MYMI HTML</h3><p>給 Claude 用的 skill。照實測規則寫出能直接貼進 MYMI 詳細說明欄位的 HTML。</p><button type="button" class="btn" id="mymi-open" aria-haspopup="dialog">看用途說明<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <!-- 鴨答 HTML：點「看用途說明」把 #caveduck-guide 的內容倒進燈箱；skill 本體放在 skills/caveduck-html -->
+          <div class="card"><span class="tag">Skill</span><h3>鴨答 HTML</h3><p>給 Claude 用的 skill。照實測規則寫出能直接貼進鴨答介紹欄的 HTML。</p><button type="button" class="btn" id="caveduck-open" aria-haspopup="dialog">看用途說明<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <!-- 菜園廣播：點「看功能介紹」把 #bot-guide 的內容倒進燈箱 -->
           <div class="card"><span class="tag">機器人</span><h3>菜園廣播</h3><p>菜園宇宙的 Discord 機器人。發公告、查角色卡、送授權申請。</p><button type="button" class="btn" id="bot-open" aria-haspopup="dialog">看功能介紹<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <div class="card"><span class="tag">工具</span><h3>程式 C</h3><p>用途說明</p><a class="btn" href="#">開啟<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
@@ -1268,6 +1270,94 @@
   </div>
 
   <p class="bot-note"><strong>MYMI 改版後可能會變。</strong>這份規則是 2026 年 12 月在詳細說明欄位的預覽裡測出來的，發布後的頁面跟預覽有沒有差別，還沒確認。標成「未測」的寫法，要用之前先做測試卡貼進預覽確認。</p>
+</template>
+
+<!-- 鴨答 HTML 的用途說明：VIBE程式那張卡片點下去，整塊搬進燈箱。
+     完整說明在 skills/caveduck-html/README.md（GitHub 上會直接顯示），這裡只放重點 -->
+<template id="caveduck-guide">
+  <figure class="bot-hero">
+    <img src="skills/caveduck-html/docs/hero.webp" alt="三支手機畫面：夜間郵務士聞雁書的介紹頁、潮間帶標本師殷照微的介紹頁、頂樓鐘錶匠柯望春的介紹頁" width="1600" height="1000" loading="lazy" draggable="false">
+    <figcaption><a href="https://github.com/kimmchii-app/kimmchii-app.github.io/tree/main/skills/caveduck-html" target="_blank" rel="noopener" aria-label="在 GitHub 上看 caveduck-html"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>caveduck-html</a></figcaption>
+  </figure>
+
+  <p class="bot-lead">請 Claude 寫要貼進鴨答角色頁「使用者說明（介紹）」欄位的 HTML 時，它會照實際貼進去測出來的規則寫：樣式全部寫在標籤上，只用鴨答留得住的那十種標籤，寫完再用附的腳本檢查一遍。圖中的角色都是測試用的虛構範例。</p>
+
+  <div class="bot-cta">
+    <a class="btn" href="https://github.com/kimmchii-app/kimmchii-app.github.io/tree/main/skills/caveduck-html" target="_blank" rel="noopener">到 GitHub 看<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn is-ghost" href="skills/caveduck-html.skill" download>下載 .skill 檔<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+    <small>GitHub 上有完整的規則、支援清單、測試卡和檢查腳本。.skill 是打包好的檔案，可以直接上傳到 Claude。</small>
+  </div>
+
+  <figure class="skill-shot">
+    <img src="skills/caveduck-html/docs/before-after.webp" alt="左邊是標籤被拿掉後的畫面，人物檔案和條列都黏成一整段；右邊是改寫後的版本，表格、編號和引用都回來了" width="1600" height="1120" loading="lazy" draggable="false">
+    <figcaption>左邊是模擬貼進鴨答後的畫面：樣式寫在 &lt;style&gt; 裡，整段被拿掉；&lt;table&gt; 和 &lt;ol&gt; 也被拿掉，儲存格和條列的文字黏成一整段，「身高178 公分班別晚上十點到清晨五點」就是這樣來的。右邊照規則改寫，表格用 div 排成兩欄，條列自己加編號，版面就回來了。</figcaption>
+  </figure>
+
+  <div class="bot-groups">
+    <div class="bot-group is-tomato">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg>用平常的話說就好</h3>
+      <dl>
+        <dt>「幫我把這份角色設定做成鴨答的介紹欄」</dt>
+        <dd>整理素材、樣式全部寫在標籤上，清單和表格交給 Markdown，跑完檢查再用手機寬度預覽。</dd>
+        <dt>「貼進鴨答之後樣式整個不見」</dt>
+        <dd>找出被拿掉的 &lt;style&gt; 和 class，改寫到每個標籤的 style 上。</dd>
+        <dt>「畫面上多出一串黏在一起的字」</dt>
+        <dd>那是用了十種以外的標籤。標籤被拿掉，裡面的文字留了下來，換成 div 或 Markdown。</dd>
+        <dt>「把卿卿我我的角色頁搬到鴨答」</dt>
+        <dd>拆掉收合、動畫和自訂字型，清單、表格改用 Markdown，樣式從 &lt;style&gt; 搬到標籤上。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group is-leaf">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>它會照這五條規則寫</h3>
+      <dl>
+        <dt>最多 15,000 字元</dt>
+        <dd>標籤、inline 樣式、內嵌圖片的 base64 都算在內。三個平台裡上限最小的。</dd>
+        <dt>不能用 &lt;style&gt; 區塊</dt>
+        <dd>整段會被拿掉，所有 class 跟著失效。樣式一律寫在每個標籤的 style 屬性上。</dd>
+        <dt>沒有選擇器</dt>
+        <dd>@media、:hover、動畫、::before 都做不到。窄螢幕版面靠 flex-wrap 和百分比寬度。CSS 屬性本身沒有限制。</dd>
+        <dt>只有十種標籤能用</dt>
+        <dd>div、span、br、p、h1 到 h6、strong、em、hr、a、img。其他的會被拿掉，而且裡面的文字會留下來黏成一行。</dd>
+        <dt>標籤不夠用就交給 Markdown</dt>
+        <dd>列表、編號、表格、程式碼區塊、標題、分隔線都可用，寫在有樣式的 div 裡面也有效，只有 &gt; 引用不行。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group is-bloom">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>附檢查腳本</h3>
+      <dl>
+        <dt>python scripts/check_html.py 檔案.html</dt>
+        <dd>算字數，列出會被鴨答拿掉的標籤和還沒測過的寫法，每一條都附上改用什麼寫法。只用 Python 標準函式庫，不必另外安裝套件。</dd>
+      </dl>
+      <figure class="skill-shot">
+        <img src="skills/caveduck-html/docs/checker.webp" alt="檢查腳本的輸出：broken.html 有 6 個錯誤，fixed.html 沒有錯誤" width="2360" height="1120" loading="lazy" draggable="false">
+      </figure>
+    </div>
+
+    <div class="bot-group is-carrot">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>安裝</h3>
+      <dl>
+        <dt>Claude Code</dt>
+        <dd>把 caveduck-html 資料夾放進 <code>~/.claude/skills/</code>，重開後提到鴨答的 HTML 就會自動套用，也可以輸入 <code>/caveduck-html</code> 直接叫用。</dd>
+        <dt>Claude 網頁版、桌面 App</dt>
+        <dd>下載 .skill 檔，到 Claude 設定裡管理 Skills 的地方上傳。只接受 .zip 時，把副檔名改成 .zip。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>回報問題、提出修改</h3>
+      <dl>
+        <dt>GitHub Issues</dt>
+        <dd><a href="https://github.com/kimmchii-app/kimmchii-app.github.io/issues/new?title=%5Bcaveduck-html%5D%20&amp;body=%E6%83%B3%E5%9B%9E%E5%A0%B1%E7%9A%84%E6%98%AF%EF%BC%9A%EF%BC%88%E9%8C%AF%E8%AA%A4%E3%80%81%E6%96%B0%E7%9A%84%E6%B8%AC%E8%A9%A6%E7%B5%90%E6%9E%9C%E6%88%96%E4%BF%AE%E6%94%B9%E5%BB%BA%E8%AD%B0%EF%BC%89%0A%0A%E7%94%A8%E5%88%B0%E7%9A%84%E5%AF%AB%E6%B3%95%EF%BC%9A%0A%E5%9C%A8%E9%B4%A8%E7%AD%94%E7%9A%84%E4%BB%8B%E7%B4%B9%E6%AC%84%E7%9C%8B%E5%88%B0%E7%9A%84%E7%B5%90%E6%9E%9C%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E8%A3%9D%E7%BD%AE%E5%92%8C%E7%80%8F%E8%A6%BD%E5%99%A8%EF%BC%9A%0A" target="_blank" rel="noopener">開一則新的 issue</a>，標題會自動加上 [caveduck-html]。需要 GitHub 帳號。</dd>
+        <dt>私訊</dt>
+        <dd>Threads <a href="https://www.threads.com/@kimmchii.obg" target="_blank" rel="noopener">@kimmchii.obg</a>。</dd>
+      </dl>
+      <p>回報鴨答測試結果時，請附上用到的寫法、在介紹欄看到的結果，以及使用的裝置和瀏覽器。</p>
+    </div>
+  </div>
+
+  <p class="bot-note"><strong>鴨答改版後可能會變。</strong>這份規則是 2026 年在角色頁的介紹欄測出來的。標成「未測」的寫法，要用之前先做測試卡貼進介紹欄確認。另外，&lt;img&gt; 的 width、height 在圖片載不到時會照樣佔位，網址還沒上線就先貼，後面的內容會被擠到捲軸下面，看起來像整段消失。</p>
 </template>
 
 <dialog class="copybox" id="copybox" aria-labelledby="copybox-title">
@@ -1992,6 +2082,7 @@
   document.getElementById('bot-open').addEventListener('click', () => openTemplateGuide('菜園廣播', 'bot-guide'));
   document.getElementById('skill-open').addEventListener('click', () => openTemplateGuide('卿卿我我 HTML', 'skill-guide'));
   document.getElementById('mymi-open').addEventListener('click', () => openTemplateGuide('MYMI HTML', 'mymi-guide'));
+  document.getElementById('caveduck-open').addEventListener('click', () => openTemplateGuide('鴨答 HTML', 'caveduck-guide'));
 
   const contactOpen = document.getElementById('contact-open');
   const licenceOpen = document.getElementById('licence-open');
