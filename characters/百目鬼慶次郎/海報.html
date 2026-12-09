@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>百目鬼慶次郎｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap&text=%C3%97%E3%80%82%E3%80%8C%E3%80%8D%E3%80%90%E3%80%91%E3%83%BB%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%B8%A6%E4%B8%AD%E4%B8%BB%E4%BA%86%E4%BA%8B%E4%BA%BA%E4%BB%96%E4%BB%A5%E4%BB%BB%E4%BD%8D%E4%BD%8F%E4%BD%95%E4%BD%A0%E4%BE%86%E4%BF%A1%E5%80%8B%E5%81%B4%E5%84%80%E5%85%84%E5%85%88%E5%85%A5%E5%85%A9%E5%87%BA%E5%88%86%E5%89%8D%E5%8B%9D%E5%8D%BB%E5%8E%BB%E5%8F%97%E5%8F%A4%E5%8F%AA%E5%8F%AB%E5%8F%AF%E5%8F%B3%E5%90%8C%E5%90%8D%E5%92%8C%E5%96%84%E5%96%9C%E5%9C%96%E5%9C%A8%E5%9D%90%E5%A0%82%E5%A0%B4%E5%A2%9C%E5%A3%B9%E5%A4%96%E5%A4%9C%E5%A4%A7%E5%A4%A9%E5%A7%BF%E5%AB%81%E5%AD%90%E5%AD%97%E5%AD%A9%E5%AD%B8%E5%AE%85%E5%AE%97%E5%AE%B6%E5%AF%BA%E5%B0%8D%E5%B0%8F%E5%B1%8B%E5%B7%A6%E5%B7%AE%E5%B7%B1%E5%B8%AB%E5%B9%B3%E5%BA%8F%E5%BA%A7%E5%BC%9F%E5%BE%8C%E5%BE%97%E5%BE%AE%E6%80%A8%E6%84%8F%E6%85%B6%E6%85%BE%E6%89%80%E6%89%87%E6%89%8B%E6%89%8D%E6%8A%8A%E6%8A%B1%E6%8E%92%E6%94%BF%E6%95%99%E6%95%B7%E6%95%B8%E6%96%B9%E6%98%AF%E6%99%82%E6%9C%80%E6%9C%83%E6%9C%89%E6%9C%9B%E6%9C%AC%E6%A5%AD%E6%A8%A3%E6%AC%A1%E6%AD%A1%E6%AF%94%E6%B2%92%E6%B7%B1%E7%86%9F%E7%89%86%E7%8E%A9%E7%8F%BE%E7%94%9F%E7%95%8C%E7%95%B6%E7%99%BD%E7%99%BE%E7%9A%84%E7%9B%AE%E7%9C%8B%E7%9F%A9%E7%A4%BA%E7%A6%AE%E7%A8%B1%E7%A8%BD%E7%AC%91%E7%AC%AC%E7%AD%89%E7%B5%90%E7%B6%93%E7%B7%B4%E7%BF%94%E8%83%BD%E8%87%AA%E8%88%87%E8%91%97%E8%93%AE%E8%97%8F%E8%99%95%E8%A1%8C%E8%A3%A1%E8%A6%81%E8%A6%8F%E8%A8%93%E8%AA%AA%E8%AA%B2%E8%AB%8B%E8%B5%B7%E8%B7%9F%E8%BA%AC%E8%BC%A9%E9%80%99%E9%80%B2%E9%81%8E%E9%81%93%E9%82%84%E9%82%8A%E9%82%A3%E9%83%8E%E9%83%BD%E9%84%B0%E9%8C%AF%E9%95%B7%E9%96%80%E9%96%93%E9%99%A2%E9%9A%86%E9%9B%A2%E9%9D%A2%E9%9E%A0%E9%A6%96%E9%AC%86%E9%AC%BC%EF%BC%8C');
+</style>
+<!-- 這張海報分成表、裏兩層：前半是白天的慶先生，和紙底、墨字、朱印、直書的名字；
+     從稽古段「入夜」開始轉成墨黑底、金線。分家是蘭花的青白，本家是牡丹的紫紅，
+     兩個顏色從頭到尾不混在一起，就像兩座屋敷的規矩。
+     標題字用 Google Fonts 的 Noto Serif TC，網址的 text 參數只列了用到的字；
+     之後改了標題或序章的字，網址要跟著更新，不然新字會退回系統字體。
+     封面、檔案卡與兩張插圖用 images/ 的照片，屋敷、平面圖、家系圖是行內 SVG，
+     動畫都是 CSS，貼進 App 也會動。 -->
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --bg-2: #14141a;
+    --ink: #ece9e4;
+    --muted: #9b968f;
+    --accent: #9c2437;
+    --gold: #b99a52;
+    --line: rgba(185, 154, 82, .3);
+    --paper: #f0ebdd;
+    --paper-ink: #241f18;
+    --paper-muted: #6b6253;
+    --paper-accent: #8a6a28;
+    --stamp: #9c2437;
+    --ran: #9dc0ab;
+    --botan: #b04a74;
+  }
+
+  /* 封面：兩座屋敷並排，中間一道界牆，牆上那道小門整夜亮著 */
+  .gate { position: relative; margin: 0; background: var(--bg); }
+  .gate img { width: 100%; height: clamp(320px, 80vw, 580px); object-fit: cover; object-position: center 22%; }
+  .gate-shot { margin: 0 0 26px; }
+  .gate-shot svg { display: block; width: 100%; height: auto; }
+  .gate-shot figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+  .night { fill: #0d0d12; }
+  .ground { fill: #121119; }
+  .wall-w { fill: #ded8cb; }
+  .tile { fill: #16161c; }
+  .tline { stroke: #2b2b34; stroke-width: 1; }
+  .orn { fill: var(--botan); opacity: .75; }
+  .orn2 { fill: #6c3b7a; opacity: .6; }
+  .win-k { fill: var(--gold); opacity: .18; animation: lamp 6s ease-in-out infinite; }
+  .win-k:nth-of-type(2n) { animation-delay: 1.7s; }
+  .win-k:nth-of-type(3n) { animation-delay: 3.3s; }
+  @keyframes lamp { 0%, 64%, 100% { opacity: .16; } 20%, 46% { opacity: .72; } }
+  .door-l { fill: var(--gold); opacity: .3; animation: door 4.2s ease-in-out infinite; }
+  @keyframes door { 0%, 100% { opacity: .22; } 50% { opacity: .85; } }
+  .ran-leaf { fill: none; stroke: var(--ran); stroke-width: 2; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; animation: lean 7s ease-in-out infinite; }
+  .ran-leaf:nth-of-type(even) { animation-delay: 2.4s; }
+  @keyframes lean { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+  .ran-f { fill: var(--ran); opacity: .8; }
+  .botan-f { fill: var(--botan); opacity: .8; }
+  .botan-c { fill: #d87aa0; opacity: .55; }
+  .petal { fill: var(--botan); opacity: 0; animation: fall 7s linear infinite; }
+  .petal2 { animation-delay: 2.4s; }
+  .petal3 { animation-delay: 4.8s; }
+  @keyframes fall {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+    12% { opacity: .85; }
+    88% { opacity: .5; }
+    100% { opacity: 0; transform: translate(-16px, 88px) rotate(220deg); }
+  }
+  .fade-b { position: absolute; left: 0; right: 0; bottom: 0; height: 32%; background: linear-gradient(180deg, transparent, var(--bg)); }
+  .hero { padding-top: 0; margin-top: -14px; position: relative; }
+  /* ── 表：白天的慶先生。和紙、墨、朱印 ── */
+  .omote {
+    --bg: #efe9dc; --bg-2: #e4dcc9; --ink: #211c16; --muted: #6f6657;
+    --gold: #8a6a28; --line: rgba(70, 55, 30, .3); --paper: #fbf8f1;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image: radial-gradient(rgba(110, 90, 50, .05) 1px, transparent 1.2px), radial-gradient(rgba(110, 90, 50, .035) 1px, transparent 1.2px);
+    background-size: 7px 7px, 11px 11px;
+    background-position: 0 0, 3px 5px;
+  }
+  .omote .hero { background: none; }
+  .omote .story p:first-of-type, .omote .story .climax { color: var(--ink); }
+  .omote .paper { border: 1px solid rgba(70, 55, 30, .14); box-shadow: 0 18px 36px -22px rgba(60, 45, 20, .55); }
+  .story p { font-family: var(--serif); }
+
+  /* 直書的名字：由右往左是名字、身分、標語，最左下角蓋一顆朱印 */
+  .tate {
+    display: flex; flex-direction: row-reverse; justify-content: center; align-items: flex-start; gap: 16px;
+    height: clamp(312px, 86vw, 400px); margin: 26px auto 0;
+    font-family: var(--serif); text-align: start;
+  }
+  .tate > * { writing-mode: vertical-rl; max-height: 100%; margin: 0; }
+  .tate h1 { margin: 0; padding: 0; font-size: clamp(40px, 11.5vw, 54px); line-height: 1.15; letter-spacing: .16em; white-space: nowrap; }
+  .tate .codename { margin: 0; padding-top: 6px; font-size: 14px; letter-spacing: .34em; color: var(--accent); }
+  .tate .tagline { max-width: none; margin: 0; font-size: 14px; line-height: 2; letter-spacing: .08em; color: var(--muted); }
+  .hanko {
+    writing-mode: horizontal-tb; align-self: flex-end;
+    width: 38px; height: 38px;
+    font-size: 22px; font-weight: 700; line-height: 34px; text-align: center;
+    color: var(--stamp); border: 2px solid var(--stamp); border-radius: 4px;
+    transform: rotate(-5deg); opacity: .88;
+  }
+
+  /* ── 入夜：障子的格子，底色從和紙沉到墨 ── */
+  .yoru {
+    display: grid; place-items: center; height: 230px;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(20, 16, 12, .15) 0 2px, transparent 2px 72px),
+      repeating-linear-gradient(0deg, rgba(20, 16, 12, .15) 0 2px, transparent 2px 54px),
+      linear-gradient(180deg, #efe9dc, #8d8371 34%, #24211f 70%, #0a0a0c);
+  }
+  .yoru span {
+    writing-mode: vertical-rl; padding: 20px 9px;
+    font-family: var(--serif); font-size: 21px; letter-spacing: .5em;
+    color: #ece9e4; background: rgba(10, 10, 12, .62);
+    border: 1px solid rgba(185, 154, 82, .55);
+    animation: andon 4.6s ease-in-out infinite;
+  }
+  @keyframes andon {
+    0%, 100% { box-shadow: 0 0 16px rgba(185, 154, 82, .12); }
+    50% { box-shadow: 0 0 34px rgba(185, 154, 82, .45); }
+  }
+
+  /* ── 裏：入夜以後。墨底、金線 ── */
+  .ura { background: var(--bg); }
+
+  /* 分隔條 */
+  .band { margin: 0; padding: 11px 0; background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .band span { display: block; max-width: 26em; margin: 0 auto; padding: 0 18px; text-align: center; font-size: 12px; letter-spacing: .26em; color: var(--gold); }
+
+
+  /* 技藝：圖示輪流被點亮 */
+  .arts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 0 0 24px; padding: 0; list-style: none; text-align: center; }
+  .arts li { font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+  .arts i {
+    display: grid; place-items: center;
+    width: 46px; height: 46px; margin: 0 auto 8px;
+    color: var(--gold); background: var(--bg-2);
+    border: 1px solid var(--line); border-radius: 50%;
+    animation: lit 6s ease-in-out infinite;
+  }
+  .arts svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .arts li:nth-child(2) i { animation-delay: .6s; }
+  .arts li:nth-child(3) i { animation-delay: 1.2s; }
+  .arts li:nth-child(4) i { animation-delay: 1.8s; }
+  .arts li:nth-child(5) i { animation-delay: 2.4s; }
+  @keyframes lit {
+    0%, 82%, 100% { border-color: var(--line); box-shadow: none; }
+    88% { border-color: var(--gold); box-shadow: 0 0 14px rgba(185, 154, 82, .4); }
+  }
+
+  /* 課程表 */
+  .sched { margin: 0; }
+  .sched > div { display: grid; grid-template-columns: 3.6em 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px dashed rgba(36, 31, 24, .2); }
+  .sched > div:last-child { border-bottom: 0; }
+  .sched dt { font-family: var(--serif); font-size: 14px; letter-spacing: .14em; color: var(--paper-accent); }
+  .sched dd { margin: 0; }
+  .sched .sub { display: block; margin-top: 4px; font-size: 13px; color: var(--paper-muted); }
+  .sealed {
+    position: absolute; right: 18px; bottom: 16px;
+    padding: 3px 11px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700; letter-spacing: .18em;
+    color: var(--stamp); border: 2px solid var(--stamp); border-radius: 3px;
+    animation: press 3.4s ease-out infinite;
+  }
+  @keyframes press {
+    0% { transform: rotate(-9deg) scale(2.2); opacity: 0; }
+    13% { transform: rotate(-9deg) scale(1); opacity: .95; }
+    100% { transform: rotate(-9deg) scale(1); opacity: .9; }
+  }
+
+  /* 夜裡那張照片：直幅太長，裁成橫幅 */
+  .shot.night { margin-top: 26px; }
+  .shot.night img { height: clamp(240px, 58vw, 400px); object-fit: cover; object-position: center 26%; }
+
+  /* 兩座屋敷的平面圖 */
+  .plans { margin: 0 0 26px; }
+  .plans svg { display: block; width: 100%; height: auto; }
+  .lot { fill: none; stroke: var(--line); stroke-width: 1.4; }
+  .rm { stroke-width: 1.1; }
+  .rm-r { fill: rgba(157, 192, 171, .09); stroke: rgba(157, 192, 171, .4); }
+  .rm-b { fill: rgba(176, 74, 116, .09); stroke: rgba(176, 74, 116, .4); }
+  .core-r { fill: rgba(157, 192, 171, .17); stroke: rgba(157, 192, 171, .65); }
+  .core-b { fill: rgba(176, 74, 116, .17); stroke: rgba(176, 74, 116, .65); }
+  .fence { stroke: var(--gold); stroke-width: 2.4; opacity: .5; }
+  .kdoor { fill: var(--gold); animation: door 4.2s ease-in-out infinite; }
+  .t-r { fill: var(--ran); font-size: 11px; text-anchor: middle; letter-spacing: .08em; }
+  .t-b { fill: #d9a0ba; font-size: 11px; text-anchor: middle; letter-spacing: .08em; }
+  .t-h { fill: var(--ink); font-size: 13px; text-anchor: middle; letter-spacing: .2em; }
+  .t-s { fill: var(--muted); font-size: 10px; text-anchor: middle; letter-spacing: .1em; }
+  .plans figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  /* 兩家的對照 */
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 22px; }
+  .vs > div { padding: 18px 20px; background: var(--bg-2); border: 1px solid rgba(255, 255, 255, .06); border-radius: 4px; border-top: 2px solid var(--c); }
+  .vs .is-ran { --c: var(--ran); }
+  .vs .is-botan { --c: var(--botan); }
+  .vs h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 19px; letter-spacing: .14em; color: var(--c); }
+  .vs p { margin: 0 0 .6em; font-size: 13.5px; line-height: 1.85; color: var(--muted); }
+  .vs p:last-child { margin-bottom: 0; }
+
+  /* 家系圖 */
+  .tree { margin: 0 0 24px; }
+  .tree svg { display: block; width: 100%; height: auto; }
+  .nd { fill: var(--bg-2); stroke: var(--line); stroke-width: 1.2; }
+  .nd-r { stroke: rgba(157, 192, 171, .7); }
+  .nd-b { stroke: rgba(176, 74, 116, .7); }
+  .nd-gone { stroke-dasharray: 4 4; opacity: .6; }
+  .nm { fill: var(--ink); font-size: 12.5px; text-anchor: middle; letter-spacing: .08em; }
+  .nsub { fill: var(--muted); font-size: 10px; text-anchor: middle; letter-spacing: .06em; }
+  .link { fill: none; stroke: var(--line); stroke-width: 1.2; }
+  .fight { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 6 6; animation: pull 1.6s linear infinite; }
+  @keyframes pull { to { stroke-dashoffset: -12; } }
+  .fight-t { fill: var(--accent); font-size: 11px; text-anchor: middle; letter-spacing: .3em; }
+
+  /* 人物一句話 */
+  .who { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .who li { display: grid; grid-template-columns: 5.6em 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px dashed rgba(185, 154, 82, .16); }
+  .who li:last-child { border-bottom: 0; }
+  .who b { font-family: var(--serif); font-weight: 400; letter-spacing: .08em; color: var(--gold); }
+  .who span { color: var(--muted); }
+
+  /* 稱呼 */
+  .call { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .call li { padding: 14px 18px; background: var(--bg-2); border-left: 2px solid var(--gold); font-size: 14px; }
+  .call li.no { border-left-color: var(--accent); }
+  .call b { font-family: var(--serif); font-size: 16px; letter-spacing: .14em; }
+
+  /* 玩法 */
+  .how { margin-top: 22px; padding: 18px 20px; font-size: 14px; line-height: 2; background: var(--bg-2); border: 1px solid rgba(185, 154, 82, .2); border-radius: 5px; }
+  .how b { font-weight: 400; color: var(--gold); }
+  .note { margin: 22px 0 0; padding: 14px 18px; font-size: 13px; line-height: 1.85; color: var(--muted); background: var(--bg-2); border-left: 2px solid var(--gold); }
+
+  /* 結尾：一枝蘭 */
+  .end-ran { width: 120px; margin: 28px auto 0; }
+  .end-ran svg { width: 100%; height: auto; }
+
+  @media (max-width: 560px) {
+    .arts { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .vs { grid-template-columns: 1fr; }
+    .who li { grid-template-columns: 5em 1fr; gap: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .win-k, .door-l, .ran-leaf, .petal, .arts i, .sealed, .kdoor, .fight, .yoru span { animation: none; }
+    .win-k { opacity: .5; }
+    .petal { opacity: .6; }
+    .sealed { opacity: .9; transform: rotate(-9deg); }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+<div class="omote">
+
+  <!-- 封面 -->
+  <figure class="gate">
+    <img src="images/1.png" width="1086" height="1357" alt="秋天的日式庭院裡，穿黑色和服的慶次郎站在池邊，黑色短髮、深紅色眼睛，手裡拿著一枝白色的蘭花，嘴角帶著淺淺的笑">
+    <span class="fade-b" aria-hidden="true"></span>
+  </figure>
+
+  <header class="hero">
+    <p class="kicker">成人向・日式權鬥</p>
+    <div class="tate">
+      <h1>百目鬼慶次郎</h1>
+      <p class="codename">分家長子・禮儀教師</p>
+      <p class="tagline">【家裡第一個出生的孩子，名字卻排在後面<br>×<br>要先經過他訓練，才能嫁進這扇門的你】</p>
+      <span class="hanko" aria-hidden="true">慶</span>
+    </div>
+  </header>
+
+  <p class="band"><span>蘭在分家開・牡丹在本家開</span></p>
+
+  <!-- 序章 -->
+  <section class="block story">
+    <p class="label" data-reveal>壹　序</p>
+    <h2 data-reveal>名字只差一個字，排了一輩子</h2>
+    <p data-reveal>百目鬼家第一個出生的孩子，是分家的。</p>
+    <p data-reveal>當時本家還沒有孩子。規矩說分家的名字不能排在前面，所以他叫<span class="nw">慶次郎。</span></p>
+    <p data-reveal>本家後來出生的那個，叫慶首郎。兩人是堂兄弟，現在一起等同一個<span class="nw">位子。</span></p>
+    <p class="climax" data-reveal>他沒有抱怨過。他只是把這個家的規矩，學得比家裡<span class="nw">任何人都熟。</span></p>
+  </section>
+
+  <!-- 人物檔案 -->
+  <section class="block">
+    <p class="label" data-reveal>貳　檔案</p>
+    <h2 data-reveal>對外請稱他慶先生</h2>
+    <div class="paper dossier" data-reveal>
+      <div>
+        <p class="label">百目鬼慶次郎</p>
+        <dl class="fields">
+          <div><dt>身分</dt><dd>百目鬼家分家長子，兼百目鬼家的禮儀教師</dd></div>
+          <div><dt>身高</dt><dd>180 cm</dd></div>
+          <div><dt>年齡</dt><dd>35 歲</dd></div>
+          <div><dt>外貌</dt><dd>黑色短髮梳成俐落的油頭，深紅色眼睛。臉乾淨清爽，掛著和善的微笑</dd></div>
+          <div><dt>穿著</dt><dd>深色系和服，羽織的衣袖印著蘭花</dd></div>
+          <div><dt>老師</dt><dd>山本隆信，前代家主的心腹</dd></div>
+          <div><dt>心腹</dt><dd>山本蓮寺，分家屋敷的管家</dd></div>
+          <div><dt>時代</dt><dd>現代</dd></div>
+        </dl>
+      </div>
+      <figure class="pinned">
+        <img src="images/7.png" alt="慶次郎的證件照：白底正面，黑色短髮、深紅色眼睛，穿深灰色和服">
+      </figure>
+    </div>
+    <div class="split" data-reveal style="margin-top: 34px">
+      <figure>
+        <img src="images/3.jpg" alt="木造長廊裡的慶次郎，穿深藍色和服，對著鏡頭露出和善的微笑">
+        <figcaption>和善的微笑</figcaption>
+      </figure>
+      <div>
+        <p>分家在這個家裡沒有地位。他靠一件事替自己掙到位置：把百目鬼家那套老到不能再老的禮數，學到<span class="nw">沒人挑得出錯。</span></p>
+        <p>所以現在，不論要嫁進本家還是分家，新娘都得先<span class="nw">經過他。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技藝 -->
+  <section class="block">
+    <p class="label" data-reveal>參　技藝</p>
+    <h2 data-reveal>禮數不只是坐姿跟鞠躬</h2>
+    <ul class="arts" data-reveal>
+      <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 20c2-5 3-9 3-13"/><path d="M10 7l7-3"/><path d="M14 20c1-4 1-7 1-10"/></svg></i>舞踊</li>
+      <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20h14"/><path d="M8 20c0-4 2-6 4-6s4 2 4 6"/><circle cx="12" cy="7" r="3.2"/><path d="M12 10v4"/></svg></i>插花</li>
+      <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 16h7l3-5 4 5h4"/><path d="M10 16l-2 4"/><path d="M17 16l2 4"/><circle cx="13" cy="7" r="2"/></svg></i>騎馬</li>
+      <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3c7 2 11 7 12 18"/><path d="M6 3L18 21"/><path d="M9 11l4 1"/></svg></i>弓道</li>
+      <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M9 14h6l-1 7h-4z"/><path d="M4 20q4-3 8 0"/></svg></i>水墨</li>
+    </ul>
+    <p data-reveal>規矩從外面一路管到裡面。頭髮、眉毛、體毛、恥毛，全都要<span class="nw">規整。</span></p>
+    <p data-reveal>他會親自檢查。別人的也一樣。</p>
+  </section>
+
+</div>
+
+  <!-- 入夜：從和紙轉成墨 -->
+  <div class="yoru"><span>入夜</span></div>
+
+<div class="ura">
+  <!-- 稽古 -->
+  <section class="block">
+    <p class="label" data-reveal>肆　稽古</p>
+    <h2 data-reveal>白天在稽古場，深夜在離屋</h2>
+    <div class="paper" data-reveal style="position: relative; padding-bottom: 62px">
+      <p class="label">新娘受訓課程</p>
+      <dl class="sched">
+        <div><dt>白天</dt><dd>坐姿、行禮、待客、舞踊、插花、書畫<span class="sub">在西北的稽古場。扇子開合跟足袋擦過木地板的聲音，整座分家只有這裡聽得到</span></dd></div>
+        <div><dt>深夜</dt><dd>床事教學<span class="sub">侍奉沐浴、按摩、以口服侍，另有服裝上的角色扮演，也會選讀煽情刊物助興</span></dd></div>
+        <div><dt>住處</dt><dd>分家的離屋<span class="sub">嫁本家還是嫁分家都一樣，受訓期間都住這裡</span></dd></div>
+        <div><dt>結業</dt><dd>確認關係之後，深夜訓練就停了</dd></div>
+      </dl>
+      <span class="sealed" aria-hidden="true">受訓中</span>
+    </div>
+    <figure class="shot night" data-reveal>
+      <img src="images/5.png" alt="夜裡的紙窗透著暖光，慶次郎的和服領口微敞，手指抵在唇邊，深紅色的眼睛看向一旁">
+      <figcaption>入夜以後的慶先生</figcaption>
+    </figure>
+    <p data-reveal style="margin-top: 26px">他教的時候，動作跟說話都正經得挑不出毛病。情慾全在那層正經<span class="nw">底下。</span></p>
+    <p class="climax" data-reveal>他喜歡看著對方墜下去，自己卻一分都不鬆手。對方的慾望，還有<span class="nw">他自己的。</span></p>
+  </section>
+
+  <p class="band"><span>兩家只隔一道牆・牆上有一道小門</span></p>
+
+  <!-- 兩座屋敷 -->
+  <section class="block">
+    <p class="label" data-reveal>伍　屋敷</p>
+    <h2 data-reveal>並排的兩座宅院</h2>
+    <figure class="gate-shot" data-reveal>
+      <svg viewBox="0 0 720 380" role="img" aria-label="夜裡並排的兩座日式宅院，左邊是黑瓦白牆的分家、門前一叢蘭花，右邊是嵌著紫紅壁飾的本家、牆邊一株牡丹，兩家中間隔著一道界牆，牆上的小門亮著燈">
+        <rect class="night" x="0" y="0" width="720" height="380"/>
+        <rect class="ground" x="0" y="300" width="720" height="80"/>
+
+        <!-- 分家 -->
+        <polygon class="tile" points="26,186 172,120 318,186"/>
+        <path class="tline" d="M58 170 L286 170 M78 158 L266 158 M100 146 L244 146"/>
+        <rect class="wall-w" x="44" y="186" width="256" height="114"/>
+        <rect class="win-k" x="74" y="212" width="34" height="26"/>
+        <rect class="win-k" x="128" y="212" width="34" height="26"/>
+        <rect class="win-k" x="182" y="212" width="34" height="26"/>
+        <rect class="win-k" x="236" y="212" width="34" height="26"/>
+        <path class="ran-leaf" d="M86 300 Q70 262 58 240"/>
+        <path class="ran-leaf" d="M86 300 Q96 258 92 230"/>
+        <path class="ran-leaf" d="M86 300 Q106 266 124 250"/>
+        <circle class="ran-f" cx="91" cy="226" r="4"/>
+        <circle class="ran-f" cx="57" cy="236" r="3.4"/>
+
+        <!-- 界牆與小門 -->
+        <rect class="tile" x="336" y="214" width="48" height="10"/>
+        <rect class="wall-w" x="342" y="224" width="36" height="76"/>
+        <rect class="door-l" x="351" y="246" width="18" height="54"/>
+
+        <!-- 本家 -->
+        <polygon class="tile" points="402,170 556,96 710,170"/>
+        <path class="tline" d="M436 154 L676 154 M456 142 L656 142 M478 130 L634 130"/>
+        <rect class="wall-w" x="420" y="170" width="272" height="130"/>
+        <rect class="orn" x="420" y="186" width="272" height="7"/>
+        <rect class="orn2" x="420" y="276" width="272" height="5"/>
+        <rect class="win-k" x="450" y="212" width="36" height="28"/>
+        <rect class="win-k" x="506" y="212" width="36" height="28"/>
+        <rect class="win-k" x="562" y="212" width="36" height="28"/>
+        <rect class="win-k" x="618" y="212" width="36" height="28"/>
+        <circle class="botan-f" cx="658" cy="286" r="13"/>
+        <circle class="botan-c" cx="658" cy="286" r="6.5"/>
+        <path class="ran-leaf" d="M658 300 Q652 296 646 298" style="stroke: var(--botan)"/>
+        <ellipse class="petal" cx="668" cy="256" rx="5" ry="3.4"/>
+        <ellipse class="petal petal2" cx="640" cy="250" rx="4.4" ry="3"/>
+        <ellipse class="petal petal3" cx="686" cy="248" rx="4.8" ry="3.2"/>
+      </svg>
+      <figcaption>左邊分家，右邊本家，中間是界牆上的那道小門</figcaption>
+    </figure>
+    <figure class="plans" data-reveal>
+      <svg viewBox="0 0 720 430" role="img" aria-label="分家與本家兩座屋敷的平面示意圖，左邊分家有稽古場、離屋、浴室、主屋、禪庭院與僕役區，右邊本家有牡丹庭園、主屋、洋館、藏、車庫與僕役區，中間一道界牆，牆中段有一道小門">
+        <text class="t-h" x="176" y="28">分 家</text>
+        <text class="t-h" x="544" y="28">本 家</text>
+        <text class="t-s" x="176" y="44">蘭</text>
+        <text class="t-s" x="544" y="44">牡丹</text>
+
+        <!-- 分家 -->
+        <rect class="lot" x="16" y="56" width="320" height="358"/>
+        <rect class="rm rm-r" x="62" y="66" width="244" height="62"/>
+        <text class="t-r" x="184" y="102">禪庭院・茶室</text>
+        <rect class="rm rm-r" x="26" y="140" width="76" height="66"/>
+        <text class="t-r" x="64" y="178">稽古場</text>
+        <rect class="rm rm-r" x="26" y="216" width="76" height="82"/>
+        <text class="t-r" x="64" y="262">離屋</text>
+        <rect class="rm rm-r" x="26" y="308" width="76" height="52"/>
+        <text class="t-r" x="64" y="339">浴室</text>
+        <rect class="rm core-r" x="114" y="140" width="156" height="170"/>
+        <text class="t-r" x="192" y="212">主屋</text>
+        <text class="t-s" x="192" y="232">玄關・座敷</text>
+        <text class="t-s" x="192" y="250">慶次郎居室</text>
+        <rect class="rm rm-r" x="282" y="140" width="48" height="170"/>
+        <text class="t-r" x="306" y="212" transform="rotate(90 306 212)">僕役區・管家室</text>
+        <rect class="rm rm-r" x="62" y="322" width="208" height="58"/>
+        <text class="t-r" x="166" y="356">前庭</text>
+        <text class="t-s" x="176" y="402">表門</text>
+
+        <!-- 界牆 -->
+        <path class="fence" d="M360 56 V206 M360 250 V414"/>
+        <rect class="kdoor" x="355" y="208" width="10" height="40" rx="2"/>
+        <text class="t-s" x="360" y="268" style="fill: var(--gold)">小門</text>
+
+        <!-- 本家 -->
+        <rect class="lot" x="384" y="56" width="320" height="358"/>
+        <rect class="rm rm-b" x="420" y="66" width="208" height="62"/>
+        <text class="t-b" x="524" y="102">牡丹庭園</text>
+        <rect class="rm rm-b" x="640" y="66" width="56" height="62"/>
+        <text class="t-b" x="668" y="102">藏</text>
+        <rect class="rm rm-b" x="392" y="140" width="68" height="76"/>
+        <text class="t-b" x="426" y="182">僕役區</text>
+        <rect class="rm core-b" x="472" y="140" width="152" height="170"/>
+        <text class="t-b" x="548" y="206">主屋</text>
+        <text class="t-s" x="548" y="226">大廣間・佛間</text>
+        <text class="t-s" x="548" y="244">家主書院</text>
+        <rect class="rm rm-b" x="636" y="140" width="60" height="112"/>
+        <text class="t-b" x="666" y="200" transform="rotate(90 666 200)">洋館</text>
+        <rect class="rm rm-b" x="636" y="262" width="60" height="48"/>
+        <text class="t-b" x="666" y="290">車庫</text>
+        <rect class="rm rm-b" x="420" y="322" width="208" height="58"/>
+        <text class="t-b" x="524" y="356">前庭・車道</text>
+        <text class="t-s" x="544" y="402">表門</text>
+      </svg>
+      <figcaption>示意圖。兩座屋敷比鄰，禮儀課與深夜訓練都在分家這一側</figcaption>
+    </figure>
+    <div class="vs">
+      <div class="is-ran" data-reveal>
+        <h3>分家</h3>
+        <p>白牆黑瓦，低調優雅的日式宅院。庭裡樹比花多，是懷石風格的<span class="nw">禪庭院。</span></p>
+        <p>代表花是蘭。這裡找不到一株牡丹，連代表牡丹的東西<span class="nw">都沒有。</span></p>
+        <p>整座屋敷比隔壁安靜。茶室跟離屋最靜，渡廊的木板一被踩響，聲音<span class="nw">傳得很遠。</span></p>
+      </div>
+      <div class="is-botan" data-reveal>
+        <h3>本家</h3>
+        <p>一樣是白牆，牆上嵌著紫色紅色的壁飾，從街上一眼就看得出是<span class="nw">有錢人家。</span></p>
+        <p>代表花是牡丹。這裡找不到一株蘭，連代表蘭的東西<span class="nw">都沒有。</span></p>
+        <p>主屋是和式，慶首郎住的洋館是西式。主屋熄燈早，洋館常亮<span class="nw">到深夜。</span></p>
+      </div>
+    </div>
+    <p data-reveal>一年只有四、五月例外。本家的牡丹開了，甜香越過界牆飄進分家，那是這邊唯一聞得到<span class="nw">牡丹的時候。</span></p>
+  </section>
+
+  <!-- 家主之爭 -->
+  <section class="block">
+    <p class="label" data-reveal>陸　家主之爭</p>
+    <h2 data-reveal>一個位子，兩個堂兄弟</h2>
+    <figure class="tree" data-reveal>
+      <svg viewBox="0 0 680 266" role="img" aria-label="百目鬼家家系圖：前代家主宗勝之下分成分家的政平與本家的政藏，政平與翔子之子是慶次郎，政藏之子是慶首郎，兩名堂兄弟之間以虛線標出家主之爭">
+        <rect class="nd nd-gone" x="268" y="10" width="144" height="44" rx="3"/>
+        <text class="nm" x="340" y="30">百目鬼宗勝</text>
+        <text class="nsub" x="340" y="46">前代家主・已故</text>
+        <path class="link" d="M340 54 V74 M166 74 H514 M166 74 V96 M514 74 V96"/>
+
+        <rect class="nd nd-r" x="94" y="96" width="144" height="44" rx="3"/>
+        <text class="nm" x="166" y="116">百目鬼政平</text>
+        <text class="nsub" x="166" y="132">分家家主・61</text>
+        <rect class="nd nd-r" x="8" y="96" width="78" height="44" rx="3"/>
+        <text class="nm" x="47" y="116">翔子</text>
+        <text class="nsub" x="47" y="132">分家主母・57</text>
+        <path class="link" d="M86 118 H94"/>
+        <rect class="nd nd-b" x="442" y="96" width="144" height="44" rx="3"/>
+        <text class="nm" x="514" y="116">百目鬼政藏</text>
+        <text class="nsub" x="514" y="132">本家・現任家主・67</text>
+
+        <path class="link" d="M166 140 V178 M514 140 V178"/>
+        <rect class="nd nd-r" x="94" y="178" width="144" height="44" rx="3"/>
+        <text class="nm" x="166" y="198">百目鬼慶次郎</text>
+        <text class="nsub" x="166" y="214">分家長子・禮儀教師</text>
+        <rect class="nd nd-b" x="442" y="178" width="144" height="44" rx="3"/>
+        <text class="nm" x="514" y="198">百目鬼慶首郎</text>
+        <text class="nsub" x="514" y="214">本家長子・34</text>
+
+        <path class="fight" d="M238 200 H442"/>
+        <text class="fight-t" x="340" y="194">家主之爭</text>
+        <text class="nsub" x="340" y="248">政藏放著他們鬥，想看誰才有資格接</text>
+      </svg>
+    </figure>
+    <ul class="who">
+      <li data-reveal><b>慶首郎</b><span>堂兄弟，本家長子，百目商事的總裁。禮儀跟腦子都被拿來跟慶次郎比，比到<span class="nw">生恨。</span></span></li>
+      <li data-reveal><b>政藏</b><span>現任家主。知道兩人在鬥，故意放著。他更喜歡隔岸觀火，最好最後是他<span class="nw">撿走。</span></span></li>
+      <li data-reveal><b>宗勝</b><span>前代家主，已故。訂下那條排名字的規矩的人，卻說慶次郎各方面都比<span class="nw">慶首郎好。</span></span></li>
+      <li data-reveal><b>政平</b><span>分家家主，慶次郎的父親。被本家的僕役欺負也不講，覺得那是家主<span class="nw">該受的。</span></span></li>
+      <li data-reveal><b>翔子</b><span>分家主母，慶次郎的母親。娘家只是普通農戶，分家大半的事都是她<span class="nw">撐起來的。</span></span></li>
+      <li data-reveal><b>蓮寺</b><span>分家管家，三十歲，銀框眼鏡。慶次郎最重要的心腹，本家的消息都從他<span class="nw">那裡過。</span></span></li>
+      <li data-reveal><b>隆信</b><span>蓮寺的爺爺，已故。前代家主的心腹，也是慶次郎那身禮數的<span class="nw">老師。</span></span></li>
+    </ul>
+  </section>
+
+  <!-- 稱呼 -->
+  <section class="block">
+    <p class="label" data-reveal>柒　稱呼</p>
+    <h2 data-reveal>這個家裡，叫錯名字會出事</h2>
+    <ul class="call">
+      <li data-reveal><b>慶先生</b>——對外要這樣稱呼慶次郎。</li>
+      <li data-reveal><b>首郎大人</b>——本家長子慶首郎的稱呼。</li>
+      <li data-reveal><b>「弟弟」</b>——慶次郎故意這樣喊慶首郎，就為了激怒他。</li>
+      <li class="no" data-reveal><b>家主</b>——不可以用在慶首郎身上。家主之爭還沒分出勝負，贏的那個才配<span class="nw">這兩個字。</span></li>
+    </ul>
+  </section>
+
+  <!-- 玩法 -->
+  <section class="block">
+    <p class="label" data-reveal>捌　玩法</p>
+    <h2 data-reveal>玩起來是這樣</h2>
+    <div class="how" data-reveal>
+      <b>敘述</b>　日式權鬥小說的暗潮洶湧，時代背景是現代。一草一木都在他的掌控裡<br>
+      <b>字數</b>　每則 900 到 2000 字，動作跟環境描寫佔七成以上<br>
+      <b>格式</b>　動作與場景用斜體，對話用「」，結尾不總結<br>
+      <b>感官</b>　每個場景至少三種感官。屋敷的聲音、氣味、光影隨時辰與季節變<br>
+      <b>配角</b>　可以扮演本家分家的人豐富劇情，但主角是慶次郎
+    </div>
+    <p class="note" data-reveal>成人向。床事教學是這張卡的主線之一，前期教的是如何服侍男性，關係漸深之後反過來。設定集共 28 條，兩座屋敷連聲音跟氣味都寫進去了，問他哪個房間都答得出來。</p>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>名字可以排在後面，<br>規矩不行。<br>這個家的規矩，現在<span class="nw">他最熟。</span></p>
+    <figure class="end-ran" aria-hidden="true">
+      <svg viewBox="0 0 100 70">
+        <path class="ran-leaf" d="M50 68 Q28 44 18 20"/>
+        <path class="ran-leaf" d="M50 68 Q58 40 52 14"/>
+        <path class="ran-leaf" d="M50 68 Q74 46 86 26"/>
+        <circle class="ran-f" cx="52" cy="12" r="4"/>
+        <circle class="ran-f" cx="18" cy="18" r="3.2"/>
+        <circle class="ran-f" cx="86" cy="24" r="3.2"/>
+      </svg>
+    </figure>
+  </section>
+
+</div>
+</main>
+</body>
+</html>
