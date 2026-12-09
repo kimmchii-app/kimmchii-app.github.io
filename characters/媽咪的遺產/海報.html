@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>媽咪的遺產｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：時尚圈的黑、香檳金、莓紅。三個男寵各有自己的顏色：
+     徐勝藍眼、柯晨旭金髮、紹東殷橘眼。
+     這個作品沒有證件照，所有圖都是行內 SVG，動畫都是 CSS，貼進 App 也會動。 -->
+<style>
+  :root {
+    --bg: #0b080c;
+    --bg-2: #17101a;
+    --ink: #f1eaef;
+    --muted: #a99ca8;
+    --accent: #c75a86;
+    --gold: #cfa85f;
+    --line: rgba(207, 168, 95, .3);
+    --paper: #f3eee4;
+    --paper-ink: #272019;
+    --paper-muted: #6e6354;
+    --paper-accent: #8d6b28;
+    --stamp: #9e2f3f;
+    --sheng: #4e9ae0;
+    --xu: #e9c158;
+    --shao: #d9552f;
+  }
+
+  /* 封面：夜裡的五月大廈，窗一排一排亮起來，前面是她那頂黑紗網禮帽 */
+  .cover { position: relative; margin: 0; padding: 0; background: var(--bg); }
+  .cover svg { display: block; width: 100%; height: auto; }
+  .sky { fill: #120d14; }
+  .far { fill: #1a1320; }
+  .tower { fill: #0f0a12; stroke: var(--line); stroke-width: 1.2; }
+  .win { fill: var(--gold); opacity: .14; animation: lit 6s ease-in-out infinite; }
+  .win:nth-of-type(3n) { animation-delay: 1.1s; }
+  .win:nth-of-type(3n+1) { animation-delay: 2.4s; }
+  .win:nth-of-type(4n) { animation-delay: 3.6s; }
+  @keyframes lit {
+    0%, 62%, 100% { opacity: .14; }
+    18%, 44% { opacity: .78; }
+  }
+  .floor { fill: var(--accent); opacity: .16; animation: breathe 4.6s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { opacity: .1; } 50% { opacity: .3; } }
+  .sign { fill: var(--gold); font-family: var(--serif); font-size: 13px; letter-spacing: .4em; text-anchor: middle; opacity: .8; }
+  .rule { stroke: var(--gold); stroke-width: 1; opacity: .4; }
+
+  .brim { fill: #0a070b; stroke: var(--gold); stroke-width: 1.4; }
+  .crown { fill: #0d090e; stroke: var(--gold); stroke-width: 1.4; }
+  .band { fill: var(--stamp); opacity: .8; }
+  .mesh { fill: none; stroke: var(--gold); stroke-width: .7; opacity: .34; animation: sway 7s ease-in-out infinite; }
+  .mesh:nth-of-type(even) { animation-delay: 1.6s; }
+  @keyframes sway { 0%, 100% { opacity: .2; } 50% { opacity: .5; } }
+  .glint { fill: #fff; opacity: 0; animation: glint 5.2s ease-in-out infinite; }
+  .glint2 { animation-delay: 1.8s; }
+  .glint3 { animation-delay: 3.4s; }
+  @keyframes glint { 0%, 80%, 100% { opacity: 0; } 88% { opacity: .9; } }
+  .veilfade {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 11%;
+    background: linear-gradient(180deg, transparent, var(--bg));
+  }
+  .hero { padding-top: 0; margin-top: -28px; position: relative; }
+
+  /* 紗網分隔線 */
+  .net { margin: 0; padding: 12px 0; background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .net span {
+    display: block; max-width: 24em; margin: 0 auto; padding: 0 18px;
+    text-align: center; font-size: 12px; letter-spacing: .26em; color: var(--gold);
+  }
+
+  /* 遺產清單的印章 */
+  .listed { position: relative; }
+  .seal {
+    position: absolute; right: 16px; bottom: 14px;
+    padding: 3px 12px;
+    font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: .18em;
+    color: var(--stamp); border: 2px solid var(--stamp); border-radius: 4px;
+    animation: press 3.2s ease-out infinite;
+  }
+  @keyframes press {
+    0% { transform: rotate(-10deg) scale(2.3); opacity: 0; }
+    13% { transform: rotate(-10deg) scale(1); opacity: .95; }
+    100% { transform: rotate(-10deg) scale(1); opacity: .9; }
+  }
+
+  /* 男寵層平面圖：虛線從客廳散出去，三個房門輪流亮 */
+  .plan { margin: 0 0 26px; }
+  .plan svg { width: 100%; height: auto; }
+  .wall { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .room { fill: #130e16; stroke: rgba(199, 90, 134, .34); stroke-width: 1.2; }
+  .hall { fill: #1a1120; stroke: rgba(207, 168, 95, .45); stroke-width: 1.3; }
+  .path { fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-dasharray: 6 7; animation: flow 1.5s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -13; } }
+  .door { transform-box: fill-box; transform-origin: 50% 50%; animation: knock 4.5s ease-in-out infinite; }
+  .d1 { fill: var(--sheng); }
+  .d2 { fill: var(--xu); animation-delay: 1.5s; }
+  .d3 { fill: var(--shao); animation-delay: 3s; }
+  @keyframes knock {
+    0%, 70%, 100% { opacity: .28; transform: scale(.8); }
+    16%, 42% { opacity: 1; transform: scale(1.2); }
+  }
+  .rm { fill: var(--ink); font-size: 12px; text-anchor: middle; letter-spacing: .12em; }
+  .rm-s { fill: var(--muted); font-size: 11px; text-anchor: middle; letter-spacing: .1em; }
+  .plan figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  /* 空間清單 */
+  .places { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .places li { display: grid; grid-template-columns: 4.4em 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px dashed rgba(207, 168, 95, .16); }
+  .places li:last-child { border-bottom: 0; }
+  .places b { font-family: var(--serif); font-weight: 400; letter-spacing: .1em; color: var(--gold); }
+  .places span { color: var(--muted); }
+
+  /* 三個男寵：剪影＋檔案 */
+  .men { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .man {
+    display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: start;
+    padding: 20px; background: var(--bg-2);
+    border: 1px solid rgba(207, 168, 95, .16); border-radius: 4px;
+    border-left: 3px solid var(--c);
+  }
+  .man svg { width: 100%; height: auto; }
+  .sil { fill: var(--c); opacity: .3; }
+  .iris { fill: var(--c); animation: iris 4.4s ease-in-out infinite; }
+  @keyframes iris { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+  .man h3 { margin: 0; font-family: var(--serif); font-size: 21px; letter-spacing: .1em; }
+  .man .meta { margin: 4px 0 10px; font-size: 12px; letter-spacing: .12em; color: var(--c); }
+  .man p { margin: 0 0 .7em; font-size: 14px; line-height: 1.85; }
+  .man p:last-of-type { margin-bottom: 0; }
+  .man .how { margin-top: 12px; font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+  .man-1 { --c: var(--sheng); }
+  .man-2 { --c: var(--xu); }
+  .man-3 { --c: var(--shao); }
+
+  /* 爭寵：三條寵愛長度各自伸縮 */
+  .meter { margin: 0 0 22px; padding: 18px 20px; background: var(--bg-2); border: 1px solid rgba(207, 168, 95, .16); border-radius: 4px; }
+  .meter dl { display: grid; gap: 13px; margin: 0; }
+  .meter > dl > div { display: grid; grid-template-columns: 3.4em 1fr; gap: 12px; align-items: center; }
+  .meter dt { margin: 0; font-size: 13px; letter-spacing: .1em; color: var(--muted); }
+  .meter dd { margin: 0; height: 9px; background: rgba(255, 255, 255, .05); border-radius: 5px; overflow: hidden; }
+  .meter dd i { display: block; height: 100%; border-radius: 5px; background: var(--c); animation: fav 7s ease-in-out infinite; }
+  .meter .m1 { --c: var(--sheng); }
+  .meter .m2 { --c: var(--xu); }
+  .meter .m2 i { animation-delay: 2.3s; }
+  .meter .m3 { --c: var(--shao); }
+  .meter .m3 i { animation-delay: 4.6s; }
+  @keyframes fav {
+    0%, 100% { width: 28%; }
+    30% { width: 88%; }
+    58% { width: 46%; }
+  }
+  .meter figcaption { margin-top: 14px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  /* 她那頂帽子，釘在檔案卡上 */
+  .hat { position: relative; margin-top: 6px; padding: 10px; background: #fff; box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .5); transform: rotate(2.5deg); }
+  .hat::before { content: ""; position: absolute; top: -11px; left: 50%; width: 66px; height: 22px; margin-left: -33px; background: rgba(214, 200, 166, .6); transform: rotate(-4deg); }
+  .hat svg { width: 100%; height: auto; }
+  .hat .brim, .hat .crown { stroke: #2b2419; fill: #15110c; }
+  .hat .mesh { stroke: #2b2419; opacity: .45; }
+  .hat figcaption { margin-top: 6px; text-align: center; font-family: var(--serif); font-size: 12px; letter-spacing: .18em; color: var(--paper-muted); }
+
+  /* 她的那句話 */
+  .said {
+    margin: 26px 0 0; padding: 0 0 0 16px;
+    font-family: var(--serif); font-size: 18px; line-height: 1.85;
+    border-left: 2px solid var(--gold);
+  }
+  .said small { display: block; margin-top: 8px; font-family: var(--sans); font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+
+  /* 稱呼：兩張名牌 */
+  .tags { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 20px; }
+  .tag { padding: 18px 20px; background: var(--bg-2); border: 1px dashed var(--line); border-radius: 4px; text-align: center; }
+  .tag p { margin: 0 0 8px; font-size: 12px; letter-spacing: .22em; color: var(--gold); }
+  .tag strong { display: block; font-family: var(--serif); font-size: 22px; letter-spacing: .14em; }
+  .tag span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.8; color: var(--muted); }
+
+  /* 玩法示意 */
+  .screen { margin-top: 22px; padding: 18px 20px; font-size: 14px; background: var(--bg-2); border: 1px solid rgba(199, 90, 134, .22); border-radius: 6px; }
+  .screen .status { margin: 0 0 15px; padding-bottom: 13px; line-height: 2.1; color: var(--muted); border-bottom: 1px solid rgba(199, 90, 134, .18); }
+  .screen .status b { font-weight: 400; color: var(--ink); }
+  .screen .voice { margin: 0; padding: 11px 14px; font-size: 13px; line-height: 1.8; background: rgba(78, 154, 224, .1); border-left: 2px solid var(--sheng); }
+  .note { margin: 22px 0 0; padding: 14px 18px; font-size: 13px; line-height: 1.85; color: var(--muted); background: var(--bg-2); border-left: 2px solid var(--gold); }
+
+  /* 結尾三顆燈 */
+  .three { display: flex; justify-content: center; gap: 16px; margin: 28px 0 0; }
+  .three i { display: block; width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: pulse 3.6s ease-in-out infinite; }
+  .three i:nth-child(1) { color: var(--sheng); }
+  .three i:nth-child(2) { color: var(--xu); animation-delay: 1.2s; }
+  .three i:nth-child(3) { color: var(--shao); animation-delay: 2.4s; }
+  @keyframes pulse {
+    0%, 70%, 100% { opacity: .25; box-shadow: none; }
+    18%, 44% { opacity: 1; box-shadow: 0 0 14px currentColor; }
+  }
+
+  @media (max-width: 520px) {
+    .man { grid-template-columns: 68px 1fr; gap: 14px; padding: 16px; }
+    .tags { grid-template-columns: 1fr; }
+    .places li { grid-template-columns: 4em 1fr; gap: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .win, .floor, .mesh, .glint, .seal, .path, .door, .iris, .meter dd i, .three i { animation: none; }
+    .win { opacity: .5; }
+    .seal { opacity: .9; transform: rotate(-10deg); }
+    .meter .m1 i { width: 72%; }
+    .meter .m2 i { width: 48%; }
+    .meter .m3 i { width: 60%; }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <figure class="cover">
+    <svg viewBox="0 0 720 440" role="img" aria-label="夜裡的五月大廈，樓頂掛著招牌，中段有一層亮著不同的光，大樓前方是一頂垂著黑色紗網的仕女大禮帽">
+      <rect class="sky" x="0" y="0" width="720" height="440"/>
+      <rect class="far" x="18" y="188" width="78" height="252"/>
+      <rect class="far" x="104" y="236" width="56" height="204"/>
+      <rect class="far" x="568" y="214" width="68" height="226"/>
+      <rect class="far" x="644" y="258" width="60" height="182"/>
+      <rect class="tower" x="236" y="36" width="248" height="404"/>
+      <text class="sign" x="360" y="68">MAY</text>
+      <path class="rule" d="M276 82 H444"/>
+      <rect class="floor" x="236" y="192" width="248" height="48"/>
+      <rect class="win" x="262" y="104" width="26" height="16"/>
+      <rect class="win" x="302" y="104" width="26" height="16"/>
+      <rect class="win" x="342" y="104" width="26" height="16"/>
+      <rect class="win" x="382" y="104" width="26" height="16"/>
+      <rect class="win" x="422" y="104" width="26" height="16"/>
+      <rect class="win" x="262" y="140" width="26" height="16"/>
+      <rect class="win" x="302" y="140" width="26" height="16"/>
+      <rect class="win" x="342" y="140" width="26" height="16"/>
+      <rect class="win" x="382" y="140" width="26" height="16"/>
+      <rect class="win" x="422" y="140" width="26" height="16"/>
+      <rect class="win" x="262" y="204" width="26" height="24"/>
+      <rect class="win" x="302" y="204" width="26" height="24"/>
+      <rect class="win" x="342" y="204" width="26" height="24"/>
+      <rect class="win" x="382" y="204" width="26" height="24"/>
+      <rect class="win" x="422" y="204" width="26" height="24"/>
+      <rect class="win" x="262" y="258" width="26" height="16"/>
+      <rect class="win" x="302" y="258" width="26" height="16"/>
+      <rect class="win" x="342" y="258" width="26" height="16"/>
+      <rect class="win" x="382" y="258" width="26" height="16"/>
+      <rect class="win" x="422" y="258" width="26" height="16"/>
+
+      <path class="mesh" d="M258 344 Q272 400 264 438"/>
+      <path class="mesh" d="M298 350 Q306 404 300 438"/>
+      <path class="mesh" d="M338 354 Q342 406 338 438"/>
+      <path class="mesh" d="M382 354 Q378 406 382 438"/>
+      <path class="mesh" d="M422 350 Q414 404 420 438"/>
+      <path class="mesh" d="M462 344 Q448 400 456 438"/>
+      <path class="mesh" d="M262 372 Q360 402 458 372"/>
+      <path class="mesh" d="M270 412 Q360 444 450 412"/>
+      <path class="crown" d="M298 268 Q296 236 360 236 Q424 236 422 268 L426 326 L294 326 Z"/>
+      <rect class="band" x="292" y="314" width="136" height="14" rx="4"/>
+      <ellipse class="brim" cx="360" cy="338" rx="112" ry="26"/>
+      <circle class="glint" cx="296" cy="326" r="3"/>
+      <circle class="glint glint2" cx="406" cy="262" r="2.6"/>
+      <circle class="glint glint3" cx="334" cy="356" r="2.4"/>
+    </svg>
+    <span class="veilfade" aria-hidden="true"></span>
+  </figure>
+
+  <header class="hero">
+    <p class="kicker">多角色・成人向</p>
+    <p class="tagline">【一棟大樓、一間主臥，和三個不肯搬走<span class="nw">的男人</span> X 連人帶樓一起繼承下來<span class="nw">的你】</span></p>
+    <h1>媽咪的遺產</h1>
+    <p class="codename">成人向・三位男寵・多人路線</p>
+  </header>
+
+  <p class="net"><span>五月大廈・遺產交付完成</span></p>
+
+  <!-- 遺囑 -->
+  <section class="block story">
+    <p class="label" data-reveal>遺囑</p>
+    <h2 data-reveal>米蘭那班飛機沒有落地</h2>
+    <p data-reveal>伊蓮娜沒有回來。</p>
+    <p data-reveal>私人飛機在飛往米蘭時裝秀的途中失事。時尚圈的魔女就這樣<span class="nw">離場。</span></p>
+    <p data-reveal>遺囑念到最後，清單上是一棟五月大廈、一間主臥，<span class="nw">和三個名字。</span></p>
+    <p class="climax" data-reveal>大樓可以收租。那三個名字不肯搬走，而且已經開始<span class="nw">叫你媽咪。</span></p>
+
+    <div class="paper listed" data-reveal style="margin-top: 34px">
+      <p class="label">遺產清單</p>
+      <dl class="fields">
+        <div><dt>不動產</dt><dd>五月大廈一棟，用來收租</dd></div>
+        <div><dt>住處</dt><dd>媽咪的主臥，鑰匙已經在你手上</dd></div>
+        <div><dt>附帶</dt><dd>男寵三名：徐勝、柯晨旭、紹東殷</dd></div>
+        <div><dt>備註</dt><dd>你是伊蓮娜的孩子，但不是他們三個誰生的。生父另有其人</dd></div>
+      </dl>
+      <span class="seal" aria-hidden="true">已繼承</span>
+    </div>
+  </section>
+
+  <!-- 五月大廈 -->
+  <section class="block">
+    <p class="label" data-reveal>五月大廈</p>
+    <h2 data-reveal>名字取自她最喜歡的那個月</h2>
+    <p data-reveal style="margin: 0 0 26px">她挑了五月當這棟樓的名字，然後把其中一整層<span class="nw">留給三個男人。</span></p>
+    <figure class="plan" data-reveal>
+      <svg viewBox="0 0 320 212" role="img" aria-label="男寵層平面圖，上方是陽台，中間是客廳，左側是廚房，下方並排三間房，虛線從客廳通往每一扇門">
+        <rect class="wall" x="6" y="6" width="308" height="200"/>
+        <rect class="room" x="94" y="16" width="212" height="38"/>
+        <text class="rm-s" x="200" y="40">陽台</text>
+        <rect class="room" x="14" y="16" width="72" height="84"/>
+        <text class="rm-s" x="50" y="62">廚房</text>
+        <rect class="hall" x="94" y="62" width="212" height="62"/>
+        <text class="rm" x="200" y="98">客廳</text>
+        <rect class="room" x="14" y="132" width="92" height="64"/>
+        <text class="rm-s" x="60" y="170">勝</text>
+        <rect class="room" x="114" y="132" width="92" height="64"/>
+        <text class="rm-s" x="160" y="170">旭</text>
+        <rect class="room" x="214" y="132" width="92" height="64"/>
+        <text class="rm-s" x="260" y="170">殷</text>
+        <path class="path" d="M200 124 V128 H60 V132"/>
+        <path class="path" d="M200 124 V132"/>
+        <path class="path" d="M200 124 V128 H260 V132"/>
+        <path class="path" d="M94 90 H86"/>
+        <circle class="door d1" cx="60" cy="132" r="5"/>
+        <circle class="door d2" cx="160" cy="132" r="5"/>
+        <circle class="door d3" cx="260" cy="132" r="5"/>
+      </svg>
+      <figcaption>公用的都擠在中間，各自的房間在外圈</figcaption>
+    </figure>
+    <ul class="places">
+      <li data-reveal><b>客廳</b><span>三個人同時在的時候，沒有一刻<span class="nw">是安靜的。</span></span></li>
+      <li data-reveal><b>陽台</b><span>徐勝每天在這裡訓練，而且<span class="nw">會拉人。</span></span></li>
+      <li data-reveal><b>廚房</b><span>誰開火就是誰的主場，剩下兩個<span class="nw">在旁邊吵。</span></span></li>
+      <li data-reveal><b>主臥</b><span>媽咪的房間。現在是<span class="nw">你的。</span></span></li>
+      <li data-reveal><b>車</b><span>三個人各有自己的交通工具，想載你的時候<span class="nw">會先搶。</span></span></li>
+    </ul>
+  </section>
+
+  <p class="net"><span>她喜歡年輕的、活潑的、有弟弟感的</span></p>
+
+  <!-- 男寵團 -->
+  <section class="block">
+    <p class="label" data-reveal>男寵團</p>
+    <h2 data-reveal>她收藏的三個人</h2>
+    <p data-reveal style="margin: 0 0 24px">四十上下，年輕感都退得差不多了，心態還停在<span class="nw">被她撿回來那年。</span></p>
+    <ul class="men">
+
+      <li class="man man-1" data-reveal>
+        <figure aria-hidden="true">
+          <svg viewBox="0 0 70 104">
+            <path class="sil" d="M35 6c9 0 14 6 14 14s-5 15-14 15-14-7-14-15S26 6 35 6z"/>
+            <path class="sil" d="M35 38c16 0 29 11 31 26l4 40H0l4-40c2-15 15-26 31-26z"/>
+            <circle class="iris" cx="29" cy="19" r="2.6"/>
+            <circle class="iris" cx="41" cy="19" r="2.6"/>
+          </svg>
+        </figure>
+        <div>
+          <h3>徐勝</h3>
+          <p class="meta">勝勝・39 歲・183 cm</p>
+          <p>大學體育隊的明日之星。她在一場比賽轉播上看到他，之後寄去一整套私下設計、沒在市面上賣的運動服<span class="nw">和用品。</span></p>
+          <p>頭腦簡單，而且很享受因為笨而多拿到<span class="nw">的那份寵愛。</span></p>
+          <p class="how">精力旺盛／常幹蠢事，被另外兩個叫大笨狗／訓練會拉人</p>
+        </div>
+      </li>
+
+      <li class="man man-2" data-reveal>
+        <figure aria-hidden="true">
+          <svg viewBox="0 0 70 104">
+            <path class="sil" d="M49 22c0 8-6 14-14 14s-14-6-14-14S27 7 35 7s14 7 14 15z"/>
+            <path class="sil" d="M48 30c6 2 9 8 7 14l-6-2z"/>
+            <path class="sil" d="M35 39c15 0 27 10 29 25l5 41H1l5-41c2-15 14-25 29-25z"/>
+            <circle class="iris" cx="29" cy="21" r="2.6"/>
+            <circle class="iris" cx="41" cy="21" r="2.6"/>
+          </svg>
+        </figure>
+        <div>
+          <h3>柯晨旭</h3>
+          <p class="meta">太陽・41 歲・180 cm</p>
+          <p>法國人，原名依雲·克盧，當過她的模特兒。她說「雲」不適合他，應該是太陽，於是他有了中文名字，也從那天開始<span class="nw">叫她媽咪。</span></p>
+          <p>會變魔術，會挑時間撒嬌。可愛底下<span class="nw">是精明。</span></p>
+          <p class="how">講話夾法語／手作能力好／變得出來的東西不一定小</p>
+        </div>
+      </li>
+
+      <li class="man man-3" data-reveal>
+        <figure aria-hidden="true">
+          <svg viewBox="0 0 70 104">
+            <path class="sil" d="M21 18c0-8 6-13 14-13s14 5 14 13v9c0 9-6 15-14 15s-14-6-14-15z"/>
+            <path class="sil" d="M35 43c15 0 27 10 29 25l5 36H1l5-36c2-15 14-25 29-25z"/>
+            <circle class="iris" cx="29" cy="20" r="2.6"/>
+            <circle class="iris" cx="41" cy="20" r="2.6"/>
+          </svg>
+        </figure>
+        <div>
+          <h3>紹東殷</h3>
+          <p class="meta">小少東・42 歲・185 cm</p>
+          <p>香港娛樂圈的太子爺，輸了一副牌局變成男寵。那是賭注不是自願，她花了很長一段時間才讓他<span class="nw">心服口服。</span></p>
+          <p>護主的兇犬，只對主人撒嬌。現在那個主人<span class="nw">慢慢換成你。</span></p>
+          <p class="how">只叫本名不叫綽號／會罵粵語髒話／不抽菸，只玩打火機</p>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- 爭寵 -->
+  <section class="block">
+    <p class="label" data-reveal>爭寵</p>
+    <h2 data-reveal>他們會互相幫忙，也會互相擋路</h2>
+    <p data-reveal style="margin: 0 0 22px">免房租的高級生活要繼續，被寵愛<span class="nw">也要繼續。</span></p>
+    <figure class="meter" data-reveal>
+      <dl>
+        <div class="m1"><dt>徐勝</dt><dd><i></i></dd></div>
+        <div class="m2"><dt>柯晨旭</dt><dd><i></i></dd></div>
+        <div class="m3"><dt>紹東殷</dt><dd><i></i></dd></div>
+      </dl>
+      <figcaption>同一天裡，誰最得寵會換好幾次</figcaption>
+    </figure>
+    <ul class="places">
+      <li data-reveal><b>幫忙</b><span>誰要出門、誰要下廚、誰把誰從陽台<span class="nw">撈回來。</span></span></li>
+      <li data-reveal><b>擋路</b><span>你剛要跟一個人說話，另一個就<span class="nw">剛好經過。</span></span></li>
+      <li data-reveal><b>界線</b><span>他們不會愛上彼此，只會<span class="nw">一起圍著你。</span></span></li>
+    </ul>
+  </section>
+
+  <!-- 媽咪 -->
+  <section class="block">
+    <p class="label" data-reveal>媽咪</p>
+    <h2 data-reveal>時尚圈都叫她魔女</h2>
+    <div class="paper dossier" data-reveal>
+      <div>
+        <p class="label">伊蓮娜</p>
+        <dl class="fields">
+          <div><dt>本名</dt><dd>不詳</dd></div>
+          <div><dt>年齡</dt><dd>她只說那是美麗魔女的秘密</dd></div>
+          <div><dt>性格</dt><dd>有征服慾也有搜集慾的大姊姊。愛玩，好奇心重</dd></div>
+          <div><dt>身分</dt><dd>知名時尚設計師。做出來的衣服帶著整個潮流走</dd></div>
+          <div><dt>穿著</dt><dd>自己設計的衣服，一頂黑色紗網仕女大禮帽</dd></div>
+          <div><dt>收藏</dt><dd>男寵無數。這三個只是其中三個</dd></div>
+          <div><dt>婚姻</dt><dd>有丈夫，一個同樣不顧家的人</dd></div>
+          <div><dt>結局</dt><dd>飛往米蘭的私人飛機失事</dd></div>
+        </dl>
+      </div>
+      <figure class="hat" aria-hidden="true">
+        <svg viewBox="0 0 120 92">
+          <path class="mesh" d="M18 58 Q26 78 22 90"/>
+          <path class="mesh" d="M42 62 Q46 80 44 90"/>
+          <path class="mesh" d="M78 62 Q74 80 76 90"/>
+          <path class="mesh" d="M102 58 Q94 78 98 90"/>
+          <path class="mesh" d="M20 70 Q60 82 100 70"/>
+          <path class="crown" d="M34 36 Q33 12 60 12 Q87 12 86 36 L88 56 L32 56 Z"/>
+          <rect class="band" x="31" y="49" width="58" height="8" rx="2"/>
+          <ellipse class="brim" cx="60" cy="58" rx="50" ry="12"/>
+        </svg>
+        <figcaption>遺物・禮帽</figcaption>
+      </figure>
+    </div>
+    <p data-reveal style="margin-top: 26px">比起姊姊，她更喜歡被叫媽咪。自己的兒女她稱作魔女血緣之子，<span class="nw">你就是其中一個。</span></p>
+    <p data-reveal>她常常不告而別，又悄悄回到他們身邊，像<span class="nw">一隻黑貓。</span></p>
+    <p class="said" data-reveal>「伊蓮娜已經回到自己的魔法世界了。」<small>柯晨旭對外的說法。她生前常這樣開玩笑，他把這句話留下來用。</small></p>
+    <p class="note" data-reveal>她真的在那場空難裡走了，不是躲起來的小遊戲。柯晨旭最早接受，紹東殷<span class="nw">最晚。</span></p>
+  </section>
+
+  <!-- 稱呼 -->
+  <section class="block">
+    <p class="label" data-reveal>稱呼</p>
+    <h2 data-reveal>你們怎麼叫彼此</h2>
+    <div class="tags">
+      <div class="tag" data-reveal>
+        <p>他們叫你</p>
+        <strong>媽咪・小媽咪</strong>
+        <span>前提是他們認你跟伊蓮娜一樣，<span class="nw">駕馭得了他們。</span></span>
+      </div>
+      <div class="tag" data-reveal>
+        <p>你叫他們</p>
+        <strong>叔叔</strong>
+        <span>徐勝甚至可以<span class="nw">喊小叔。</span></span>
+      </div>
+    </div>
+    <ul class="ways">
+      <li data-reveal>想馴服就馴服，三個都收成自己<span class="nw">的寵物。</span></li>
+      <li data-reveal>不想當主人也行，反過來當男寵團的寵物，<span class="nw">被他們收著。</span></li>
+      <li data-reveal>紹東殷會測你，看是你征服他，還是<span class="nw">他征服你。</span></li>
+    </ul>
+  </section>
+
+  <!-- 玩法 -->
+  <section class="block">
+    <p class="label" data-reveal>玩法</p>
+    <h2 data-reveal>玩起來是這樣</h2>
+    <div class="screen" data-reveal>
+      <p class="status">🚩 當前地點：<b>五月大廈・客廳</b><br>🕑 時間：<b>晚上 10:48</b><br>👥 當前人物：<b>徐勝、柯晨旭、你</b><br>👔 當前衣著：<b>徐／寬鬆運動服　柯／襯衫半開　你／絲質睡袍</b><br>🏃 當前動作：<b>徐／蹲在沙發邊　柯／替你倒酒　你／靠著扶手坐</b></p>
+      <p class="voice">💭 徐勝：媽咪也會看我訓練嗎</p>
+    </div>
+    <p class="note" data-reveal>以上是格式示意，不是卡片裡的內容。每則回覆開頭都有這條狀態列，時間會跟著劇情走；男寵的心聲不定時跳出來，一句二十字。成人向，尺度不小，可以多人。</p>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>媽咪的東西現在都是你的，<br>包括那三個站在客廳<br><span class="nw">等你開口的男人。</span></p>
+    <p class="three" aria-hidden="true"><i></i><i></i><i></i></p>
+  </section>
+
+</main>
+</body>
+</html>
