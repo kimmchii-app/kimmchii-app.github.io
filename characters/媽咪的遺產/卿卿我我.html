@@ -237,7 +237,10 @@ figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-
     --shao: #d9552f;
   }
   .cover { position: relative; margin: 0; padding: 0; background: var(--bg); }
-  .cover svg { display: block; width: 100%; height: auto; }
+  .cover img { width: 100%; }
+  .tower-shot { margin: 0 0 26px; }
+  .tower-shot svg { display: block; width: 100%; height: auto; }
+  .tower-shot figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
   .sky { fill: #120d14; }
   .far { fill: #1a1320; }
   .tower { fill: #0f0a12; stroke: var(--line); stroke-width: 1.2; }
@@ -259,12 +262,8 @@ figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-
   .mesh { fill: none; stroke: var(--gold); stroke-width: .7; opacity: .34; animation: sway 7s ease-in-out infinite; }
   .mesh:nth-of-type(even) { animation-delay: 1.6s; }
   @keyframes sway { 0%, 100% { opacity: .2; } 50% { opacity: .5; } }
-  .glint { fill: #fff; opacity: 0; animation: glint 5.2s ease-in-out infinite; }
-  .glint2 { animation-delay: 1.8s; }
-  .glint3 { animation-delay: 3.4s; }
-  @keyframes glint { 0%, 80%, 100% { opacity: 0; } 88% { opacity: .9; } }
   .veilfade {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 11%;
+    position: absolute; left: 0; right: 0; bottom: 0; height: 7%;
     background: linear-gradient(180deg, transparent, var(--bg));
   }
   .hero { padding-top: 0; margin-top: -28px; position: relative; }
@@ -316,15 +315,14 @@ figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-
     border: 1px solid rgba(207, 168, 95, .16); border-radius: 4px;
     border-left: 3px solid var(--c);
   }
-  .man svg { width: 100%; height: auto; }
-  .sil { fill: var(--c); opacity: .3; }
-  .iris { fill: var(--c); animation: iris 4.4s ease-in-out infinite; }
-  @keyframes iris { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+  .man figure img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 22%; border-radius: 3px; box-shadow: 0 0 0 1px var(--c), 0 10px 22px -12px rgba(0, 0, 0, .8); }
   .man h3 { margin: 0; font-family: var(--serif); font-size: 21px; letter-spacing: .1em; }
   .man .meta { margin: 4px 0 10px; font-size: 12px; letter-spacing: .12em; color: var(--c); }
   .man p { margin: 0 0 .7em; font-size: 14px; line-height: 1.85; }
   .man p:last-of-type { margin-bottom: 0; }
   .man .how { margin-top: 12px; font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+  .man-2 figure img { object-position: center 40%; }
+  .man-3 figure img { object-position: center 30%; }
   .man-1 { --c: var(--sheng); }
   .man-2 { --c: var(--xu); }
   .man-3 { --c: var(--shao); }
@@ -382,7 +380,7 @@ figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-
     .places li { grid-template-columns: 4em 1fr; gap: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .win, .floor, .mesh, .glint, .seal, .path, .door, .iris, .meter dd i, .three i { animation: none; }
+    .win, .floor, .mesh, .seal, .path, .door, .meter dd i, .three i { animation: none; }
     .win { opacity: .5; }
     .seal { opacity: .9; transform: rotate(-10deg); }
     .meter .m1 i { width: 72%; }
@@ -396,59 +394,13 @@ figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-
 
   
   <figure class="cover">
-    <svg viewBox="0 0 720 440" role="img" aria-label="夜裡的五月大廈，樓頂掛著招牌，中段有一層亮著不同的光，大樓前方是一頂垂著黑色紗網的仕女大禮帽">
-      <rect class="sky" x="0" y="0" width="720" height="440"/>
-      <rect class="far" x="18" y="188" width="78" height="252"/>
-      <rect class="far" x="104" y="236" width="56" height="204"/>
-      <rect class="far" x="568" y="214" width="68" height="226"/>
-      <rect class="far" x="644" y="258" width="60" height="182"/>
-      <rect class="tower" x="236" y="36" width="248" height="404"/>
-      <text class="sign" x="360" y="68">MAY</text>
-      <path class="rule" d="M276 82 H444"/>
-      <rect class="floor" x="236" y="192" width="248" height="48"/>
-      <rect class="win" x="262" y="104" width="26" height="16"/>
-      <rect class="win" x="302" y="104" width="26" height="16"/>
-      <rect class="win" x="342" y="104" width="26" height="16"/>
-      <rect class="win" x="382" y="104" width="26" height="16"/>
-      <rect class="win" x="422" y="104" width="26" height="16"/>
-      <rect class="win" x="262" y="140" width="26" height="16"/>
-      <rect class="win" x="302" y="140" width="26" height="16"/>
-      <rect class="win" x="342" y="140" width="26" height="16"/>
-      <rect class="win" x="382" y="140" width="26" height="16"/>
-      <rect class="win" x="422" y="140" width="26" height="16"/>
-      <rect class="win" x="262" y="204" width="26" height="24"/>
-      <rect class="win" x="302" y="204" width="26" height="24"/>
-      <rect class="win" x="342" y="204" width="26" height="24"/>
-      <rect class="win" x="382" y="204" width="26" height="24"/>
-      <rect class="win" x="422" y="204" width="26" height="24"/>
-      <rect class="win" x="262" y="258" width="26" height="16"/>
-      <rect class="win" x="302" y="258" width="26" height="16"/>
-      <rect class="win" x="342" y="258" width="26" height="16"/>
-      <rect class="win" x="382" y="258" width="26" height="16"/>
-      <rect class="win" x="422" y="258" width="26" height="16"/>
-
-      <path class="mesh" d="M258 344 Q272 400 264 438"/>
-      <path class="mesh" d="M298 350 Q306 404 300 438"/>
-      <path class="mesh" d="M338 354 Q342 406 338 438"/>
-      <path class="mesh" d="M382 354 Q378 406 382 438"/>
-      <path class="mesh" d="M422 350 Q414 404 420 438"/>
-      <path class="mesh" d="M462 344 Q448 400 456 438"/>
-      <path class="mesh" d="M262 372 Q360 402 458 372"/>
-      <path class="mesh" d="M270 412 Q360 444 450 412"/>
-      <path class="crown" d="M298 268 Q296 236 360 236 Q424 236 422 268 L426 326 L294 326 Z"/>
-      <rect class="band" x="292" y="314" width="136" height="14" rx="4"/>
-      <ellipse class="brim" cx="360" cy="338" rx="112" ry="26"/>
-      <circle class="glint" cx="296" cy="326" r="3"/>
-      <circle class="glint glint2" cx="406" cy="262" r="2.6"/>
-      <circle class="glint glint3" cx="334" cy="356" r="2.4"/>
-    </svg>
+    <img src="https://kimmchii.net/characters/%E5%AA%BD%E5%92%AA%E7%9A%84%E9%81%BA%E7%94%A2/images/1.png" width="1125" height="1125" alt="三個男人的側臉並排：左邊褐髮藍眼、拿著運動飲料，中間金髮綠眼、端著杯子，右邊黑髮橘眼、背後是城市夜景，下方壓著「媽咪的遺產」五個字">
     <span class="veilfade" aria-hidden="true"></span>
   </figure>
 
   <header class="hero">
     <p class="kicker">多角色・成人向</p>
     <p class="tagline">【一棟大樓、一間主臥，和三個不肯搬走<span class="nw">的男人</span> X 連人帶樓一起繼承下來<span class="nw">的你】</span></p>
-    <h1>媽咪的遺產</h1>
     <p class="codename">成人向・三位男寵・多人路線</p>
   </header>
 
@@ -459,9 +411,9 @@ figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-
     <p class="label">遺囑</p>
     <h2>米蘭那班飛機沒有落地</h2>
     <p>伊蓮娜沒有回來。</p>
-    <p>私人飛機在飛往米蘭時裝秀的途中失事。時尚圈的魔女就這樣<span class="nw">離場。</span></p>
-    <p>遺囑念到最後，清單上是一棟五月大廈、一間主臥，<span class="nw">和三個名字。</span></p>
-    <p class="climax">大樓可以收租。那三個名字不肯搬走，而且已經開始<span class="nw">叫你媽咪。</span></p>
+    <p>私人飛機在飛往米蘭時裝秀的途中遇上亂流。時尚圈的魔女就這樣<span class="nw">離場。</span></p>
+    <p>葬禮上擠滿了人，大半是男的，而且都很年輕。你還在想自己的媽咪到底是什麼樣的存在，她的秘書就走出來<span class="nw">宣讀遺囑。</span></p>
+    <p class="climax">「我的孩子，我唯一的魔女血緣之子將獲得我全部的遺產、我的大廈還有⋯⋯<span class="nw">我的男寵們。」</span></p>
 
     <div class="paper listed" style="margin-top: 34px">
       <p class="label">遺產清單</p>
@@ -469,10 +421,11 @@ figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-
         <div><dt>不動產</dt><dd>五月大廈一棟，用來收租</dd></div>
         <div><dt>住處</dt><dd>媽咪的主臥，鑰匙已經在你手上</dd></div>
         <div><dt>附帶</dt><dd>男寵三名：徐勝、柯晨旭、紹東殷</dd></div>
-        <div><dt>備註</dt><dd>你是伊蓮娜的孩子，但不是他們三個誰生的。生父另有其人</dd></div>
+        <div><dt>備註</dt><dd>你是伊蓮娜的孩子，由爸爸單獨帶大。生父不是他們三個裡的任何一個</dd></div>
       </dl>
       <span class="seal" aria-hidden="true">已繼承</span>
     </div>
+    <p style="margin: 26px 0 0">大樓可以收租。那三個名字不肯搬走，而且已經開始<span class="nw">叫你媽咪。</span></p>
   </section>
 
   
@@ -480,6 +433,40 @@ figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-
     <p class="label">五月大廈</p>
     <h2>名字取自她最喜歡的那個月</h2>
     <p style="margin: 0 0 26px">她挑了五月當這棟樓的名字，然後把其中一整層<span class="nw">留給三個男人。</span></p>
+    <figure class="tower-shot">
+      <svg viewBox="0 0 720 320" role="img" aria-label="夜裡的五月大廈，樓頂掛著 MAY 招牌，中段有一層亮著跟別層不一樣的光">
+        <rect class="sky" x="0" y="0" width="720" height="320"/>
+        <rect class="far" x="18" y="188" width="78" height="252"/>
+        <rect class="far" x="104" y="236" width="56" height="204"/>
+        <rect class="far" x="568" y="214" width="68" height="226"/>
+        <rect class="far" x="644" y="258" width="60" height="182"/>
+        <rect class="tower" x="236" y="36" width="248" height="404"/>
+        <text class="sign" x="360" y="68">MAY</text>
+        <path class="rule" d="M276 82 H444"/>
+        <rect class="floor" x="236" y="192" width="248" height="48"/>
+        <rect class="win" x="262" y="104" width="26" height="16"/>
+        <rect class="win" x="302" y="104" width="26" height="16"/>
+        <rect class="win" x="342" y="104" width="26" height="16"/>
+        <rect class="win" x="382" y="104" width="26" height="16"/>
+        <rect class="win" x="422" y="104" width="26" height="16"/>
+        <rect class="win" x="262" y="140" width="26" height="16"/>
+        <rect class="win" x="302" y="140" width="26" height="16"/>
+        <rect class="win" x="342" y="140" width="26" height="16"/>
+        <rect class="win" x="382" y="140" width="26" height="16"/>
+        <rect class="win" x="422" y="140" width="26" height="16"/>
+        <rect class="win" x="262" y="204" width="26" height="24"/>
+        <rect class="win" x="302" y="204" width="26" height="24"/>
+        <rect class="win" x="342" y="204" width="26" height="24"/>
+        <rect class="win" x="382" y="204" width="26" height="24"/>
+        <rect class="win" x="422" y="204" width="26" height="24"/>
+        <rect class="win" x="262" y="258" width="26" height="16"/>
+        <rect class="win" x="302" y="258" width="26" height="16"/>
+        <rect class="win" x="342" y="258" width="26" height="16"/>
+        <rect class="win" x="382" y="258" width="26" height="16"/>
+        <rect class="win" x="422" y="258" width="26" height="16"/>
+      </svg>
+      <figcaption>中間那層就是他們住的地方</figcaption>
+    </figure>
     <figure class="plan">
       <svg viewBox="0 0 320 212" role="img" aria-label="男寵層平面圖，上方是陽台，中間是客廳，左側是廚房，下方並排三間房，虛線從客廳通往每一扇門">
         <rect class="wall" x="6" y="6" width="308" height="200"/>
@@ -524,13 +511,8 @@ figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-
     <ul class="men">
 
       <li class="man man-1">
-        <figure aria-hidden="true">
-          <svg viewBox="0 0 70 104">
-            <path class="sil" d="M35 6c9 0 14 6 14 14s-5 15-14 15-14-7-14-15S26 6 35 6z"/>
-            <path class="sil" d="M35 38c16 0 29 11 31 26l4 40H0l4-40c2-15 15-26 31-26z"/>
-            <circle class="iris" cx="29" cy="19" r="2.6"/>
-            <circle class="iris" cx="41" cy="19" r="2.6"/>
-          </svg>
+        <figure>
+          <img src="https://kimmchii.net/characters/%E5%AA%BD%E5%92%AA%E7%9A%84%E9%81%BA%E7%94%A2/images/3.png" alt="徐勝的側臉，褐色短髮、藍眼睛，在運動場上流著汗喝運動飲料">
         </figure>
         <div>
           <h3>徐勝</h3>
@@ -542,14 +524,8 @@ figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-
       </li>
 
       <li class="man man-2">
-        <figure aria-hidden="true">
-          <svg viewBox="0 0 70 104">
-            <path class="sil" d="M49 22c0 8-6 14-14 14s-14-6-14-14S27 7 35 7s14 7 14 15z"/>
-            <path class="sil" d="M48 30c6 2 9 8 7 14l-6-2z"/>
-            <path class="sil" d="M35 39c15 0 27 10 29 25l5 41H1l5-41c2-15 14-25 29-25z"/>
-            <circle class="iris" cx="29" cy="21" r="2.6"/>
-            <circle class="iris" cx="41" cy="21" r="2.6"/>
-          </svg>
+        <figure>
+          <img src="https://kimmchii.net/characters/%E5%AA%BD%E5%92%AA%E7%9A%84%E9%81%BA%E7%94%A2/images/4.png" alt="柯晨旭的側臉，金色小馬尾、碧眼，穿花襯衫端著杯子">
         </figure>
         <div>
           <h3>柯晨旭</h3>
@@ -561,13 +537,8 @@ figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-
       </li>
 
       <li class="man man-3">
-        <figure aria-hidden="true">
-          <svg viewBox="0 0 70 104">
-            <path class="sil" d="M21 18c0-8 6-13 14-13s14 5 14 13v9c0 9-6 15-14 15s-14-6-14-15z"/>
-            <path class="sil" d="M35 43c15 0 27 10 29 25l5 36H1l5-36c2-15 14-25 29-25z"/>
-            <circle class="iris" cx="29" cy="20" r="2.6"/>
-            <circle class="iris" cx="41" cy="20" r="2.6"/>
-          </svg>
+        <figure>
+          <img src="https://kimmchii.net/characters/%E5%AA%BD%E5%92%AA%E7%9A%84%E9%81%BA%E7%94%A2/images/2.png" alt="紹東殷的側臉，黑色短髮、橘色眼睛、留著短鬍子，背後是城市夜景">
         </figure>
         <div>
           <h3>紹東殷</h3>
