@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>餘燼（二創）｜角色宣傳</title>
+<style>
+:root {
+  --bg: #121018;
+  --bg-2: #1b1824;
+  --ink: #ece7f3;
+  --muted: #a59fb4;
+  --accent: #a58be0;
+  --gold: #c9a24a;
+  --line: rgba(201, 162, 74, .3);
+  --paper: #f2ede2;
+  --paper-ink: #2b2620;
+  --paper-muted: #6f6556;
+  --paper-accent: #8f6f2c;
+  --stamp: #b4413c;
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+.poster { max-width: 720px; margin: 0 auto; overflow: hidden; }
+.nw { white-space: nowrap }
+img { display: block; max-width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.block { padding: clamp(44px, 9vw, 76px) clamp(20px, 6vw, 52px); }
+.label {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 6px;
+  font-size: 12px; letter-spacing: .32em;
+  color: var(--gold);
+}
+.label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.block h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.hero {
+  padding: clamp(48px, 10vw, 80px) clamp(20px, 6vw, 52px) clamp(48px, 9vw, 72px);
+  text-align: center;
+  background: radial-gradient(80% 55% at 50% 38%, rgba(165, 139, 224, .2), transparent 70%), var(--bg);
+}
+.kicker { margin: 0; font-size: 12px; letter-spacing: .36em; color: var(--gold); }
+.tagline { max-width: 30em; margin: 14px auto 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.hero h1 {
+  margin: 34px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(52px, 13vw, 84px);
+  line-height: 1.1;
+  letter-spacing: .3em;
+  padding-left: .3em; 
+}
+.codename { margin: 10px 0 0; font-size: 14px; letter-spacing: .3em; color: var(--accent); }
+.photo-card {
+  position: relative;
+  width: min(300px, 72%);
+  margin: 34px auto 0;
+  padding: 12px 12px 42px;
+  background: var(--paper);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .75);
+  transform: rotate(-2deg);
+}
+.photo-card::before {
+  content: "";
+  position: absolute; top: -13px; left: 50%;
+  width: 96px; height: 26px; margin-left: -48px;
+  background: rgba(236, 226, 200, .55);
+  transform: rotate(3deg);
+}
+.photo-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.photo-card figcaption {
+  position: absolute; left: 0; right: 0; bottom: 10px;
+  font-family: var(--serif); font-size: 13px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.stamp {
+  position: absolute; right: -16px; bottom: 34px;
+  padding: 2px 12px;
+  font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .2em;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  transform: rotate(-12deg);
+  opacity: .85;
+}
+.story p { margin: 0 0 1.3em; }
+.story p:first-of-type { font-family: var(--serif); font-size: 19px; color: #fff; }
+.story .climax {
+  margin: 2em 0 0;
+  padding-left: 16px;
+  font-family: var(--serif); font-size: 18px;
+  color: #fff;
+  border-left: 2px solid var(--gold);
+}
+.paper {
+  padding: clamp(24px, 5vw, 36px);
+  color: var(--paper-ink);
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+}
+.paper .label { color: var(--paper-accent); }
+.paper .label::after { background: linear-gradient(90deg, rgba(143, 111, 44, .4), transparent); }
+.fields { margin: 0; }
+.dossier { display: grid; grid-template-columns: 1fr minmax(140px, 32%); gap: clamp(18px, 4vw, 30px); align-items: start; }
+.dossier > .pinned { order: 2; }
+.pinned {
+  position: relative;
+  margin-top: 6px;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .5);
+  transform: rotate(2.5deg);
+}
+.pinned::before {
+  content: "";
+  position: absolute; top: -11px; left: 50%;
+  width: 70px; height: 22px; margin-left: -35px;
+  background: rgba(214, 200, 166, .6);
+  transform: rotate(-4deg);
+}
+.pinned img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.fields > div {
+  display: grid; grid-template-columns: 4.5em 1fr; gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(43, 38, 32, .2);
+}
+.fields > div:last-child { border-bottom: 0; }
+.fields dt { font-size: 13px; letter-spacing: .15em; color: var(--paper-muted); }
+.fields dd { margin: 0; }
+.split { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(22px, 5vw, 40px); align-items: center; }
+.split figure {
+  padding: 10px 10px 34px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+  transform: rotate(1.5deg);
+  position: relative;
+}
+.split figcaption {
+  position: absolute; left: 0; right: 0; bottom: 6px;
+  text-align: center; font-family: var(--serif); font-size: 12px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.split p { margin: 0 0 1em; }
+.split p:last-child { margin-bottom: 0; }
+.shot img { width: 100%; }
+.shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.trait {
+  padding: 18px 20px;
+  background: var(--bg-2);
+  border: 1px solid rgba(165, 139, 224, .18);
+  border-radius: 4px;
+}
+.trait .no { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; color: var(--accent); }
+.trait h3 { margin: 2px 0 6px; font-family: var(--serif); font-size: 17px; letter-spacing: .05em; }
+.trait p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.relation { display: grid; justify-items: center; text-align: center; }
+.person {
+  width: min(100%, 360px);
+  padding: 16px 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.person strong { display: block; font-family: var(--serif); font-size: 20px; letter-spacing: .12em; }
+.person span { display: block; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.person.is-center { border-color: var(--accent); box-shadow: 0 0 40px -12px rgba(165, 139, 224, .55); }
+.bond { max-width: 24em; padding: 0 0 14px; font-size: 13px; line-height: 1.8; color: var(--accent); }
+.bond::before {
+  content: "";
+  display: block;
+  width: 1px; height: 30px;
+  margin: 0 auto 10px;
+  background: linear-gradient(var(--line), var(--accent));
+}
+.ways { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ways li { position: relative; padding-left: 26px; }
+.ways li::before {
+  content: "";
+  position: absolute; left: 4px; top: .78em;
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+}
+.ending {
+  text-align: center;
+  background: radial-gradient(70% 60% at 50% 100%, rgba(165, 139, 224, .18), transparent 70%), var(--bg);
+}
+.ending .line {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 4.6vw, 26px);
+  line-height: 1.8;
+}
+@media (max-width: 520px) {
+  .split { grid-template-columns: 1fr; }
+  .dossier { grid-template-columns: 1fr; }
+  .dossier > .pinned { order: 0; width: min(190px, 65%); margin: 6px auto 4px; }
+  .split figure { width: min(280px, 85%); margin: 0 auto; }
+  .traits { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+</style>
+
+<style>  :root {
+    --bg: #12171a;
+    --bg-2: #1b2327;
+    --ink: #f3e9da;
+    --muted: #a9a092;
+    --accent: #ff7a2a;
+    --gold: #ffd07a;
+    --line: rgba(255, 208, 122, .25);
+    --ice: #62c8ff;
+  }
+  .label { font-weight: 700; }
+  .block h2 { letter-spacing: .08em; }
+  .sun { position: absolute; width: 44px; height: 44px; margin: -22px; background: radial-gradient(circle, #fff6d0, #ffc14d 55%, #ff7a2a); border-radius: 50%; box-shadow: 0 0 30px 8px rgba(255, 160, 60, .7); }
+  @keyframes flick { from { scale: 1 1; } to { scale: .92 1.08; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero { background: radial-gradient(60% 30% at 50% 12%, rgba(255, 122, 42, .3), transparent 72%); overflow: hidden; }
+  .chaos { position: relative; height: 150px; margin-bottom: 6px; }
+  .chaos .sun { left: 50%; top: 50%; }
+  .chaos .sun:nth-child(1) { animation: o1 7s ease-in-out infinite; }
+  .chaos .sun:nth-child(2) { width: 30px; height: 30px; margin: -15px; animation: o2 9s ease-in-out infinite; }
+  .chaos .sun:nth-child(3) { width: 36px; height: 36px; margin: -18px; animation: o3 11s ease-in-out infinite; }
+  @keyframes o1 { 0%, 100% { translate: -110px -30px; } 30% { translate: 60px 40px; } 55% { translate: 120px -40px; } 80% { translate: -30px 30px; } }
+  @keyframes o2 { 0%, 100% { translate: 90px 30px; } 25% { translate: -20px -45px; } 60% { translate: -130px 20px; } 85% { translate: 40px 45px; } }
+  @keyframes o3 { 0%, 100% { translate: 0 -50px; } 35% { translate: 130px 10px; } 65% { translate: -70px 50px; } 90% { translate: -120px -30px; } }
+  .hero .kicker { color: var(--gold); font-weight: 700; }
+  .hero h1 { margin-top: 18px; font-size: clamp(64px, 19vw, 118px); text-shadow: 0 0 26px rgba(255, 122, 42, .8), 0 0 70px rgba(255, 122, 42, .4); }
+  .hero .codename { color: var(--muted); font-size: 12px; }
+  .hero .tagline { font-family: var(--serif); font-size: clamp(18px, 5vw, 22px); color: var(--ink); }
+  .shot { width: min(380px, 90%); margin: 28px auto 0; border-radius: 10px; overflow: hidden; box-shadow: -14px 0 50px -10px rgba(255, 90, 30, .75), 14px 0 50px -10px rgba(98, 200, 255, .65); }
+  .shot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .hands { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center; }
+  .hands p { margin: 0; padding: 26px 12px 18px; font-size: 14px; line-height: 1.75; border-radius: 16px; background: linear-gradient(rgba(255, 90, 30, .22), rgba(255, 90, 30, .05)); border: 1px solid rgba(255, 122, 42, .4); }
+  .hands p + p { background: linear-gradient(rgba(98, 200, 255, .2), rgba(98, 200, 255, .04)); border-color: rgba(98, 200, 255, .4); }
+  .hands b { display: block; font-size: 18px; letter-spacing: .14em; }
+  .flame { display: block; width: 52px; height: 70px; margin: 0 auto 12px; background: radial-gradient(ellipse at 50% 78%, #fff3c4 0 16%, #ffb347 38%, #ff5a1f 68%, transparent 70%); border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; transform-origin: 50% 100%; animation: flick .28s ease-in-out infinite alternate; }
+  .flame.cold { background: radial-gradient(ellipse at 50% 78%, #f2fbff 0 16%, #9fe0ff 38%, #2f8fe6 68%, transparent 70%); animation-duration: .36s; }
+  .bloom { margin: 26px 0 0; font-size: 15px; line-height: 1.9; }
+  .bloom i { display: inline-block; font-style: normal; font-size: 22px; color: #fff; text-shadow: 0 0 12px #fff; animation: sway 3s ease-in-out infinite alternate; }
+  @keyframes sway { from { rotate: -10deg; } to { rotate: 10deg; } }
+  .hint { margin: -14px 0 14px; font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .omen { position: relative; }
+  .omen > input { position: absolute; opacity: 0; pointer-events: none; }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .tabs label { padding: 8px 0; text-align: center; font-size: clamp(11px, 3.1vw, 14px); font-weight: 700; color: var(--muted); background: var(--bg-2); border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; cursor: pointer; }
+  #sk1:checked ~ .tabs [for=sk1], #sk2:checked ~ .tabs [for=sk2], #sk3:checked ~ .tabs [for=sk3], #sk4:checked ~ .tabs [for=sk4], #sk5:checked ~ .tabs [for=sk5] { color: var(--bg); background: var(--gold); }
+  .heaven { position: relative; height: 210px; overflow: hidden; background: linear-gradient(#6d8ea0, #d9a25c); transition: background .7s; }
+  .heaven .sun { left: 50%; top: 42%; opacity: 0; transition: left .8s var(--ease), top .8s var(--ease), opacity .6s, scale .8s; }
+  .heaven .s1 { opacity: 1; }
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); }
+  #sk2:checked ~ .heaven { background: linear-gradient(#b0703a, #f0873a); }
+  #sk2:checked ~ .heaven .s1 { left: 34%; top: 46%; }
+  #sk2:checked ~ .heaven .s2 { left: 66%; top: 34%; opacity: 1; }
+  #sk3:checked ~ .heaven { background: linear-gradient(#7a1410, #ff4a1c); }
+  #sk3:checked ~ .heaven .sun { opacity: 1; scale: 1.5; }
+  #sk3:checked ~ .heaven .s1 { left: 22%; top: 46%; } #sk3:checked ~ .heaven .s2 { left: 50%; top: 30%; } #sk3:checked ~ .heaven .s3 { left: 78%; top: 48%; }
+  #sk4:checked ~ .heaven { background: linear-gradient(#3d5a6a, #c9b27a); }
+  #sk4:checked ~ .heaven .sun { opacity: 1; scale: .8; }
+  #sk4:checked ~ .heaven .s1 { left: 28%; top: 62%; } #sk4:checked ~ .heaven .s2 { left: 50%; top: 44%; } #sk4:checked ~ .heaven .s3 { left: 72%; top: 26%; }
+  #sk5:checked ~ .heaven { background: linear-gradient(#050914, #13254a); }
+  #sk5:checked ~ .heaven .sun { opacity: 0; }
+  .temp { height: 10px; background: #0a0d0f; }
+  .temp i { display: block; height: 100%; width: 52%; background: var(--gold); transition: width .7s var(--ease), background .7s; }
+  #sk2:checked ~ .temp i { width: 76%; background: var(--accent); }
+  #sk3:checked ~ .temp i { width: 100%; background: #ff3a1c; }
+  #sk4:checked ~ .temp i { width: 50%; }
+  #sk5:checked ~ .temp i { width: 4%; background: var(--ice); }
+  .say { display: none; margin: 0; padding: 16px 18px; font-size: 14px; line-height: 1.8; background: var(--bg-2); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px; }
+  .say b { display: block; font-size: 18px; letter-spacing: .14em; color: var(--gold); }
+  #sk1:checked ~ .y1, #sk2:checked ~ .y2, #sk3:checked ~ .y3, #sk4:checked ~ .y4, #sk5:checked ~ .y5 { display: block; }
+  .who { display: grid; grid-template-columns: minmax(120px, 40%) 1fr; gap: clamp(16px, 4vw, 26px); align-items: start; }
+  .who img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+  .who dl { margin: 0; font-size: 14px; line-height: 1.75; }
+  .who dt { margin-top: 10px; font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--gold); }
+  .who dt:first-child { margin-top: 0; }
+  .who dd { margin: 0; }
+  .tagn { display: inline-block; padding: 2px 12px; font-family: var(--serif); font-size: 20px; letter-spacing: .2em; border: 1px dashed var(--gold); border-radius: 4px; }
+  .tagn::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 4px; vertical-align: -2px; background: var(--gold); animation: blink 1s steps(1) infinite; }
+  .warm { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 26px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.7; border-top: 6px solid; border-image: linear-gradient(90deg, var(--ice), #cfd6d8, var(--accent)) 1; }
+  .warm li { padding: 12px 10px 0 0; }
+  .warm b { display: block; font-size: 15px; color: var(--ink); }
+  .ages { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+  .ages li { display: grid; grid-template-columns: 6.2em 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .ages b { letter-spacing: .06em; }
+  .ages span { color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .ages em { padding: 0 10px; font-style: normal; font-size: 12px; font-weight: 700; white-space: nowrap; color: #1a0d06; background: var(--accent); border-radius: 20px; animation: flick .5s ease-in-out infinite alternate; }
+  .ages .f em { background: var(--ice); animation: none; }
+  .ages .x em { color: var(--muted); background: none; border: 1px solid var(--muted); animation: none; }
+  .note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+  .log { max-width: 460px; margin: 18px auto 0; padding: 16px 18px; font-size: 13px; line-height: 1.95; background: var(--bg-2); border-left: 4px solid var(--gold); }
+  .log p { margin: 0; }
+  .ending { background: radial-gradient(70% 60% at 50% 100%, rgba(255, 122, 42, .26), transparent 70%); }
+  .one { position: relative; height: 70px; margin-bottom: 18px; }
+  .one .sun { left: 50%; top: 50%; animation: flick 2s ease-in-out infinite alternate; }
+  .src { margin: 30px 0 0; font-size: 12px; line-height: 1.8; color: var(--muted); }
+  @media (max-width: 520px) {
+    .ages li { grid-template-columns: 5.4em 1fr; }
+    .ages em { grid-column: 2; justify-self: start; }
+    .warm { grid-template-columns: 1fr; border-top: 0; border-left: 6px solid; border-image: linear-gradient(var(--ice), #cfd6d8, var(--accent)) 1; }
+    .warm li { padding: 8px 0 8px 14px; }
+    .hands b { font-size: 15px; letter-spacing: .04em; }
+    .hands p { padding: 22px 10px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chaos .sun, .flame, .bloom i, .tagn::after, .ages em, .one .sun { animation: none; }
+  }
+</style>
+</head>
+<body style="margin:0;background:#12171a">
+<main class="poster">
+
+  
+  <header class="hero">
+    <div class="chaos" aria-hidden="true"><i class="sun"></i><i class="sun"></i><i class="sun"></i></div>
+    <p class="kicker">三體世界觀・二創</p>
+    <h1>餘燼</h1>
+    <p class="codename">全性向・末日・很哲學</p>
+    <figure class="shot"><img src="https://kimmchii.net/characters/%E9%A4%98%E7%87%BC%28%E4%BA%8C%E5%89%B5%29/images/5.jpg" width="928" height="1160" alt="金色短髮、橙色眼睛的男人側著臉，穿黑色背心，胸前掛著一枚太陽形的項鍊，攤開的手掌上托著一團火"></figure>
+    <p class="tagline">「你是……偶然，<br>或是一種<span class="nw">必然？」</span></p>
+  </header>
+
+  
+  <section class="block">
+    <p class="label">降世</p>
+    <h2>三顆飛星歸一，<br>天上掉下一個人</h2>
+    <div class="hands">
+      <p><i class="flame" aria-hidden="true"></i><b>左手，紅色的火</b>極炎。廢墟被他燒到什麼都不剩。</p>
+      <p><i class="flame cold" aria-hidden="true"></i><b>右手，藍色的火</b>極寒。沒燒掉的，凍成了磚。</p>
+    </div>
+    <p class="bloom">兩種火都會要人命。<br>可是現在，他站在廢墟的角落，低頭看著一朵剛長出來的小白花 <i aria-hidden="true">✿</i><br>像在看一件從來沒有感受過的<span class="nw">偶然。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">天象</p>
+    <h2>這個世界的太陽，<br>從來不照規矩來</h2>
+    <p class="hint">點上面五種天象</p>
+    <div class="omen">
+      <input type="radio" name="sk" id="sk1" checked>
+      <input type="radio" name="sk" id="sk2">
+      <input type="radio" name="sk" id="sk3">
+      <input type="radio" name="sk" id="sk4">
+      <input type="radio" name="sk" id="sk5">
+      <div class="tabs"><label for="sk1">一日高掛</label><label for="sk2">二日環天</label><label for="sk3">三日凌空</label><label for="sk4">三日連珠</label><label for="sk5">無日永夜</label></div>
+      <div class="heaven" aria-hidden="true"><i class="sun s1"></i><i class="sun s2"></i><i class="sun s3"></i><i class="ground"></i></div>
+      <div class="temp" aria-hidden="true"><i></i></div>
+      <p class="say y1"><b>一日高掛</b>只有一顆太陽，溫暖宜人。可是它可能三小時後消失，也可能五小時、更久。日夜穩定下來、長期不變的那段日子，才叫「恆紀元」。</p>
+      <p class="say y2"><b>二日環天</b>比平常更熱、更極端，很難活。至少還有入夜的時候，可以喘一口氣。</p>
+      <p class="say y3"><b>三日凌空</b>三顆太陽同時在天上。這個溫度，沒有任何文明撐得下去，所有生命都會被毀掉。</p>
+      <p class="say y4"><b>三日連珠</b>三顆太陽連成一條線、照著同一個規律走，避開了三日凌空的災難。很少見。</p>
+      <p class="say y5"><b>無日永夜</b>到了該天亮的時間，太陽沒有出來。氣溫冷到極點，夜拖得太久，文明一樣會滅。</p>
+    </div>
+    <p class="note">太陽亂來的日子叫「亂紀元」。現在亂紀元快結束了，而他是三顆太陽化成<span class="nw">的人。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">觀察對象</p>
+    <h2>他沒有名字，<br>也沒有感情</h2>
+    <div class="who">
+      <img src="https://kimmchii.net/characters/%E9%A4%98%E7%87%BC%28%E4%BA%8C%E5%89%B5%29/images/2.jpg" width="840" height="1049" alt="餘燼的臉部特寫，金髮被火光映成橘色，橙色的眼睛直直看過來，耳朵上掛著細長的耳墜">
+      <dl>
+        <dt>暫定名</dt><dd><span class="tagn">餘燼</span><br>學者暫時取的，你可以替他重新命名。</dd>
+        <dt>身高</dt><dd>185 公分</dd>
+        <dt>外貌</dt><dd>太陽一樣的金色短髮，烈焰一樣的橙色眼睛。</dd>
+        <dt>衣著</dt><dd>有點破的黑色背心、卡其色長褲、黑色軍靴，一條銀色的太陽項鍊。</dd>
+      </dl>
+    </div>
+    <ul class="warm">
+      <li><b>剛降世</b>冷淡。對生命和文明沒有興趣，動不動就出手毀掉東西。</li>
+      <li><b>遇到偶然</b>事情不在他掌控裡的時候，他會震驚，然後開始探索。</li>
+      <li><b>學會愛</b>不管是必然還是偶然，都珍惜。對那個人會特別保護。</li>
+    </ul>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">歷代文明</p>
+    <h2>每一輪文明，<br>都想算出太陽</h2>
+    <ul class="ages">
+      <li><b>孔子</b><span>禮樂制度、倫理秩序</span><em>燒死</em></li>
+      <li class="f"><b>墨子</b><span>用光學推演太陽運行</span><em>凍死</em></li>
+      <li class="f"><b>周文王</b><span>用《易經》卦象推演天體</span><em>凍死</em></li>
+      <li><b>秦始皇</b><span>極端集權，強制秩序</span><em>燒死</em></li>
+      <li class="x"><b>亞里士多德</b><span>地心宇宙觀和哲學理論</span><em>滅亡</em></li>
+      <li class="x"><b>柏拉圖</b><span>理型論</span><em>滅亡</em></li>
+      <li class="x"><b>牛頓</b><span>萬有引力的三體模型</span><em>滅亡</em></li>
+      <li class="x"><b>馮·諾依曼</b><span>用計算機模擬</span><em>滅亡</em></li>
+    </ul>
+    <p class="note">他可以學習、感受，也可以毀滅。要是他選了毀滅，世界會重置回還沒有文明的樣子，一切<span class="nw">重新開始。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">你的任務</p>
+    <h2>你是學者的弟子，<br>被派來看著他</h2>
+    <p class="note" style="margin-top: 0">任務只有一項：確認他對文明到底有沒有害。觀察紀錄大概長<span class="nw">這樣。</span></p>
+    <div class="log">
+      <p>🚩當前地點：廢墟的角落<br>🕑時間：上午 06:40<br>💭內心想法：這朵花不在任何推演之內。<br>👔當前衣著：我：學者的灰袍／餘：破掉的黑背心、卡其長褲<br>🏃動作：我：蹲下來記錄／餘：低頭看著白花</p>
+    </div>
+  </section>
+
+  
+  <section class="block ending">
+    <div class="one" aria-hidden="true"><i class="sun"></i></div>
+    <p class="line">請讓你們的相遇絕非偶然，<br>而是一種命中注定的<span class="nw">必然。</span></p>
+    <p class="src">🥬 本作參考科幻小說《三體I》中的飛星，含有部分三體世界觀。<br>有興趣請自行閱讀原作。</p>
+  </section>
+
+</main>
+</body>
+</html>
