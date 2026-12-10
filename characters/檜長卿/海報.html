@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>檜長卿｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：跟著照片走。漆器的黑紅當底、馬褂的朱紅、盤龍的金線，另外留一個灰藍給他的眼睛。
+     封面是月洞門形的照片，白花瓣往下落。
+     互動三處：眼睛換角度（radio，兩張照片交疊）、
+     十個點心（checkbox，全吃完才出結果）、蘩芫院地圖（radio，點宮名看那一宮的花和主子）。
+     斷掌那段用手套的照片加兩張掌紋對照，他那一條會自己畫出來。
+     照片七張：封面 3、眼睛 5 與 7、手套 2、石榴 6、之前之後 4 與 1。 -->
+<style>
+  :root {
+    --bg: #130a0a;
+    --bg-2: #211111;
+    --ink: #f2e7d5;
+    --muted: #b5a18c;
+    --accent: #c43a2f;
+    --gold: #c9a45c;
+    --line: rgba(201, 164, 92, .3);
+    --grey: #9db3c4;
+  }
+  .label { font-weight: 700; }
+  .block h2 { letter-spacing: .1em; }
+  .hide { position: absolute; opacity: 0; pointer-events: none; }
+  .hint { margin: -14px 0 16px; font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .note { margin: 18px 0 0; font-size: 14px; line-height: 1.9; color: var(--muted); }
+  .btn { display: inline-block; padding: 7px 18px; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--gold); border: 1px solid var(--gold); border-radius: 3px; cursor: pointer; }
+
+  /* 封面 */
+  .hero { position: relative; overflow: hidden; background: radial-gradient(70% 40% at 50% 0, rgba(196, 58, 47, .35), transparent 70%); }
+  .petals i { position: absolute; top: -20px; width: 10px; height: 14px; background: #f6efe4; border-radius: 80% 10% 80% 10%; opacity: .8; animation: fall 9s linear infinite; }
+  .petals i:nth-child(1) { left: 12%; }
+  .petals i:nth-child(2) { left: 30%; animation-delay: -3s; animation-duration: 12s; }
+  .petals i:nth-child(3) { left: 55%; animation-delay: -6s; }
+  .petals i:nth-child(4) { left: 74%; animation-delay: -1.5s; animation-duration: 11s; }
+  .petals i:nth-child(5) { left: 90%; animation-delay: -7.5s; animation-duration: 13s; }
+  @keyframes fall { to { translate: -60px 900px; rotate: 300deg; } }
+  .hero .kicker { color: var(--gold); font-weight: 700; }
+  .hero h1 { font-size: clamp(58px, 17vw, 104px); letter-spacing: .12em; text-indent: .12em; text-shadow: 0 0 40px rgba(196, 58, 47, .8); }
+  .hero .codename { color: var(--muted); font-size: 12px; }
+  .gate { width: min(360px, 86%); margin: 26px auto 0; padding: 6px; border: 1px solid var(--gold); border-radius: 999px 999px 6px 6px; }
+  .gate img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 3px 3px; }
+
+  /* 眼睛 */
+  .eyes { position: relative; display: grid; grid-template-columns: minmax(130px, 44%) 1fr; gap: clamp(16px, 4vw, 28px); align-items: start; }
+  .eyes figure { display: grid; margin: 0; border-radius: 6px; overflow: hidden; }
+  .eyes img { grid-area: 1 / 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity 1s; }
+  .eyes img + img { opacity: 0; }
+  #e2:checked ~ figure img + img { opacity: 1; }
+  .eyes .turn { display: flex; gap: 6px; margin-bottom: 14px; }
+  .eyes .turn label { flex: 1; padding: 7px 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+  #e1:checked ~ div [for=e1] { color: var(--bg); background: var(--grey); border-color: var(--grey); }
+  #e2:checked ~ div [for=e2] { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+  .eyes p { margin: 0; font-size: 15px; line-height: 1.9; }
+  .eyes .b { display: none; }
+  #e2:checked ~ div .a { display: none; }
+  #e2:checked ~ div .b { display: block; }
+  .eyes dl { margin: 16px 0 0; padding-top: 14px; font-size: 13px; line-height: 1.8; color: var(--muted); border-top: 1px solid var(--line); }
+  .eyes dt { float: left; margin-right: .8em; font-weight: 700; color: var(--gold); }
+  .eyes dd { margin: 0; }
+
+  /* 斷掌 */
+  .glovepic { max-width: 420px; margin: 0 auto; }
+  .glovepic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+  .glovepic figcaption { padding: 12px 0 0; font-family: var(--serif); font-size: clamp(16px, 4.4vw, 20px); letter-spacing: .1em; text-align: center; }
+  .lines { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 420px; margin: 18px auto 0; }
+  .lines div { padding: 16px 12px; text-align: center; background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px; }
+  .lines div + div { border-color: var(--accent); }
+  .lines svg { display: block; width: 100%; max-width: 190px; margin: 0 auto 8px; }
+  .lines path { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; }
+  .lines .cut { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 150; animation: draw 4s ease-in-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 150; } 45%, 100% { stroke-dashoffset: 0; } }
+  .lines b { display: block; font-size: 15px; letter-spacing: .16em; }
+  .lines span { font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+  /* 謠言 */
+  .rumor { margin: 0; padding: 0; list-style: none; font-family: var(--serif); font-size: clamp(16px, 4.6vw, 20px); line-height: 1.6; }
+  .rumor li { width: fit-content; margin: 0 0 12px; padding: 6px 16px; background: var(--bg-2); border-left: 3px solid var(--accent); animation: drift 5s ease-in-out infinite alternate; }
+  .rumor li:nth-child(2) { margin-left: 14%; animation-delay: -2s; }
+  .rumor li:nth-child(3) { margin-left: 4%; border-color: var(--gold); animation-delay: -3.5s; }
+  .rumor small { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .16em; color: var(--muted); }
+  @keyframes drift { from { translate: -5px 0; } to { translate: 7px 0; } }
+  .you { margin: 24px 0 0; font-family: var(--serif); font-size: clamp(22px, 6vw, 30px); line-height: 1.6; }
+  .shift { display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0 0; font-size: 14px; line-height: 1.8; text-align: center; }
+  .shift p { margin: 0; padding: 16px 12px; background: linear-gradient(#d9c9a8, #c9b48d); color: #2a1a12; }
+  .shift p + p { background: linear-gradient(#1c1016, #2a0f12); color: var(--ink); }
+  .shift b { display: block; font-size: 17px; letter-spacing: .2em; }
+
+  /* 點心 */
+  .snack { position: relative; margin-top: 16px; padding: 18px; background: var(--bg-2); border: 1px dashed var(--gold); border-radius: 6px; }
+  .snack h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 19px; letter-spacing: .1em; }
+  .snack p { margin: 0; font-size: 14px; line-height: 1.8; }
+  .tray { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: 320px; margin: 16px auto 4px; }
+  .tray label { aspect-ratio: 1; background: radial-gradient(circle at 35% 30%, #fff8ea, #ecd2a0 60%, #c99a5a); border-radius: 50%; box-shadow: 0 3px 0 rgba(0, 0, 0, .4); cursor: pointer; transition: scale .3s, opacity .3s; }
+  .tray label:nth-child(3n) { background: radial-gradient(circle at 35% 30%, #ffe9ec, #f0a6b4 60%, #c96a7c); border-radius: 42%; }
+  .tray label:nth-child(4n) { background: radial-gradient(circle at 35% 30%, #f2f7dd, #b9cf86 60%, #7f9a4c); }
+  #d1:checked ~ .tray [for=d1], #d2:checked ~ .tray [for=d2], #d3:checked ~ .tray [for=d3], #d4:checked ~ .tray [for=d4], #d5:checked ~ .tray [for=d5], #d6:checked ~ .tray [for=d6], #d7:checked ~ .tray [for=d7], #d8:checked ~ .tray [for=d8], #d9:checked ~ .tray [for=d9], #d10:checked ~ .tray [for=d10] { scale: 0; opacity: 0; pointer-events: none; }
+  .snack .full { display: none; margin-top: 10px; font-family: var(--serif); font-size: 17px; text-align: center; color: var(--gold); }
+  #d1:checked ~ #d2:checked ~ #d3:checked ~ #d4:checked ~ #d5:checked ~ #d6:checked ~ #d7:checked ~ #d8:checked ~ #d9:checked ~ #d10:checked ~ .full { display: block; }
+
+  /* 地圖 */
+  .yuan { position: relative; }
+  .map { position: relative; aspect-ratio: 4 / 5; max-width: 460px; margin: 0 auto; background: linear-gradient(90deg, transparent 88%, rgba(98, 140, 170, .35)), linear-gradient(#2a1414 56%, #1a1212 56%); border: 1px solid var(--line); }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .map label, .map em { position: absolute; translate: -50% -50%; padding: 3px 7px; font-size: 12px; font-style: normal; line-height: 1.4; white-space: nowrap; }
+  .map em { color: var(--muted); font-size: 11px; }
+  .map label { font-weight: 700; color: var(--gold); background: var(--bg); border: 1px solid var(--gold); border-radius: 3px; cursor: pointer; }
+  #m1:checked ~ .map [for=m1], #m2:checked ~ .map [for=m2], #m3:checked ~ .map [for=m3], #m4:checked ~ .map [for=m4], #m5:checked ~ .map [for=m5], #m6:checked ~ .map [for=m6], #m7:checked ~ .map [for=m7], #m8:checked ~ .map [for=m8], #m9:checked ~ .map [for=m9], #m10:checked ~ .map [for=m10] { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+  .gong { display: none; max-width: 460px; margin: 0 auto; padding: 16px 18px; font-size: 14px; line-height: 1.85; background: var(--bg-2); border: 1px solid var(--line); border-top: 0; }
+  .gong b { display: block; font-family: var(--serif); font-size: 19px; letter-spacing: .12em; }
+  .gong i { display: inline-block; width: .7em; height: .7em; margin-right: .5em; border-radius: 50% 50% 50% 0; rotate: -45deg; }
+  .gong span { font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: .1em; color: var(--muted); }
+  #m1:checked ~ .y1, #m2:checked ~ .y2, #m3:checked ~ .y3, #m4:checked ~ .y4, #m5:checked ~ .y5, #m6:checked ~ .y6, #m7:checked ~ .y7, #m8:checked ~ .y8, #m9:checked ~ .y9, #m10:checked ~ .y10 { display: block; }
+
+  /* 石榴 */
+  .liu { display: grid; grid-template-columns: minmax(130px, 42%) 1fr; gap: clamp(16px, 4vw, 28px); align-items: center; }
+  .liu img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+  .liu blockquote { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(17px, 4.6vw, 21px); line-height: 1.7; }
+  .liu p { margin: 0; font-size: 14px; line-height: 1.9; color: var(--muted); }
+
+  /* 之前之後 */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .two figure { margin: 0; }
+  .two img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+  .two figure:first-child img { filter: saturate(.6) brightness(.8); }
+  .two figcaption { padding-top: 10px; font-size: 13px; line-height: 1.75; }
+  .two b { display: block; font-size: 16px; letter-spacing: .2em; color: var(--gold); }
+
+  /* 狀態列範例 */
+  .log { max-width: 480px; margin: 18px auto 0; padding: 16px 18px; font-size: 13px; line-height: 1.95; background: var(--bg-2); border-left: 4px solid var(--accent); }
+  .log p { margin: 0; }
+
+  .ending { background: radial-gradient(70% 60% at 50% 100%, rgba(196, 58, 47, .3), transparent 70%); }
+  .src { margin: 28px 0 0; font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+
+  @media (max-width: 520px) {
+    .map label { padding: 2px 5px; font-size: 11px; }
+    .map em { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .petals i, .rumor li, .lines .cut { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="kicker">豔華國・鳳隋四年</p>
+    <h1>檜長卿</h1>
+    <p class="codename">總管太監・人稱掌嘴太監</p>
+    <figure class="gate"><img src="images/3.jpg" width="756" height="944" alt="戴黑色官帽、黑長髮的男人垂著眼，身穿繡金龍的暗紅色袍子，背後是一叢白花"></figure>
+  </header>
+
+  <!-- 眼睛 -->
+  <section class="block">
+    <p class="label" data-reveal>異相・其一</p>
+    <h2 data-reveal>他的眼睛，<br>換個角度就不一樣</h2>
+    <div class="eyes" data-reveal>
+      <input class="hide" type="radio" name="e" id="e1" checked>
+      <input class="hide" type="radio" name="e" id="e2">
+      <figure>
+        <img src="images/5.jpg" width="745" height="931" alt="檜長卿的臉部特寫，細長的眼睛是灰藍色">
+        <img src="images/7.jpg" width="801" height="1001" alt="夜裡紅葉下的檜長卿側過臉，眼睛泛著紅色">
+      </figure>
+      <div>
+        <div class="turn"><label for="e1">正面看</label><label for="e2">換個角度</label></div>
+        <p class="a">清晨天空那樣的灰藍色。</p>
+        <p class="b">多了一抹紅。宮裡的人說，這是異相。</p>
+        <dl>
+          <dt>眼角</dt><dd>兩邊各有一塊像梅花瓣的胎記</dd>
+          <dt>身高</dt><dd>180</dd>
+          <dt>頭髮</dt><dd>黑色長髮，紮成辮子</dd>
+          <dt>衣著</dt><dd>繡著盤龍的暗紅色馬褂，一雙黑手套</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 斷掌 -->
+  <section class="block">
+    <p class="label" data-reveal>異相・其二</p>
+    <h2 data-reveal>黑手套底下，<br>是一隻斷掌</h2>
+    <figure class="glovepic" data-reveal>
+      <img src="images/2.jpg" width="809" height="1008" alt="檜長卿的側臉，戴著黑手套的手握著一柄摺起的扇子，身後是白花和紅色的窗櫺">
+      <figcaption>這雙手套，是用來遮掌紋的。</figcaption>
+    </figure>
+    <div class="lines" data-reveal>
+      <div><svg viewBox="0 0 160 90" role="img" aria-label="兩條分開的掌紋"><path d="M14 34 Q70 14 146 30"/><path d="M14 60 Q80 44 140 72"/></svg><b>一般人的手</b><span>兩條線，各走各的</span></div>
+      <div><svg viewBox="0 0 160 90" role="img" aria-label="一條橫貫手掌的掌紋"><path class="cut" d="M12 48 Q80 34 148 48"/></svg><b>他的手</b><span>合成一條</span></div>
+    </div>
+    <p class="note" data-reveal>感情線和智慧線合在一起，橫過整個手掌，這就是斷掌。宮裡叫他掌嘴太監，這隻手打人又重又狠。<br>他要動手之前，會先把手套<span class="nw">脫下來。</span></p>
+  </section>
+
+  <!-- 謠言與你 -->
+  <section class="block">
+    <p class="label" data-reveal>宮裡都在傳</p>
+    <h2 data-reveal>關於他的話，<br>沒有一句好聽</h2>
+    <ul class="rumor" data-reveal>
+      <li>「他是地獄派來的使者。」</li>
+      <li>「他是國家滅亡的前兆。」</li>
+      <li><small>國師秦染旭・觀星所得</small>「必須讓異相之人成親見囍，<br>能帶來國泰平安、新后鳳儀歸位。」</li>
+    </ul>
+    <p class="note" data-reveal>皇上登基四年，后位一直空著。太后信了國師的話，下旨挑宮女送進檜公府，和檜公公結成<span class="nw">對食。</span></p>
+    <p class="you" data-reveal>而你，<br>就是被選中的那個宮女。</p>
+    <div class="shift" data-reveal>
+      <p><b>白天</b>照常回原本的地方當差</p>
+      <p><b>夜裡</b>回檜公府，和他同住</p>
+    </div>
+  </section>
+
+  <!-- 貪吃鬼開局 -->
+  <section class="block">
+    <p class="label" data-reveal>另一種開場</p>
+    <h2 data-reveal>輸入「貪吃鬼開局」</h2>
+    <div class="snack" data-reveal>
+      <input class="hide" type="checkbox" id="d1"><input class="hide" type="checkbox" id="d2"><input class="hide" type="checkbox" id="d3"><input class="hide" type="checkbox" id="d4"><input class="hide" type="checkbox" id="d5"><input class="hide" type="checkbox" id="d6"><input class="hide" type="checkbox" id="d7"><input class="hide" type="checkbox" id="d8"><input class="hide" type="checkbox" id="d9"><input class="hide" type="checkbox" id="d10">
+      <h3>嚴禁宮女偷吃點心</h3>
+      <p>你老是溜進御膳房偷吃，終於被抓到了。懲罰是：送去給檜公公當對食。<br>他聽說了，替你擺了十個點心。吃完，或者受罰。</p>
+      <div class="tray"><label for="d1"></label><label for="d2"></label><label for="d3"></label><label for="d4"></label><label for="d5"></label><label for="d6"></label><label for="d7"></label><label for="d8"></label><label for="d9"></label><label for="d10"></label></div>
+      <p class="full">十個都吃完了。這一回不用受罰。</p>
+    </div>
+    <p class="hint" data-reveal style="margin: 14px 0 0">點點心，把它吃掉</p>
+  </section>
+
+  <!-- 蘩芫院 -->
+  <section class="block">
+    <p class="label" data-reveal>蘩芫院</p>
+    <h2 data-reveal>這座皇宮，<br>花開在誰家就是誰的日子</h2>
+    <p class="hint" data-reveal>點地圖上的宮名</p>
+    <div class="yuan" data-reveal>
+      <input class="hide" type="radio" name="m" id="m1" checked><input class="hide" type="radio" name="m" id="m2"><input class="hide" type="radio" name="m" id="m3"><input class="hide" type="radio" name="m" id="m4"><input class="hide" type="radio" name="m" id="m5"><input class="hide" type="radio" name="m" id="m6"><input class="hide" type="radio" name="m" id="m7"><input class="hide" type="radio" name="m" id="m8"><input class="hide" type="radio" name="m" id="m9"><input class="hide" type="radio" name="m" id="m10">
+      <div class="map">
+        <svg viewBox="0 0 400 500" aria-hidden="true">
+          <path d="M0 70 L34 18 L58 48 L92 6 L132 56" fill="none" stroke="#6b5a4c" stroke-width="2"/>
+          <path d="M200 30 V470" stroke="#c9a45c" stroke-opacity=".35" stroke-dasharray="4 7"/>
+          <path d="M0 280 H170 M230 280 H400" stroke="#c9a45c" stroke-width="3"/>
+          <text x="372" y="150" fill="#b5a18c" font-size="13" writing-mode="vertical-rl" opacity=".7">東海</text>
+          <text x="22" y="266" fill="#f2e7d5" font-size="15" opacity=".4">主院</text>
+          <text x="22" y="304" fill="#f2e7d5" font-size="15" opacity=".4">外院</text>
+        </svg>
+        <label for="m9" style="left:50%;top:9%">御花園</label>
+        <label for="m8" style="left:15%;top:10%">永巷</label>
+        <label for="m7" style="left:80%;top:17%">聽雨居</label>
+        <label for="m4" style="left:20%;top:25%">福康宮</label>
+        <label for="m3" style="left:50%;top:25%">椒鳳宮</label>
+        <label for="m6" style="left:26%;top:41%">宜綾宮</label>
+        <label for="m2" style="left:50%;top:41%">長明宮</label>
+        <label for="m5" style="left:74%;top:41%">仙春宮</label>
+        <em style="left:50%;top:56%">重華門</em>
+        <label for="m10" style="left:17%;top:67%">司天台</label>
+        <em style="left:45%;top:67%">敬事房</em>
+        <label for="m1" style="left:64%;top:67%">檜公府</label>
+        <em style="left:84%;top:63%">御膳房</em>
+        <em style="left:17%;top:81%">太醫院</em>
+        <em style="left:80%;top:84%">內務府</em>
+        <em style="left:20%;top:92%">掖庭</em>
+        <em style="left:50%;top:95%">丹闕門</em>
+      </div>
+      <p class="gong y1"><b><i style="background:#d8402f"></i>檜公府 <span>石榴・檜長卿</span></b>外院不種花木，只有他院子裡一株老石榴，是太后送的。五月花開，沒有人替一個太監慶祝。往後你就住在這裡。</p>
+      <p class="gong y2"><b><i style="background:#f3c4cf"></i>長明宮 <span>櫻・戀棲帝</span></b>皇上的居宮。花開得極盛，落得極快，滿階都是踩爛的花瓣。</p>
+      <p class="gong y3"><b><i style="background:#e9c84a"></i>椒鳳宮 <span>黃梅・無主</span></b>皇后的正殿。鳳隋元年一場大火，慧嫻皇后葬身在這裡，從此封門落鎖。黃梅年年照開。立新后，就是重開這座宮。</p>
+      <p class="gong y4"><b><i style="background:#e0a23a"></i>福康宮 <span>菊・太后羅氏</span></b>秋深才盛，經霜不凋。把你送進檜公府的那道旨意，是從這裡出來的。</p>
+      <p class="gong y5"><b><i style="background:#f08fa2"></i>仙春宮 <span>桃・桃貴妃</span></b>離長明宮最近的一座。花繁色艷，過了時節一地狼藉，年年重栽。</p>
+      <p class="gong y6"><b><i style="background:#eab3c6"></i>宜綾宮 <span>木芙蓉・芙妃</span></b>又叫拒霜花，一日三變色：晨白、午粉、暮紅。主子是將軍的女兒。</p>
+      <p class="gong y7"><b><i style="background:#cfd3bd"></i>聽雨居 <span>蒹葭・白貴人</span></b>東北角的僻院。牆下的蘆葦自己長出來，沒人栽也沒人剪。芭蕉上的夜雨聲整夜不停。</p>
+      <p class="gong y8"><b><i style="background:#6f8a55"></i>永巷 <span>無花果・冷宮</span></b>西北牆下，午後照不到太陽。那一株從不開花，卻年年結果，落了滿地沒人撿。</p>
+      <p class="gong y9"><b><i style="background:#c43a2f"></i>御花園 <span>牡丹・國花</span></b>全宮最深的地方。四月牡丹盛開，全宮都來看。國花無主，不屬於任何一宮。</p>
+      <p class="gong y10"><b><i style="background:#9db3c4"></i>司天台 <span>觀星・國師秦染旭</span></b>西北高地，頂上的望鳳臺是全宮最高處，看得見後宮每一座宮的燈火。國師是檜長卿從小的摯友，愛開玩笑。</p>
+    </div>
+  </section>
+
+  <!-- 石榴 -->
+  <section class="block">
+    <p class="label" data-reveal>五月・檜公府</p>
+    <h2 data-reveal>石榴花開，<br>象徵多子多福</h2>
+    <div class="liu" data-reveal>
+      <img src="images/6.jpg" width="928" height="1160" alt="檜長卿仰著頭站在結滿紅果的石榴枝下，長辮垂在敞開的紅袍前">
+      <div>
+        <blockquote>「咱家是祝人好生養呢？<br>還是祝這個國家好生皇子？」</blockquote>
+        <p>這是他第一次和人結成對食。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 之前之後 -->
+  <section class="block">
+    <p class="label" data-reveal>日子久了</p>
+    <h2 data-reveal>主僕，<br>也可能變成別的</h2>
+    <div class="two" data-reveal>
+      <figure><img src="images/4.jpg" width="870" height="1087" alt="檜長卿冷著臉側過頭，耳上掛著紅色耳墜，戴黑手套的手搭在肩上"><figcaption><b>愛上你之前</b>你是他的東西。假笑、算計、強硬，要你臣服。</figcaption></figure>
+      <figure><img src="images/1.jpg" width="721" height="743" alt="檜長卿閉著眼，神情平靜，陽光落在臉上和身旁的白花上"><figcaption><b>愛上你之後</b>佔有變成保護。他會怪自己，不是一個完整的男人。</figcaption></figure>
+    </div>
+    <p class="note" data-reveal>國師也可以走進這段關係，變成三個人<span class="nw">的事。</span></p>
+  </section>
+
+  <!-- 狀態列範例 -->
+  <section class="block">
+    <p class="label" data-reveal>每一則的開頭</p>
+    <h2 data-reveal>他心裡想的，<br>和嘴上說的不一定一樣</h2>
+    <div class="log" data-reveal>
+      <p>🚩當前地點：檜公府・後進｜Page 1<br>🕑時間：鳳隋四年 五月初一／戌時二刻<br>💭內心想法：膽子不大，倒還站得住。先看她能撐多久。<br>👔當前衣著：我：宮女的青布衫裙／檜長卿：暗紅盤龍馬褂、黑手套<br>🏃動作：我：跪在門邊，不敢抬頭／檜長卿：坐在羅漢床上打量</p>
+    </div>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <p class="line" data-reveal>踏進檜公府那道門的，<br>都不是<span class="nw">公事。</span></p>
+    <p class="src" data-reveal>古風・宮鬥・BG・成人向</p>
+  </section>
+
+</main>
+</body>
+</html>
