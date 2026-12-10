@@ -982,6 +982,8 @@
           <div class="card"><span class="tag">Skill</span><h3>MYMI HTML</h3><p>給 Claude 用的 skill。照實測規則寫出能直接貼進 MYMI 詳細說明欄位的 HTML。</p><button type="button" class="btn" id="mymi-open" aria-haspopup="dialog">看用途說明<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <!-- 鴨答 HTML：點「看用途說明」把 #caveduck-guide 的內容倒進燈箱；skill 本體放在 skills/caveduck-html -->
           <div class="card"><span class="tag">Skill</span><h3>鴨答 HTML</h3><p>給 Claude 用的 skill。照實測規則寫出能直接貼進鴨答介紹欄的 HTML。</p><button type="button" class="btn" id="caveduck-open" aria-haspopup="dialog">看用途說明<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <!-- Muse 生圖 Skill：點「看用途說明」把 #imagegen-guide 的內容倒進燈箱；skill 本體放在 skills/gpt-image-gen -->
+          <div class="card"><span class="tag">Skill</span><h3>Muse 生圖 Skill</h3><p>給 Muse 用的生圖 skill，從 GPT 版改寫。處理臉不像、比例跑掉和噪點，也能修圖、套濾鏡。</p><button type="button" class="btn" id="imagegen-open" aria-haspopup="dialog">看用途說明<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <!-- 菜園廣播：點「看功能介紹」把 #bot-guide 的內容倒進燈箱 -->
           <div class="card"><span class="tag">機器人</span><h3>菜園廣播</h3><p>菜園宇宙的 Discord 機器人。發公告、查角色卡、送授權申請。</p><button type="button" class="btn" id="bot-open" aria-haspopup="dialog">看功能介紹<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <!-- 種菜：點「看玩法」把 #garden-guide 的內容倒進燈箱；指令本體在菜園廣播機器人裡 -->
@@ -1420,6 +1422,101 @@
   </div>
 
   <p class="bot-note"><strong>鴨答改版後可能會變。</strong>這份規則是 2026 年在角色頁的介紹欄測出來的。標成「未測」的寫法，要用之前先做測試卡貼進介紹欄確認。另外，&lt;img&gt; 的 width、height 在圖片載不到時會照樣佔位，網址還沒上線就先貼，後面的內容會被擠到捲軸下面，看起來像整段消失。</p>
+</template>
+
+<!-- Muse 生圖 Skill的用途說明：VIBE程式那張卡片點下去，整塊搬進燈箱。
+     完整說明在 skills/gpt-image-gen/README.md（GitHub 上會直接顯示），這裡只放重點 -->
+<template id="imagegen-guide">
+  <figure class="bot-hero">
+    <img src="skills/gpt-image-gen/docs/hero.webp" alt="Muse 生圖 Skill：左邊是標題和證件照、人物比例、風格使用三個標籤，右邊疊著三張生成的人像：中間是戴花冠的女生，左邊是嘴前叼著一朵藍花的女生，右邊是坐在湖上竹篷船裡、穿淺藍古裝的女生" width="1600" height="1000" loading="lazy" draggable="false">
+    <figcaption><a href="https://github.com/kimmchii-app/kimmchii-app.github.io/tree/main/skills/gpt-image-gen" target="_blank" rel="noopener" aria-label="在 GitHub 上看 gpt-image-gen"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>gpt-image-gen</a></figcaption>
+  </figure>
+
+  <p class="bot-lead">給 Muse（Meta 的個人 AI 代理）用的生圖 skill，從 GPT 版改寫而來。生圖或修圖時，它會先判斷問題出在哪裡，再照對應的做法寫提示詞。動漫風、半寫實、寫實人像都能用。</p>
+
+  <div class="bot-cta">
+    <a class="btn" href="https://github.com/kimmchii-app/kimmchii-app.github.io/tree/main/skills/gpt-image-gen" target="_blank" rel="noopener">到 GitHub 看<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn is-ghost" href="skills/gpt-image-gen.skill" download>下載 .skill 檔<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+    <small>GitHub 上有完整的規則和提示詞範本。.skill 是打包好的檔案，直接丟給 Muse 就能用。</small>
+  </div>
+
+  <figure class="skill-shot">
+    <img src="skills/gpt-image-gen/docs/before-after.webp" alt="左邊是原本的提示詞，handsome、oil painting、pitch black 和只寫一隻手的姿勢被標成紅色；右邊照步驟改寫，分成五官固定區塊、畫質基底句、暗處的光源、從肩膀寫到手的姿勢四段" width="1600" height="960" loading="lazy" draggable="false">
+    <figcaption>左邊是常見的寫法：handsome 會把參考照的臉換成模型自己的模板臉，oil painting 和 ultra detailed 讓整張鋪滿細紋，dark、pitch black 把暗部壓到底、冒出彩色雜點，姿勢只寫了一隻手，另一隻交給模型自己補。右邊照 skill 的步驟改寫：五官寫成 IDENTITY LOCK，換成半寫實的畫質基底句，暗處改成有微弱的光源，姿勢從肩膀一路寫到手，兩隻手都交代位置。</figcaption>
+  </figure>
+
+  <div class="bot-groups">
+    <div class="bot-group is-tomato">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg>用平常的話說就好</h3>
+      <dl>
+        <dt>「這是角色的參考照，幫我寫一段每張圖都能重複貼的臉部描述」</dt>
+        <dd>從照片讀出臉型、五官、痣的位置和髮型，寫成固定區塊，之後每次出圖原封不動貼上。</dd>
+        <dt>「我明明附了照片，生出來的臉為什麼不像？」</dt>
+        <dd>找出提示詞裡跟照片打架的字，例如 handsome、beautiful，刪掉後補上具體的五官描述。</dd>
+        <dt>「這張圖的手多了一根手指」</dt>
+        <dd>補上兩隻手各自的位置和動作，整張重新生成，不在原圖上局部修。</dd>
+        <dt>「背景暗的地方有一堆彩色雜點」</dt>
+        <dd>先分辨是哪一種噪點，再給對應的改法。暗部雜點要給暗處一個光源，寫「不要有噪點」沒有用。</dd>
+        <dt>「幫我把這張照片套富士氧氣相機的色調」</dt>
+        <dd>寫出底片型號和看得到的調色特徵，加上只改顏色、不動臉和構圖的防護句。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group is-leaf">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>分成四個部分</h3>
+      <dl>
+        <dt>角色一致性</dt>
+        <dd>把臉寫成 IDENTITY LOCK 區塊，跨場景逐字複製。痣和雀斑連位置一起寫，比三句臉型描述有用。</dd>
+        <dt>人體結構與比例</dt>
+        <dd>用 BODY LOCK 寫明頭身比。手的處理依可靠度排序：藏起來、簡化動作、兩隻手都交代清楚。姿勢從肩膀往手一段一段寫。</dd>
+        <dt>噪點控制</dt>
+        <dd>噪點有五種成因：暗部光線不足、質感詞、平坦區填充、連續編輯、風格衝突。先看噪點出現在哪裡，只處理那一種。</dd>
+        <dt>Muse 美化與濾鏡</dt>
+        <dd>一輪只改一件事，每輪都寫出要保留什麼。順序是清理、光線、人像修飾，濾鏡放最後套。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group is-bloom">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg>主要用途</h3>
+      <dl>
+        <dt>證件照</dt>
+        <dd>拿證件照或參考照當底，把臉型、眼型、痣的位置和髮型寫成固定區塊。換場景、換衣服，臉都照同一份描述畫。</dd>
+        <dt>人物比例</dt>
+        <dd>全身圖寫明 7.5 到 8 頭身，半身圖改寫肩寬和脖子長度，避免頭畫得太大。兩隻手都交代位置，降低多長手指的機率。
+          <figure class="skill-shot">
+            <img src="skills/gpt-image-gen/docs/proportion.webp" alt="用 skill 之前生的半身圖，標出頭的高度、約 1.6 頭的肩寬和約 2.3 頭的手肘位置，換算約 6 到 6.5 頭身" width="1100" height="1458" loading="lazy" draggable="false">
+            <figcaption>用 skill 之前生的半身圖，拿來示範怎麼量。頭頂到下巴算一個頭：肩寬只有約 1.6 頭（寫實約 1.75），手肘落在約 2.3 頭（寫實約 2.7 到 2.9）；高領加上長髮把脖子藏起來，頭看起來直接放在肩膀上。換算下來約 6 到 6.5 頭身，頭比寫實比例大了約 15% 到 20%。半身圖看不到腿，寫頭身比沒有用，所以 skill 改寫畫面裡量得到的比例：肩寬、脖子長度、頭佔畫面多高。</figcaption>
+          </figure>
+        </dd>
+        <dt>風格使用</dt>
+        <dd>換畫風時把風格詞限縮在光線和氛圍，不讓它改到臉。套濾鏡時寫出看得到的特徵，例如亮部、暗部偏什麼色，不只丟一個濾鏡名。
+          <figure class="skill-shot">
+            <img src="skills/gpt-image-gen/docs/filter.webp" alt="同一張戴花冠的女生照片，左邊是暖金色逆光的原圖，右邊套濾鏡後變成霧藍色的暗調，臉和構圖都沒變" width="1600" height="1060" loading="lazy" draggable="false">
+            <figcaption>用 Muse 套調色濾鏡的例子。原圖是暖金色的逆光，畫面上方有一層亮黃色的霧；套濾鏡後霧變成灰藍色，整張暗了一點，暖色也退掉了。臉、姿勢、花冠和粉色的衣服都沒動，只改了顏色和明暗。</figcaption>
+          </figure>
+        </dd>
+      </dl>
+    </div>
+
+    <div class="bot-group is-carrot">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>安裝</h3>
+      <dl>
+        <dt>Muse</dt>
+        <dd>下載 .skill 檔，直接丟給 Muse 就能用。</dd>
+      </dl>
+    </div>
+
+    <div class="bot-group">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>回報問題、提出修改</h3>
+      <dl>
+        <dt>GitHub Issues</dt>
+        <dd><a href="https://github.com/kimmchii-app/kimmchii-app.github.io/issues/new?title=%5Bgpt-image-gen%5D%20&amp;body=%E6%83%B3%E5%9B%9E%E5%A0%B1%E7%9A%84%E6%98%AF%EF%BC%9A%EF%BC%88%E9%8C%AF%E8%AA%A4%E3%80%81%E5%AF%A6%E6%B8%AC%E7%B5%90%E6%9E%9C%E6%88%96%E4%BF%AE%E6%94%B9%E5%BB%BA%E8%AD%B0%EF%BC%89%0A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E7%94%9F%E5%9C%96%E5%B7%A5%E5%85%B7%EF%BC%9A%0A%E7%94%A8%E5%88%B0%E7%9A%84%E6%8F%90%E7%A4%BA%E8%A9%9E%EF%BC%9A%0A%E5%87%BA%E5%9C%96%E7%B5%90%E6%9E%9C%EF%BC%9A%0A" target="_blank" rel="noopener">開一則新的 issue</a>，標題會自動加上 [gpt-image-gen]。需要 GitHub 帳號。</dd>
+        <dt>私訊</dt>
+        <dd>Threads <a href="https://www.threads.com/@kimmchii.obg" target="_blank" rel="noopener">@kimmchii.obg</a>。</dd>
+      </dl>
+      <p>回報實測結果時，請附上使用的生圖工具、用到的提示詞，以及出圖結果。</p>
+    </div>
+  </div>
 </template>
 
 <dialog class="copybox" id="copybox" aria-labelledby="copybox-title">
@@ -2146,6 +2243,7 @@
   document.getElementById('skill-open').addEventListener('click', () => openTemplateGuide('卿卿我我 HTML', 'skill-guide'));
   document.getElementById('mymi-open').addEventListener('click', () => openTemplateGuide('MYMI HTML', 'mymi-guide'));
   document.getElementById('caveduck-open').addEventListener('click', () => openTemplateGuide('鴨答 HTML', 'caveduck-guide'));
+  document.getElementById('imagegen-open').addEventListener('click', () => openTemplateGuide('Muse 生圖 Skill', 'imagegen-guide'));
 
   const contactOpen = document.getElementById('contact-open');
   const licenceOpen = document.getElementById('licence-open');
