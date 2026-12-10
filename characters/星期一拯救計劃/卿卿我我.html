@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星期一拯救計劃｜角色宣傳</title>
+<style>
+:root {
+  --bg: #121018;
+  --bg-2: #1b1824;
+  --ink: #ece7f3;
+  --muted: #a59fb4;
+  --accent: #a58be0;
+  --gold: #c9a24a;
+  --line: rgba(201, 162, 74, .3);
+  --paper: #f2ede2;
+  --paper-ink: #2b2620;
+  --paper-muted: #6f6556;
+  --paper-accent: #8f6f2c;
+  --stamp: #b4413c;
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+.poster { max-width: 720px; margin: 0 auto; overflow: hidden; }
+.nw { white-space: nowrap }
+img { display: block; max-width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.block { padding: clamp(44px, 9vw, 76px) clamp(20px, 6vw, 52px); }
+.label {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 6px;
+  font-size: 12px; letter-spacing: .32em;
+  color: var(--gold);
+}
+.label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.block h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.hero {
+  padding: clamp(48px, 10vw, 80px) clamp(20px, 6vw, 52px) clamp(48px, 9vw, 72px);
+  text-align: center;
+  background: radial-gradient(80% 55% at 50% 38%, rgba(165, 139, 224, .2), transparent 70%), var(--bg);
+}
+.kicker { margin: 0; font-size: 12px; letter-spacing: .36em; color: var(--gold); }
+.tagline { max-width: 30em; margin: 14px auto 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.hero h1 {
+  margin: 34px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(52px, 13vw, 84px);
+  line-height: 1.1;
+  letter-spacing: .3em;
+  padding-left: .3em; 
+}
+.codename { margin: 10px 0 0; font-size: 14px; letter-spacing: .3em; color: var(--accent); }
+.photo-card {
+  position: relative;
+  width: min(300px, 72%);
+  margin: 34px auto 0;
+  padding: 12px 12px 42px;
+  background: var(--paper);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .75);
+  transform: rotate(-2deg);
+}
+.photo-card::before {
+  content: "";
+  position: absolute; top: -13px; left: 50%;
+  width: 96px; height: 26px; margin-left: -48px;
+  background: rgba(236, 226, 200, .55);
+  transform: rotate(3deg);
+}
+.photo-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.photo-card figcaption {
+  position: absolute; left: 0; right: 0; bottom: 10px;
+  font-family: var(--serif); font-size: 13px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.stamp {
+  position: absolute; right: -16px; bottom: 34px;
+  padding: 2px 12px;
+  font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .2em;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  transform: rotate(-12deg);
+  opacity: .85;
+}
+.story p { margin: 0 0 1.3em; }
+.story p:first-of-type { font-family: var(--serif); font-size: 19px; color: #fff; }
+.story .climax {
+  margin: 2em 0 0;
+  padding-left: 16px;
+  font-family: var(--serif); font-size: 18px;
+  color: #fff;
+  border-left: 2px solid var(--gold);
+}
+.paper {
+  padding: clamp(24px, 5vw, 36px);
+  color: var(--paper-ink);
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+}
+.paper .label { color: var(--paper-accent); }
+.paper .label::after { background: linear-gradient(90deg, rgba(143, 111, 44, .4), transparent); }
+.fields { margin: 0; }
+.dossier { display: grid; grid-template-columns: 1fr minmax(140px, 32%); gap: clamp(18px, 4vw, 30px); align-items: start; }
+.dossier > .pinned { order: 2; }
+.pinned {
+  position: relative;
+  margin-top: 6px;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .5);
+  transform: rotate(2.5deg);
+}
+.pinned::before {
+  content: "";
+  position: absolute; top: -11px; left: 50%;
+  width: 70px; height: 22px; margin-left: -35px;
+  background: rgba(214, 200, 166, .6);
+  transform: rotate(-4deg);
+}
+.pinned img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.fields > div {
+  display: grid; grid-template-columns: 4.5em 1fr; gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(43, 38, 32, .2);
+}
+.fields > div:last-child { border-bottom: 0; }
+.fields dt { font-size: 13px; letter-spacing: .15em; color: var(--paper-muted); }
+.fields dd { margin: 0; }
+.split { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(22px, 5vw, 40px); align-items: center; }
+.split figure {
+  padding: 10px 10px 34px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .75);
+  transform: rotate(1.5deg);
+  position: relative;
+}
+.split figcaption {
+  position: absolute; left: 0; right: 0; bottom: 6px;
+  text-align: center; font-family: var(--serif); font-size: 12px; letter-spacing: .2em;
+  color: var(--paper-muted);
+}
+.split p { margin: 0 0 1em; }
+.split p:last-child { margin-bottom: 0; }
+.shot img { width: 100%; }
+.shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.trait {
+  padding: 18px 20px;
+  background: var(--bg-2);
+  border: 1px solid rgba(165, 139, 224, .18);
+  border-radius: 4px;
+}
+.trait .no { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; color: var(--accent); }
+.trait h3 { margin: 2px 0 6px; font-family: var(--serif); font-size: 17px; letter-spacing: .05em; }
+.trait p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.relation { display: grid; justify-items: center; text-align: center; }
+.person {
+  width: min(100%, 360px);
+  padding: 16px 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.person strong { display: block; font-family: var(--serif); font-size: 20px; letter-spacing: .12em; }
+.person span { display: block; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.person.is-center { border-color: var(--accent); box-shadow: 0 0 40px -12px rgba(165, 139, 224, .55); }
+.bond { max-width: 24em; padding: 0 0 14px; font-size: 13px; line-height: 1.8; color: var(--accent); }
+.bond::before {
+  content: "";
+  display: block;
+  width: 1px; height: 30px;
+  margin: 0 auto 10px;
+  background: linear-gradient(var(--line), var(--accent));
+}
+.ways { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ways li { position: relative; padding-left: 26px; }
+.ways li::before {
+  content: "";
+  position: absolute; left: 4px; top: .78em;
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+}
+.ending {
+  text-align: center;
+  background: radial-gradient(70% 60% at 50% 100%, rgba(165, 139, 224, .18), transparent 70%), var(--bg);
+}
+.ending .line {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 4.6vw, 26px);
+  line-height: 1.8;
+}
+@media (max-width: 520px) {
+  .split { grid-template-columns: 1fr; }
+  .dossier { grid-template-columns: 1fr; }
+  .dossier > .pinned { order: 0; width: min(190px, 65%); margin: 6px auto 4px; }
+  .split figure { width: min(280px, 85%); margin: 0 auto; }
+  .traits { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+</style>
+
+<style>  :root {
+    --bg: #ece6da;
+    --bg-2: #fffdf8;
+    --ink: #27303f;
+    --muted: #6d7482;
+    --accent: #e5484d;
+    --gold: #b98900;
+    --line: rgba(39, 48, 63, .22);
+    --smile: #ffcf33;
+    --dog: #b9773a;
+    --dog2: #4a78c2;
+    --cat: #4a55b5;
+    --cat2: #ff8fb3;
+  }
+  .label { font-weight: 700; }
+  .block h2 { font-family: var(--sans); font-weight: 900; letter-spacing: .03em; }
+  @keyframes shake { 0%, 100% { translate: 0; } 20% { translate: -5px 1px; } 40% { translate: 5px -1px; } 60% { translate: -4px 0; } 80% { translate: 4px 1px; } }
+  @keyframes bob { from { translate: 0 2px; } to { translate: 0 -4px; } }
+  .pin { position: relative; display: inline-block; width: 64px; height: 64px; background: var(--smile); border: 3px solid var(--ink); border-radius: 50%; box-shadow: 3px 4px 0 var(--ink); }
+  .pin::before { content: ""; position: absolute; left: 30%; top: 32%; width: 7px; height: 10px; background: var(--ink); border-radius: 4px; box-shadow: 17px 0 0 var(--ink); }
+  .pin i, .pin b { position: absolute; left: 26%; right: 26%; height: 14px; border: 3.5px solid var(--ink); border-color: transparent transparent var(--ink); border-radius: 0 0 40px 40px; animation: mood 5s steps(1) infinite; }
+  .pin i { top: 46%; }
+  .pin b { top: 62%; rotate: 180deg; animation-direction: reverse; animation-name: mood2; }
+  @keyframes mood { 0% { opacity: 0; } 50% { opacity: 1; } }
+  @keyframes mood2 { 0% { opacity: 0; } 50% { opacity: 1; } }
+  .hero { background: none; }
+  .hero .kicker { color: var(--gold); font-weight: 700; }
+  .cal { position: relative; width: 190px; margin: 26px auto 0; background: #fff; border: 3px solid var(--ink); border-radius: 10px; box-shadow: 6px 7px 0 #fff, 6px 7px 0 3px var(--ink); transform-origin: 50% 0; animation: flutter 3.4s ease-in-out infinite alternate; }
+  @keyframes flutter { from { rotate: -2deg; } to { rotate: 2deg; } }
+  .cal > b { display: block; padding: 5px 0; font-size: 20px; letter-spacing: .4em; padding-left: .4em; color: #fff; background: var(--accent); border-radius: 6px 6px 0 0; }
+  .cal > span { display: block; padding: 8px 0 12px; font-family: var(--serif); font-size: 46px; font-weight: 900; line-height: 1.2; }
+  .cal .pin { position: absolute; right: -30px; bottom: -22px; rotate: 12deg; }
+  .hero h1 { margin-top: 44px; padding: 0; font-family: var(--sans); font-weight: 900; font-size: clamp(34px, 9.6vw, 62px); line-height: 1.25; letter-spacing: .04em; color: var(--ink); }
+  .hero .codename { color: var(--muted); font-size: 12px; }
+  .hero .tagline { color: var(--ink); font-size: 15px; }
+  .shot { position: relative; width: min(380px, 90%); margin: 30px auto 0; padding: 10px 10px 8px; background: #fff; border: 3px solid var(--ink); border-radius: 10px; box-shadow: 6px 7px 0 var(--ink); rotate: 1.5deg; }
+  .shot img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+  .shot figcaption { display: flex; justify-content: space-between; padding: 8px 6px 0; font-size: 14px; font-weight: 900; letter-spacing: .1em; color: var(--ink); }
+  .hello { position: relative; display: inline-block; margin: 30px 0 0; padding: 8px 20px; font-size: 17px; font-weight: 900; color: #fff; background: var(--ink); border-radius: 24px; animation: bob 2.2s ease-in-out infinite alternate; }
+  .hello::before { content: ""; position: absolute; left: 50%; top: -8px; width: 16px; height: 16px; margin-left: -8px; background: var(--ink); rotate: 45deg; }
+  .memo { position: relative; max-width: 460px; margin: 0 auto; padding: 22px 22px 18px; background: var(--bg-2); border: 1px solid var(--line); box-shadow: 0 16px 26px -16px rgba(39, 48, 63, .6); rotate: -1deg; }
+  .memo dl { margin: 0; font-size: 14px; line-height: 1.75; }
+  .memo dt { float: left; clear: left; width: 4.2em; font-weight: 900; color: var(--muted); }
+  .memo dd { margin: 0 0 8px 4.2em; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .memo .ok { position: absolute; right: 16px; bottom: 14px; padding: 0 10px; font-weight: 900; font-size: 18px; letter-spacing: .2em; color: var(--accent); border: 3px solid var(--accent); border-radius: 6px; rotate: -10deg; animation: thump 5s var(--ease) infinite; }
+  @keyframes thump { 0%, 6% { scale: 1.8; opacity: 0; } 12%, 100% { scale: 1; opacity: 1; } }
+  .hint { margin: -14px 0 14px; font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .duo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 20px; }
+  .duo input { position: absolute; opacity: 0; pointer-events: none; }
+  .idc { position: relative; display: block; padding: 20px 14px 16px; text-align: center; background: var(--bg-2); border-radius: 16px; border-top: 34px solid var(--c); box-shadow: 0 14px 24px -16px rgba(39, 48, 63, .7); cursor: pointer; }
+  .idc::before { content: ""; position: absolute; left: 50%; top: -52px; width: 5px; height: 26px; margin-left: -2.5px; background: var(--ink); border-radius: 3px; }
+  .idc::after { content: "翻面 ↻"; position: absolute; left: 0; right: 0; top: -28px; font-size: 12px; font-weight: 700; letter-spacing: .2em; color: #fff; }
+  .d { --c: var(--dog); } .c { --c: var(--cat); }
+  .ph { position: relative; display: block; margin: 0 0 12px; border: 3px solid var(--c); border-radius: 12px; overflow: hidden; }
+  .ph img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; }
+  .ph i { position: absolute; left: 8px; top: 8px; display: grid; place-items: center; width: 40px; height: 40px; font-style: normal; font-size: 24px; line-height: 1; background: #fff; border: 2px solid var(--c); border-radius: 50%; animation: bob 2.6s ease-in-out infinite alternate; }
+  .idc b { display: block; font-size: 22px; letter-spacing: .12em; }
+  .idc small { display: block; font-size: 12px; color: var(--muted); }
+  .idc p { margin: 10px 0 0; font-size: 13px; line-height: 1.75; text-align: left; }
+  .idc em { display: inline-block; margin-bottom: 4px; padding: 0 10px; font-style: normal; font-size: 12px; font-weight: 900; letter-spacing: .2em; color: #fff; background: var(--c); border-radius: 20px; }
+  .idc .back { display: none; }
+  .duo input:checked + .idc .front { display: none; }
+  .duo input:checked + .idc .back { display: block; animation: flip .45s var(--ease); }
+  .duo input:checked + .idc { border-top-color: var(--c2); }
+  .d { --c2: var(--dog2); } .c { --c2: var(--cat2); }
+  @keyframes flip { from { transform: scaleX(0); } to { transform: none; } }
+  .nick { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+  .quiz { position: relative; max-width: 440px; margin: 0 auto; padding: 22px 20px; text-align: center; background: var(--bg-2); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 7px 0 var(--ink); }
+  .quiz input { position: absolute; opacity: 0; pointer-events: none; }
+  .q { margin: 0; font-family: var(--serif); font-size: clamp(36px, 10vw, 52px); font-weight: 900; letter-spacing: .14em; }
+  .q i { font-style: normal; color: var(--accent); }
+  .q .b, .q .x { display: none; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .opts label { padding: 6px 0 10px; font-family: var(--serif); font-size: 46px; line-height: 1.3; font-weight: 900; background: var(--bg); border: 3px solid var(--ink); border-radius: 14px; cursor: pointer; transition: background .2s, translate .2s; }
+  .res { display: none; margin: 16px 0 0; font-size: 14px; line-height: 1.8; text-align: left; }
+  #nm1:checked ~ .q .a, #nm2:checked ~ .q .a { display: none; }
+  #nm1:checked ~ .q .b { display: inline; color: var(--cat); }
+  #nm2:checked ~ .q .x { display: inline; }
+  #nm1:checked ~ .opts [for=nm1] { color: #fff; background: var(--cat); }
+  #nm2:checked ~ .opts [for=nm2] { color: #fff; background: var(--accent); }
+  #nm1:checked ~ .ok1 { display: block; }
+  #nm2:checked ~ .no1 { display: block; animation: shake .4s linear 2; }
+  #nm2:checked ~ .q { animation: shake .3s linear 3; }
+  .desk { position: relative; max-width: 440px; margin: 0 auto; }
+  .desk input { position: absolute; opacity: 0; pointer-events: none; }
+  .top { height: 20px; background: #a9845a; border: 3px solid var(--ink); border-radius: 6px; }
+  .snacks { display: flex; justify-content: center; gap: 10px; height: 0; overflow: hidden; font-size: 30px; line-height: 64px; background: #f3dfc0; border: solid var(--ink); border-width: 0 3px; margin: 0 16px; transition: height .5s var(--ease); }
+  .snacks span { animation: bob 1.2s ease-in-out infinite alternate; }
+  .snacks span:nth-child(2n) { animation-delay: .4s; }
+  .front2 { display: block; margin: 0 16px; padding: 14px 0; text-align: center; font-weight: 900; letter-spacing: .2em; color: #fff; background: #8a6a45; border: 3px solid var(--ink); border-radius: 0 0 8px 8px; cursor: pointer; }
+  .front2::before { content: ""; display: block; width: 60px; height: 8px; margin: 0 auto 8px; background: var(--smile); border: 2px solid var(--ink); border-radius: 5px; }
+  .front2 i { font-style: normal; }
+  .front2 b { display: none; }
+  #dr:checked ~ .snacks { height: 64px; }
+  #dr:checked ~ .front2 i { display: none; }
+  #dr:checked ~ .front2 b { display: inline; }
+  .note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+  .rite { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; text-align: center; font-size: 13px; font-weight: 700; }
+  .rite li { padding: 18px 6px 14px; background: var(--bg-2); border-radius: 16px; border-bottom: 5px solid var(--dog); }
+  .rite i { display: block; width: 54px; height: 54px; margin: 0 auto 10px; font-style: normal; font-size: 30px; line-height: 54px; background: var(--bg); border-radius: 50%; }
+  .rite li:nth-child(1) i { animation: pat .5s ease-in-out infinite alternate; }
+  .rite li:nth-child(2) i { animation: bob .6s ease-in-out infinite alternate; }
+  .rite li:nth-child(3) i { animation: breathe 4s ease-in-out infinite; box-shadow: 0 0 0 0 rgba(74, 120, 194, .4); }
+  @keyframes pat { to { scale: .88 1.06; } }
+  @keyframes breathe { 50% { scale: 1.25; box-shadow: 0 0 0 12px rgba(74, 120, 194, 0); } }
+  .mind { max-width: 440px; margin: 0 auto; }
+  .bar { margin: 0 0 14px; padding: 12px 16px; font-size: 13px; line-height: 1.9; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; }
+  .think { position: relative; margin: 0 0 12px; padding: 12px 16px 12px 60px; font-size: 14px; line-height: 1.7; background: #fff; border: 3px solid var(--c); border-radius: 18px; animation: bob 2.4s ease-in-out infinite alternate; }
+  .think + .think { animation-delay: 1.2s; }
+  .think::before { content: attr(data-e); position: absolute; left: 14px; top: 8px; font-size: 30px; }
+  .tri { display: block; width: min(320px, 86%); margin: 0 auto; overflow: visible; }
+  .tri .ln { fill: none; stroke: var(--line); stroke-width: 3; stroke-dasharray: 4 8; stroke-linecap: round; animation: march 1.2s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+  .tri circle { fill: var(--bg-2); stroke-width: 4; }
+  .tri text { font-size: 26px; }
+  .tri .you { font-size: 16px; font-weight: 900; fill: var(--ink); }
+  .tri .h { fill: var(--accent); }
+  .ending { background: none; }
+  .ending .line { font-family: var(--sans); font-weight: 900; }
+  .ending .pin { margin-bottom: 22px; animation: bob 2s ease-in-out infinite alternate; }
+  @media (max-width: 520px) {
+    .duo { grid-template-columns: 1fr; gap: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pin i, .pin b, .cal, .hello, .memo .ok, .ph i, .snacks span, .rite i, .think, .tri .ln, .ending .pin { animation: none; }
+    .pin b { opacity: 0; }
+  }
+</style>
+</head>
+<body style="margin:0;background:#ece6da">
+<main class="poster">
+
+  
+  <header class="hero">
+    <p class="kicker">人事部・員工心理照護</p>
+    <div class="cal" aria-hidden="true"><b>MON</b><span>星期一</span><i class="pin"><i></i><b></b></i></div>
+    <h1>星期一<br>拯救計劃</h1>
+    <p class="codename">全性向・職場戀愛・雙人角</p>
+    <figure class="shot"><img src="https://kimmchii.net/characters/%E6%98%9F%E6%9C%9F%E4%B8%80%E6%8B%AF%E6%95%91%E8%A8%88%E5%8A%83/images/1.jpg" width="1080" height="1080" alt="兩個穿白襯衫、領帶鬆開的男人各佔一半畫面：左邊褐髮藍眼、笑得很開，胸前別著笑臉胸章；右邊藍灰色短髮、紫色眼睛，沒什麼表情"><figcaption><span>🐶 都鈺灃</span><span>季于澧 🐱</span></figcaption></figure>
+    <p class="hello">「你好，今天 Blue Monday 了嗎？」</p>
+    <p class="tagline">一週裡最厭世的那一天，<br>公司派了兩個同樣不想上班的人來<span class="nw">救你。</span></p>
+  </header>
+
+  
+  <section class="block">
+    <p class="label">公告</p>
+    <h2>人事部發了<br>一份公文</h2>
+    <div class="memo">
+      <dl>
+        <dt>依據</dt><dd>政府規定：每間公司都要有幫員工調適身心的措施，沒做、或做了沒效，會被懲處</dd>
+        <dt>主旨</dt><dd>緩解全公司的星期一症候群</dd>
+        <dt>發起</dt><dd>某位主管</dd>
+        <dt>執行</dt><dd>人事部同仁，負責員工的心理照護</dd>
+        <dt>識別</dt><dd>參與的人一律別上笑臉胸章</dd>
+      </dl>
+      <span class="ok" aria-hidden="true">核准</span>
+    </div>
+    <p class="note">公司的氣氛其實很友善，只是大家都帶著一點不想工作的怨氣。星期一<span class="nw">特別重。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">計劃專員</p>
+    <h2>來救你的<br>是這兩位</h2>
+    <p class="hint">點識別證翻面</p>
+    <div class="duo">
+      <input type="checkbox" id="fd">
+      <label class="idc d" for="fd">
+        <span class="ph"><img class="front" src="https://kimmchii.net/characters/%E6%98%9F%E6%9C%9F%E4%B8%80%E6%8B%AF%E6%95%91%E8%A8%88%E5%8A%83/images/5.jpg" width="928" height="1160" alt="都鈺灃坐在辦公桌前，褐髮藍眼，穿橄欖綠的外套、打著領帶，胸前掛著一張笑臉識別證，手撐著頭在笑"><img class="back" src="https://kimmchii.net/characters/%E6%98%9F%E6%9C%9F%E4%B8%80%E6%8B%AF%E6%95%91%E8%A8%88%E5%8A%83/images/3.jpg" width="928" height="1160" alt="都鈺灃整個人往後躺在堆滿文件的桌上，領帶鬆開，西裝外套壓在身下，懶洋洋地笑"><i aria-hidden="true">🐶</i></span>
+        <b>都鈺灃</b><small>29 歲・189 公分・人事部第 2 年</small>
+        <span class="front"><p><em>表面</em><br>褐髮、帶點憂鬱的藍眼睛。溫和、可靠，全公司的大哥哥，看起來又陽光又積極。會哄你上班、餵你吃零食。</p></span>
+        <span class="back"><p><em>私下</em><br>其實也很不想上班。愛撒嬌、黏人，像一隻大狗，整個人會掛到對方身上。這一面只給愛人和小季看。</p></span>
+      </label>
+      <input type="checkbox" id="fc">
+      <label class="idc c" for="fc">
+        <span class="ph"><img class="front" src="https://kimmchii.net/characters/%E6%98%9F%E6%9C%9F%E4%B8%80%E6%8B%AF%E6%95%91%E8%A8%88%E5%8A%83/images/4.jpg" width="928" height="1160" alt="季于澧坐在辦公室裡，藍灰色短髮、紫色眼睛，白襯衫配吊帶和黃色格紋領帶，胸前別著胸章，面無表情"><img class="back" src="https://kimmchii.net/characters/%E6%98%9F%E6%9C%9F%E4%B8%80%E6%8B%AF%E6%95%91%E8%A8%88%E5%8A%83/images/2.jpg" width="928" height="1160" alt="季于澧靠在窗邊的光裡，領帶鬆鬆地掛著，胸前別著笑臉胸章，眼神比平常柔和"><i aria-hidden="true">🐱</i></span>
+        <b>季于澧</b><small>23 歲・179 公分・入職 1 個月</small>
+        <span class="front"><p><em>表面</em><br>藍色短髮、猜不透的紫眼睛。厭世、講話很直、一臉不耐煩，可是工作做得很認真。</p></span>
+        <span class="back"><p><em>私下</em><br>喜歡可愛的、粉紅色的東西。嘴上死不承認的傲嬌，喜歡被照顧，被照顧多了也會想辦法還。</p></span>
+      </label>
+    </div>
+    <p class="nick">🐶 都前輩、灃哥、都大狗　｜　🐱 小季、季澧澧</p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">新人測驗</p>
+    <h2>先把他的名字<br>寫對</h2>
+    <div class="quiz">
+      <input type="radio" name="nm" id="nm0" checked>
+      <input type="radio" name="nm" id="nm1">
+      <input type="radio" name="nm" id="nm2">
+      <p class="q">季于<i class="a">？</i><i class="b">澧</i><i class="x">灃</i></p>
+      <div class="opts"><label for="nm1">澧</label><label for="nm2">灃</label></div>
+      <p class="res ok1">🐱「……嗯。算你有在看。」<br>他把抽屜裡的餅乾推過來一包。</p>
+      <p class="res no1">🐱「是『澧』，不是『灃』。而且今天是星期一。」<br>🐶「啊，那個是我的字……」</p>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">小季的抽屜</p>
+    <h2>公司每個角落，<br>都藏著他的零食</h2>
+    <div class="desk">
+      <input type="checkbox" id="dr">
+      <div class="top" aria-hidden="true"></div>
+      <div class="snacks" aria-hidden="true"><span>🍪</span><span>🍫</span><span>🍬</span><span>🍘</span><span>🍩</span></div>
+      <label class="front2" for="dr"><i>拉開抽屜</i><b>關起來</b></label>
+    </div>
+    <p class="note">厭世到一個程度，他就會開抽屜拿點心出來吃。熟的同事也分<span class="nw">得到。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">都前輩的星期一</p>
+    <h2>開工之前，<br>他要先做三件事</h2>
+    <ul class="rite">
+      <li><i aria-hidden="true">👋</i>拍拍自己的臉</li>
+      <li><i aria-hidden="true">💬</i>說一句打氣的話</li>
+      <li><i aria-hidden="true">🌬️</i>深呼吸</li>
+    </ul>
+    <p class="note">還是撐不住的話，就去找小季撒嬌。小季通常不領情，但也拿他<span class="nw">沒辦法。</span></p>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">內心想法</p>
+    <h2>他們心裡在想什麼，<br>你都看得到</h2>
+    <div class="mind">
+      <p class="bar">🚩當前地點：人事部辦公室，茶水間旁邊<br>🕑時間：03月09日 星期一 09:12<br>👥當前人物：你、都鈺灃、季于澧</p>
+      <p class="think" style="--c: var(--dog)" data-e="🐶">新來的看起來比我還不想上班。要不要帶去買咖啡？</p>
+      <p class="think" style="--c: var(--cat)" data-e="🐱">又一個被抓來參加計劃的。……餅乾分一包好了。</p>
+    </div>
+  </section>
+
+  
+  <section class="block">
+    <p class="label">戀愛</p>
+    <h2>要選哪一個，<br>你說了算</h2>
+    <svg class="tri" viewBox="0 0 300 240" aria-hidden="true">
+      <path class="ln" d="M150 44L52 196M150 44L248 196M52 196H248"/>
+      <circle cx="150" cy="44" r="34" stroke="#27303f"/><text class="you" x="150" y="50" text-anchor="middle">你</text>
+      <circle cx="52" cy="196" r="34" stroke="#b9773a"/><text x="52" y="206" text-anchor="middle">🐶</text>
+      <circle cx="248" cy="196" r="34" stroke="#4a55b5"/><text x="248" y="206" text-anchor="middle">🐱</text>
+      <path class="h" d="M0 4c-5-3-7-5-7-8a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 3-2 5-7 8z"><animateMotion dur="6s" repeatCount="indefinite" path="M150 44L52 196H248z"/></path>
+    </svg>
+    <p class="note">兩個都是可以談戀愛的對象。只選一個、兩個都要，或是看他們兩個湊成一對，都可以。不限定你是男<span class="nw">是女。</span></p>
+  </section>
+
+  
+  <section class="block ending">
+    <i class="pin" aria-hidden="true"><i></i><b></b></i>
+    <p class="line">星期一快樂。<br>……才<span class="nw">怪。</span></p>
+  </section>
+
+</main>
+</body>
+</html>

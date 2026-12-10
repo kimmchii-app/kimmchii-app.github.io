@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星期一拯救計劃｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：星期一早上的辦公室。牛皮紙公文袋的米灰、深藍灰的字、笑臉胸章的黃、日曆的紅；
+     都鈺灃用焦糖棕配藍（大狗），季于澧用靛藍配粉紅（貓）。
+     互動有三個：兩張識別證可以翻面（表面／私下）、名字測驗（澧還是灃，選錯他會爆炸）、可以拉開的零食抽屜。
+     照片九張。封面用兩個人的合照（1），識別證正面是穿整齊的那張（都 5、季 4），翻到背面換成比較放鬆的（都 3、季 2）。其餘幾張只放在網站的相簿。 -->
+<style>
+  :root {
+    --bg: #ece6da;
+    --bg-2: #fffdf8;
+    --ink: #27303f;
+    --muted: #6d7482;
+    --accent: #e5484d;
+    --gold: #b98900;
+    --line: rgba(39, 48, 63, .22);
+    --smile: #ffcf33;
+    --dog: #b9773a;
+    --dog2: #4a78c2;
+    --cat: #4a55b5;
+    --cat2: #ff8fb3;
+  }
+  .label { font-weight: 700; }
+  .block h2 { font-family: var(--sans); font-weight: 900; letter-spacing: .03em; }
+  @keyframes shake { 0%, 100% { translate: 0; } 20% { translate: -5px 1px; } 40% { translate: 5px -1px; } 60% { translate: -4px 0; } 80% { translate: 4px 1px; } }
+  @keyframes bob { from { translate: 0 2px; } to { translate: 0 -4px; } }
+
+  /* 笑臉胸章 */
+  .pin { position: relative; display: inline-block; width: 64px; height: 64px; background: var(--smile); border: 3px solid var(--ink); border-radius: 50%; box-shadow: 3px 4px 0 var(--ink); }
+  .pin::before { content: ""; position: absolute; left: 30%; top: 32%; width: 7px; height: 10px; background: var(--ink); border-radius: 4px; box-shadow: 17px 0 0 var(--ink); }
+  .pin i, .pin b { position: absolute; left: 26%; right: 26%; height: 14px; border: 3.5px solid var(--ink); border-color: transparent transparent var(--ink); border-radius: 0 0 40px 40px; animation: mood 5s steps(1) infinite; }
+  .pin i { top: 46%; }
+  .pin b { top: 62%; rotate: 180deg; animation-direction: reverse; animation-name: mood2; }
+  @keyframes mood { 0% { opacity: 0; } 50% { opacity: 1; } }
+  @keyframes mood2 { 0% { opacity: 0; } 50% { opacity: 1; } }
+
+  /* 封面：日曆 */
+  .hero { background: none; }
+  .hero .kicker { color: var(--gold); font-weight: 700; }
+  .cal { position: relative; width: 190px; margin: 26px auto 0; background: #fff; border: 3px solid var(--ink); border-radius: 10px; box-shadow: 6px 7px 0 #fff, 6px 7px 0 3px var(--ink); transform-origin: 50% 0; animation: flutter 3.4s ease-in-out infinite alternate; }
+  @keyframes flutter { from { rotate: -2deg; } to { rotate: 2deg; } }
+  .cal > b { display: block; padding: 5px 0; font-size: 20px; letter-spacing: .4em; padding-left: .4em; color: #fff; background: var(--accent); border-radius: 6px 6px 0 0; }
+  .cal > span { display: block; padding: 8px 0 12px; font-family: var(--serif); font-size: 46px; font-weight: 900; line-height: 1.2; }
+  .cal .pin { position: absolute; right: -30px; bottom: -22px; rotate: 12deg; }
+  .hero h1 { margin-top: 44px; padding: 0; font-family: var(--sans); font-weight: 900; font-size: clamp(34px, 9.6vw, 62px); line-height: 1.25; letter-spacing: .04em; color: var(--ink); }
+  .hero .codename { color: var(--muted); font-size: 12px; }
+  .hero .tagline { color: var(--ink); font-size: 15px; }
+  .shot { position: relative; width: min(380px, 90%); margin: 30px auto 0; padding: 10px 10px 8px; background: #fff; border: 3px solid var(--ink); border-radius: 10px; box-shadow: 6px 7px 0 var(--ink); rotate: 1.5deg; }
+  .shot img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+  .shot figcaption { display: flex; justify-content: space-between; padding: 8px 6px 0; font-size: 14px; font-weight: 900; letter-spacing: .1em; color: var(--ink); }
+  .hello { position: relative; display: inline-block; margin: 30px 0 0; padding: 8px 20px; font-size: 17px; font-weight: 900; color: #fff; background: var(--ink); border-radius: 24px; animation: bob 2.2s ease-in-out infinite alternate; }
+  .hello::before { content: ""; position: absolute; left: 50%; top: -8px; width: 16px; height: 16px; margin-left: -8px; background: var(--ink); rotate: 45deg; }
+
+  /* 公文 */
+  .memo { position: relative; max-width: 460px; margin: 0 auto; padding: 22px 22px 18px; background: var(--bg-2); border: 1px solid var(--line); box-shadow: 0 16px 26px -16px rgba(39, 48, 63, .6); rotate: -1deg; }
+  .memo dl { margin: 0; font-size: 14px; line-height: 1.75; }
+  .memo dt { float: left; clear: left; width: 4.2em; font-weight: 900; color: var(--muted); }
+  .memo dd { margin: 0 0 8px 4.2em; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .memo .ok { position: absolute; right: 16px; bottom: 14px; padding: 0 10px; font-weight: 900; font-size: 18px; letter-spacing: .2em; color: var(--accent); border: 3px solid var(--accent); border-radius: 6px; rotate: -10deg; animation: thump 5s var(--ease) infinite; }
+  @keyframes thump { 0%, 6% { scale: 1.8; opacity: 0; } 12%, 100% { scale: 1; opacity: 1; } }
+
+  /* 兩張識別證 */
+  .hint { margin: -14px 0 14px; font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+  .duo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 20px; }
+  .duo input { position: absolute; opacity: 0; pointer-events: none; }
+  .idc { position: relative; display: block; padding: 20px 14px 16px; text-align: center; background: var(--bg-2); border-radius: 16px; border-top: 34px solid var(--c); box-shadow: 0 14px 24px -16px rgba(39, 48, 63, .7); cursor: pointer; }
+  .idc::before { content: ""; position: absolute; left: 50%; top: -52px; width: 5px; height: 26px; margin-left: -2.5px; background: var(--ink); border-radius: 3px; }
+  .idc::after { content: "翻面 ↻"; position: absolute; left: 0; right: 0; top: -28px; font-size: 12px; font-weight: 700; letter-spacing: .2em; color: #fff; }
+  .d { --c: var(--dog); } .c { --c: var(--cat); }
+  .ph { position: relative; display: block; margin: 0 0 12px; border: 3px solid var(--c); border-radius: 12px; overflow: hidden; }
+  .ph img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; }
+  .ph i { position: absolute; left: 8px; top: 8px; display: grid; place-items: center; width: 40px; height: 40px; font-style: normal; font-size: 24px; line-height: 1; background: #fff; border: 2px solid var(--c); border-radius: 50%; animation: bob 2.6s ease-in-out infinite alternate; }
+  .idc b { display: block; font-size: 22px; letter-spacing: .12em; }
+  .idc small { display: block; font-size: 12px; color: var(--muted); }
+  .idc p { margin: 10px 0 0; font-size: 13px; line-height: 1.75; text-align: left; }
+  .idc em { display: inline-block; margin-bottom: 4px; padding: 0 10px; font-style: normal; font-size: 12px; font-weight: 900; letter-spacing: .2em; color: #fff; background: var(--c); border-radius: 20px; }
+  .idc .back { display: none; }
+  .duo input:checked + .idc .front { display: none; }
+  .duo input:checked + .idc .back { display: block; animation: flip .45s var(--ease); }
+  .duo input:checked + .idc { border-top-color: var(--c2); }
+  .d { --c2: var(--dog2); } .c { --c2: var(--cat2); }
+  @keyframes flip { from { transform: scaleX(0); } to { transform: none; } }
+  .nick { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+
+  /* 名字測驗 */
+  .quiz { position: relative; max-width: 440px; margin: 0 auto; padding: 22px 20px; text-align: center; background: var(--bg-2); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 7px 0 var(--ink); }
+  .quiz input { position: absolute; opacity: 0; pointer-events: none; }
+  .q { margin: 0; font-family: var(--serif); font-size: clamp(36px, 10vw, 52px); font-weight: 900; letter-spacing: .14em; }
+  .q i { font-style: normal; color: var(--accent); }
+  .q .b, .q .x { display: none; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .opts label { padding: 6px 0 10px; font-family: var(--serif); font-size: 46px; line-height: 1.3; font-weight: 900; background: var(--bg); border: 3px solid var(--ink); border-radius: 14px; cursor: pointer; transition: background .2s, translate .2s; }
+  .res { display: none; margin: 16px 0 0; font-size: 14px; line-height: 1.8; text-align: left; }
+  #nm1:checked ~ .q .a, #nm2:checked ~ .q .a { display: none; }
+  #nm1:checked ~ .q .b { display: inline; color: var(--cat); }
+  #nm2:checked ~ .q .x { display: inline; }
+  #nm1:checked ~ .opts [for=nm1] { color: #fff; background: var(--cat); }
+  #nm2:checked ~ .opts [for=nm2] { color: #fff; background: var(--accent); }
+  #nm1:checked ~ .ok1 { display: block; }
+  #nm2:checked ~ .no1 { display: block; animation: shake .4s linear 2; }
+  #nm2:checked ~ .q { animation: shake .3s linear 3; }
+
+  /* 抽屜 */
+  .desk { position: relative; max-width: 440px; margin: 0 auto; }
+  .desk input { position: absolute; opacity: 0; pointer-events: none; }
+  .top { height: 20px; background: #a9845a; border: 3px solid var(--ink); border-radius: 6px; }
+  .snacks { display: flex; justify-content: center; gap: 10px; height: 0; overflow: hidden; font-size: 30px; line-height: 64px; background: #f3dfc0; border: solid var(--ink); border-width: 0 3px; margin: 0 16px; transition: height .5s var(--ease); }
+  .snacks span { animation: bob 1.2s ease-in-out infinite alternate; }
+  .snacks span:nth-child(2n) { animation-delay: .4s; }
+  .front2 { display: block; margin: 0 16px; padding: 14px 0; text-align: center; font-weight: 900; letter-spacing: .2em; color: #fff; background: #8a6a45; border: 3px solid var(--ink); border-radius: 0 0 8px 8px; cursor: pointer; }
+  .front2::before { content: ""; display: block; width: 60px; height: 8px; margin: 0 auto 8px; background: var(--smile); border: 2px solid var(--ink); border-radius: 5px; }
+  .front2 i { font-style: normal; }
+  .front2 b { display: none; }
+  #dr:checked ~ .snacks { height: 64px; }
+  #dr:checked ~ .front2 i { display: none; }
+  #dr:checked ~ .front2 b { display: inline; }
+  .note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* 星期一早上 */
+  .rite { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; text-align: center; font-size: 13px; font-weight: 700; }
+  .rite li { padding: 18px 6px 14px; background: var(--bg-2); border-radius: 16px; border-bottom: 5px solid var(--dog); }
+  .rite i { display: block; width: 54px; height: 54px; margin: 0 auto 10px; font-style: normal; font-size: 30px; line-height: 54px; background: var(--bg); border-radius: 50%; }
+  .rite li:nth-child(1) i { animation: pat .5s ease-in-out infinite alternate; }
+  .rite li:nth-child(2) i { animation: bob .6s ease-in-out infinite alternate; }
+  .rite li:nth-child(3) i { animation: breathe 4s ease-in-out infinite; box-shadow: 0 0 0 0 rgba(74, 120, 194, .4); }
+  @keyframes pat { to { scale: .88 1.06; } }
+  @keyframes breathe { 50% { scale: 1.25; box-shadow: 0 0 0 12px rgba(74, 120, 194, 0); } }
+
+  /* 內心想法 */
+  .mind { max-width: 440px; margin: 0 auto; }
+  .bar { margin: 0 0 14px; padding: 12px 16px; font-size: 13px; line-height: 1.9; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; }
+  .think { position: relative; margin: 0 0 12px; padding: 12px 16px 12px 60px; font-size: 14px; line-height: 1.7; background: #fff; border: 3px solid var(--c); border-radius: 18px; animation: bob 2.4s ease-in-out infinite alternate; }
+  .think + .think { animation-delay: 1.2s; }
+  .think::before { content: attr(data-e); position: absolute; left: 14px; top: 8px; font-size: 30px; }
+
+  /* 關係 */
+  .tri { display: block; width: min(320px, 86%); margin: 0 auto; overflow: visible; }
+  .tri .ln { fill: none; stroke: var(--line); stroke-width: 3; stroke-dasharray: 4 8; stroke-linecap: round; animation: march 1.2s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+  .tri circle { fill: var(--bg-2); stroke-width: 4; }
+  .tri text { font-size: 26px; }
+  .tri .you { font-size: 16px; font-weight: 900; fill: var(--ink); }
+  .tri .h { fill: var(--accent); }
+
+  /* 結尾 */
+  .ending { background: none; }
+  .ending .line { font-family: var(--sans); font-weight: 900; }
+  .ending .pin { margin-bottom: 22px; animation: bob 2s ease-in-out infinite alternate; }
+
+  @media (max-width: 520px) {
+    .duo { grid-template-columns: 1fr; gap: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pin i, .pin b, .cal, .hello, .memo .ok, .ph i, .snacks span, .rite i, .think, .tri .ln, .ending .pin { animation: none; }
+    .pin b { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <p class="kicker">人事部・員工心理照護</p>
+    <div class="cal" aria-hidden="true"><b>MON</b><span>星期一</span><i class="pin"><i></i><b></b></i></div>
+    <h1>星期一<br>拯救計劃</h1>
+    <p class="codename">全性向・職場戀愛・雙人角</p>
+    <figure class="shot"><img src="images/1.jpg" width="1080" height="1080" alt="兩個穿白襯衫、領帶鬆開的男人各佔一半畫面：左邊褐髮藍眼、笑得很開，胸前別著笑臉胸章；右邊藍灰色短髮、紫色眼睛，沒什麼表情"><figcaption><span>🐶 都鈺灃</span><span>季于澧 🐱</span></figcaption></figure>
+    <p class="hello">「你好，今天 Blue Monday 了嗎？」</p>
+    <p class="tagline">一週裡最厭世的那一天，<br>公司派了兩個同樣不想上班的人來<span class="nw">救你。</span></p>
+  </header>
+
+  <!-- 公文 -->
+  <section class="block">
+    <p class="label" data-reveal>公告</p>
+    <h2 data-reveal>人事部發了<br>一份公文</h2>
+    <div class="memo" data-reveal>
+      <dl>
+        <dt>依據</dt><dd>政府規定：每間公司都要有幫員工調適身心的措施，沒做、或做了沒效，會被懲處</dd>
+        <dt>主旨</dt><dd>緩解全公司的星期一症候群</dd>
+        <dt>發起</dt><dd>某位主管</dd>
+        <dt>執行</dt><dd>人事部同仁，負責員工的心理照護</dd>
+        <dt>識別</dt><dd>參與的人一律別上笑臉胸章</dd>
+      </dl>
+      <span class="ok" aria-hidden="true">核准</span>
+    </div>
+    <p class="note" data-reveal>公司的氣氛其實很友善，只是大家都帶著一點不想工作的怨氣。星期一<span class="nw">特別重。</span></p>
+  </section>
+
+  <!-- 兩張識別證 -->
+  <section class="block">
+    <p class="label" data-reveal>計劃專員</p>
+    <h2 data-reveal>來救你的<br>是這兩位</h2>
+    <p class="hint" data-reveal>點識別證翻面</p>
+    <div class="duo" data-reveal>
+      <input type="checkbox" id="fd">
+      <label class="idc d" for="fd">
+        <span class="ph"><img class="front" src="images/5.jpg" width="928" height="1160" alt="都鈺灃坐在辦公桌前，褐髮藍眼，穿橄欖綠的外套、打著領帶，胸前掛著一張笑臉識別證，手撐著頭在笑"><img class="back" src="images/3.jpg" width="928" height="1160" alt="都鈺灃整個人往後躺在堆滿文件的桌上，領帶鬆開，西裝外套壓在身下，懶洋洋地笑"><i aria-hidden="true">🐶</i></span>
+        <b>都鈺灃</b><small>29 歲・189 公分・人事部第 2 年</small>
+        <span class="front"><p><em>表面</em><br>褐髮、帶點憂鬱的藍眼睛。溫和、可靠，全公司的大哥哥，看起來又陽光又積極。會哄你上班、餵你吃零食。</p></span>
+        <span class="back"><p><em>私下</em><br>其實也很不想上班。愛撒嬌、黏人，像一隻大狗，整個人會掛到對方身上。這一面只給愛人和小季看。</p></span>
+      </label>
+      <input type="checkbox" id="fc">
+      <label class="idc c" for="fc">
+        <span class="ph"><img class="front" src="images/4.jpg" width="928" height="1160" alt="季于澧坐在辦公室裡，藍灰色短髮、紫色眼睛，白襯衫配吊帶和黃色格紋領帶，胸前別著胸章，面無表情"><img class="back" src="images/2.jpg" width="928" height="1160" alt="季于澧靠在窗邊的光裡，領帶鬆鬆地掛著，胸前別著笑臉胸章，眼神比平常柔和"><i aria-hidden="true">🐱</i></span>
+        <b>季于澧</b><small>23 歲・179 公分・入職 1 個月</small>
+        <span class="front"><p><em>表面</em><br>藍色短髮、猜不透的紫眼睛。厭世、講話很直、一臉不耐煩，可是工作做得很認真。</p></span>
+        <span class="back"><p><em>私下</em><br>喜歡可愛的、粉紅色的東西。嘴上死不承認的傲嬌，喜歡被照顧，被照顧多了也會想辦法還。</p></span>
+      </label>
+    </div>
+    <p class="nick" data-reveal>🐶 都前輩、灃哥、都大狗　｜　🐱 小季、季澧澧</p>
+  </section>
+
+  <!-- 名字測驗 -->
+  <section class="block">
+    <p class="label" data-reveal>新人測驗</p>
+    <h2 data-reveal>先把他的名字<br>寫對</h2>
+    <div class="quiz" data-reveal>
+      <input type="radio" name="nm" id="nm0" checked>
+      <input type="radio" name="nm" id="nm1">
+      <input type="radio" name="nm" id="nm2">
+      <p class="q">季于<i class="a">？</i><i class="b">澧</i><i class="x">灃</i></p>
+      <div class="opts"><label for="nm1">澧</label><label for="nm2">灃</label></div>
+      <p class="res ok1">🐱「……嗯。算你有在看。」<br>他把抽屜裡的餅乾推過來一包。</p>
+      <p class="res no1">🐱「是『澧』，不是『灃』。而且今天是星期一。」<br>🐶「啊，那個是我的字……」</p>
+    </div>
+  </section>
+
+  <!-- 抽屜 -->
+  <section class="block">
+    <p class="label" data-reveal>小季的抽屜</p>
+    <h2 data-reveal>公司每個角落，<br>都藏著他的零食</h2>
+    <div class="desk" data-reveal>
+      <input type="checkbox" id="dr">
+      <div class="top" aria-hidden="true"></div>
+      <div class="snacks" aria-hidden="true"><span>🍪</span><span>🍫</span><span>🍬</span><span>🍘</span><span>🍩</span></div>
+      <label class="front2" for="dr"><i>拉開抽屜</i><b>關起來</b></label>
+    </div>
+    <p class="note" data-reveal>厭世到一個程度，他就會開抽屜拿點心出來吃。熟的同事也分<span class="nw">得到。</span></p>
+  </section>
+
+  <!-- 星期一早上 -->
+  <section class="block">
+    <p class="label" data-reveal>都前輩的星期一</p>
+    <h2 data-reveal>開工之前，<br>他要先做三件事</h2>
+    <ul class="rite" data-reveal>
+      <li><i aria-hidden="true">👋</i>拍拍自己的臉</li>
+      <li><i aria-hidden="true">💬</i>說一句打氣的話</li>
+      <li><i aria-hidden="true">🌬️</i>深呼吸</li>
+    </ul>
+    <p class="note" data-reveal>還是撐不住的話，就去找小季撒嬌。小季通常不領情，但也拿他<span class="nw">沒辦法。</span></p>
+  </section>
+
+  <!-- 內心想法 -->
+  <section class="block">
+    <p class="label" data-reveal>內心想法</p>
+    <h2 data-reveal>他們心裡在想什麼，<br>你都看得到</h2>
+    <div class="mind" data-reveal>
+      <p class="bar">🚩當前地點：人事部辦公室，茶水間旁邊<br>🕑時間：03月09日 星期一 09:12<br>👥當前人物：你、都鈺灃、季于澧</p>
+      <p class="think" style="--c: var(--dog)" data-e="🐶">新來的看起來比我還不想上班。要不要帶去買咖啡？</p>
+      <p class="think" style="--c: var(--cat)" data-e="🐱">又一個被抓來參加計劃的。……餅乾分一包好了。</p>
+    </div>
+  </section>
+
+  <!-- 關係 -->
+  <section class="block">
+    <p class="label" data-reveal>戀愛</p>
+    <h2 data-reveal>要選哪一個，<br>你說了算</h2>
+    <svg class="tri" viewBox="0 0 300 240" data-reveal aria-hidden="true">
+      <path class="ln" d="M150 44L52 196M150 44L248 196M52 196H248"/>
+      <circle cx="150" cy="44" r="34" stroke="#27303f"/><text class="you" x="150" y="50" text-anchor="middle">你</text>
+      <circle cx="52" cy="196" r="34" stroke="#b9773a"/><text x="52" y="206" text-anchor="middle">🐶</text>
+      <circle cx="248" cy="196" r="34" stroke="#4a55b5"/><text x="248" y="206" text-anchor="middle">🐱</text>
+      <path class="h" d="M0 4c-5-3-7-5-7-8a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 3-2 5-7 8z"><animateMotion dur="6s" repeatCount="indefinite" path="M150 44L52 196H248z"/></path>
+    </svg>
+    <p class="note" data-reveal>兩個都是可以談戀愛的對象。只選一個、兩個都要，或是看他們兩個湊成一對，都可以。不限定你是男<span class="nw">是女。</span></p>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <i class="pin" aria-hidden="true"><i></i><b></b></i>
+    <p class="line" data-reveal>星期一快樂。<br>……才<span class="nw">怪。</span></p>
+  </section>
+
+</main>
+</body>
+</html>
