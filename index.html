@@ -363,6 +363,9 @@
   [data-tag="甜蜜"] { --accent: #76570b; --accent-soft: #faefc9; }
   [data-tag="慌亂"] { --accent: #1d6a68; --accent-soft: #dcf1ee; }
   [data-tag="生理期"] { --accent: #9b2c4a; --accent-soft: #f9e1e8; }
+  /* 桑葚、毛豆 */
+  [data-tag="親密"] { --accent: #8b3687; --accent-soft: #f5e3f3; }
+  [data-tag="親子"] { --accent: #5b6a14; --accent-soft: #eef2d4; }
   [data-tag="參考來源"] { --accent: #655c50; --accent-soft: #eeeae3; }
 
   .spell-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
@@ -2422,7 +2425,7 @@
 
   // 隨機掉落咒語：篩選鈕和卡片照 spells.js 的清單產生，點卡片開燈箱複製
   const spells = window.SPELLS || [];
-  const SPELL_TAGS = ['工具', '劇情', '好笑', '可愛', '甜蜜', '慌亂', '第三視角', '夢境', '生理期', '參考來源']; // 篩選鈕的順序；清單裡多出來的標籤會自動排在後面
+  const SPELL_TAGS = ['工具', '劇情', '好笑', '可愛', '甜蜜', '慌亂', '第三視角', '夢境', '生理期', '親密', '親子', '參考來源']; // 篩選鈕的順序；清單裡多出來的標籤會自動排在後面
   const spellGrid = document.getElementById('spell-grid');
   const spellCount = document.getElementById('spell-count');
   const spellEmpty = makeEl('p', 'spell-empty', '這個分類還沒有咒語，換個標籤看看。');
