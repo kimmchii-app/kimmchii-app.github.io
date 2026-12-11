@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>櫆向｜黑暗羅曼史</title>
+</head>
+<body style="margin:0;background:#0d0809">
+<div class="pg">
+<style>@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Serif+TC:wght@400;700&display=swap');</style>
+<style>
+.pg{--bg:#0d0809;--wine:#6b1424;--rose:#b0364e;--gold:#c9a66b;--muted:#a3928d;--card:#170d0f;max-width:600px;margin:0 auto;overflow:hidden;background:var(--bg);color:#efe4dc;font:15px/1.9 "Noto Serif TC","Songti TC",serif;text-wrap:pretty;-webkit-text-size-adjust:100%}
+:where(.pg) p{margin:0}
+.nw{white-space:nowrap}
+.mu{color:var(--muted)}
+.ro{color:var(--rose)}
+.sec{padding:52px 22px}
+.c{text-align:center}
+.hd{text-align:center;margin-bottom:28px}
+.no{display:inline-block;padding:0 46px 0 50px;font:italic 500 19px/1 "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--gold);background:linear-gradient(90deg,#c9a66b99 36px,#0000 0 calc(100% - 36px),#c9a66b99 0) 0 50%/100% 1px no-repeat}
+.hd h2{margin:10px 0 0;font-size:24px;font-weight:700;line-height:1.5;letter-spacing:.24em;padding-left:.24em}
+.ph{display:block;width:100%;height:auto;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.nosave{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.art{display:block;margin:0 auto 26px;overflow:visible}
+
+/* 封面 */
+.cv{position:relative;aspect-ratio:4/5;overflow:hidden;padding-top:24px;box-sizing:border-box;text-align:center;font-size:12px;letter-spacing:.4em;color:var(--gold);background:linear-gradient(#0d0809cc,#0000 18%,#0000 52%,var(--bg)),url(https://kimmchii.net/characters/%E6%AB%86%E5%90%91/images/4.jpg) 50% 25%/cover}
+.pts i{position:absolute;top:-6%;width:10px;height:14px;border-radius:0 80% 0 80%;background:linear-gradient(135deg,#c8465f,#4f0c18);opacity:0;animation:fall 13s linear infinite}
+.pts i:nth-child(1){left:8%;animation-delay:0s}
+.pts i:nth-child(2){left:24%;animation-delay:4s;animation-duration:15s;width:8px;height:11px}
+.pts i:nth-child(3){left:41%;animation-delay:8.5s}
+.pts i:nth-child(4){left:58%;animation-delay:2s;animation-duration:16s;width:12px;height:16px}
+.pts i:nth-child(5){left:73%;animation-delay:6.5s;animation-duration:12s}
+.pts i:nth-child(6){left:88%;animation-delay:10s;width:8px;height:11px}
+@keyframes fall{0%{top:-6%;opacity:0;transform:translateX(0) rotate(0)}10%{opacity:.8}85%{opacity:.6}100%{top:104%;opacity:0;transform:translateX(46px) rotate(420deg)}}
+.tt{position:relative;margin-top:-120px;padding:0 22px 54px;text-align:center}
+.tt h1{margin:0;font-size:66px;font-weight:700;line-height:1.1;letter-spacing:.32em;padding-left:.32em;animation:flick 5s ease-in-out infinite}
+@keyframes flick{0%,100%{text-shadow:0 0 28px #6b1424,0 2px 0 #000}40%{text-shadow:0 0 44px #8f1d33,0 2px 0 #000}52%{text-shadow:0 0 22px #6b1424,0 2px 0 #000}}
+.cn{margin-top:12px}
+.cn .no{font:13px/1 "Noto Serif TC",serif;letter-spacing:.3em}
+.hook{max-width:24em;margin:20px auto 0;font-size:14px}
+.qt{max-width:20em;margin:28px auto 0;padding:14px 0;border-top:1px solid #c9a66b55;border-bottom:1px solid #c9a66b55;font-size:17px;color:#fff}
+
+/* Ⅰ 鳥籠 */
+.cage line,.cage path,.cage circle{fill:none;stroke:var(--gold);stroke-width:1.3}
+.cage .base{fill:#c9a66b33}
+.swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite}
+.swing .bird{fill:#e3bd57;stroke:none}
+.swing .bird-eye{fill:#0d0809;stroke:none}
+@keyframes swing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+.big{font-size:22px;font-weight:700}
+
+/* Ⅱ 鐵門 */
+.gate line,.gate path,.gate rect{fill:none;stroke:var(--gold);stroke-width:1.2}
+.gate .pil{fill:#1c1113}
+.gate .vine{stroke:#b0364e;stroke-width:1.1}
+.gate .bd{fill:var(--gold);stroke:none}
+.gate .rd{stroke:#c9a66b44}
+.gl{transform-box:fill-box;transform-origin:0 50%;animation:gl 18s ease-in-out infinite}
+.gr{transform-box:fill-box;transform-origin:100% 50%;animation:gl 18s ease-in-out infinite}
+@keyframes gl{0%,8%{transform:scaleX(1)}75%,92%{transform:scaleX(.16)}100%{transform:scaleX(1)}}
+.lamp{fill:#f1cf7d;animation:glow 3s ease-in-out infinite}
+.lamp-h{fill:#f1cf7d;opacity:.18;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45}}
+.two{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:center}
+.frm{flex:0 1 200px;padding:5px;border:1px solid #c9a66b66}
+.frm .ph{aspect-ratio:4/5}
+.tl{flex:1 1 230px}
+.st{position:relative;display:flex;gap:14px;padding:0 0 16px 18px;border-left:1px solid var(--wine)}
+.st::before{content:"";position:absolute;left:-5px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--rose);box-shadow:0 0 10px var(--rose);animation:ping 6s ease-out infinite}
+.st:nth-child(2)::before{animation-delay:1.2s}
+.st:nth-child(3)::before{animation-delay:2.4s}
+.st:nth-child(4)::before{animation-delay:3.6s}
+.st:nth-child(5)::before{animation-delay:4.8s}
+@keyframes ping{0%{box-shadow:0 0 0 0 #b0364ecc}30%{box-shadow:0 0 0 9px #b0364e00}100%{box-shadow:0 0 10px #b0364e}}
+.st b{flex:0 0 4.6em;font-weight:400;color:var(--gold);font-size:13px;letter-spacing:.1em}
+
+/* Ⅲ 猞猁 */
+.arch{position:relative;max-width:250px;margin:0 auto;padding:6px;border:1px solid #c9a66b88;border-radius:130px 130px 4px 4px}
+.arch .in{position:relative;overflow:hidden;border-radius:124px 124px 2px 2px}
+.arch .ph{aspect-ratio:3/4}
+.arch .in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 40%,#f3e2c033 50%,#0000 60%) -150% 0/250% 100% no-repeat;animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,55%{background-position:-150% 0}100%{background-position:150% 0}}
+.meta{margin:20px 0 12px;font-size:13px;letter-spacing:.2em;color:var(--gold)}
+.duo{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.duo div{flex:1 1 210px;padding:16px 18px;background:var(--card);border:1px solid #c9a66b55;border-top:2px solid var(--gold)}
+.duo div.r{border-color:#b0364e55;border-top-color:var(--rose)}
+.duo b{display:block;margin-bottom:6px;font-weight:400;font-size:13px;letter-spacing:.2em;color:var(--gold)}
+.duo .r b{color:var(--rose)}
+
+/* Ⅳ 刺青 */
+.tat{display:block;width:76%;max-width:300px;height:auto;margin:0 auto 12px;aspect-ratio:600/660;object-fit:cover;object-position:50% 30%;filter:invert(1) sepia(.6);mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 70%,#0000);mask-image:radial-gradient(closest-side,#000 70%,#0000);pointer-events:none;-webkit-user-drag:none;animation:breath 6s ease-in-out infinite}
+@keyframes breath{50%{opacity:.72}}
+.c p+p{margin-top:1em}
+
+/* Ⅴ 房間 */
+.rooms{display:flex;flex-wrap:wrap;gap:10px}
+.rm{flex:1 1 200px;display:flex;gap:14px;align-items:flex-start;padding:16px 16px 16px 14px;background:var(--card);border:1px solid #c9a66b33}
+.rm svg{flex:none;width:40px;height:40px;margin-top:4px}
+.rm svg *{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round}
+.rm svg .lt{stroke:#f1cf7d;animation:glow 3s ease-in-out infinite}
+.rm svg .lf{fill:#efe4dc;stroke:none}
+.rm svg .nw2{stroke:var(--rose)}
+.rm h3{margin:0 0 4px;font-size:14px;font-weight:400;letter-spacing:.2em;color:var(--gold)}
+.rm h3 i{margin-right:10px;font:italic 500 17px/1 "Cormorant Garamond",serif;color:var(--rose)}
+.rm p{font-size:14px;color:var(--muted)}
+
+/* Ⅵ 理由 */
+.lies{position:relative;overflow:hidden;padding:62px 22px;text-align:center}
+.lies::before{content:"";position:absolute;inset:0;background:url(https://kimmchii.net/characters/%E6%AB%86%E5%90%91/images/7.jpg) 50% 30%/cover;animation:kb 24s ease-in-out infinite alternate}
+.lies::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),#0d080980 30%,#0d080980 70%,var(--bg))}
+.lies>*{position:relative;z-index:1}
+@keyframes kb{to{transform:scale(1.1)}}
+.note{max-width:290px;margin:0 auto 12px;padding:10px 16px;background:#0d0809cc;border:1px solid #b0364e66;font-size:16px}
+.note:nth-of-type(1){rotate:-1.5deg}
+.note:nth-of-type(2){rotate:1deg}
+.note:nth-of-type(3){rotate:-.8deg}
+.note:nth-of-type(4){rotate:1.6deg}
+.lies .end{margin-top:22px}
+
+/* Ⅶ 他會這樣對你 */
+.way{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #c9a66b26}
+.way::before{content:"❦";color:var(--rose)}
+
+/* 結尾 */
+.fin{padding:36px 22px 66px;text-align:center;background:radial-gradient(70% 60% at 50% 100%,#6b142466,#0000 70%)}
+.candle{display:block;width:64px;height:118px;margin:0 auto 6px;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.4s ease-in-out infinite}
+.halo{animation:halo 2.4s ease-in-out infinite}
+@keyframes halo{50%{opacity:.8}}
+@keyframes fl{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.94,1.06) skewX(2deg)}55%{transform:scale(1.04,.95) skewX(-2deg)}80%{transform:scale(.97,1.03) skewX(1deg)}}
+.fin .s{font-size:14px}
+.fin .l{margin:26px 0;font-size:21px;line-height:1.8;color:#fff}
+
+/* 捲到才淡入 */
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
+@keyframes rv{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){.pg *,.pg *::before,.pg *::after{animation:none!important}.pts{display:none}}
+</style>
+
+<!-- 封面 -->
+<header class="hero">
+<div class="cv"><div class="pts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>狍樓・山腰上的洋館</div>
+<div class="tt">
+<h1>櫆向</h1>
+<div class="cn"><span class="no">代號　猞猁</span></div>
+<p class="hook mu">【派來照顧你卻對你一見鍾情的手下 X 黑道老大的秘密情<span class="nw">人（你）】</span></p>
+<p class="qt">「小嫂子，今天怎麼樣？<br>心情好<span class="nw">一點沒有？」</span></p>
+</div>
+</header>
+
+<!-- Ⅰ 金絲雀 -->
+<section class="sec c">
+<div class="hd"><span class="no">I</span><h2>金絲雀</h2></div>
+<svg class="art cage rv" width="150" height="188" viewBox="0 0 120 150" aria-hidden="true">
+<circle cx="60" cy="9" r="4"/><line x1="60" y1="13" x2="60" y2="22"/>
+<path d="M30 62Q30 24 60 22Q90 24 90 62"/>
+<path d="M60 22Q45 27 40 62M60 22Q52 31 50 62M60 22V62M60 22Q68 31 70 62M60 22Q75 27 80 62"/>
+<path d="M30 62H90M30 62V128M40 62V128M50 62V96M70 62V128M80 62V128M90 62V128M60 62V96"/>
+<path d="M50 96H70M50 128L36 121V90L50 96"/>
+<rect class="base" x="25" y="126" width="70" height="9" rx="2"/>
+<g class="swing">
+<line x1="48" y1="40" x2="48" y2="86"/><line x1="72" y1="40" x2="72" y2="86"/><line x1="44" y1="86" x2="76" y2="86"/>
+<path class="bird" d="M50 82C50 74 56 70 63 71C65 66 71 65 73 69L78 70L73 72C73 78 69 82 62 83L56 84L46 89L50 84Z"/>
+<circle class="bird-eye" cx="70.5" cy="69.5" r="1"/>
+</g>
+</svg>
+<p class="rv">霍闕司把你養在山腰上的洋館。</p>
+<p class="mu rv">庭園種滿玫瑰，珠寶櫃鋪著絨布，<br>你房門的鎖芯早<span class="nw">就拆掉了。</span></p>
+<p class="big ro rv">三週前，他不再上山。</p>
+<p class="rv">鐵門照樣會響，<br>走進來的人<span class="nw">換成了櫆向。</span></p>
+</section>
+
+<!-- Ⅱ 鐵門響了 -->
+<section class="sec">
+<div class="hd"><span class="no">II</span><h2>鐵門響了</h2></div>
+<svg class="art gate rv" width="100%" viewBox="0 0 240 120" style="max-width:340px" aria-hidden="true">
+<ellipse cx="120" cy="84" rx="70" ry="30" fill="#6b142433"/>
+<path class="rd" d="M108 120L117 74H123L132 120"/>
+<rect class="pil" x="12" y="24" width="18" height="96"/><rect class="pil" x="210" y="24" width="18" height="96"/>
+<circle class="lamp-h" cx="21" cy="15" r="11"/><circle class="lamp-h" cx="219" cy="15" r="11"/>
+<circle class="lamp" cx="21" cy="15" r="4.5"/><circle class="lamp" cx="219" cy="15" r="4.5"/>
+<g class="gl">
+<path d="M32 38Q76 20 120 34V120H32Z"/>
+<path d="M43 34V120M54 31V120M65 28V120M76 27V120M87 27V120M98 28V120M109 30V120"/>
+<path class="vine" d="M34 92C46 78 58 100 70 86S94 98 104 82S116 76 118 70"/>
+<path class="bd" d="M58 66C61 60 67 59 70 62L74 61L71 64C70 67 66 69 61 68L55 71Z"/>
+</g>
+<g class="gr">
+<path d="M120 34Q164 20 208 38V120H120Z"/>
+<path d="M131 30V120M142 28V120M153 27V120M164 27V120M175 28V120M186 31V120M197 34V120"/>
+<path class="vine" d="M206 92C194 78 182 100 170 86S146 98 136 82S124 76 122 70"/>
+<path class="bd" d="M182 66C179 60 173 59 170 62L166 61L169 64C170 67 174 69 179 68L185 71Z"/>
+</g>
+</svg>
+<div class="two">
+<div class="frm nosave"><img class="ph" src="https://kimmchii.net/characters/%E6%AB%86%E5%90%91/images/3.jpg" width="600" height="750" alt="櫆向"></div>
+<div class="tl">
+<div class="st"><b>十二秒</b><span>鐵門的馬達低低<span class="nw">嗡著，開了。</span></span></div>
+<div class="st"><b>四十秒</b><span>門打開以前，全屋最長的<span class="nw">四十秒。</span></span></div>
+<div class="st"><b>鑰匙串</b><span>一路響上樓。</span></div>
+<div class="st"><b>第七階</b><span>一聲悶。</span></div>
+<div class="st"><b>第十一階</b><span>一聲高。</span></div>
+<p class="ro" style="padding-left:18px">你在房裡，一階<span class="nw">一階數著。</span></p>
+</div>
+</div>
+</section>
+
+<!-- Ⅲ 猞猁 -->
+<section class="sec">
+<div class="hd"><span class="no">III</span><h2>猞猁</h2></div>
+<div class="arch nosave rv"><div class="in"><img class="ph" src="https://kimmchii.net/characters/%E6%AB%86%E5%90%91/images/5.jpg" width="600" height="750" alt="櫆向"></div></div>
+<div class="c">
+<p class="meta">28 歲・179 公分・狍樓幹部</p>
+<p class="mu">霍闕司的心腹，管幫派裡的調動、懲處<span class="nw">與獎勵。</span><br>黑色及肩長髮綁成馬尾，<span class="nw">紫色的眼睛。</span><br>冷淡、公事公辦，只對認可的人<span class="nw">露出笑容。</span><br>謊話說得像實話，也<span class="nw">圓得回來。</span></p>
+</div>
+<div class="duo">
+<div class="rv"><b>對霍闕司</b>救命恩人。感激、忠誠。遇見你之後，又多了愧疚、嫉妒，和想取代<span class="nw">他的念頭。</span></div>
+<div class="r rv"><b>對你</b>第一眼就淪陷。可你是恩人的情人，他什麼也<span class="nw">不敢做。</span></div>
+</div>
+</section>
+
+<!-- Ⅳ 喉嚨上的刀痕 -->
+<section class="sec c">
+<div class="hd"><span class="no">IV</span><h2>喉嚨上的刀痕</h2></div>
+<img class="tat" src="https://kimmchii.net/characters/%E6%AB%86%E5%90%91/images/2.jpg" width="600" height="712" alt="櫆向的喉部刺青">
+<p class="rv">他以前是情報販子，也收錢替人造<span class="nw">假消息。</span></p>
+<p class="mu rv">一則假消息換來仇家上門。刀從喉嚨割下去，他被丟在路邊<span class="nw">自生自滅。</span></p>
+<p class="ro rv">「叫聲聽起來像一隻猞猁，<br>原來<span class="nw">是個人啊？」</span></p>
+<p class="rv">伸手拉他起來的是霍闕司。<br>那道傷口，現在藏在山貓<span class="nw">刺青底下。</span></p>
+</section>
+
+<!-- Ⅴ 鳥籠裡的房間 -->
+<section class="sec">
+<div class="hd"><span class="no">V</span><h2>鳥籠裡的房間</h2></div>
+<div class="rooms">
+<div class="rm rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 30H37M7 30V37M33 30V37M20 3V11M14 16L20 11L26 16Z"/><circle class="lt" cx="20" cy="19.5" r="2.6"/></svg><div><h3><i>i</i>餐廳</h3><p>十四人的長桌只點一盞燈。主位背著光，<span class="nw">空了三週。</span></p></div></div>
+<div class="rm rv"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M20 20V10M20 20L27 24M20 7V9M33 20H31M20 33V31M7 20H9"/></svg><div><h3><i>ii</i>收藏室</h3><p>十幾座老鐘全停著。櫃裡的鳴禽標本，每一隻<span class="nw">都有名字。</span></p></div></div>
+<div class="rm rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 6V36M35 6V36M5 6H35M5 6Q13 18 9 30M35 6Q27 18 31 30M5 27H35M5 33H35"/></svg><div><h3><i>iii</i>主臥</h3><p>四柱床的帳幔放下來，是這棟房子裡最後一個<span class="nw">小房間。</span></p></div></div>
+<div class="rm rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 4H29V36H9ZM25 21V22"/><path class="lt" d="M31 5V35"/></svg><div><h3><i>iv</i>浴室</h3><p>夜裡二樓最常亮著的門縫。他上樓會經過，<span class="nw">從不停下。</span></p></div></div>
+<div class="rm rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 35V23Q4 14 11 14Q18 14 18 23V35M4 27H18"/><path class="nw2" d="M22 35V23Q22 14 29 14Q36 14 36 23V35M22 27H36"/></svg><div><h3><i>v</i>溫室</h3><p>角落多了第二張藤椅，三週前搬來的，他<span class="nw">沒說給誰。</span></p></div></div>
+<div class="rm rv"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 37Q12 19 31 9M8 37Q3 21 14 14Q13 27 8 37Z"/><circle class="lf" cx="16" cy="25" r="2.5"/><circle class="lf" cx="21" cy="18.5" r="2.5"/><circle class="lf" cx="27" cy="13.5" r="2.3"/></svg><div><h3><i>vi</i>庭園</h3><p>北側的鈴蘭香得很清，<span class="nw">整株有毒。</span></p></div></div>
+</div>
+</section>
+
+<!-- Ⅵ 霍先生去哪了 -->
+<section class="lies">
+<div class="hd"><span class="no">VI</span><h2>霍先生去哪了</h2></div>
+<p class="note rv">「南邊的生意需要他<span class="nw">去解決。」</span></p>
+<p class="note rv">「組裡出了點事。」</p>
+<p class="note rv">「有批貨，他得<span class="nw">親自確認。」</span></p>
+<p class="note rv">「小嫂子沒事，他會回來<span class="nw">找你的。」</span></p>
+<p class="end mu">理由從一個合理，變成<span class="nw">無數個合理。</span><br>三週，<span class="nw">過得像三年。</span></p>
+</section>
+
+<!-- Ⅶ 他會這樣對你 -->
+<section class="sec">
+<div class="hd"><span class="no">VII</span><h2>他會這樣對你</h2></div>
+<p class="way rv"><span>帶上山的點心和霍先生買的是同一家，你有幾次分不清<span class="nw">是誰來過。</span></span></p>
+<p class="way rv"><span>有時偷偷<span class="nw">多帶一束花。</span></span></p>
+<p class="way rv"><span>一聲一聲叫你「小嫂子」，你們正式在一起以前，他<span class="nw">不會改口。</span></span></p>
+<p class="way rv"><span>碰你的時候很大膽，總在越界<span class="nw">前一刻停手。</span></span></p>
+<p class="way rv"><span>他也替霍先生看著你，不讓你走出<span class="nw">那道鐵門。</span></span></p>
+</section>
+
+<!-- 結尾 -->
+<section class="fin">
+<svg class="candle" viewBox="0 0 64 118" aria-hidden="true">
+<defs><radialGradient id="kxFlame" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f1b85a"/><stop offset="1" stop-color="#b0364e"/></radialGradient><radialGradient id="kxHalo"><stop offset="0" stop-color="#f1cf7d" stop-opacity=".55"/><stop offset="1" stop-color="#f1cf7d" stop-opacity="0"/></radialGradient></defs>
+<circle class="halo" cx="32" cy="30" r="30" fill="url(#kxHalo)" opacity=".5"/>
+<path class="flame" d="M32 10C39 22 41 30 32 42C23 30 25 22 32 10Z" fill="url(#kxFlame)"/>
+<path d="M32 42V48" stroke="#2a1a14" stroke-width="1.6"/>
+<path d="M23 48H41V106H23Z" fill="#e7d9c9"/>
+<path d="M23 48H41V56Q38 62 36 56Q34 66 31 56Q28 60 26 55Q24 58 23 56Z" fill="#f4ebe0"/>
+<path d="M12 106H52Q52 114 32 114Q12 114 12 106Z" fill="#c9a66b"/>
+</svg>
+<p class="s mu">入夜以後，晚香玉的香氣<br>會從窗縫漫進<span class="nw">你的房間。</span></p>
+<p class="l">除非離開洋館，<br>否則在裡面發生<span class="nw">的一切，</span><br>都是<span class="nw">偷情。</span></p>
+<p class="s mu">誓言、約定、答應過的話，<br>都是藏在偷情底下的<span class="nw">騙局。</span><br>他明知道，<span class="nw">還是想繼續。</span></p>
+</section>
+
+</div>
+</body>
+</html>
