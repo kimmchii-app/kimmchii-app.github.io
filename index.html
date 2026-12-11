@@ -498,6 +498,86 @@
   .spell-desc { margin: 0 0 12px; font-size: 14px; color: var(--secondary-muted); }
   .copy-text.spell-text { max-height: none; font-size: 14.5px; }
 
+  /* 抽卡：咒語卡片最前面放一疊牌，點了先洗牌再翻出一張 */
+  .spell-deck {
+    position: relative;
+    display: flex;
+    min-height: 158px;
+    padding: 0;
+    font: inherit;
+    background: none;
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .spell-deck::before, .spell-deck::after {
+    content: "";
+    position: absolute; inset: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: transform .3s var(--ease);
+  }
+  .spell-deck::before { background: #cfe2c8; transform: rotate(-3deg) translate(-3px, 3px); }
+  .spell-deck::after { background: var(--primary-tint); transform: rotate(2.5deg) translate(3px, 2px); }
+  .spell-deck-face, .spell-shuffle span {
+    position: relative;
+    background:
+      radial-gradient(rgba(255, 255, 255, .16) 1px, transparent 1.6px) 0 0 / 12px 12px,
+      linear-gradient(160deg, #579a6a, var(--primary-deep));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  /* 牌背內框：金色細線 */
+  .spell-deck-face::before, .spell-shuffle span::before {
+    content: "";
+    position: absolute; inset: 7px;
+    border: 1px solid rgba(201, 162, 74, .7);
+    border-radius: 9px;
+    pointer-events: none;
+  }
+  .spell-deck-face {
+    z-index: 1;
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    padding: 20px 18px;
+    color: #fff;
+    text-align: center;
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .spell-deck-face .icon { width: 30px; height: 30px; color: var(--gold); }
+  .spell-deck-face strong { font-family: var(--serif); font-size: 18px; letter-spacing: .14em; }
+  .spell-deck-face small { font-size: 12.5px; opacity: .85; }
+  @media (hover: hover) {
+    .spell-deck:hover .spell-deck-face { transform: translateY(-4px) rotate(-1deg); box-shadow: var(--shadow-lg); }
+    .spell-deck:hover::before { transform: rotate(-5deg) translate(-7px, 4px); }
+    .spell-deck:hover::after { transform: rotate(4.5deg) translate(7px, 3px); }
+  }
+  .spell-deck:active .spell-deck-face { transform: scale(.98); }
+  .spell-deck.is-drawing .spell-deck-face { animation: deck-draw .45s var(--ease); }
+  @keyframes deck-draw { 40% { transform: translateY(-12px) rotate(-3deg); } }
+
+  /* 洗牌中：燈箱裡兩張牌左右交錯 */
+  .spell-shuffle { position: relative; width: 112px; height: 156px; margin: 44px auto 16px; }
+  .spell-shuffle span { position: absolute; inset: 0; border-radius: 12px; }
+  .spell-shuffle span::before { inset: 6px; border-radius: 7px; }
+  .spell-shuffle span:nth-child(1) { animation: shuffle-left .5s var(--ease) infinite alternate; }
+  .spell-shuffle span:nth-child(2) { animation: shuffle-right .5s var(--ease) infinite alternate; }
+  @keyframes shuffle-left { to { transform: translateX(-48px) rotate(-10deg); } }
+  @keyframes shuffle-right { to { transform: translateX(48px) rotate(10deg); } }
+  .spell-shuffle-note { margin: 0 0 44px; font-size: 14px; letter-spacing: .1em; text-align: center; color: var(--secondary-muted); }
+  .spell-reveal { animation: spell-reveal .4s var(--ease) both; }
+  .spell-text.spell-reveal { animation-delay: .06s; }
+  @keyframes spell-reveal { from { opacity: 0; transform: translateY(10px); } }
+
+  /* 抽到的咒語：底部多一顆「再抽一張」，跟複製鈕靠右排在一起 */
+  .spell-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  .copybox-foot .spell-actions .btn { margin-left: 0; }
+  .copybox-foot .btn.spell-redraw { color: var(--primary-deep); background: #fff; border-color: var(--line); }
+  @media (hover: hover) {
+    .copybox-foot .btn.spell-redraw:hover { color: #fff; background: var(--primary); border-color: var(--primary); }
+  }
+
   /* 鴨答版燈箱：每段內容的下方放標題和複製鈕 */
   .copybox {
     width: min(640px, calc(100vw - 32px));
@@ -2440,18 +2520,80 @@
     return row;
   }
 
-  // 咒語燈箱：上面說明＋整段本文，底部固定標籤和複製鈕
-  function openSpell(spell) {
+  // 咒語燈箱：上面說明＋整段本文，底部固定標籤和複製鈕；抽到的咒語多一顆「再抽一張」
+  function openSpell(spell, drawn) {
     copyboxRequest++;
+    drawToken++;
     document.getElementById('copybox-title').textContent = spell.title;
     copyboxTabs.replaceChildren();
     const text = makeEl('pre', 'copy-text spell-text', spell.text);
     text.tabIndex = 0;
-    copyboxBody.replaceChildren(...(spell.desc ? [makeEl('p', 'spell-desc', spell.desc)] : []), text);
+    const body = [...(spell.desc ? [makeEl('p', 'spell-desc', spell.desc)] : []), text];
+    if (drawn) body.forEach(node => node.classList.add('spell-reveal'));
+    copyboxBody.replaceChildren(...body);
     copyboxBody.scrollTop = 0;
-    copyboxFoot.replaceChildren(tagChips(spell.tags || []), copyButton('複製咒語', spell.text, true));
+    const actions = makeEl('div', 'spell-actions');
+    if (drawn) {
+      const again = makeEl('button', 'btn spell-redraw');
+      again.type = 'button';
+      again.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg>';
+      again.append('再抽一張');
+      again.addEventListener('click', drawSpell);
+      actions.append(again);
+    }
+    actions.append(copyButton('複製咒語', spell.text, true));
+    copyboxFoot.replaceChildren(tagChips(spell.tags || []), actions);
     if (!copybox.open) copybox.showModal();
   }
+
+  // 抽卡：不管上面選了哪個標籤，一律從全部咒語裡抽，不會連續抽到同一張
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const SHUFFLE_STEPS = [60, 60, 70, 80, 95, 115, 140, 175, 220]; // 洗牌時標題輪播的間隔，越轉越慢
+  let drawToken = 0;
+  let lastDrawn = null;
+
+  function drawSpell() {
+    const pool = spells;
+    if (!pool.length) return;
+    const choices = pool.length > 1 ? pool.filter(s => s !== lastDrawn) : pool;
+    const pick = choices[Math.floor(Math.random() * choices.length)];
+    lastDrawn = pick;
+    deck.classList.remove('is-drawing');
+    void deck.offsetWidth;
+    deck.classList.add('is-drawing');
+    if (reduceMotion.matches || pool.length < 2) return openSpell(pick, true);
+
+    const token = ++drawToken;
+    copyboxRequest++;
+    const title = document.getElementById('copybox-title');
+    const cards = makeEl('div', 'spell-shuffle');
+    cards.setAttribute('aria-hidden', 'true');
+    cards.append(makeEl('span'), makeEl('span'), makeEl('span'));
+    copyboxTabs.replaceChildren();
+    copyboxBody.replaceChildren(cards, makeEl('p', 'spell-shuffle-note', '洗牌中……'));
+    copyboxFoot.replaceChildren();
+    if (!copybox.open) copybox.showModal();
+    let step = 0;
+    (function tick() {
+      if (token !== drawToken || !copybox.open) return;
+      if (step === SHUFFLE_STEPS.length) return openSpell(pick, true);
+      const others = pool.filter(s => s.title !== title.textContent);
+      title.textContent = others[Math.floor(Math.random() * others.length)].title;
+      setTimeout(tick, SHUFFLE_STEPS[step++]);
+    })();
+  }
+  copybox.addEventListener('close', () => { drawToken++; });
+
+  const deck = makeEl('button', 'spell-deck');
+  deck.type = 'button';
+  deck.setAttribute('aria-haspopup', 'dialog');
+  const deckFace = makeEl('span', 'spell-deck-face');
+  deckFace.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg>';
+  deckFace.append(makeEl('strong', '', '抽一張咒語'), makeEl('small', '', `從全部 ${spells.length} 則裡隨機抽`));
+  deck.append(deckFace);
+  deck.addEventListener('click', drawSpell);
+  deck.addEventListener('animationend', () => deck.classList.remove('is-drawing'));
+  spellGrid.append(deck);
 
   const spellCards = spells.map(spell => {
     const tags = spell.tags || [];
