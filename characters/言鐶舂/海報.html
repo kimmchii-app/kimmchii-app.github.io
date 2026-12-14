@@ -11,9 +11,12 @@
      跟江懷晝的海報互為對照：他那張是前半陽光下的港都、後半潛進夜裡的鐵鉤，由光到暗（外白內黑）。
      這個對照只靠兩張海報的明暗走向來呈現，不另外用標語或對照表講出來。
      2026-12 改版：加重港口、黑道、烏賊和海洋。新增水面上下的漁會與鐵鉤、墨汁烏賊攤的水箱、
-     老實乾貨的魚乾牆、黔鯨的鯨尾與魚叉，全部是行內 SVG 加 CSS 動畫。
+     老實乾貨的魚乾牆，全部是行內 SVG 加 CSS 動畫。
      「深海潛行」的大王烏賊是使用者生的圖（原圖留在 備份/characters/言鐶舂/烏賊原圖.webp，黑底），
      去背後拆成 images/squid-*.webp 五層，位置和旋轉的支點都用百分比寫在各層的 style 上。
+     「黔鯨」的抹香鯨大戰大王烏賊也是使用者生的圖（原圖留在 備份/characters/言鐶舂/鯨魚烏賊原圖.webp，黑底），
+     拆成 images/fight-*.webp 九層：會動的八層疊在主體 fight-core 底下，切口各多留一圈，轉動時才不會露縫。
+     這張的輪廓裡面是不透明的（烏賊那張是整張照亮度轉透明），圖層疊起來才會互相遮住，所以主體要放最後。
      圖都跟著他這個人走：做過一段介紹大港的夜景和地點清單，焦點跑到場景上，已經拿掉，不要再加回來。
      魚類地磚是 CSS 背景圖（data: SVG，裡面的角括號都編碼過，貼進卿卿我我才不會整段樣式被拿掉）。 -->
 <style>
@@ -191,10 +194,6 @@
   @keyframes peek { 0%, 14%, 100% { transform: translate(var(--p)); } 30%, 84% { transform: none; } }
   .kp { transform-box: fill-box; transform-origin: 50% 100%; animation: trail 7s ease-in-out infinite; }
   .crew > p { font-size: 14px; color: var(--smoke); }
-  .hide { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 26px; }
-  .hide svg { display: block; width: 100%; height: auto; }
-  .smoke { animation: smoke 4.5s ease-out infinite; }
-  @keyframes smoke { 0% { stroke-dashoffset: 60; opacity: 0; } 20% { opacity: .8; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 
   /* 裝狠：墨汁烏賊攤 */
   .act { padding-bottom: 0; }
@@ -298,21 +297,12 @@
   /* 黔鯨 */
   .whale { --c: var(--sea); padding-top: 0; color: var(--white); background: var(--sea); }
   .whale .blend img { object-position: center 22%; }
-  .st { animation: storm 3.4s linear infinite; }
-  .st.s2 { animation-duration: 5s; animation-direction: reverse; }
-  .st.s3 { animation-duration: 4.2s; }
-  @keyframes storm { to { transform: translateX(-160px); } }
-  .flk { animation: fluke 7s ease-in-out infinite; }
-  @keyframes fluke { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(18px); } }
-  .thr { animation: thr 3s ease-in-out infinite; }
-  @keyframes thr { 50% { transform: translate(7px, 6px); } }
-  .versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; margin: 26px 0; text-align: center; }
-  .versus article { padding: 14px 10px 16px; border: 1px solid rgba(163, 195, 209, .35); border-radius: 6px; }
-  .versus small { display: block; font-size: 12.5px; color: var(--foam); }
-  .versus .ic { display: inline-block; width: 44px; height: 44px; margin: 6px 2px 0; }
-  .versus .me { color: var(--pink); }
-  .tat { font-family: var(--serif); font-size: clamp(19px, 5vw, 25px); font-weight: 700; line-height: 1.5; letter-spacing: .08em; }
-  .versus .x { font-family: var(--serif); font-size: 14px; color: var(--foam); }
+  .fight { margin: 24px calc(var(--gutter) * -1); }
+  .ft { position: relative; height: 0; padding-top: 66.67%; animation: drift 11s ease-in-out infinite; }
+  .ft img { position: absolute; }
+  .fw { animation: trail 9s ease-in-out infinite; }
+  .fa { animation: breathe 9s ease-in-out infinite; }
+  .fm { animation: nod 10s ease-in-out infinite; }
   .quote { margin: 18px 0; padding-left: 14px; font-family: var(--serif); font-size: 17px; line-height: 1.75; border-left: 2px solid var(--foam); }
 
   /* 身邊的人 */
@@ -360,8 +350,6 @@
 <body>
 <svg class="sprite" aria-hidden="true">
   <symbol id="i-sq" viewBox="0 0 48 48"><path d="M24 4c8 8 10 18 8 28H16c-2-10 0-20 8-28ZM17 13l-8 8 8 1ZM31 13l8 8-8 1Z" fill="currentColor"/><path d="M18 32v9M22 32v12M26 32v12M30 32v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-  <symbol id="i-fl" viewBox="0 0 48 48"><path d="M21 45c1-12 0-18 0-24c-6 1-14-2-20-10c10 2 16 1 21 4c2 1 2 1 4 0c5-3 11-2 21-4c-6 8-14 11-20 10c0 6-1 12 0 24Z" fill="currentColor"/></symbol>
-  <symbol id="i-hp" viewBox="0 0 48 48"><path d="M8 40L38 10M38 10l-13 2M38 10l-2 13M8 40l-3-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
 </svg>
 <main class="sheet">
 
@@ -481,16 +469,6 @@
       </figure>
       <p data-reveal>每個小弟的名字，都跟魚、台語的魚名<span class="nw">或船有關。</span></p>
     </div>
-    <div class="hide" data-reveal>
-      <svg viewBox="0 0 120 90" role="img" aria-label="倉庫牆角後面露出半根香菸">
-        <rect x="52" y="6" width="68" height="82" fill="#232a33"/>
-        <path d="M64 6v82M76 6v82M88 6v82M100 6v82M112 6v82M0 88h120" stroke="#343f4b"/>
-        <rect x="22" y="62" width="30" height="5" fill="#f4f1ea"/>
-        <rect class="twk" x="17" y="62" width="5" height="5" fill="#e8663c"/>
-        <path class="smoke" d="M19 58c-9-10 9-17 0-27s9-17 0-27" fill="none" stroke="#aeb2b9" stroke-width="2" stroke-linecap="round" stroke-dasharray="18 42"/>
-      </svg>
-      <p>他管小弟像嚴父，嗓門很大：小孩和民眾面前不准抽菸，要抽就躲到<span class="nw">倉庫後面。</span></p>
-    </div>
     <p class="mt" data-reveal>他也替小弟們打掩護。怕似春看到他們會不高興，小弟們通常躲在<span class="nw">附近偷看。</span></p>
     <div class="tiles" aria-hidden="true"></div>
   </section>
@@ -506,27 +484,19 @@
     <p class="kicker" data-reveal>新生代地方黑道</p>
     <h2 data-reveal>黔鯨</h2>
     <p data-reveal>幫主施十鉞，28 歲，年輕的當家。黔鯨要剷除鐵鉤，成為大港港都唯一的地下組織，重振非法事業，也正在吸收理念和言鐶舂完全相悖的舊<span class="nw">鐵鉤成員。</span></p>
-    <figure class="scene" data-reveal>
-      <svg viewBox="0 0 640 300" role="img" aria-label="翻湧的海面上，鯨魚尾巴破浪而出，魚叉指著水下的小烏賊">
-        <defs>
-          <linearGradient id="ykStorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4254" stop-opacity="0"/><stop offset="1" stop-color="#2a4254"/></linearGradient>
-          <linearGradient id="ykFront" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="296"><stop offset="0" stop-color="#0c2532"/><stop offset="1" stop-color="#07151d"/></linearGradient>
-        </defs>
-        <rect width="640" height="200" fill="url(#ykStorm)"/>
-        <path class="st" d="M-160 176q40-18 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0V330H-160Z" fill="#1c4b62"/>
-        <g class="flk"><path d="M434 230c4-64 2-90 0-112c-24 4-62-6-92-36c44 6 76 2 100 16c6 3 10 3 16 0c24-14 56-10 100-16c-30 30-68 40-92 36c-2 22-4 48 0 112Z" fill="#0a1016" stroke="#a3c3d1" stroke-width="1.5"/></g>
-        <g class="thr" stroke-linecap="round"><path d="M60 6L216 142" stroke="#c4cad3" stroke-width="5"/><path d="M236 159l-27-9l15-16Z" fill="#c4cad3"/><path d="M60 6q-30 22-70 8" fill="none" stroke="#b9a273" stroke-width="2" stroke-dasharray="6 5"/></g>
-        <path class="st s2" d="M-160 192q40-16 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0V330H-160Z" fill="#123848"/>
-        <ellipse cx="450" cy="196" rx="38" ry="5" fill="#d6e6ee" opacity=".55"/>
-        <path class="st s3" d="M-160 210q40-14 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0V330H-160Z" fill="url(#ykFront)"/>
-        <g transform="translate(236 256) rotate(32)" opacity=".9"><path d="M0-22c8 8 11 20 8 32h-16c-3-12 0-24 8-32ZM-6-10l-8 7 6 2ZM6-10l8 7-6 2Z" fill="#f2a7a9"/><path d="M-6 10v12M-2 10v15M2 10v15M6 10v12" stroke="#f2a7a9" stroke-width="2.2" stroke-linecap="round"/></g>
-      </svg>
+    <figure class="fight" data-reveal role="img" aria-label="一幅版畫：抹香鯨咬住大王烏賊，烏賊的兩條紅色長觸腕纏住鯨魚的頭">
+      <div class="ft">
+        <img class="fw" src="images/fight-tail.webp" width="213" height="111" alt="" style="left:2.08%;top:1.95%;width:18.49%;transform-origin:43.66% 87.84%">
+        <img class="fw" src="images/fight-fin.webp" width="156" height="93" alt="" style="left:19.01%;top:37.89%;width:13.54%;transform-origin:86.54% 31.45%;animation-duration:11s;animation-delay:-3s">
+        <img class="fm" src="images/fight-mantle.webp" width="396" height="249" alt="" style="left:64.06%;top:59.77%;width:34.38%;transform-origin:3.79% 24.1%">
+        <img class="fa" src="images/fight-arm-a.webp" width="141" height="174" alt="" style="left:54.69%;top:35.94%;width:12.24%;transform-origin:23.94% 87.93%;animation-duration:8s">
+        <img class="fw" src="images/fight-arm-b.webp" width="93" height="72" alt="" style="left:63.54%;top:48.44%;width:8.07%;transform-origin:26.58% 75.75%;animation-duration:7s;animation-delay:-2s">
+        <img class="fa" src="images/fight-arm-c.webp" width="156" height="129" alt="" style="left:66.93%;top:46.09%;width:13.54%;transform-origin:14.76% 74.17%;animation-delay:-4s">
+        <img class="fa" src="images/fight-arm-h.webp" width="183" height="174" alt="" style="left:60.16%;top:71.88%;width:15.89%;transform-origin:19.21% 10.38%;animation-duration:10s;animation-delay:-6s">
+        <img class="fa" src="images/fight-arms.webp" width="420" height="279" alt="" style="left:26.04%;top:58.2%;width:36.46%;transform-origin:99.29% 11.56%;animation-duration:12s;animation-delay:-1.5s">
+        <img src="images/fight-core.webp" width="726" height="468" alt="" style="left:6.51%;top:14.06%;width:63.02%">
+      </div>
     </figure>
-    <div class="versus" data-reveal>
-      <article><small>言鐶舂的刺青</small><svg class="ic me" aria-hidden="true"><use href="#i-sq"/></svg><p class="tat">烏賊</p><small>手臂</small></article>
-      <p class="x">對上</p>
-      <article><small>施十鉞的刺青</small><svg class="ic" aria-hidden="true"><use href="#i-fl"/></svg><svg class="ic" aria-hidden="true"><use href="#i-hp"/></svg><p class="tat">鯨魚尾巴<br>魚叉</p><small>胸口、左臂</small></article>
-    </div>
     <p data-reveal>施十鉞身上刺的，都是會獵殺或吃掉魷魚的生物與物件。他只穿一件外套和牛仔褲，刻意把刺青露出來。他看不起鐵鉤，也看不<span class="nw">起言鐶舂：</span></p>
     <p class="quote" data-reveal>「該做黑道就做黑道，不要因為一個女人就搞這些有<span class="nw">的沒的。」</span></p>
     <p data-reveal>面對黔鯨，他收起平易近人的樣子，像原本風平浪靜的海又變得波濤洶湧。他把對方當成需要被教訓的孩子，還想多給一點機會；暗地裡，已經請了好幾個幫手<span class="nw">箝制對方。</span></p>
