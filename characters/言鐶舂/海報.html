@@ -6,9 +6,13 @@
 <title>言鐶舂｜黑襯衫底下</title>
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <script src="../../assets/poster.js"></script>
-<!-- 主題：外黑內白。上半是黑襯衫：港都鐵鉤的老大；烏賊噴墨之後，換成裡面的白色無袖：心軟的爸爸。粉色代表女兒言似春 -->
+<!-- 主題：外黑內白。上半是黑襯衫：港都鐵鉤的老大；烏賊噴墨之後，換成裡面的白色無袖：心軟的爸爸。粉色代表女兒言似春。
+     2026-12 改版：加重港口、黑道、烏賊和海洋。新增大港夜景、水面上下的漁會與鐵鉤、墨汁烏賊攤的水箱、
+     老實乾貨的魚乾牆、黔鯨的鯨尾與魚叉，全部是行內 SVG 加 CSS 動畫。
+     魚類地磚是 CSS 背景圖（data: SVG，裡面的角括號都編碼過，貼進卿卿我我才不會整段樣式被拿掉）。 -->
 <style>
   :root {
+    --bg: #121417;
     --ink: #121417;
     --ink-2: #1c1f24;
     --ink-3: #2a2e35;
@@ -22,13 +26,17 @@
     --pink: #f2a7a9;
     --pink-soft: #f7e0df;
     --pink-text: #a93848;
-    --sea: #0a1a23;
-    --sea-2: #11293a;
+    --sea: #07151d;
+    --sea-2: #0f2a3a;
+    --sea-3: #18445a;
     --foam: #a3c3d1;
+    --lamp: #f0b45a;
+    --rope: #b9a273;
     --serif: "Noto Serif TC", "Songti TC", serif;
     --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
     --gutter: clamp(18px, 6vw, 48px);
     --ease: cubic-bezier(.22, .61, .36, 1);
+    --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40' fill='none' stroke='%23a3c3d1' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M.5 0v40M40.5 0v40M80.5 0v40M120.5 0v40M9 20q8-8 17 0q-9 8-17 0ZM26 20l6-5v10ZM71 20q-8-8-17 0q9 8 17 0ZM54 20l-6-5v10ZM100 7q7 9 4 17h-8q-3-8 4-17ZM97 24v7M100 24v9M103 24v7M130 23h20l-3 6h-14ZM140 23V10l7 8h-7'/%3E%3C/svg%3E");
   }
 
   * { box-sizing: border-box; }
@@ -46,7 +54,7 @@
   ol, ul { list-style: none; }
 
   /* 照片不給存 */
-  img { display: block; width: 100%; pointer-events: none; -webkit-user-drag: none; }
+  img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
   figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
   section { position: relative; padding: clamp(46px, 9vw, 72px) var(--gutter); }
@@ -58,23 +66,80 @@
   .flush { padding-top: 0; }
   .sprite { position: absolute; width: 0; height: 0; }
   .fade { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  .scene { margin: 24px calc(var(--gutter) * -1); }
+  .scene svg, .squid svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+
+  /* 魚類地磚：大港的人行道 */
+  .tiles { height: 40px; margin: 26px calc(var(--gutter) * -1); background: var(--tile) 50% 0 / 160px 40px repeat-x; border-block: 1px solid rgba(163, 195, 209, .5); opacity: .5; }
+  .tiles.lt { filter: brightness(.35); opacity: .4; }
+
+  /* 浪：兩個區塊之間的交界 */
+  .wv { position: relative; height: 40px; margin-bottom: -1px; overflow: hidden; }
+  .wv svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; fill: currentColor; animation: wv 16s linear infinite; }
+  .wv svg + svg { height: 135%; opacity: .45; animation-duration: 26s; }
+  .wv.to-sea { color: var(--sea); background: var(--white); }
+  .wv.to-sea svg { animation-duration: 7s; }
+  .wv.to-sea svg + svg { animation-duration: 11s; }
+  .wv.to-paper { color: var(--paper); background: var(--sea); }
+  .wv.to-ink { color: var(--ink); background: var(--paper); }
+  @keyframes wv { to { transform: translateX(-50%); } }
+
+  /* 共用的小動畫 */
+  .twk { animation: twk 3.2s ease-in-out infinite; }
+  .ds { animation: dash 9s linear infinite; }
+  .ds.d2 { animation-duration: 13s; }
+  .ds.d3 { animation-duration: 17s; }
+  @keyframes twk { 50% { opacity: .4; } }
+  @keyframes dash { to { stroke-dashoffset: -88; } }
+  @keyframes swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 
   /* 封面 */
-  .cover { padding: 0 0 clamp(50px, 10vw, 76px); }
+  .cover { position: relative; padding: 0 0 clamp(50px, 10vw, 76px); }
   .cover img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; }
   .cover-in { position: relative; margin-top: clamp(-170px, -26vw, -96px); padding: 0 var(--gutter); }
-  .org { font-size: 13px; font-weight: 700; letter-spacing: .22em; color: var(--smoke); }
+  .gulls { position: absolute; top: 6%; left: 0; width: 44%; fill: none; stroke: var(--white); stroke-width: 1.5; stroke-linecap: round; opacity: .8; pointer-events: none; animation: gull 32s linear infinite; }
+  .gulls path { transform-box: fill-box; transform-origin: center; animation: flap .9s ease-in-out infinite alternate; }
+  .gulls path + path { animation-delay: -.4s; }
+  @keyframes gull { from { transform: translateX(-110%); } to { transform: translateX(240%); } }
+  @keyframes flap { to { transform: scaleY(.5); } }
+  .org { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .22em; color: var(--smoke); }
+  .crest { flex: none; width: 46px; height: 46px; color: var(--smoke); }
   .cover h1 { font-family: var(--serif); font-size: clamp(66px, 19vw, 132px); line-height: 1.12; letter-spacing: .06em; color: var(--paper); }
   .motto { margin-top: 8px; font-family: var(--serif); font-size: clamp(22px, 5.6vw, 34px); font-weight: 700; letter-spacing: .2em; }
   .motto span { color: var(--pink); }
 
-  /* 觸角 */
-  .reach { padding-top: 0; }
-  .reach .fade img { aspect-ratio: 5 / 4; object-fit: cover; object-position: center 30%; }
-  .reach .fade { margin: 0 calc(var(--gutter) * -1) clamp(-60px, -10vw, -30px); }
-  .reach-in { position: relative; }
+  /* 大港 */
+  .harbor { padding-top: 0; padding-bottom: 0; }
+  .harbor .fade { margin: 0 calc(var(--gutter) * -1) clamp(-60px, -10vw, -30px); }
+  .harbor .fade img { aspect-ratio: 5 / 4; object-fit: cover; object-position: center 30%; }
+  .harbor .kicker, .deep .kicker, .whale .kicker { color: var(--foam); }
+  .harbor .scene { margin-bottom: 0; }
+  .beam { transform-origin: 70px 91px; animation: sweep 9s ease-in-out infinite; }
+  @keyframes sweep { 0%, 100% { transform: rotate(-13deg); } 50% { transform: rotate(8deg); } }
+  .bob { transform-box: fill-box; transform-origin: center; animation: bob 5s ease-in-out infinite; }
+  .bob.b2 { animation-duration: 4.2s; animation-delay: -1.5s; }
+  .bob.b3 { animation-duration: 3.6s; animation-delay: -2.4s; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(3px) rotate(1.5deg); } }
+  .places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin: -1px calc(var(--gutter) * -1) 0; padding: 22px var(--gutter) clamp(34px, 7vw, 48px); background: var(--sea-2); }
+  .places li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.7; color: var(--foam); }
+  .places b { width: 26px; height: 26px; margin-top: 2px; font-size: 14px; line-height: 26px; text-align: center; color: var(--ink); background: var(--lamp); border-radius: 50%; }
+  .places h3 { font-size: 17px; color: var(--white); }
+
+  /* 深海潛行 */
+  .deep { padding-top: clamp(30px, 7vw, 50px); background: linear-gradient(var(--sea-2), var(--sea) 55%, var(--ink)); }
   .squid { margin: 18px 0 14px; }
-  .squid svg { display: block; width: 100%; height: auto; }
+  .sw { transform-origin: 320px 200px; animation: sway 7s ease-in-out infinite; }
+  .sw.sw2 { animation-delay: -3.5s; }
+  .sw.sw3 { animation-duration: 10s; animation-delay: -2s; }
+  @keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+  .bb { animation: rise 11s linear infinite; }
+  .bb.b2 { animation-duration: 14s; animation-delay: -4s; }
+  .bb.b3 { animation-duration: 9s; animation-delay: -6s; }
+  .bb.b4 { animation-duration: 16s; animation-delay: -9s; }
+  .bb.b5 { animation-duration: 12s; animation-delay: -2s; }
+  .bb.b6 { animation-duration: 15s; animation-delay: -11s; }
+  @keyframes rise { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .7; } 100% { transform: translate(16px, -540px); opacity: 0; } }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; font-size: 13px; color: var(--smoke); }
   .legend li { display: flex; align-items: center; gap: 8px; }
   .legend li::before { content: ""; width: 10px; height: 10px; background: var(--smoke-2); border-radius: 50%; }
@@ -82,31 +147,49 @@
 
   /* 鐵鉤 */
   .gang { background: var(--ink-2); }
-  .gang figure img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; border-radius: 4px; }
-  .gang figure { margin-bottom: 26px; }
+  .gang > figure img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; border-radius: 4px; }
+  .gang > figure:first-child { margin-bottom: 26px; }
+  .hk { transform-origin: 230px 120px; animation: swing 8s ease-in-out infinite; }
+  .swim { animation: swim 22s linear infinite; }
+  @keyframes swim { from { transform: translateX(-160px); } to { transform: translateX(700px); } }
   .board { margin-top: 28px; padding: clamp(18px, 4.5vw, 26px); background: var(--ink); border: 1px solid #3a3f48; border-radius: 8px; }
-  .board h3 { margin-bottom: 10px; }
-  .board ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; }
-  .board li { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-  .board li svg { flex: none; width: 13px; height: 20px; color: var(--pink); }
-  .fine { margin-top: 14px; font-size: 13.5px; line-height: 1.75; color: var(--smoke); }
+  .board h3 { margin-bottom: 14px; }
+  .board ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 14px 8px; text-align: center; }
+  .board li { font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .board li svg { display: block; width: 30px; height: 30px; margin: 0 auto 6px; fill: none; stroke: var(--pink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .fine { margin-top: 16px; font-size: 13.5px; line-height: 1.75; color: var(--smoke); }
   .crew { margin-top: 34px; }
-  .crew ul { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 14px; }
-  .crew li {
-    padding: 3px 16px 4px;
-    font-family: var(--serif);
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: .12em;
-    color: var(--text);
-    background: var(--white);
-    border-radius: 4px;
-    box-shadow: 3px 3px 0 var(--pink);
-  }
+  .tags { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 100px)); gap: 8px; margin: 14px 0; padding-top: 24px; }
+  .tags::before { content: ""; position: absolute; left: calc(var(--gutter) * -1); right: calc(var(--gutter) * -1); top: 2px; height: 5px; background: repeating-linear-gradient(115deg, var(--rope) 0 5px, #8f7a52 5px 8px); border-radius: 3px; }
+  .tags li { position: relative; transform-origin: 50% -20px; filter: drop-shadow(3px 3px 0 var(--pink)); animation: swing 4.6s ease-in-out infinite; }
+  .tags li:nth-child(2) { animation-delay: -1.2s; }
+  .tags li:nth-child(3) { animation-delay: -2.6s; }
+  .tags li:nth-child(4) { animation-delay: -3.4s; }
+  .tags li::before { content: ""; position: absolute; left: 50%; top: -20px; width: 1px; height: 20px; background: #8f7a52; }
+  .tags span { position: relative; display: block; padding: 4px 16% 5px 24%; font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: .06em; text-align: center; white-space: nowrap; color: var(--text); background: var(--white); clip-path: polygon(0 4%, 15% 34%, 27% 0, 80% 0, 100% 50%, 80% 100%, 27% 100%, 15% 66%, 0 96%); }
+  .tags span::after { content: ""; position: absolute; right: 9%; top: 34%; width: 4px; height: 4px; background: var(--text); border-radius: 50%; }
   .crew > p { font-size: 14px; color: var(--smoke); }
+  .hide { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 26px; }
+  .hide svg { display: block; width: 100%; height: auto; }
+  .smoke { animation: smoke 4.5s ease-out infinite; }
+  @keyframes smoke { 0% { stroke-dashoffset: 60; opacity: 0; } 20% { opacity: .8; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 
   /* 裝狠：墨汁烏賊攤 */
   .act { padding-bottom: 0; }
+  .lp { animation: swing 6s ease-in-out infinite; }
+  .tb { animation: tbub 3.4s linear infinite; }
+  .tb.t2 { animation-duration: 4.2s; animation-delay: -1.4s; }
+  .tb.t3 { animation-duration: 2.8s; animation-delay: -2s; }
+  @keyframes tbub { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-156px); opacity: 0; } }
+  .dr { animation: jet 5s ease-in-out infinite; }
+  .dr.r2 { animation-duration: 6.4s; animation-delay: -2s; }
+  .dr.r3 { animation-duration: 4.4s; animation-delay: -3s; }
+  @keyframes jet { 0%, 100% { transform: translateY(8px); } 50% { transform: translateY(-10px); } }
+  .hue { animation: hue 3.6s ease-in-out infinite; }
+  @keyframes hue { 50% { fill: #d59a94; } }
+  .puff { transform-origin: 432px 246px; animation: puff 5s ease-out infinite; }
+  @keyframes puff { 0% { transform: scale(.15); opacity: 0; } 14% { opacity: .95; } 100% { transform: scale(1.5); opacity: 0; } }
+  .cap { padding: 0 var(--gutter); font-size: 13px; text-align: center; color: var(--smoke-2); }
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 24px; counter-reset: step; }
   .steps li {
     padding: 12px 14px 16px;
@@ -148,8 +231,10 @@
   .js .splat.is-visible circle:nth-child(2n) { transition-delay: .08s; }
   .js .splat.is-visible circle:nth-child(3n) { transition-delay: .16s; }
   .reveal-line { font-family: var(--serif); font-size: clamp(19px, 4.8vw, 26px); line-height: 1.7; letter-spacing: .06em; }
-  .profile { display: grid; grid-template-columns: minmax(120px, 36%) minmax(0, 1fr); gap: clamp(16px, 4vw, 28px); align-items: start; margin: clamp(40px, 8vw, 56px) 0 26px; }
+  .profile { display: grid; grid-template-columns: minmax(120px, 36%) minmax(0, 1fr); gap: clamp(16px, 4vw, 28px); align-items: start; margin: 0 0 26px; padding-top: clamp(40px, 8vw, 56px); }
+  .profile figure { position: relative; }
   .profile img { aspect-ratio: 3 / 4; object-fit: cover; object-position: center 22%; border-radius: 4px; box-shadow: 0 16px 30px -22px rgba(0, 0, 0, .7); }
+  .stamp { position: absolute; right: -14px; bottom: -16px; width: 62px; height: 62px; color: var(--pink-text); background: var(--white); border: 2px solid currentColor; border-radius: 50%; rotate: -12deg; }
   .profile dl > div { padding: 8px 0; border-top: 1px solid var(--line); }
   .profile dl > div:first-child { padding-top: 0; border-top: 0; }
   .profile dt { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; color: var(--muted); }
@@ -166,12 +251,17 @@
 
   /* 只能偷偷來 */
   .sneak { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .sneak li { padding: 12px 16px 14px; font-size: 14px; line-height: 1.75; background: var(--white); border: 1px solid var(--line); border-radius: 6px; }
-  .sneak span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; color: var(--pink-text); }
+  .sneak li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 12px 16px 14px; font-size: 14px; line-height: 1.75; background: var(--white); border: 1px solid var(--line); border-radius: 6px; }
+  .sneak svg { width: 30px; height: 30px; margin-top: 3px; fill: none; stroke: var(--pink-text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .sneak span:not(.nw) { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; color: var(--pink-text); }
+  .dry { margin-top: 34px; margin-bottom: 0; }
+  .df { transform-box: fill-box; transform-origin: 50% 0; animation: swing 5s ease-in-out infinite; }
+  .df:nth-child(2n) { animation-duration: 6.2s; animation-delay: -2s; }
+  .df:nth-child(3n) { animation-duration: 4.4s; animation-delay: -3.1s; }
   .notebook {
     position: relative;
     width: min(100%, 360px);
-    margin: 34px auto 30px;
+    margin: 10px auto 30px;
     padding: 16px 22px 16px 54px;
     line-height: 32px;
     background: #fffef9 repeating-linear-gradient(transparent 0 31px, #d3dee6 31px 32px) 0 16px;
@@ -184,13 +274,22 @@
   .notebook li { font-family: var(--serif); font-size: 17px; font-weight: 700; }
 
   /* 黔鯨 */
-  .whale { color: var(--white); background: linear-gradient(var(--sea-2), var(--sea)); }
-  .whale .kicker { color: var(--foam); }
-  .whale figure img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 24%; border-radius: 4px; }
-  .whale figure { margin-bottom: 26px; }
+  .whale { color: var(--white); background: var(--sea); }
+  .whale > figure img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 24%; border-radius: 4px; }
+  .whale > figure:first-child { margin-bottom: 26px; }
+  .st { animation: storm 3.4s linear infinite; }
+  .st.s2 { animation-duration: 5s; animation-direction: reverse; }
+  .st.s3 { animation-duration: 4.2s; }
+  @keyframes storm { to { transform: translateX(-160px); } }
+  .flk { animation: fluke 7s ease-in-out infinite; }
+  @keyframes fluke { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(18px); } }
+  .thr { animation: thr 3s ease-in-out infinite; }
+  @keyframes thr { 50% { transform: translate(7px, 6px); } }
   .versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; margin: 26px 0; text-align: center; }
   .versus article { padding: 14px 10px 16px; border: 1px solid rgba(163, 195, 209, .35); border-radius: 6px; }
   .versus small { display: block; font-size: 12.5px; color: var(--foam); }
+  .versus .ic { display: inline-block; width: 44px; height: 44px; margin: 6px 2px 0; }
+  .versus .me { color: var(--pink); }
   .tat { font-family: var(--serif); font-size: clamp(19px, 5vw, 25px); font-weight: 700; line-height: 1.5; letter-spacing: .08em; }
   .versus .x { font-family: var(--serif); font-size: 14px; color: var(--foam); }
   .quote { margin: 18px 0; padding-left: 14px; font-family: var(--serif); font-size: 17px; line-height: 1.75; border-left: 2px solid var(--foam); }
@@ -199,7 +298,11 @@
   .near li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 14px; padding: 18px 0; border-top: 1px solid var(--line); }
   .near li:last-child { border-bottom: 1px solid var(--line); }
   .rel { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.5; color: var(--pink-text); }
+  .rel i { display: block; width: 44px; height: 44px; margin-top: 8px; border: 1.5px solid var(--muted); border-radius: 50%; background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(93, 97, 106, .55) 6px 7px), repeating-linear-gradient(-45deg, transparent 0 6px, rgba(93, 97, 106, .55) 6px 7px); }
   .near p { font-size: 14.5px; line-height: 1.8; }
+  .near li p + p { margin-top: .6em; }
+  .you { margin-bottom: 12px; }
+  .you img { aspect-ratio: 16 / 10; object-fit: cover; object-position: center 22%; border-radius: 4px; }
 
   /* 結尾：兩條粉色長觸腕從上下把這句話抱住 */
   .end { padding: clamp(30px, 7vw, 56px) 0; background: var(--ink); }
@@ -214,13 +317,14 @@
   .js [data-reveal] { opacity: 0; translate: 0 16px; transition: opacity .7s var(--ease), translate .7s var(--ease); }
   .js [data-reveal].is-visible { opacity: 1; translate: none; }
   @media (prefers-reduced-motion: reduce) {
+    .sheet *, .sheet *::before, .sheet *::after { animation: none !important; }
     .js [data-reveal] { opacity: 1; translate: none; transition: none; }
     .js .splat circle { scale: 1; transition: none; }
     .js .end .arm { opacity: 1; transform: none; transition: none; }
   }
 
   @media (max-width: 520px) {
-    .steps, .sneak { grid-template-columns: minmax(0, 1fr); }
+    .steps, .sneak, .places { grid-template-columns: minmax(0, 1fr); }
     .tug { grid-template-columns: minmax(0, 1fr); }
     .tug .vs { text-align: center; writing-mode: horizontal-tb; }
     .profile { grid-template-columns: minmax(0, 1fr); }
@@ -233,116 +337,250 @@
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
-  <symbol id="hook" viewBox="0 0 13 20"><path d="M9 1.5v10.5a4.2 4.2 0 1 1-8.2 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-sq" viewBox="0 0 48 48"><path d="M24 4c8 8 10 18 8 28H16c-2-10 0-20 8-28ZM17 13l-8 8 8 1ZM31 13l8 8-8 1Z" fill="currentColor"/><path d="M18 32v9M22 32v12M26 32v12M30 32v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-fl" viewBox="0 0 48 48"><path d="M21 45c1-12 0-18 0-24c-6 1-14-2-20-10c10 2 16 1 21 4c2 1 2 1 4 0c5-3 11-2 21-4c-6 8-14 11-20 10c0 6-1 12 0 24Z" fill="currentColor"/></symbol>
+  <symbol id="i-hp" viewBox="0 0 48 48"><path d="M8 40L38 10M38 10l-13 2M38 10l-2 13M8 40l-3-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
 </svg>
 <main class="sheet">
 
   <!-- 封面 -->
   <header class="cover">
     <figure class="fade"><img src="images/7.jpg" width="600" height="750" alt="黃昏的港邊，言鐶舂靠著欄杆抽菸"></figure>
+    <svg class="gulls" viewBox="0 0 200 60" aria-hidden="true"><path d="M8 22q8-9 16 0q8-9 16 0"/><path d="M92 42q6-7 12 0q6-7 12 0"/><path d="M150 14q5-6 10 0q5-6 10 0"/></svg>
     <div class="cover-in">
-      <p class="org">港都地方勢力・鐵鉤　老大</p>
+      <p class="org"><svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="32" cy="32" r="29" stroke-width="2.5" stroke-dasharray="5 3.2"/><circle cx="32" cy="32" r="23.5"/><circle cx="38" cy="14" r="3" stroke-width="2"/><path d="M38 17v20a9 9 0 0 1-18 0M20 37l6-4" stroke-width="4"/><path d="M13 47q4-3 8 0t8 0t8 0t8 0t6 0" stroke-width="1.5"/></g></svg>港都地方勢力・鐵鉤　老大</p>
       <h1>言鐶舂</h1>
       <p class="motto">人兇，<span class="nw">心善。</span></p>
     </div>
   </header>
 
-  <!-- 觸角 -->
-  <section class="reach">
-    <figure class="fade"><img src="images/3.jpg" width="600" height="750" alt="昏暗的燈下，言鐶舂坐在皮沙發上"></figure>
-    <div class="reach-in">
-      <p class="kicker" data-reveal>深海潛行</p>
-      <h2 data-reveal>伸得到整個港都</h2>
-      <p data-reveal>他行事冷靜自持。在黑道世界裡，他像一隻在深海潛行的大王烏賊，觸角伸得到<span class="nw">整個港都。</span></p>
-      <figure class="squid" data-reveal>
-        <svg viewBox="0 0 640 530" role="img" aria-label="一隻烏賊：八條短腕通往地方勢力、政府官員與其他縣市幫派，兩條長觸腕通往地方巡守隊與女兒的保鏢">
-          <g fill="#2a2e35" stroke="#4a505b" stroke-width="2" stroke-linejoin="round">
-            <path d="M336 44c26 4 44 22 50 48-22-4-40-14-50-26Z"/>
-            <path d="M304 44c-26 4-44 22-50 48 22-4 40-14 50-26Z"/>
-            <path d="M320 18c30 34 46 84 44 150h-88c-2-66 14-116 44-150Z"/>
-            <ellipse cx="320" cy="184" rx="48" ry="26"/>
-          </g>
-          <g fill="#f4f1ea"><circle cx="300" cy="186" r="6"/><circle cx="340" cy="186" r="6"/></g>
-          <g fill="none" stroke="#5a606b" stroke-width="9" stroke-linecap="round">
-            <path d="M286 200C240 236 196 262 150 318"/>
-            <path d="M294 206C262 250 236 292 222 350"/>
-            <path d="M304 208C292 262 282 310 282 368"/>
-            <path d="M314 210C312 266 312 322 306 384"/>
-            <path d="M326 210C328 266 328 322 334 384"/>
-            <path d="M336 208C348 262 358 310 358 368"/>
-            <path d="M346 206C378 250 404 292 418 350"/>
-            <path d="M354 200C400 236 444 262 490 318"/>
-          </g>
-          <g fill="none" stroke="#f2a7a9" stroke-width="7" stroke-linecap="round">
-            <path d="M300 210C250 300 150 330 140 440"/>
-            <path d="M340 210C390 300 490 330 500 440"/>
-          </g>
-          <g fill="#f2a7a9"><ellipse cx="140" cy="452" rx="11" ry="18"/><ellipse cx="500" cy="452" rx="11" ry="18"/></g>
-          <g font-family="Noto Sans TC, sans-serif" font-size="24" font-weight="700">
-            <text x="136" y="312" text-anchor="end" fill="#8a8f98">地方勢力</text>
-            <text x="504" y="312" fill="#8a8f98">政府官員</text>
-            <text x="320" y="420" text-anchor="middle" fill="#8a8f98">其他縣市幫派</text>
-            <text x="140" y="506" text-anchor="middle" fill="#f2a7a9">地方巡守隊</text>
-            <text x="500" y="506" text-anchor="middle" fill="#f2a7a9">女兒的保鏢</text>
-          </g>
-        </svg>
-      </figure>
-      <p data-reveal>他有能力撼動地方勢力和政府官員，也能讓其他縣市的幫派聯手，卻只拿來當地方巡守隊，還有女<span class="nw">兒的保鏢。</span></p>
-      <ul class="legend" data-reveal>
-        <li>做得到的事</li>
-        <li class="on">真正拿來做的事</li>
-      </ul>
-    </div>
+  <!-- 大港 -->
+  <section class="harbor">
+    <figure class="fade"><img src="images/2.jpg" width="600" height="749" alt="夕陽下的港口，言鐶舂坐著抽菸，背後是吊車和漁船"></figure>
+    <p class="kicker" data-reveal>大港</p>
+    <h2 data-reveal>一座港灣，<span class="nw">養活了好幾代人</span></h2>
+    <p data-reveal>漁船、漁獲、魚市場是這裡的生活重心。人行道鋪著魚類地磚，巷子的牆上<span class="nw">畫滿魚群。</span></p>
+    <div class="tiles" aria-hidden="true"></div>
+    <figure class="scene" data-reveal>
+      <svg viewBox="0 0 640 340" role="img" aria-label="大港夜景：燈塔、白色錐形的漁會、嗨呀魚市場和碼頭，海上有渡輪和漁船">
+        <defs>
+          <linearGradient id="ykSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4055" stop-opacity="0"/><stop offset="1" stop-color="#2b4055"/></linearGradient>
+          <linearGradient id="ykSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18445a"/><stop offset="1" stop-color="#0f2a3a"/></linearGradient>
+          <linearGradient id="ykBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0b45a" stop-opacity=".6"/><stop offset="1" stop-color="#f0b45a" stop-opacity="0"/></linearGradient>
+          <clipPath id="ykCone"><path d="M236 205h68L277 90l-7-20l-7 20Z"/></clipPath>
+        </defs>
+        <rect width="640" height="206" fill="url(#ykSky)"/>
+        <polygon class="beam" points="70,91 640,14 640,150" fill="url(#ykBeam)"/>
+        <rect y="205" width="640" height="135" fill="url(#ykSea)"/>
+        <!-- 岬角與燈塔 -->
+        <path d="M0 206v-30q44-16 92-8q36 8 62 38Z" fill="#0b1218"/>
+        <path d="M62 98h16l6 80H56ZM57 84l13-11l13 11Z" fill="#e9e6df"/>
+        <rect x="60" y="84" width="20" height="14" fill="#1c1f24"/>
+        <circle class="twk" cx="70" cy="91" r="5" fill="#f0b45a"/>
+        <!-- 漁會：白色網狀錐形小樓 -->
+        <path d="M236 205h68l-8-45h-52ZM246 158h48l-7-36h-34ZM255 120h30l-6-28h-18ZM263 90l7-20l7 20Z" fill="#eef0ee"/>
+        <path clip-path="url(#ykCone)" d="M208 205l56-135M222 205l56-135M236 205l56-135M250 205l56-135M264 205l56-135M276 205L220 70M290 205L234 70M304 205L248 70M318 205L262 70M332 205L276 70" fill="none" stroke="#8fa3ad"/>
+        <rect class="twk" x="265" y="100" width="10" height="11" fill="#f0b45a"/>
+        <rect x="264" y="189" width="12" height="16" fill="#1c1f24"/>
+        <!-- 嗨呀魚市場 -->
+        <path d="M336 174l69-22l69 22Z" fill="#2a3b4b"/>
+        <rect x="344" y="174" width="122" height="31" fill="#121c26"/>
+        <rect x="377" y="157" width="56" height="16" rx="2" fill="#f4f1ea"/>
+        <text x="405" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#1b1d21">嗨呀</text>
+        <g fill="#f0b45a"><circle cx="366" cy="187" r="10" opacity=".2"/><circle cx="405" cy="187" r="10" opacity=".2"/><circle cx="444" cy="187" r="10" opacity=".2"/><circle class="twk" cx="366" cy="187" r="3.5"/><circle cx="405" cy="187" r="3.5"/><circle class="twk" cx="444" cy="187" r="3.5"/></g>
+        <!-- 碼頭與倉庫 -->
+        <rect x="556" y="174" width="38" height="26" fill="#1a2632"/>
+        <rect x="598" y="166" width="42" height="34" fill="#16212c"/>
+        <path d="M556 181h38M556 188h38M598 174h42M598 182h42M598 190h42" stroke="#2b3a49"/>
+        <path d="M478 200h162v6H478Z" fill="#2b3742"/>
+        <path d="M492 206v16M522 206v16M552 206v16M582 206v16M612 206v16" stroke="#2b3742" stroke-width="4"/>
+        <path d="M506 200v-26h8" fill="none" stroke="#6f7a86" stroke-width="2"/>
+        <circle class="twk" cx="515" cy="176" r="3" fill="#f0b45a"/>
+        <!-- 海面 -->
+        <g fill="none" stroke="#a3c3d1" stroke-linecap="round" opacity=".35"><path class="ds" d="M0 228h640" stroke-dasharray="30 58"/><path class="ds d2" d="M0 266h640" stroke-dasharray="46 42"/><path class="ds d3" d="M0 304h640" stroke-dasharray="60 28"/></g>
+        <path class="twk" d="M366 212v10M405 212v15M444 212v9M515 212v12M70 212v8" stroke="#f0b45a" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+        <!-- 渡輪與漁船 -->
+        <g transform="translate(176 250)"><g class="bob"><path d="M-48 0h96l-10 13h-76Z" fill="#e9e6df"/><rect x="-32" y="-12" width="58" height="12" fill="#cfd6da"/><path d="M-26-6h46" stroke="#18445a" stroke-width="3" stroke-dasharray="5 4"/><rect x="2" y="-22" width="10" height="10" fill="#a93848"/></g></g>
+        <g transform="translate(436 244)"><g class="bob b2"><path d="M-34 0h68l-9 13h-50Z" fill="#0b1218" stroke="#a3c3d1" stroke-width="1.2"/><rect x="-6" y="-13" width="20" height="13" fill="#e9e6df"/><path d="M6-13v-22M6-33l-24 20" fill="none" stroke="#a3c3d1" stroke-width="1.5"/><circle class="twk" cx="6" cy="-36" r="3" fill="#f0b45a"/></g></g>
+        <g transform="translate(560 284) scale(.74)"><g class="bob b3"><path d="M-34 0h68l-9 13h-50Z" fill="#0b1218" stroke="#a3c3d1" stroke-width="1.6"/><rect x="-6" y="-13" width="20" height="13" fill="#e9e6df"/><path d="M6-13v-22M6-33l-24 20" fill="none" stroke="#a3c3d1" stroke-width="2"/><circle class="twk" cx="6" cy="-36" r="3.5" fill="#f0b45a"/></g></g>
+        <!-- 編號 -->
+        <g fill="#f0b45a"><circle cx="70" cy="48" r="15"/><circle cx="270" cy="44" r="15"/><circle cx="405" cy="128" r="15"/><circle cx="600" cy="142" r="15"/></g>
+        <g font-size="20" font-weight="700" text-anchor="middle" fill="#121417"><text x="70" y="55">1</text><text x="270" y="51">2</text><text x="405" y="135">3</text><text x="600" y="149">4</text></g>
+      </svg>
+    </figure>
+    <ol class="places" data-reveal>
+      <li><b>1</b><div><h3>燈塔觀景台</h3><p>看得到整片外海，是大港有名的<span class="nw">約會景點。</span></p></div></li>
+      <li><b>2</b><div><h3>大港漁會</h3><p>白色網狀的錐形小樓，也是鐵鉤<span class="nw">的明面。</span></p></div></li>
+      <li><b>3</b><div><h3>嗨呀魚市場</h3><p>漁人的口頭禪是「嗨呀嗨呀」，買魚就說<span class="nw">「去嗨呀買」。</span></p></div></li>
+      <li><b>4</b><div><h3>碼頭</h3><p>停著漁船和觀光渡輪，入夜後有鐵鉤的<span class="nw">小弟巡邏。</span></p></div></li>
+    </ol>
+  </section>
+
+  <!-- 深海潛行 -->
+  <section class="deep">
+    <p class="kicker" data-reveal>深海潛行</p>
+    <h2 data-reveal>伸得到整個港都</h2>
+    <p data-reveal>他行事冷靜自持，像一隻在深海潛行的大王烏賊，觸角伸得到<span class="nw">整個港都。</span></p>
+    <figure class="squid" data-reveal>
+      <svg viewBox="0 0 640 560" role="img" aria-label="大王烏賊：短腕通往地方勢力、政府官員與其他縣市幫派，兩條粉色長觸腕通往地方巡守隊與女兒的保鏢">
+        <defs><linearGradient id="ykM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#465163"/><stop offset="1" stop-color="#23272e"/></linearGradient></defs>
+        <g fill="none" stroke="#a3c3d1" stroke-width="1.5"><circle class="bb" cx="60" cy="548" r="6"/><circle class="bb b2" cx="170" cy="548" r="4"/><circle class="bb b3" cx="566" cy="548" r="7"/><circle class="bb b4" cx="452" cy="548" r="3"/><circle class="bb b5" cx="610" cy="548" r="5"/><circle class="bb b6" cx="250" cy="548" r="3"/></g>
+        <g class="sw" fill="none" stroke="#5a606b" stroke-width="10" stroke-linecap="round">
+          <path d="M286 204C240 238 200 262 158 300q-14 14-4 26"/>
+          <path d="M296 210C264 252 240 292 226 344q-4 16 8 22"/>
+          <path d="M306 212C294 264 284 310 284 362q0 14 10 18"/>
+          <path d="M316 214C314 268 314 322 308 378q-2 12 6 16"/>
+        </g>
+        <g class="sw sw2" fill="none" stroke="#5a606b" stroke-width="10" stroke-linecap="round">
+          <path d="M354 204C400 238 440 262 482 300q14 14 4 26"/>
+          <path d="M344 210C376 252 400 292 414 344q4 16-8 22"/>
+          <path d="M334 212C346 264 356 310 356 362q0 14-10 18"/>
+          <path d="M324 214C326 268 326 322 332 378q2 12-6 16"/>
+        </g>
+        <g class="sw sw3">
+          <path d="M300 214C250 300 150 336 140 440M340 214C390 300 490 336 500 440" fill="none" stroke="#f2a7a9" stroke-width="7" stroke-linecap="round"/>
+          <g fill="#f2a7a9"><ellipse cx="140" cy="454" rx="12" ry="20"/><ellipse cx="500" cy="454" rx="12" ry="20"/></g>
+          <g fill="#fbe4e3"><circle cx="140" cy="444" r="3"/><circle cx="140" cy="454" r="3"/><circle cx="140" cy="464" r="3"/><circle cx="500" cy="444" r="3"/><circle cx="500" cy="454" r="3"/><circle cx="500" cy="464" r="3"/></g>
+        </g>
+        <g stroke="#6a7384" stroke-width="2" stroke-linejoin="round">
+          <path d="M338 40c30 4 50 26 56 54-24-4-44-16-56-30ZM302 40c-30 4-50 26-56 54 24-4 44-16 56-30Z" fill="#2a2e35"/>
+          <path d="M320 12c34 38 50 92 46 160h-92c-4-68 12-122 46-160Z" fill="url(#ykM)"/>
+          <ellipse cx="320" cy="190" rx="50" ry="28" fill="#2a2e35"/>
+        </g>
+        <g fill="#5a6577"><circle cx="304" cy="92" r="4"/><circle cx="336" cy="118" r="5"/><circle cx="316" cy="142" r="3"/></g>
+        <g fill="#f4f1ea"><circle cx="298" cy="192" r="9"/><circle cx="342" cy="192" r="9"/></g>
+        <g fill="#121417"><circle cx="299" cy="193" r="4"/><circle cx="341" cy="193" r="4"/></g>
+        <g font-size="24" font-weight="700">
+          <text x="138" y="298" text-anchor="end" fill="#8a8f98">地方勢力</text>
+          <text x="502" y="298" fill="#8a8f98">政府官員</text>
+          <text x="320" y="432" text-anchor="middle" fill="#8a8f98">其他縣市幫派</text>
+          <text x="140" y="512" text-anchor="middle" fill="#f2a7a9">地方巡守隊</text>
+          <text x="500" y="512" text-anchor="middle" fill="#f2a7a9">女兒的保鏢</text>
+        </g>
+      </svg>
+    </figure>
+    <p data-reveal>他撼動得了地方勢力和政府官員，也能讓其他縣市的幫派聯手。這些本事，他只拿來當地方巡守隊，還有女<span class="nw">兒的保鏢。</span></p>
+    <ul class="legend" data-reveal>
+      <li>做得到的事</li>
+      <li class="on">真正拿來做的事</li>
+    </ul>
   </section>
 
   <!-- 鐵鉤 -->
   <section class="gang">
-    <figure data-reveal><img src="images/2.jpg" width="600" height="749" alt="夕陽下的港口，言鐶舂坐著抽菸"></figure>
+    <figure data-reveal><img src="images/3.jpg" width="600" height="750" alt="昏暗的燈下，言鐶舂坐在皮沙發上，捲起的袖口露出烏賊刺青"></figure>
     <p class="kicker" data-reveal>黑道轉型</p>
     <h2 data-reveal>鐵鉤</h2>
+    <figure class="scene" data-reveal>
+      <svg viewBox="0 0 640 310" role="img" aria-label="水面上是漁會小樓，水面下吊著一支大鐵鉤">
+        <defs>
+          <linearGradient id="ykDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18445a"/><stop offset="1" stop-color="#07151d"/></linearGradient>
+          <clipPath id="ykCone2"><path d="M196 120h68L237 30l-7-18l-7 18Z"/></clipPath>
+        </defs>
+        <rect y="120" width="640" height="190" fill="url(#ykDeep)"/>
+        <path d="M196 120h68l-8-36h-52ZM206 82h48l-7-28h-34ZM215 52h30l-6-22h-18ZM223 28l7-16l7 16Z" fill="#eef0ee"/>
+        <path clip-path="url(#ykCone2)" d="M172 120l52-108M186 120l52-108M200 120l52-108M214 120l52-108M228 120l52-108M232 120L180 12M246 120L194 12M260 120L208 12M274 120L222 12M288 120L236 12" fill="none" stroke="#8fa3ad"/>
+        <rect class="twk" x="225" y="36" width="10" height="10" fill="#f0b45a"/>
+        <path class="ds" d="M0 120h640" stroke="#a3c3d1" stroke-width="2" stroke-dasharray="60 28" stroke-linecap="round"/>
+        <g class="swim" fill="#a3c3d1" opacity=".3"><path d="M26 196q8-6 16 0q-8 6-16 0Zm0 0l-6-4v8ZM60 214q8-6 16 0q-8 6-16 0Zm0 0l-6-4v8ZM4 226q8-6 16 0q-8 6-16 0Zm0 0l-6-4v8ZM88 190q8-6 16 0q-8 6-16 0Zm0 0l-6-4v8ZM46 244q8-6 16 0q-8 6-16 0Zm0 0l-6-4v8Z"/></g>
+        <g class="hk" fill="none" stroke-linecap="round">
+          <path d="M230 120v60" stroke="#b9a273" stroke-width="4" stroke-dasharray="7 4"/>
+          <circle cx="230" cy="190" r="9" stroke="#c4cad3" stroke-width="5"/>
+          <path d="M230 200v46a32 32 0 0 1-64 0" stroke="#c4cad3" stroke-width="13"/>
+          <path d="M166 246l19-13" stroke="#c4cad3" stroke-width="9"/>
+        </g>
+        <g font-weight="700">
+          <text x="336" y="70" font-size="30" fill="#f4f1ea">漁會</text>
+          <text x="336" y="100" font-size="19" fill="#aeb2b9">見得了光的那一半</text>
+          <text x="336" y="218" font-size="30" fill="#f4f1ea">鐵鉤</text>
+          <text x="336" y="248" font-size="19" fill="#a3c3d1">留在暗處的那一半</text>
+        </g>
+      </svg>
+    </figure>
     <div class="gap">
-      <p data-reveal>鐵鉤是從漁會分出來的黑道，一直管著漁港、漁船和魚市場之間的事。漁會原本是前幾任老大洗錢的手法之一；為了讓它更有商業價值，能見光的那一部分成了漁會，留在暗處的<span class="nw">就是鐵鉤。</span></p>
-      <p data-reveal>前妻覺得黑幫太危險，和他離了婚。他從此決定棄暗投光，政府官員和公司老闆再來拜託鐵鉤做不好的事，<span class="nw">一律不接。</span></p>
-      <p data-reveal>同行恥笑他、看不起他，他完<span class="nw">全不在乎。</span></p>
+      <p data-reveal>鐵鉤是從漁會分出來的黑道，一直管著漁港、漁船和魚市場之間的事。漁會原本是前幾任老大洗錢的手法；見得了光的那一半成了漁會，留在暗處的<span class="nw">就是鐵鉤。</span></p>
+      <p data-reveal>前妻覺得黑幫太危險，和他離了婚。從那之後，官員和老闆再來託鐵鉤做壞事，他一律不接。同行笑他、看不起他，他完<span class="nw">全不在乎。</span></p>
     </div>
     <div class="board" data-reveal>
       <h3>轉型後的業務</h3>
       <ul>
-        <li><svg aria-hidden="true"><use href="#hook"/></svg>社區服務</li>
-        <li><svg aria-hidden="true"><use href="#hook"/></svg>民里相助</li>
-        <li><svg aria-hidden="true"><use href="#hook"/></svg>外送服務</li>
-        <li><svg aria-hidden="true"><use href="#hook"/></svg>保護小朋友</li>
-        <li><svg aria-hidden="true"><use href="#hook"/></svg>巡邏</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-8 8M12 12l-7 3 4 4 3-7ZM4 21h7"/></svg>社區服務</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.500V20h12V9.500M12 17.500s-3-2-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2-3 4-3 4Z"/></svg>民里相助</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4v9l-9 4-9-4ZM3 8l9 4 9-4M12 12v9"/></svg>外送服務</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3M6 4h12l-3 4 3 4H6"/></svg>保護小朋友</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h7l3-3h4v10h-4l-3-3H3ZM19.5 9l2-1M19.5 12H22M19.5 15l2 1"/></svg>巡邏</li>
       </ul>
       <p class="fine">警察不方便處理的事，也會交給鐵鉤，但做法必須正向。只是成員們長得還是很可怕，有些民眾<span class="nw">不太接受。</span></p>
     </div>
     <div class="crew">
       <h3 data-reveal>小弟點名</h3>
-      <ul data-reveal>
-        <li>魚仔</li>
-        <li>魩仔</li>
-        <li>鱙仔</li>
-        <li>加網</li>
+      <ul class="tags" data-reveal>
+        <li><span>魚仔</span></li>
+        <li><span>魩仔</span></li>
+        <li><span>鱙仔</span></li>
+        <li><span>加網</span></li>
       </ul>
-      <p data-reveal>每個小弟都有自己的名字，跟魚、台語的魚名<span class="nw">或船有關。</span></p>
+      <p data-reveal>每個小弟的名字，都跟魚、台語的魚名<span class="nw">或船有關。</span></p>
     </div>
-    <div class="gap mt">
-      <p data-reveal>他把小弟們當成自己的弟兄，帶他們往好的方向走，也受到他們推崇。管起人來像嚴父，音量比較大：在小孩和民眾面前，不准抽菸，也不准做不良示範；要抽菸，就躲到遠<span class="nw">遠的地方。</span></p>
-      <p data-reveal>他也替小弟們打掩護，怕似春看到他們會害怕、不高興，小弟們通常躲在<span class="nw">附近偷看。</span></p>
+    <div class="hide" data-reveal>
+      <svg viewBox="0 0 120 90" role="img" aria-label="倉庫牆角後面露出半根香菸">
+        <rect x="52" y="6" width="68" height="82" fill="#232a33"/>
+        <path d="M64 6v82M76 6v82M88 6v82M100 6v82M112 6v82M0 88h120" stroke="#343f4b"/>
+        <rect x="22" y="62" width="30" height="5" fill="#f4f1ea"/>
+        <rect class="twk" x="17" y="62" width="5" height="5" fill="#e8663c"/>
+        <path class="smoke" d="M19 58c-9-10 9-17 0-27s9-17 0-27" fill="none" stroke="#aeb2b9" stroke-width="2" stroke-linecap="round" stroke-dasharray="18 42"/>
+      </svg>
+      <p>他管小弟像嚴父，嗓門很大：小孩和民眾面前不准抽菸，要抽就躲到<span class="nw">倉庫後面。</span></p>
     </div>
+    <p class="mt" data-reveal>他也替小弟們打掩護。怕似春看到他們會不高興，小弟們通常躲在<span class="nw">附近偷看。</span></p>
+    <div class="tiles" aria-hidden="true"></div>
   </section>
 
   <!-- 裝狠 -->
   <section class="act">
     <p class="kicker" data-reveal>嗨呀魚市場・墨汁烏賊攤</p>
     <h2 data-reveal>裝狠</h2>
-    <p data-reveal>面對毫無殺傷力的人，他會說最狠的話，實際上卻下不了手。他手臂上有烏賊刺青，是墨汁烏賊攤的老主顧，也是烏賊大嬸最愛<span class="nw">鬧的客人。</span></p>
+    <p data-reveal>遇到毫無殺傷力的人，他會說最狠的話，實際上卻下不了手。他是墨汁烏賊攤的老主顧，也是烏賊大嬸最愛<span class="nw">鬧的客人。</span></p>
+    <figure class="scene" data-reveal>
+      <svg viewBox="0 0 640 380" role="img" aria-label="墨汁烏賊攤：吊燈下的水箱養著活烏賊，一隻正在噴墨；牌子寫著「噴到不賠」，地板有一片墨漬">
+        <defs><linearGradient id="ykTank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f556e"/><stop offset="1" stop-color="#0f2a3a"/></linearGradient></defs>
+        <rect y="338" width="640" height="42" fill="#1c1f24"/>
+        <path d="M130 62l-96 276h192ZM320 62l-96 276h192ZM510 62l-96 276h192Z" fill="#f0b45a" opacity=".045"/>
+        <path d="M0 20h640" stroke="#3a3f48" stroke-width="2"/>
+        <g class="lp" style="transform-origin:130px 20px"><path d="M130 20v22" stroke="#3a3f48" stroke-width="2"/><circle cx="130" cy="62" r="26" fill="#f0b45a" opacity=".14"/><circle class="twk" cx="130" cy="62" r="6" fill="#f0b45a"/><path d="M112 58h36l-9-16h-18Z" fill="#2a2e35" stroke="#4a505b"/></g>
+        <g class="lp" style="transform-origin:320px 20px;animation-delay:-2s"><path d="M320 20v22" stroke="#3a3f48" stroke-width="2"/><circle cx="320" cy="62" r="26" fill="#f0b45a" opacity=".14"/><circle cx="320" cy="62" r="6" fill="#f0b45a"/><path d="M302 58h36l-9-16h-18Z" fill="#2a2e35" stroke="#4a505b"/></g>
+        <g class="lp" style="transform-origin:510px 20px;animation-delay:-4s"><path d="M510 20v22" stroke="#3a3f48" stroke-width="2"/><circle cx="510" cy="62" r="26" fill="#f0b45a" opacity=".14"/><circle class="twk" cx="510" cy="62" r="6" fill="#f0b45a"/><path d="M492 58h36l-9-16h-18Z" fill="#2a2e35" stroke="#4a505b"/></g>
+        <!-- 水箱 -->
+        <rect x="70" y="112" width="500" height="190" rx="6" fill="url(#ykTank)" stroke="#a3c3d1" stroke-width="3"/>
+        <path class="ds" d="M76 130h488" stroke="#a3c3d1" stroke-width="1.5" stroke-dasharray="30 58" opacity=".6"/>
+        <path d="M98 114v176" stroke="#6f7a86" stroke-width="3"/>
+        <g fill="none" stroke="#d6e6ee" stroke-width="1.5"><circle class="tb" cx="108" cy="286" r="4"/><circle class="tb t2" cx="115" cy="286" r="3"/><circle class="tb t3" cx="104" cy="286" r="2.5"/></g>
+        <g transform="translate(214 198) rotate(74)"><g class="dr"><path class="hue" d="M0-26c10 10 13 24 10 38h-20c-3-14 0-28 10-38ZM-7-12l-9 8 7 2ZM7-12l9 8-7 2Z" fill="#f4d9cf"/><path d="M-7 12v14M-2.5 12v18M2.5 12v18M7 12v14" stroke="#f4d9cf" stroke-width="2.5" stroke-linecap="round"/></g></g>
+        <g transform="translate(490 180) rotate(108)"><g class="dr r2"><path class="hue" d="M0-26c10 10 13 24 10 38h-20c-3-14 0-28 10-38ZM-7-12l-9 8 7 2ZM7-12l9 8-7 2Z" fill="#f4d9cf"/><path d="M-7 12v14M-2.5 12v18M2.5 12v18M7 12v14" stroke="#f4d9cf" stroke-width="2.5" stroke-linecap="round"/></g></g>
+        <g class="puff" fill="#05070a"><circle cx="432" cy="246" r="20"/><circle cx="456" cy="236" r="13"/><circle cx="450" cy="262" r="11"/><circle cx="474" cy="250" r="8"/></g>
+        <g transform="translate(376 240) rotate(-80)"><g class="dr r3"><path class="hue" d="M0-26c10 10 13 24 10 38h-20c-3-14 0-28 10-38ZM-7-12l-9 8 7 2ZM7-12l9 8-7 2Z" fill="#f4d9cf"/><path d="M-7 12v14M-2.5 12v18M2.5 12v18M7 12v14" stroke="#f4d9cf" stroke-width="2.5" stroke-linecap="round"/></g></g>
+        <!-- 攤架、撈網、警告牌 -->
+        <rect x="58" y="302" width="524" height="12" fill="#2a2e35"/>
+        <path d="M80 314v30M560 314v30" stroke="#2a2e35" stroke-width="8"/>
+        <path d="M612 352L604 152" stroke="#6b5a45" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="603" cy="134" rx="15" ry="19" fill="#1b1d21" stroke="#55595f" stroke-width="3"/>
+        <g transform="rotate(5 508 96)">
+          <rect x="452" y="74" width="112" height="44" rx="3" fill="#f4f1ea" stroke="#1b1d21" stroke-width="2"/>
+          <text x="505" y="105" text-anchor="middle" font-size="23" font-weight="700" fill="#1b1d21">噴到不賠</text>
+          <g fill="#05070a"><circle cx="558" cy="114" r="14"/><circle cx="542" cy="121" r="7"/><circle cx="568" cy="96" r="6"/><circle cx="528" cy="118" r="3.5"/></g>
+          <path d="M556 124v16" stroke="#05070a" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <!-- 地板的墨漬 -->
+        <g fill="#05070a"><ellipse cx="300" cy="358" rx="170" ry="13"/><circle cx="498" cy="362" r="6"/><circle cx="104" cy="364" r="4"/><circle cx="524" cy="354" r="3"/></g>
+      </svg>
+    </figure>
+    <p class="cap" data-reveal>烏賊受驚會噴墨，這一攤前面的地板永遠<span class="nw">有一片黑。</span></p>
     <ol class="steps" data-reveal>
       <li><b>裝狠殺價</b>在攤前擺出老大的架勢，跟<span class="nw">大嬸殺價。</span></li>
       <li><b>被拆穿</b>大嬸指著他的刺青說：自家親<span class="nw">戚不打折。</span></li>
       <li><b>假裝生氣</b>最後照原價，買走最<span class="nw">大的一隻。</span></li>
     </ol>
-    <p class="ink-line" data-reveal><small>烏賊受驚時會噴墨。</small>外面的黑襯衫噴到墨，<span class="nw">看不出來；</span></p>
+    <p class="ink-line" data-reveal>外面的黑襯衫噴到墨，<span class="nw">看不出來；</span></p>
     <div class="placket" aria-hidden="true"><i></i><i></i></div>
     <div class="collar" aria-hidden="true"></div>
   </section>
@@ -368,7 +606,7 @@
 
   <section class="light flush">
     <div class="profile">
-      <figure data-reveal><img src="images/8.jpg" width="600" height="800" alt="穿黑襯衫的言鐶舂證件照"></figure>
+      <figure data-reveal><img src="images/8.jpg" width="600" height="800" alt="穿黑襯衫的言鐶舂證件照"><svg class="stamp" aria-hidden="true"><use href="#i-sq"/></svg></figure>
       <dl data-reveal>
         <div><dt>姓名</dt><dd>姓言，名鐶舂</dd></div>
         <div><dt>外貌</dt><dd>參雜一點灰髮的黑髮、褐色眼睛，手臂上有一隻烏賊刺青。雖然老了，<span class="nw">還是很帥。</span></dd></div>
@@ -380,7 +618,7 @@
     <h2 data-reveal>黑襯衫底下</h2>
     <div class="gap">
       <p data-reveal>人兇心善的角頭大哥。會兇都是裝的，實際上十分心軟，對和女兒年紀相仿的人<span class="nw">更是如此。</span></p>
-      <p data-reveal>他不擅長裝狠，裝起來總有一種莫名的搞笑感，像在拿捏分寸：不可以太過分，也不可以太隨性。裝狠被發現，就<span class="nw">假裝生氣。</span></p>
+      <p data-reveal>他不擅長裝狠，裝起來總有一種莫名的搞笑感；被發現了，就<span class="nw">假裝生氣。</span></p>
     </div>
   </section>
 
@@ -395,18 +633,18 @@
         <li>黑色中長髮</li>
         <li>褐色眼睛</li>
       </ul>
-      <p>剛出社會的職場新鮮人，傲氣的黑道小公主。一副「為什麼不可以？」的勇敢性格，口頭禪是「你行你來」「不會<span class="nw">就別吵」。</span></p>
+      <p>剛出社會的職場新鮮人，傲氣的黑道小公主。口頭禪是「你行你來」「不會<span class="nw">就別吵」。</span></p>
     </article>
     <p class="mt" data-reveal>父女倆住在一起。她明明可以不用工作，偏要出去打工賺錢；他不太理解，只能默默在<span class="nw">後面守護。</span></p>
     <div class="tug" data-reveal>
       <article>
         <h3>他</h3>
-        <p>既想把她留在身邊保護，又希望她去真的很安全的地方。不想太快放手，又因為她的堅持<span class="nw">只能忍耐。</span></p>
+        <p>既想把她留在身邊保護，又希望她去真的很安全的地方。不想太快放手，卻<span class="nw">只能忍耐。</span></p>
       </article>
       <p class="vs">拉鋸中</p>
       <article>
         <h3>她</h3>
-        <p>相信自己能變得更獨立，最近不想讓爸爸和小弟們過度干涉。撒嬌、頂嘴、冷戰都有，心底其實<span class="nw">很愛爸爸。</span></p>
+        <p>想變得更獨立，最近不想讓爸爸和小弟們過度干涉。撒嬌、頂嘴、冷戰都有，心底其實<span class="nw">很愛爸爸。</span></p>
       </article>
     </div>
     <p data-reveal>在女兒面前，他態度放軟的速度比任<span class="nw">何事都快。</span></p>
@@ -417,11 +655,23 @@
     <p class="kicker" data-reveal>怕被說干涉生活</p>
     <h2 data-reveal>只能偷偷來</h2>
     <ul class="sneak" data-reveal>
-      <li><span>悠遊卡</span>偷偷往裡面儲值。</li>
-      <li><span>錢包</span>偷偷放錢，把硬幣都<span class="nw">換成紙鈔。</span></li>
-      <li><span>菸味</span>先檢查身上有沒有菸味，確定沒問題，才去找似<span class="nw">春求表現。</span></li>
-      <li><span>小學門口</span>偶爾去站導護，守護小<span class="nw">朋友放學。</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3ZM3 10h18M7 15h4"/></svg><div><span>悠遊卡</span>偷偷往裡面儲值。</div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3ZM6 10v4M18 10v4"/><circle cx="12" cy="12" r="2.5"/></svg><div><span>錢包</span>偷偷放錢，把硬幣都<span class="nw">換成紙鈔。</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/></svg><div><span>菸味</span>先檢查身上有沒有菸味，沒問題才去找似<span class="nw">春求表現。</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3M6 4h12l-3 4 3 4H6"/></svg><div><span>小學門口</span>偶爾去站導護，守護小<span class="nw">朋友放學。</span></div></li>
     </ul>
+    <figure class="scene dry" data-reveal>
+      <svg viewBox="0 0 640 176" role="img" aria-label="老實乾貨的魚乾牆：一排吊著的魚乾">
+        <defs><g id="ykDf"><path d="M0 12v26" stroke="#8f7a52" stroke-width="2"/><path d="M0 46l-15-18q15 7 30 0Z" fill="#b08a52" stroke="#8f6f3e" stroke-width="1.5" stroke-linejoin="round"/><path d="M0 40c20 20 22 62 0 112c-22-50-20-92 0-112Z" fill="#c9a36a" stroke="#8f6f3e" stroke-width="1.5"/><path d="M0 58v52" stroke="#8f6f3e"/><circle cx="-5" cy="132" r="3" fill="#5b4526"/></g></defs>
+        <path d="M0 12h640" stroke="#b9a273" stroke-width="5" stroke-dasharray="7 3"/>
+        <g class="df"><use href="#ykDf" transform="translate(58 0)"/></g>
+        <g class="df"><use href="#ykDf" transform="translate(163 0)"/></g>
+        <g class="df"><use href="#ykDf" transform="translate(268 0)"/></g>
+        <g class="df"><use href="#ykDf" transform="translate(373 0)"/></g>
+        <g class="df"><use href="#ykDf" transform="translate(478 0)"/></g>
+        <g class="df"><use href="#ykDf" transform="translate(583 0)"/></g>
+      </svg>
+    </figure>
     <div class="notebook" data-reveal>
       <h3>老實乾貨・名義簿</h3>
       <ol>
@@ -432,26 +682,51 @@
       </ol>
     </div>
     <div class="gap">
-      <p data-reveal>送給似春的東西，都透過嗨呀魚市場的老實乾貨代寄。用什麼名義，每次都要跟老闆娘討論很久，怕太假被女兒識破。箱子裡除了魚鬆，也常偷偷塞進生<span class="nw">活必需品。</span></p>
+      <p data-reveal>送給似春的東西，都請嗨呀魚市場的老實乾貨代寄。用什麼名義，每次都要跟老闆娘討論很久，怕太假被女兒識破。箱子裡除了魚鬆，也常偷偷塞進生<span class="nw">活必需品。</span></p>
       <p data-reveal>商量時，他坐在一張小板凳上，矮得看不出半點角頭老大的樣子。抽完菸也不敢直接進店，要先站在風口吹一陣，怕箱子<span class="nw">沾上菸味。</span></p>
     </div>
   </section>
+
+  <div class="wv to-sea" aria-hidden="true">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30q75-26 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0V60H0Z"/></svg>
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30q75-26 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0V60H0Z"/></svg>
+  </div>
 
   <!-- 黔鯨 -->
   <section class="whale">
     <figure data-reveal><img src="images/4.jpg" width="600" height="751" alt="坐在皮沙發上抽菸的言鐶舂"></figure>
     <p class="kicker" data-reveal>新生代地方黑道</p>
     <h2 data-reveal>黔鯨</h2>
-    <p data-reveal>幫主施十鉞，28 歲，年輕的當家。黔鯨要剷除鐵鉤，成為大港港都唯一的地下組織，重振非法事業。他們正一點一點壯大，吸收理念和言鐶舂完全相悖的舊<span class="nw">鐵鉤成員。</span></p>
+    <p data-reveal>幫主施十鉞，28 歲，年輕的當家。黔鯨要剷除鐵鉤，成為大港港都唯一的地下組織，重振非法事業，也正在吸收理念和言鐶舂完全相悖的舊<span class="nw">鐵鉤成員。</span></p>
+    <figure class="scene" data-reveal>
+      <svg viewBox="0 0 640 300" role="img" aria-label="翻湧的海面上，鯨魚尾巴破浪而出，魚叉指著水下的小烏賊">
+        <defs>
+          <linearGradient id="ykStorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4254" stop-opacity="0"/><stop offset="1" stop-color="#2a4254"/></linearGradient>
+          <linearGradient id="ykFront" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="296"><stop offset="0" stop-color="#0c2532"/><stop offset="1" stop-color="#07151d"/></linearGradient>
+        </defs>
+        <rect width="640" height="200" fill="url(#ykStorm)"/>
+        <path class="st" d="M-160 176q40-18 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0V330H-160Z" fill="#1c4b62"/>
+        <g class="flk"><path d="M434 230c4-64 2-90 0-112c-24 4-62-6-92-36c44 6 76 2 100 16c6 3 10 3 16 0c24-14 56-10 100-16c-30 30-68 40-92 36c-2 22-4 48 0 112Z" fill="#0a1016" stroke="#a3c3d1" stroke-width="1.5"/></g>
+        <g class="thr" stroke-linecap="round"><path d="M60 6L216 142" stroke="#c4cad3" stroke-width="5"/><path d="M236 159l-27-9l15-16Z" fill="#c4cad3"/><path d="M60 6q-30 22-70 8" fill="none" stroke="#b9a273" stroke-width="2" stroke-dasharray="6 5"/></g>
+        <path class="st s2" d="M-160 192q40-16 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0V330H-160Z" fill="#123848"/>
+        <ellipse cx="450" cy="196" rx="38" ry="5" fill="#d6e6ee" opacity=".55"/>
+        <path class="st s3" d="M-160 210q40-14 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0V330H-160Z" fill="url(#ykFront)"/>
+        <g transform="translate(236 256) rotate(32)" opacity=".9"><path d="M0-22c8 8 11 20 8 32h-16c-3-12 0-24 8-32ZM-6-10l-8 7 6 2ZM6-10l8 7-6 2Z" fill="#f2a7a9"/><path d="M-6 10v12M-2 10v15M2 10v15M6 10v12" stroke="#f2a7a9" stroke-width="2.2" stroke-linecap="round"/></g>
+      </svg>
+    </figure>
     <div class="versus" data-reveal>
-      <article><small>言鐶舂的刺青</small><p class="tat">烏賊</p><small>手臂</small></article>
+      <article><small>言鐶舂的刺青</small><svg class="ic me" aria-hidden="true"><use href="#i-sq"/></svg><p class="tat">烏賊</p><small>手臂</small></article>
       <p class="x">對上</p>
-      <article><small>施十鉞的刺青</small><p class="tat">鯨魚尾巴<br>魚叉</p><small>胸口、左臂</small></article>
+      <article><small>施十鉞的刺青</small><svg class="ic" aria-hidden="true"><use href="#i-fl"/></svg><svg class="ic" aria-hidden="true"><use href="#i-hp"/></svg><p class="tat">鯨魚尾巴<br>魚叉</p><small>胸口、左臂</small></article>
     </div>
     <p data-reveal>施十鉞身上刺的，都是會獵殺或吃掉魷魚的生物與物件。他只穿一件外套和牛仔褲，刻意把刺青露出來。他看不起鐵鉤，也看不<span class="nw">起言鐶舂：</span></p>
     <p class="quote" data-reveal>「該做黑道就做黑道，不要因為一個女人就搞這些有<span class="nw">的沒的。」</span></p>
-    <p data-reveal>面對黔鯨，他收起為了老百姓變得平易近人的樣子，回到原本黑道的嚴肅。他把對方當成危險、需要被教訓的孩子，也覺得那些伎倆太小，只是想多給對方一點機會。最近被黔鯨弄得心煩意亂，他已經請了好幾個幫手在<span class="nw">暗中箝制。</span></p>
+    <p data-reveal>面對黔鯨，他收起平易近人的樣子，像原本風平浪靜的海又變得波濤洶湧。他把對方當成需要被教訓的孩子，還想多給一點機會；暗地裡，已經請了好幾個幫手<span class="nw">箝制對方。</span></p>
   </section>
+
+  <div class="wv to-paper" aria-hidden="true">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30q75-26 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0V60H0Z"/></svg>
+  </div>
 
   <!-- 身邊的人 -->
   <section class="light alt near">
@@ -459,21 +734,29 @@
     <h2 data-reveal>兄弟，和你</h2>
     <ul>
       <li data-reveal>
-        <p class="rel">兄弟</p>
+        <p class="rel">兄弟<i aria-hidden="true"></i></p>
         <div>
           <h3>江懷晝</h3>
-          <p>大港漁會的會長。當初和他競爭鐵鉤老大的對手，如今稱兄道弟。會長辦公室的會客沙發是他的固定位置，他走之後，窗邊總留著偷偷抽過的菸味。</p>
+          <p>大港漁會的會長，代表物是一張漁網。當年和他爭鐵鉤老大的對手，如今稱兄道弟，也是他在鐵鉤<span class="nw">的副手。</span></p>
+          <p>會長辦公室的會客沙發是他的固定位置。他走之後，窗邊總留著偷偷抽過<span class="nw">的菸味。</span></p>
         </div>
       </li>
       <li data-reveal>
         <p class="rel">你</p>
         <div>
+          <figure class="you"><img src="images/1.jpg" width="600" height="750" alt="陽光下的海邊陽台，言鐶舂朝鏡頭伸出手"></figure>
           <h3>似春的同事與好友</h3>
-          <p>你和似春年紀相近，是她的同事，也是好友。對和女兒年紀相仿的人，他特別心軟；但在他眼裡，你不只是女兒的朋友。</p>
+          <p>老闆欠你加班費，你找上鐵鉤。錢討回來了，言大哥只開一個條件：幫他盯著女兒，別出<span class="nw">什麼大事。</span></p>
+          <p>下班後他固定請你吃飯，聽似春今天過得怎麼樣。對和女兒年紀相仿的人，他特別心軟；但在他眼裡，你不只是女<span class="nw">兒的朋友。</span></p>
         </div>
       </li>
     </ul>
+    <div class="tiles lt" aria-hidden="true"></div>
   </section>
+
+  <div class="wv to-ink" aria-hidden="true">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30q75-26 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0V60H0Z"/></svg>
+  </div>
 
   <!-- 結尾 -->
   <section class="end">
@@ -483,23 +766,19 @@
           <path id="arm-a" pathLength="100" d="M-30 410C40 442 120 410 200 400C290 390 390 414 480 388C560 364 620 346 614 312C610 282 578 284 576 306C574 324 594 328 600 314"/>
           <path id="arm-b" pathLength="100" d="M670 150C600 118 520 150 440 160C350 170 250 146 160 172C80 196 20 214 26 248C30 278 62 276 64 254C66 236 46 232 40 246"/>
         </defs>
-        <!-- 由粗到細分六段疊出觸腕的收尖；吸盤只在捲起的末端 -->
+        <!-- 由粗到細分四段疊出觸腕的收尖；吸盤只在捲起的末端 -->
         <g class="arm arm-a" fill="none" stroke="#f2a7a9" stroke-linecap="round">
-          <use href="#arm-a" stroke-width="22" stroke-dasharray="30 100"/>
-          <use href="#arm-a" stroke-width="19" stroke-dasharray="0 26 22 100"/>
-          <use href="#arm-a" stroke-width="16" stroke-dasharray="0 44 20 100"/>
-          <use href="#arm-a" stroke-width="13" stroke-dasharray="0 60 18 100"/>
-          <use href="#arm-a" stroke-width="10" stroke-dasharray="0 74 14 100"/>
-          <use href="#arm-a" stroke-width="7" stroke-dasharray="0 85 15 100"/>
+          <use href="#arm-a" stroke-width="22" stroke-dasharray="32 100"/>
+          <use href="#arm-a" stroke-width="17" stroke-dasharray="0 28 26 100"/>
+          <use href="#arm-a" stroke-width="12" stroke-dasharray="0 50 26 100"/>
+          <use href="#arm-a" stroke-width="7" stroke-dasharray="0 72 28 100"/>
           <use href="#arm-a" stroke="#fbe4e3" stroke-width="4" stroke-dasharray="0 74 0 3.2 0 3.2 0 3.2 0 3.2 0 3.2 0 3.2 0 3.2 0 100"/>
         </g>
         <g class="arm arm-b" fill="none" stroke="#f2a7a9" stroke-linecap="round">
-          <use href="#arm-b" stroke-width="22" stroke-dasharray="30 100"/>
-          <use href="#arm-b" stroke-width="19" stroke-dasharray="0 26 22 100"/>
-          <use href="#arm-b" stroke-width="16" stroke-dasharray="0 44 20 100"/>
-          <use href="#arm-b" stroke-width="13" stroke-dasharray="0 60 18 100"/>
-          <use href="#arm-b" stroke-width="10" stroke-dasharray="0 74 14 100"/>
-          <use href="#arm-b" stroke-width="7" stroke-dasharray="0 85 15 100"/>
+          <use href="#arm-b" stroke-width="22" stroke-dasharray="32 100"/>
+          <use href="#arm-b" stroke-width="17" stroke-dasharray="0 28 26 100"/>
+          <use href="#arm-b" stroke-width="12" stroke-dasharray="0 50 26 100"/>
+          <use href="#arm-b" stroke-width="7" stroke-dasharray="0 72 28 100"/>
           <use href="#arm-b" stroke="#fbe4e3" stroke-width="4" stroke-dasharray="0 74 0 3.2 0 3.2 0 3.2 0 3.2 0 3.2 0 3.2 0 3.2 0 100"/>
         </g>
         <text x="320" y="262" text-anchor="middle">家人，是他守護這個世界的理由。</text>
