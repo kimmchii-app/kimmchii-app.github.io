@@ -308,14 +308,18 @@
   .quote { margin: 18px 0; padding-left: 14px; font-family: var(--serif); font-size: 17px; line-height: 1.75; border-left: 2px solid var(--foam); }
 
   /* 身邊的人 */
-  .near li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 14px; padding: 18px 0; border-top: 1px solid var(--line); }
-  .near li:last-child { border-bottom: 1px solid var(--line); }
-  .rel { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.5; color: var(--pink-text); }
-  .rel i { display: block; width: 44px; height: 44px; margin-top: 8px; border: 1.5px solid var(--muted); border-radius: 50%; background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(93, 97, 106, .55) 6px 7px), repeating-linear-gradient(-45deg, transparent 0 6px, rgba(93, 97, 106, .55) 6px 7px); }
-  .near p { font-size: 14.5px; line-height: 1.8; }
-  .near li p + p { margin-top: .6em; }
-  .you { margin-bottom: 12px; }
-  .you img { aspect-ratio: 16 / 10; object-fit: cover; object-position: center 22%; border-radius: 4px; }
+  .near ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(20px, 5vw, 36px); }
+  .near li { padding-top: 16px; border-top: 1px solid var(--line); }
+  .near h3 { margin-bottom: 4px; font-family: var(--serif); font-size: 19px; letter-spacing: .06em; }
+  .near li p { font-size: 14.5px; line-height: 1.8; }
+  /* 江懷晝、言鐶舂、你、似春的關係圖。虛線是他瞞著女兒做的事 */
+  .tri { max-width: 420px; margin: 6px auto 28px; }
+  .tri svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tri path { fill: none; stroke: #8a8377; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tri .hid { stroke: var(--pink-text); stroke-dasharray: 5 6; animation: dash 7s linear infinite; }
+  .tri .tip { stroke: var(--pink-text); }
+  .tri text { font-size: 14.5px; text-anchor: middle; fill: var(--text); stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; paint-order: stroke; }
+  .tri .nm { font-family: var(--serif); font-size: 18px; font-weight: 700; stroke: none; }
 
   /* 結尾：兩條粉色長觸腕從上下把這句話抱住。這裡是整張海報最亮的地方 */
   .end { padding: clamp(30px, 7vw, 56px) 0; background: radial-gradient(120% 90% at 50% 118%, #ffe1b4, var(--paper) 64%); }
@@ -337,6 +341,7 @@
   }
 
   @media (max-width: 520px) {
+    .near ul { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .steps, .sneak, .turn { grid-template-columns: minmax(0, 1fr); }
     .tug { grid-template-columns: minmax(0, 1fr); }
     .tug .vs { text-align: center; writing-mode: horizontal-tb; }
@@ -542,7 +547,7 @@
     <p class="cap" data-reveal>烏賊受驚會噴墨，這一攤前面的地板永遠<span class="nw">有一片黑。</span></p>
     <ol class="steps" data-reveal>
       <li><b>裝狠殺價</b>在攤前擺出老大的架勢，跟<span class="nw">大嬸殺價。</span></li>
-      <li><b>被拆穿</b>大嬸指著他的刺青說：自家親<span class="nw">戚不打折。</span></li>
+      <li><b>被拆穿</b>大嬸指著他的刺青說：自家<span class="nw">親戚不打折。</span></li>
       <li><b>假裝生氣</b>最後照原價，買走最<span class="nw">大的一隻。</span></li>
     </ol>
     <p class="ink-line" data-reveal>外面的黑襯衫噴到墨，<span class="nw">看不出來；</span></p>
@@ -625,7 +630,7 @@
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3ZM3 10h18M7 15h4"/></svg><div><span>悠遊卡</span>偷偷往裡面儲值。</div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3ZM6 10v4M18 10v4"/><circle cx="12" cy="12" r="2.5"/></svg><div><span>錢包</span>偷偷放錢，把硬幣都<span class="nw">換成紙鈔。</span></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/></svg><div><span>菸味</span>先檢查身上有沒有菸味，沒問題才去找似<span class="nw">春求表現。</span></div></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3M6 4h12l-3 4 3 4H6"/></svg><div><span>小學門口</span>偶爾去站導護，守護小<span class="nw">朋友放學。</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3M6 4h12l-3 4 3 4H6"/></svg><div><span>小學門口</span>偶爾去站導護，守護<span class="nw">小朋友放學。</span></div></li>
     </ul>
     <figure class="scene dry" data-reveal>
       <svg viewBox="0 0 640 176" role="img" aria-label="老實乾貨的魚乾牆：一排吊著的魚乾">
@@ -658,23 +663,27 @@
   <section class="light alt near">
     <p class="kicker" data-reveal>身邊的人</p>
     <h2 data-reveal>兄弟，和你</h2>
+    <figure class="tri" data-reveal>
+      <svg viewBox="0 0 330 350" role="img" aria-label="關係圖：江懷晝是言鐶舂的兄弟，也是鐵鉤的副手；你託言鐶舂討加班費，他請你盯著女兒；言似春是他偷偷守著的女兒，也是你的同事和好友">
+        <circle cx="165" cy="36" r="34" fill="#fff" stroke="#121417" stroke-width="1.6"/><path d="M134 39L162 67M196 39L168 67M136 24L177 65M194 24L153 65M143 14L187 58M187 14L143 58M153 7L194 48M177 7L136 48M168 5L196 33M162 5L134 33" style="stroke:#d3ccbe;stroke-width:1"/><path d="M165 72v11M165 121v-12"/>
+        <text class="nm" x="165" y="42" style="stroke:#fff">江懷晝</text><text x="165" y="102">兄弟、副手</text>
+        <g transform="translate(0 118)">
+        <path d="M34 162C34 90 70 46 124 40M115 35l9 5-7.5 7M142 74C138 120 110 150 68 174M78 175l-10-1 4-9M72 196H250"/>
+        <path class="hid" d="M203 44C250 50 288 90 289 154"/><path class="tip" d="M282 147l7 8 7-8"/>
+        <circle cx="165" cy="42" r="36" fill="#121417"/><circle cx="40" cy="196" r="30" fill="#a93848"/><circle cx="286" cy="194" r="35" fill="#f7e0df"/>
+        <text class="nm" x="165" y="48" style="fill:#fffdf8">言鐶舂</text><text class="nm" x="40" y="203" style="fill:#fffdf8">你</text><text class="nm" x="286" y="200" style="fill:#a93848">言似春</text>
+        <text x="60" y="88">託他討加班費</text><text x="119" y="137">請你盯著女兒</text><text x="262" y="96">偷偷守著的女兒</text><text x="161" y="201">同事、好友</text>
+        </g>
+      </svg>
+    </figure>
     <ul>
       <li data-reveal>
-        <p class="rel">兄弟<i aria-hidden="true"></i></p>
-        <div>
-          <h3>江懷晝</h3>
-          <p>大港漁會的會長，代表物是一張漁網。當年兩人爭過鐵鉤老大的位置，他把位置讓給了言鐶舂，如今稱兄道弟，也是鐵鉤<span class="nw">的副手。</span></p>
-          <p>他覺得黑道轉型的想法很蠢、很可愛，照樣支持。會長辦公室的會客沙發是言鐶舂的固定位置；人走之後，窗邊總留著偷偷抽過<span class="nw">的菸味。</span></p>
-        </div>
+        <h3>江懷晝</h3>
+        <p>大港漁會的會長。當年把老大的位置讓給言鐶舂，覺得他想讓黑道轉型很蠢、很可愛，<span class="nw">照樣支持。</span></p>
       </li>
       <li data-reveal>
-        <p class="rel">你</p>
-        <div>
-          <figure class="you"><img src="images/1.jpg" width="600" height="750" alt="陽光下的海邊陽台，言鐶舂朝鏡頭伸出手"></figure>
-          <h3>似春的同事與好友</h3>
-          <p>老闆欠你加班費，你找上鐵鉤。錢討回來了，言大哥只開一個條件：幫他盯著女兒，別出<span class="nw">什麼大事。</span></p>
-          <p>下班後他固定請你吃飯，聽似春今天過得怎麼樣。對和女兒年紀相仿的人，他特別心軟；但在他眼裡，你不只是女<span class="nw">兒的朋友。</span></p>
-        </div>
+        <h3>你</h3>
+        <p>下班後言大哥固定請你吃飯，聽似春今天過得怎麼樣。在他眼裡，你不只是<span class="nw">女兒的朋友。</span></p>
       </li>
     </ul>
     <div class="tiles lt" aria-hidden="true"></div>
