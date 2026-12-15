@@ -3,3 +3,26 @@
 
 # 被新版取代的舊檔，本機備份，不上傳
 備份/
+
+# 已經改完的角色：原圖和草稿只留本機，不上傳
+# 規則：還在改 HTML 的角色，原圖和腳本跟著一起推；改完就把它的檔案加到這裡
+# 之後又要改某個角色時，先把它那一行拿掉
+/characters/伽勒斯/images/*.png
+/characters/夏至/images/*.png
+/characters/星期一拯救計劃/images/*.png
+/characters/檜長卿/images/*.png
+/characters/深情中毒/images/1.webp
+/characters/深情便利超商/images/*.png
+/characters/深情女子宿舍/images/*.png
+/characters/深情支付/images/*.png
+/characters/深情旅館/images/*.png
+/characters/深情更衣室/images/*.png
+/characters/深情水樂園/鴨答.html
+/characters/深情汽修中心/images/*.png
+/characters/深情狗狗公園/鴨答.txt
+/characters/深情病院/images/*.png
+/characters/深情電梯/images/*.png
+/characters/深情餐廳/images/*.png
+/characters/深情香蕉/images/*.png
+/characters/深情鬼屋/images/*.png
+/characters/餘燼(二創)/images/*.png
