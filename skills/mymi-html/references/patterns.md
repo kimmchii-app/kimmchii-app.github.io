@@ -15,6 +15,7 @@
 9. 沒有收合，長頁怎麼撐住
 10. 滿版區塊
 11. 從鴨答或卿卿我我搬過來
+12. 會動的圖
 
 ## 1. 用 Python 產生檔案
 
@@ -174,10 +175,33 @@ MYMI 沒有 `<details>`，也沒有分頁，內容只能一次攤開。長頁靠
 | `<style>` 區塊 | 每個標籤的 `style` 屬性 |
 | `<details>` 收合 | 拆成小區塊攤開 |
 | 單選按鈕做的分頁 | 攤開，或刪掉次要內容 |
-| `@keyframes` 動畫 | 靜態 |
+| `@keyframes` 動畫 | 會動的 SVG 背景圖（見第 12 節） |
 | Google Fonts | 裝置內建字型 |
 | `@media` | `flex-wrap` 加 `flex:1 1 240px` |
 | `::before` 裝飾 | 多放一個 `<div>` |
 | data: 內嵌圖片的 `<img>` | 改成 CSS 背景圖，或換成 https 網址 |
 
 搬完一定要跑一次檢查腳本，`class` 屬性最容易忘記刪。
+
+## 12. 會動的圖
+
+頁面上不能寫 `@keyframes`，但背景圖自己可以動。測試卡 09 實測，下面三種寫成 data: 的 CSS 背景圖都會動：
+
+- **SVG**：首選，向量、字數少。`@keyframes` 寫在 SVG 自己的 `<style>` 裡。MYMI 拿掉的是頁面上的 `<style>`，管不到 SVG 檔裡面的。
+- **GIF**、**動態 WebP**：點陣動畫。96×32、9 格的小圖約 1,000～1,200 字元，圖一大就很吃字數。
+
+```python
+import base64
+
+svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 32">'
+       '<style>#d{animation:r 1s linear infinite}'
+       '@keyframes r{to{transform:translateX(76px)}}</style>'
+       '<rect id="d" x="6" y="12" width="8" height="8" fill="#c9a24a"/></svg>')
+b64 = base64.b64encode(svg.encode('utf-8')).decode('ascii')
+anim = (f'<div style="width:96px;aspect-ratio:3/1;'
+        f'background:url(data:image/svg+xml;base64,{b64}) center/100% 100% no-repeat;"></div>')
+```
+
+- 編碼方式跟第 2 節一樣用 base64。改用百分號編碼的話，`#` 一定要寫成 `%23`，不然後面會被當成網址片段切掉。
+- 第一格要是完整的畫面。讀者的裝置不播動圖時只會看到第一格；SVG 則會停在沒套動畫的樣子。
+- 網址版的動圖（`<img>` 或背景圖放 https 網址）還沒測過。

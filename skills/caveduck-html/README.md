@@ -33,7 +33,7 @@ Claude 會整理素材、把樣式全部寫在標籤上、清單和表格改用 
 
 1. 整份最多 15,000 字元，標籤、inline 樣式、內嵌圖片的 base64 都算在內。
 2. 不能用 `<style>` 區塊。整段會被拿掉，所有 class 跟著失效，畫面變成沒有樣式的純文字。樣式一律寫在標籤的 `style` 屬性上。
-3. 沒有 `<style>` 就沒有選擇器：`@media`、`:hover`、`@keyframes`、`::before`、`::after` 全部做不到。窄螢幕版面靠 `flex-wrap`、百分比寬度和 `max-width`，不能靠斷點切換。CSS 屬性本身沒有限制，`transform`、`position`、`grid`、`filter`、`writing-mode`、`aspect-ratio` 實測都能用。
+3. 沒有 `<style>` 就沒有選擇器：`@media`、`:hover`、`@keyframes`、`::before`、`::after` 全部做不到，動畫只能靠會動的圖（data: 的 GIF、WebP，或內含 CSS 動畫的 SVG）。窄螢幕版面靠 `flex-wrap`、百分比寬度和 `max-width`，不能靠斷點切換。CSS 屬性本身沒有限制，`transform`、`position`、`grid`、`filter`、`writing-mode`、`aspect-ratio` 實測都能用。
 4. **只有十種標籤能用**：`<div>`、`<span>`、`<br>`、`<p>`、`<h1>`～`<h6>`、`<strong>`、`<em>`、`<hr>`、`<a>`、`<img>`。其他測過的全部被拿掉，而且**裡面的文字會留下來黏成一行**，所以用錯標籤不是沒效果，是畫面上會多出一串亂掉的字。
 5. 只貼內容片段，從外層 `<div>` 開始，不要 `<!doctype>` 和 `<html>`。圖片只能用完整的 `https://` 網址，鴨答沒有地方放檔案。
 

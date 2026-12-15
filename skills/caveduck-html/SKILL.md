@@ -13,7 +13,7 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「鴨�
 
 1. **整份最多 15,000 字元**：標籤、inline 樣式、內嵌圖片的 base64 全部算在內，以字元數計算。
 2. **不能用 `<style>` 區塊**：整段會被拿掉，所有 class 跟著失效，畫面變成沒有樣式的純文字。樣式一律寫在標籤的 `style` 屬性上。
-3. **沒有 `<style>`，就沒有選擇器**：`@media`、`:hover`、`@keyframes`、`::before`、`::after` 全部做不到。版面要靠 `flex-wrap`、百分比寬度和 `max-width` 自己在窄螢幕成立，不能靠斷點切換。但 **CSS 屬性本身沒有限制**：`transform`、`position`、`grid`、`filter`、`writing-mode`、`aspect-ratio` 實測都能用。
+3. **沒有 `<style>`，就沒有選擇器**：`@media`、`:hover`、`@keyframes`、`::before`、`::after` 全部做不到（動畫可以改用會動的圖，見「會動的圖」一節）。版面要靠 `flex-wrap`、百分比寬度和 `max-width` 自己在窄螢幕成立，不能靠斷點切換。但 **CSS 屬性本身沒有限制**：`transform`、`position`、`grid`、`filter`、`writing-mode`、`aspect-ratio` 實測都能用。
 4. **只能用這十種標籤**：`<div>`、`<span>`、`<br>`、`<p>`、`<h1>`～`<h6>`、`<strong>`、`<em>`、`<hr>`、`<a>`、`<img>`。測過的其他標籤全部被拿掉——`<ul>`／`<ol>`／`<li>`、`<table>`、`<details>`、`<blockquote>`、`<code>`、`<pre>`、`<iframe>`、`<video>`、`<audio>`、`<input>`、`<button>`、`<picture>`、inline SVG。而且**裡面的文字會留下來黏成一行**，所以用錯標籤不是沒效果，是畫面上會多出一串亂掉的字。
 5. **只貼內容片段**：`<!doctype>`、`<html>`、`<head>`、`<body>` 都不需要，貼一個外層 `<div>` 就好。圖片只能用完整的 `https://` 網址，鴨答沒有地方放檔案，相對路徑找不到。
 
@@ -55,7 +55,7 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「鴨�
 |---|---|---|---|
 | 標籤 | 只有這十種：`<div>`、`<span>`、`<br>`、`<p>`、`<h1>`～`<h6>`、`<strong>`、`<em>`、`<hr>`、`<a>`、`<img>` | 其餘測過的全部：`<style>`、`<ul>`／`<ol>`／`<li>`、`<table>`、`<details>`、`<blockquote>`、`<code>`、`<pre>`、`<iframe>`、`<video>`、`<audio>`、`<input>`、`<button>`、`<picture>`、inline SVG、`<script>` | `<b>`、`<i>`、`<u>`、`<small>` |
 | 樣式 | 標籤上的 `style` 屬性，而且 **CSS 屬性目前沒發現任何限制**：漸層、`border-radius`、陰影、`flex`、`grid`、`position`（含 `sticky`）、`transform`、`opacity`、`filter`、`backdrop-filter`、`aspect-ratio`、`object-fit`、`writing-mode`、`overflow-x:auto` 都實測可用 | class 選擇器、`@media`、`:hover`、`@keyframes`、`::before`／`::after` | `position:fixed`、`word-break` |
-| 圖片 | 完整 https 網址的 `<img>`（`alt` 會顯示）、CSS 背景圖用網址、data: 圖片、emoji | 相對路徑、inline SVG、`<picture>`／`<source>` | `srcset` |
+| 圖片 | 完整 https 網址的 `<img>`（`alt` 會顯示）、CSS 背景圖用網址、data: 圖片（含 data: SVG）、**data: 的 GIF、動態 WebP、內含 CSS 動畫的 SVG 都會動**、emoji | 相對路徑、inline SVG、`<picture>`／`<source>` | `srcset`、網址版的動圖 |
 | 文字 | 原始碼的換行和縮排（不會變 `<br>`）、全形空白、HTML 實體 | 半形連續空白（會被壓成一個） | `<b>`、`<i>`、`<u>`、`<small>` |
 | Markdown | 列表、編號列表、表格、程式碼區塊、行內程式、`##` 標題、`---`、連結、圖片、`**粗體**`、`*斜體*`、`~~刪除線~~`。`<div>` 裡面和外面都有效，而且吃得到外層 `<div>` 的樣式 | `>` 引用 | 區塊語法前後不空一行會怎樣 |
 | 互動 | 外部連結（鴨答會自動加紅色的「可以點開」標示） | JavaScript、`<details>` 收合、`<input>`、`<button>` | `#錨點` 會不會跳 |
@@ -70,16 +70,37 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「鴨�
 | `@media` 換窄螢幕版面 | `display:flex` 加 `flex-wrap:wrap`，子項用 `flex:1 1 240px`，寬度不夠就自己換行 |
 | `:hover`、按鈕互動 | 做不到，一次把內容都攤開 |
 | `<details>` 收合長段落 | 做不到，拆成幾個小區塊，用標題和留白分開 |
-| `@keyframes` 閃爍、旋轉 | 做不到，改成靜態（例如錄影紅點就畫一顆靜止的圓） |
+| `@keyframes` 閃爍、旋轉 | 寫進 SVG 自己的 `<style>`，編碼成 data: 放進 `<img>`，見「會動的圖」 |
 | `::before` 畫裝飾線 | 多放一個 `<div>` 或 `<span>` 當裝飾 |
 | `<ul>`／`<ol>` 條列 | 用 Markdown 的 `- 項目`／`1. 項目`，前後空一行。想自己控制符號和樣式才用 `<div style="padding-left:16px;text-indent:-16px;">・項目</div>` |
 | `<table>` 表格 | 用 Markdown 表格。配色一定要搭得上版面時，才改用 `display:flex` 兩欄：左欄 `flex:0 0 4.2em`、右欄 `flex:1`，一列一個 `<div>` |
 | `<pre>`、`<code>` | 用 Markdown 的反引號區塊和行內反引號，縮排會保留 |
 | `<blockquote>` 引用 | Markdown 的 `>` 也不行，只能自己刻：`<div style="padding-left:12px;border-left:3px solid …;">` |
-| inline SVG 圖示 | 用 emoji，或用圖片網址，或用 `<div>` 加 `border-radius`、`transform` 拼出簡單圖形 |
+| inline SVG 圖示 | 編碼成 data: 放進 `<img src>`，或用 emoji、圖片網址 |
 | 影片、音檔、嵌入外站 | 做不到。放一張縮圖，再用 `<a>` 連出去 |
 | CSS 變數換主題 | 顏色寫死。要換色時用程式重新產生整份 HTML |
 | 排版要留空隙 | 用全形空白，半形連續空白會被壓成一個 |
+
+## 會動的圖
+
+頁面上不能寫 `@keyframes`，但圖片自己可以動。測試卡 05 實測，下面三種內嵌寫法在鴨答都會動：
+
+- **SVG**：首選，向量、字數少。`@keyframes` 寫在 SVG 自己的 `<style>` 裡，整段編碼成 data: 放進 `<img src>`。鴨答拿掉的是頁面上的 `<style>`，管不到 SVG 檔裡面的。
+- **GIF**、**動態 WebP**：點陣動畫用 base64 內嵌。96×32、9 格的小圖約 1,000～1,200 字元，圖一大就很吃字數。
+
+```python
+import urllib.parse
+
+svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 32'>"
+       "<style>#d{animation:r 1s linear infinite}"
+       "@keyframes r{to{transform:translateX(76px)}}</style>"
+       "<rect id='d' x='6' y='12' width='8' height='8' fill='#c9a24a'/></svg>")
+img = '<img src="data:image/svg+xml,%s" alt="" style="width:96px;height:auto;">' % urllib.parse.quote(svg, safe="")
+```
+
+- 整段都要編碼：`#` 沒編碼成 `%23` 的話，後面會被瀏覽器當成網址片段切掉，圖就壞了。改用 base64 也可以。
+- 第一格要是完整的畫面。讀者的裝置不播動圖時只會看到第一格；SVG 則會停在沒套動畫的樣子。
+- 網址版的動圖（`<img>` 或背景圖放 https 網址）還沒測過。
 
 ## 省字數
 

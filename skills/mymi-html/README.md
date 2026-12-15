@@ -33,7 +33,7 @@ Claude 會整理素材、把樣式全部寫在標籤上、跑檢查腳本，再�
 
 1. 整份最多 100,000 字元，標籤、inline 樣式、內嵌圖片的 base64 都算在內。
 2. 不能用 `<style>` 區塊。包在 `<div>` 裡、放在 `<head>` 裡、放在整份的第一行，三個位置都測過，整段都會被拿掉。樣式一律寫在標籤的 `style` 屬性上。
-3. 沒有 `<style>` 就沒有選擇器：`@media`、`:hover`、`@keyframes`、`::before`、CSS 變數、Google Fonts 都做不到。窄螢幕版面靠 `flex-wrap` 和百分比寬度，字型只能用裝置內建的。CSS 屬性本身目前沒發現限制。
+3. 沒有 `<style>` 就沒有選擇器：`@media`、`:hover`、`@keyframes`、`::before`、CSS 變數、Google Fonts 都做不到，動畫只能靠會動的背景圖（data: 的 GIF、WebP，或內含 CSS 動畫的 SVG）。窄螢幕版面靠 `flex-wrap` 和百分比寬度，字型只能用裝置內建的。CSS 屬性本身目前沒發現限制。
 4. 沒有任何互動：`<details>`、`<input>`、`<button>`、頁內錨點都會被擋，詳細說明是一張一次攤開的靜態長頁。
 5. 標籤白名單很寬：清單、表格、`<blockquote>`、`<pre>`、`<ruby>`、`<figure>` 都能直接寫。用錯標籤時，標籤被拿掉，裡面的文字會黏成一段。
 6. 寬度要自己收好：超寬的內容自己包一層 `overflow-x:auto`，不然整個介紹頁會左右拉。圖片只能用完整的 `https://` 網址，相對路徑和 `{{URL}}` 素材路徑都不行。

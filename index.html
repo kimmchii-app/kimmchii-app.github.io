@@ -1362,7 +1362,7 @@
         <dt>「貼進 MYMI 之後只剩一堆白字」</dt>
         <dd>找出被拿掉的 &lt;style&gt; 和 class，改寫到每個標籤的 style 上。</dd>
         <dt>「把卿卿我我的角色頁搬到 MYMI」</dt>
-        <dd>拆掉收合、分頁、動畫和自訂字型，樣式從 &lt;style&gt; 搬到標籤上。</dd>
+        <dd>拆掉收合、分頁和自訂字型，動畫改成會動的 SVG 背景圖，樣式從 &lt;style&gt; 搬到標籤上。</dd>
         <dt>「預覽裡的圖片破圖」</dt>
         <dd>檢查是不是相對路徑或 {{URL}} 素材路徑，改成完整的 https 網址。</dd>
       </dl>
@@ -1376,7 +1376,7 @@
         <dt>不能用 &lt;style&gt; 區塊</dt>
         <dd>不管放在哪裡，整段都會被拿掉。樣式一律寫在每個標籤的 style 屬性上。</dd>
         <dt>沒有選擇器</dt>
-        <dd>@media、:hover、動畫、::before、CSS 變數、Google Fonts 都做不到。窄螢幕版面靠 flex-wrap 和百分比寬度，字型只能用裝置內建的。CSS 屬性本身沒有限制。</dd>
+        <dd>@media、:hover、@keyframes、::before、CSS 變數、Google Fonts 都做不到，動畫只能靠會動的背景圖。窄螢幕版面靠 flex-wrap 和百分比寬度，字型只能用裝置內建的。CSS 屬性本身沒有限制。</dd>
         <dt>沒有任何互動</dt>
         <dd>&lt;details&gt;、&lt;button&gt;、頁內錨點都會被擋，沒有收合也沒有分頁，內容要一次攤開。</dd>
         <dt>清單、表格可以直接寫</dt>
@@ -1454,7 +1454,7 @@
         <dt>「畫面上多出一串黏在一起的字」</dt>
         <dd>那是用了十種以外的標籤。標籤被拿掉，裡面的文字留了下來，換成 div 或 Markdown。</dd>
         <dt>「把卿卿我我的角色頁搬到鴨答」</dt>
-        <dd>拆掉收合、動畫和自訂字型，清單、表格改用 Markdown，樣式從 &lt;style&gt; 搬到標籤上。</dd>
+        <dd>拆掉收合和自訂字型，動畫改成會動的 SVG 圖，清單、表格改用 Markdown，樣式從 &lt;style&gt; 搬到標籤上。</dd>
       </dl>
     </div>
 
@@ -1466,7 +1466,7 @@
         <dt>不能用 &lt;style&gt; 區塊</dt>
         <dd>整段會被拿掉，所有 class 跟著失效。樣式一律寫在每個標籤的 style 屬性上。</dd>
         <dt>沒有選擇器</dt>
-        <dd>@media、:hover、動畫、::before 都做不到。窄螢幕版面靠 flex-wrap 和百分比寬度。CSS 屬性本身沒有限制。</dd>
+        <dd>@media、:hover、@keyframes、::before 都做不到，動畫只能靠會動的圖。窄螢幕版面靠 flex-wrap 和百分比寬度。CSS 屬性本身沒有限制。</dd>
         <dt>只有十種標籤能用</dt>
         <dd>div、span、br、p、h1 到 h6、strong、em、hr、a、img。其他的會被拿掉，而且裡面的文字會留下來黏成一行。</dd>
         <dt>標籤不夠用就交給 Markdown</dt>
