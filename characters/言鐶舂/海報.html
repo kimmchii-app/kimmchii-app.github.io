@@ -58,7 +58,7 @@
     line-height: 1.85;
     -webkit-font-smoothing: antialiased;
   }
-  .sheet { max-width: 720px; margin: 0 auto; overflow: hidden; background: var(--ink); }
+  .sheet { display: flow-root; max-width: 720px; margin: 0 auto; overflow: hidden; overflow: clip; background: var(--ink); }
   h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
   ol, ul { list-style: none; }
 
@@ -73,7 +73,6 @@
   .gap > * + * { margin-top: 1em; }
   .mt { margin-top: 22px; }
   .flush { padding-top: 0; }
-  .sprite { position: absolute; width: 0; height: 0; }
   .fade { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
   /* 暗色段落裡的照片：滿版，四邊用段落底色（--c）的漸層蓋掉，溶進背景，不做成有邊的卡片 */
   .blend { position: relative; margin: 0 calc(var(--gutter) * -1) clamp(-64px, -11vw, -34px); }
@@ -123,8 +122,6 @@
 
   /* 深海潛行 */
   .deep { padding-top: 0; background: linear-gradient(var(--ink), var(--sea-2) 34%, var(--sea) 72%, var(--ink)); }
-  .deep .fade { margin: 0 calc(var(--gutter) * -1) clamp(-60px, -10vw, -30px); }
-  .deep .fade img { aspect-ratio: 5 / 4; object-fit: cover; object-position: center 30%; }
   .deep .kicker, .whale .kicker { color: var(--foam); }
   /* 烏賊：使用者提供的版畫，去背後拆成五層（頭和身體、左右腕、左右長觸腕），各自繞著根部輕輕擺。
      .squid 的高度 = 圖（寬的 1.5 倍）加上底下留給兩個標籤的空間，標籤的 top 是照這個高度算的 */
@@ -245,21 +242,26 @@
   .light .kicker { color: var(--pink-text); }
   .light.alt { background: var(--paper); }
   .under { padding-top: 6px; text-align: center; }
-  .splat { width: min(300px, 80%); margin: 0 auto 6px; }
-  .splat svg { display: block; width: 100%; height: auto; }
-  .js .splat circle { transform-box: fill-box; transform-origin: center; scale: .2; transition: scale .5s var(--ease); }
-  .js .splat.is-visible circle { scale: 1; }
-  .js .splat.is-visible circle:nth-child(2n) { transition-delay: .08s; }
-  .js .splat.is-visible circle:nth-child(3n) { transition-delay: .16s; }
+  /* 墨汁：從衣襟滴下來，落在白布上，沿著布紋暈開。海報捲到就開始，App 版跟著捲動走，都不支援就停在暈開後的樣子 */
+  .splat { --c: clamp(110px, 26vw, 180px); position: relative; width: min(400px, 100%); margin: calc(var(--c) * -.4) auto 0; }
+  .splat svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .splat .mk { position: absolute; left: 0; bottom: 12%; width: 1px; height: 1px; }
+  .drip { position: absolute; left: 50%; top: 45%; width: 9px; height: 13px; margin: -6px 0 0 -4.5px; background: var(--ink); border-radius: 50% 50% 50% 50% / 66% 66% 34% 34%; opacity: 0; }
+  @keyframes drip { 0% { top: calc(var(--c) * -.6 - 4px); transform: scale(.1); opacity: 1; animation-timing-function: ease-out; } 7% { top: calc(var(--c) * -.6 + 8px); transform: none; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .5); } 14% { top: 45%; transform: scale(.8, 1.35); opacity: 1; } 14.5%, 100% { top: 45%; opacity: 0; } }
+  .splat circle { transform-box: fill-box; transform-origin: center; }
+  @keyframes bleed { 0%, 14% { transform: scale(0); animation-timing-function: cubic-bezier(.1, .7, .4, 1); } 24% { transform: scale(.48); animation-timing-function: cubic-bezier(.25, .5, .4, 1); } 100% { transform: none; } }
+  @keyframes hit { 0%, 14% { transform: scale(0); animation-timing-function: cubic-bezier(.1, .8, .3, 1); } 19%, 100% { transform: none; } }
+  @supports (animation-timeline: view()) {
+    .splat { view-timeline: --blot; }
+    .splat circle, .drip { animation: bleed 1s linear both; animation-timeline: --blot; animation-range: entry 90% cover 62%; }
+    .drip { animation-name: drip; }
+    .splat .hit { animation-name: hit; }
+  }
+  .js .splat circle { animation: bleed 6s linear both paused; }
+  .js .drip { animation: drip 6s linear both paused; }
+  .js .splat .hit { animation-name: hit; }
+  .js .splat .is-visible ~ .drip, .js .splat .is-visible ~ svg circle { animation-play-state: running; }
   .reveal-line { font-family: var(--serif); font-size: clamp(19px, 4.8vw, 26px); line-height: 1.7; letter-spacing: .06em; }
-  .profile { display: grid; grid-template-columns: minmax(120px, 36%) minmax(0, 1fr); gap: clamp(16px, 4vw, 28px); align-items: start; margin: 0 0 26px; padding-top: clamp(40px, 8vw, 56px); }
-  .profile figure { position: relative; }
-  .profile img { aspect-ratio: 3 / 4; object-fit: cover; object-position: center 22%; border-radius: 4px; box-shadow: 0 16px 30px -22px rgba(0, 0, 0, .7); }
-  .stamp { position: absolute; right: -14px; bottom: -16px; width: 62px; height: 62px; color: var(--pink-text); background: var(--white); border: 2px solid currentColor; border-radius: 50%; rotate: -12deg; }
-  .profile dl > div { padding: 8px 0; border-top: 1px solid var(--line); }
-  .profile dl > div:first-child { padding-top: 0; border-top: 0; }
-  .profile dt { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; color: var(--muted); }
-  .profile dd { font-size: 14.5px; line-height: 1.75; }
 
   /* 言似春 */
   .daughter { padding: clamp(18px, 4.5vw, 26px); background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--pink-text); border-radius: 6px; }
@@ -331,7 +333,6 @@
     .sheet *, .sheet *::before, .sheet *::after { animation: none !important; }
     .bub { display: none; }
     .js [data-reveal] { opacity: 1; translate: none; transition: none; }
-    .js .splat circle { scale: 1; transition: none; }
     .js .end .arm { opacity: 1; transform: none; transition: none; }
   }
 
@@ -339,8 +340,6 @@
     .steps, .sneak, .turn { grid-template-columns: minmax(0, 1fr); }
     .tug { grid-template-columns: minmax(0, 1fr); }
     .tug .vs { text-align: center; writing-mode: horizontal-tb; }
-    .profile { grid-template-columns: minmax(0, 1fr); }
-    .profile figure { width: min(220px, 70%); }
   }
 
   /* 句尾不要落單一兩個字 */
@@ -348,9 +347,6 @@
 </style>
 </head>
 <body>
-<svg class="sprite" aria-hidden="true">
-  <symbol id="i-sq" viewBox="0 0 48 48"><path d="M24 4c8 8 10 18 8 28H16c-2-10 0-20 8-28ZM17 13l-8 8 8 1ZM31 13l8 8-8 1Z" fill="currentColor"/><path d="M18 32v9M22 32v12M26 32v12M30 32v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-</svg>
 <main class="sheet">
 
   <!-- 封面 -->
@@ -366,7 +362,6 @@
 
   <!-- 深海潛行 -->
   <section class="deep">
-    <figure class="fade"><img src="images/3.jpg" width="600" height="750" alt="昏暗的燈下，言鐶舂坐在皮沙發上，捲起的袖口露出烏賊刺青"></figure>
     <p class="kicker" data-reveal>深海潛行</p>
     <h2 data-reveal>伸得到整個港都</h2>
     <p data-reveal>他行事冷靜自持，像一隻在深海潛行的大王烏賊，觸角伸得到<span class="nw">整個港都。</span></p>
@@ -557,33 +552,35 @@
 
   <!-- 黑襯衫底下 -->
   <section class="light under">
-    <div class="splat" data-reveal aria-hidden="true">
-      <svg viewBox="0 0 300 110">
-        <g fill="#121417">
-          <circle cx="150" cy="52" r="28"/>
-          <circle cx="112" cy="34" r="10"/>
-          <circle cx="192" cy="72" r="13"/>
-          <circle cx="210" cy="30" r="5"/>
-          <circle cx="86" cy="76" r="7"/>
-          <circle cx="236" cy="58" r="4"/>
-          <circle cx="62" cy="48" r="3"/>
-          <circle cx="132" cy="92" r="4"/>
-        </g>
+    <div class="splat" aria-hidden="true">
+      <i class="mk" data-reveal></i>
+      <i class="drip"></i>
+      <svg viewBox="0 0 360 200">
+        <defs>
+          <radialGradient id="ykBlot"><stop stop-opacity="1"/><stop offset="1" stop-opacity="0"/></radialGradient>
+          <filter id="ykInk" filterUnits="userSpaceOnUse" x="-10" y="-40" width="380" height="280" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="5" seed="5" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G"/>
+            <feComponentTransfer result="a"><feFuncA type="table" tableValues="0 .03 .07 .11 .15 .19 .24 .31 .42 .58 .76 .9 .97 1 1 1"/></feComponentTransfer>
+            <feFlood flood-color="#111a24"/>
+            <feComposite operator="in" in2="a"/>
+          </filter>
+          <filter id="ykDot" filterUnits="userSpaceOnUse" x="-10" y="-40" width="380" height="280" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="9" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+            <feComponentTransfer result="a"><feFuncA type="table" tableValues="0 .03 .07 .11 .15 .19 .24 .31 .42 .58 .76 .9 .97 1 1 1"/></feComponentTransfer>
+            <feFlood flood-color="#111a24"/>
+            <feComposite operator="in" in2="a"/>
+          </filter>
+        </defs>
+        <g fill="url(#ykBlot)" filter="url(#ykInk)"><circle cx="178" cy="92" r="96"/><circle cx="216" cy="112" r="56"/><circle cx="132" cy="66" r="40"/></g>
+        <g class="dots" fill="url(#ykBlot)" filter="url(#ykDot)"><circle class="hit" cx="180" cy="92" r="58"/><circle cx="284" cy="58" r="18"/><circle cx="84" cy="130" r="20"/><circle cx="310" cy="118" r="11"/><circle cx="56" cy="82" r="10"/><circle cx="252" cy="166" r="14"/></g>
       </svg>
     </div>
     <p class="reveal-line" data-reveal>裡面的白色無袖，就<span class="nw">藏不住了。</span></p>
   </section>
 
   <section class="light flush">
-    <div class="profile">
-      <figure data-reveal><img src="images/8.jpg" width="600" height="800" alt="穿黑襯衫的言鐶舂證件照"><svg class="stamp" aria-hidden="true"><use href="#i-sq"/></svg></figure>
-      <dl data-reveal>
-        <div><dt>姓名</dt><dd>姓言，名鐶舂</dd></div>
-        <div><dt>外貌</dt><dd>參雜一點灰髮的黑髮、褐色眼睛，手臂上有一隻烏賊刺青。雖然老了，<span class="nw">還是很帥。</span></dd></div>
-        <div><dt>衣著</dt><dd>外面穿黑色襯衫，裡面穿<span class="nw">白色無袖。</span></dd></div>
-        <div><dt>習慣</dt><dd>有抽菸的習慣。女兒不喜歡，只能偷偷抽。說話偶爾冒出<span class="nw">幾句台語。</span></dd></div>
-      </dl>
-    </div>
     <p class="kicker" data-reveal>會兇都是裝的</p>
     <h2 data-reveal>黑襯衫底下</h2>
     <div class="gap">
