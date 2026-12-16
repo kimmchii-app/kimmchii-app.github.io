@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深情分手擂台｜角色宣傳</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/poster.css">
+<script src="../../assets/poster.js"></script>
+<!-- 這張海報的配色：拳擊賽。紅角是前任、藍角是你，中間是灰白的擂台帆布，段落之間用三條圍繩隔開。
+     貫穿整張的圖是一紅一藍兩隻拳套，被同一條帶子繫著：封面碰在一起又分開，結尾一起掛在釘子上。
+     互動有兩個：當初為什麼分（radio 加 label，三種原因換三段對話）、丟白毛巾（checkbox 加 label，對方會退回角落坐下）。
+     首圖是擂台上背靠背的兩個人，一個紅色戰袍、一個襯衫拿玫瑰。滿版放在標題下面，上緣照標題的斜度切，拳套疊在圖的下緣。 -->
+<style>
+  :root {
+    --bg: #e9ecf2;
+    --bg-2: #ffffff;
+    --ink: #14161c;
+    --muted: #555b6b;
+    --accent: #d11a2c;
+    --gold: #d11a2c;
+    --blue: #1644c4;
+    --bell: #ffc52e;
+    --line: rgba(20, 22, 28, .22);
+  }
+  .label { font-weight: 700; }
+  .block h2 { font-family: var(--sans); font-weight: 900; font-size: clamp(30px, 8vw, 46px); line-height: 1.25; letter-spacing: .02em; }
+  .red-bg, .blue-bg { color: #fff; --gold: #fff; --line: rgba(255, 255, 255, .45); }
+  .red-bg { background: var(--accent); }
+  .blue-bg { background: var(--blue); }
+  svg { display: block; width: 100%; height: auto; }
+  .mv { transform-box: fill-box; transform-origin: 50% 50%; }
+
+  /* 封面：一半紅一半藍 */
+  .hero { position: relative; padding-top: 34px; padding-bottom: 30px; color: #fff; background: linear-gradient(101deg, var(--accent) 49.4%, #fff 49.5% 50.5%, var(--blue) 50.6%); }
+  .hero .kicker { color: #fff; font-weight: 700; display: flex; justify-content: space-between; letter-spacing: .2em; }
+  .hero h1 { display: grid; grid-template-columns: 1fr 1fr; margin: 20px 0 0; padding: 0; font-family: var(--sans); font-weight: 900; letter-spacing: 0; line-height: 1; font-size: clamp(62px, 20.5vw, 138px); transform: rotate(-4deg); }
+  .hero h1 b { font-weight: 900; }
+  .hero h1 strong { grid-column: 1 / -1; font-weight: 900; font-size: 1.95em; line-height: 1.02; color: var(--bell); text-shadow: .03em .035em 0 var(--ink); }
+  .corner { position: relative; margin: 14px calc(-1 * clamp(20px, 6vw, 52px)) 0; padding: 7px 0; background: #fff; clip-path: polygon(0 7%, 100% 0, 100% 100%, 0 100%); }
+  .corner img { width: 100%; aspect-ratio: 1; object-fit: cover; clip-path: polygon(0 7%, 100% 0, 100% 100%, 0 100%); }
+  .bout { position: relative; max-width: 520px; margin: clamp(-96px, -15vw, -44px) auto 0; overflow: visible; }
+  .gl { animation: hitL 4.8s cubic-bezier(.5, 0, .3, 1) infinite; }
+  .gr { animation: hitR 4.8s cubic-bezier(.5, 0, .3, 1) infinite; }
+  .tie { transform-box: view-box; transform-origin: 200px 0; animation: tie 4.8s cubic-bezier(.5, 0, .3, 1) infinite; }
+  @keyframes hitL { 0%, 30%, 50%, 100% { transform: translateX(0); } 40%, 70%, 88% { transform: translateX(44px); } }
+  @keyframes hitR { 0%, 30%, 50%, 100% { transform: translateX(0); } 40%, 70%, 88% { transform: translateX(-44px); } }
+  @keyframes tie { 0%, 30%, 50%, 100% { transform: scaleX(1); } 40%, 70%, 88% { transform: scaleX(.725); } }
+  .pow { opacity: 0; animation: pow 4.8s linear infinite; }
+  @keyframes pow { 0%, 38% { opacity: 0; transform: scale(.3); } 41%, 46% { opacity: 1; transform: scale(1); } 50%, 100% { opacity: 0; transform: scale(1.1); } }
+  .luv { opacity: 0; animation: luv 4.8s ease-out infinite; }
+  @keyframes luv { 0%, 70% { opacity: 0; transform: translateY(16px) scale(.4); } 78% { opacity: 1; transform: translateY(0) scale(1); } 90%, 100% { opacity: 0; transform: translateY(-24px) scale(1); } }
+  .hero .tagline { margin-top: 8px; padding: 10px 14px; font-size: 16px; font-weight: 700; line-height: 1.7; color: #fff; background: var(--ink); }
+  .tagline small { display: block; margin-top: 4px; font-size: 12px; letter-spacing: .2em; color: var(--bell); }
+
+  /* 圍繩 */
+  .ropes { position: relative; height: 92px; background: var(--bg); overflow: hidden; }
+  .ropes i { position: absolute; left: -2%; right: -2%; height: 8px; border-radius: 8px; box-shadow: 0 5px 5px -2px rgba(20, 22, 28, .3), inset 0 -3px 0 rgba(0, 0, 0, .2); animation: twang 4.8s ease-out infinite; }
+  .ropes i:nth-child(1) { top: 18px; background: var(--accent); }
+  .ropes i:nth-child(2) { top: 42px; background: #fff; animation-delay: .06s; }
+  .ropes i:nth-child(3) { top: 66px; background: var(--blue); animation-delay: .12s; }
+  .ropes::before, .ropes::after { content: ""; position: absolute; z-index: 1; top: 8px; bottom: 8px; width: 20px; background: var(--accent); border-radius: 5px; box-shadow: 0 4px 8px rgba(20, 22, 28, .35); }
+  .ropes::before { left: 10px; }
+  .ropes::after { right: 10px; background: var(--blue); }
+  @keyframes twang { 0%, 39%, 56%, 100% { transform: none; } 41% { transform: translateY(5px); } 44% { transform: translateY(-4px); } 47% { transform: translateY(3px); } 50% { transform: translateY(-2px); } }
+
+  /* 賽前：為什麼分 */
+  .why { position: relative; }
+  .why > input, .towel > input { position: absolute; opacity: 0; pointer-events: none; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tabs label { padding: 10px 4px; font-size: 15px; font-weight: 900; text-align: center; background: #fff; border: 3px solid var(--ink); border-radius: 8px; cursor: pointer; transition: background .2s, color .2s, translate .2s; }
+  #w1:checked ~ .tabs .t1, #w2:checked ~ .tabs .t2, #w3:checked ~ .tabs .t3 { color: #fff; background: var(--ink); translate: 0 4px; }
+  #w1:focus-visible ~ .tabs .t1, #w2:focus-visible ~ .tabs .t2, #w3:focus-visible ~ .tabs .t3 { outline: 3px solid var(--bell); outline-offset: 2px; }
+  .talk { display: none; padding-top: 24px; }
+  #w1:checked ~ .a1, #w2:checked ~ .a2, #w3:checked ~ .a3 { display: grid; gap: 14px; }
+  .talk p { position: relative; width: fit-content; max-width: 84%; margin: 0; padding: 12px 18px; font-size: 17px; font-weight: 700; line-height: 1.6; color: #fff; border-radius: 18px; animation: say .45s var(--ease) both; }
+  .talk .ex { background: var(--accent); border-bottom-left-radius: 2px; }
+  .talk .me { justify-self: end; background: var(--blue); border-bottom-right-radius: 2px; animation-delay: .35s; }
+  .talk small { display: block; font-size: 12px; font-weight: 700; opacity: .85; }
+  .talk .cast { max-width: none; width: auto; padding: 4px 0 0; font-size: 14px; font-weight: 500; text-align: center; color: var(--muted); animation-delay: .8s; }
+  @keyframes say { from { opacity: 0; scale: .85; } to { opacity: 1; scale: 1; } }
+
+  /* 五個回合 */
+  .rounds { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .rounds li { display: grid; grid-template-columns: 54px 46px 1fr auto; gap: 12px; align-items: center; padding-right: 14px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 16px -10px rgba(20, 22, 28, .5); }
+  .rounds .n { display: grid; place-items: center; align-self: stretch; min-height: 84px; font-size: 34px; font-weight: 900; line-height: 1; color: #fff; background: var(--accent); }
+  .rounds li:nth-child(even) .n { background: var(--blue); }
+  .rounds div, .memo, .talk p { text-wrap: pretty; }
+  .rounds div { padding: 12px 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .rounds strong { display: block; font-size: 18px; line-height: 1.4; color: var(--ink); }
+  .ok { padding: 2px 8px; font-size: 16px; font-weight: 900; line-height: 1.4; color: var(--accent); border: 3px solid var(--accent); border-radius: 6px; rotate: -9deg; animation: okk 6s var(--ease) infinite; }
+  .rounds li:nth-child(2) .ok { animation-delay: .35s; } .rounds li:nth-child(3) .ok { animation-delay: .7s; } .rounds li:nth-child(4) .ok { animation-delay: 1.05s; } .rounds li:nth-child(5) .ok { animation-delay: 1.7s; }
+  @keyframes okk { 0%, 4% { opacity: 0; scale: 2; } 9%, 96% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1; } }
+  .rounds .off { background: var(--ink); }
+  .rounds .off .n { color: var(--ink); background: var(--bell); }
+  .rounds .off strong { color: #fff; }
+  .rounds .off div { color: #b9bfce; }
+  .rounds .off .ok { color: var(--bell); border-color: var(--bell); }
+  .lamp { animation: lamp 6s steps(1) infinite; }
+  @keyframes lamp { 0%, 100% { opacity: 1; } 28% { opacity: .1; } 31% { opacity: 1; } 34% { opacity: 0; } }
+
+  /* 白毛巾 */
+  .towel { position: relative; }
+  .stage { border-radius: 12px; background: #0f2f8c; overflow: hidden; }
+  .foe, .rag { transition: transform .9s var(--ease); }
+  .foe { transform: translateX(96px); }
+  .rag { transform: translate(98px, -108px) scale(.82); }
+  .bob { animation: bob 1.1s ease-in-out infinite alternate; }
+  @keyframes bob { to { transform: translateY(-7px); } }
+  #tw:checked ~ .stage .foe { transform: translateX(0) translateY(-14px); }
+  #tw:checked ~ .stage .rag { transform: none; }
+  .quote { min-height: 4.2em; margin: 18px 0; font-size: 18px; font-weight: 700; line-height: 1.7; }
+  .quote small { display: block; font-size: 13px; opacity: .85; }
+  .after, #tw:checked ~ .before { display: none; }
+  #tw:checked ~ .after { display: block; }
+  .throw { display: block; padding: 13px; font-size: 18px; font-weight: 900; text-align: center; color: var(--ink); background: #fff; border-radius: 10px; box-shadow: 0 6px 0 #b9c6ee; cursor: pointer; transition: translate .15s, box-shadow .15s; }
+  .throw:active { translate: 0 5px; box-shadow: 0 1px 0 #b9c6ee; }
+  #tw:focus-visible ~ .throw { outline: 3px solid var(--bell); outline-offset: 3px; }
+  .throw .y, #tw:checked ~ .throw .x { display: none; }
+  #tw:checked ~ .throw .y { display: inline; }
+  .memo { margin: 22px 0 0; font-size: 14px; }
+
+  /* 修羅場 */
+  .door { transform-box: fill-box; transform-origin: 100% 50%; animation: door 6s var(--ease) infinite; }
+  @keyframes door { 0%, 18% { transform: scaleX(1); } 26%, 92% { transform: scaleX(.14); } 100% { transform: scaleX(1); } }
+  .bang { opacity: 0; animation: bang 6s steps(1) infinite; }
+  @keyframes bang { 0%, 100% { opacity: 0; } 30%, 88% { opacity: 1; } }
+  .jump { animation: jump 6s var(--ease) infinite; }
+  @keyframes jump { 0%, 27%, 34%, 100% { transform: none; } 30% { transform: translateY(-9px); } }
+  .judges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 0; padding: 8px 4px 30px; list-style: none; overflow: hidden; }
+  .judges li { position: relative; padding: 10px 4px 8px; font-size: 13px; font-weight: 700; line-height: 1.4; text-align: center; color: var(--ink); background: #fff; border-radius: 8px; animation: raise 6s var(--ease) infinite; }
+  .judges li:nth-child(2) { animation-delay: .25s; } .judges li:nth-child(3) { animation-delay: .5s; }
+  .judges li::after { content: ""; position: absolute; left: 50%; top: 100%; width: 10px; height: 40px; margin-left: -5px; background: #fff; }
+  .judges b { display: block; font-size: clamp(32px, 10vw, 50px); font-weight: 900; line-height: 1.1; }
+  @keyframes raise { 0%, 34% { transform: translateY(34px) rotate(-5deg); } 42%, 94% { transform: none; } 100% { transform: translateY(34px) rotate(-5deg); } }
+
+  /* 選手資料 */
+  .tape { margin: 0; text-align: center; }
+  .tape > div { display: grid; grid-template-columns: 1fr 4.2em 1fr; align-items: center; border-bottom: 2px solid var(--line); }
+  .tape .head { font-size: 20px; font-weight: 900; color: #fff; border: 0; }
+  .tape .head span { padding: 8px 0; background: var(--accent); border-radius: 8px 0 0 8px; }
+  .tape .head span:last-child { background: var(--blue); border-radius: 0 8px 8px 0; }
+  .tape .head i { font-style: normal; align-self: stretch; display: grid; place-items: center; font-size: 16px; background: var(--ink); }
+  .tape dt { grid-column: 2; grid-row: 1; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .tape dd { margin: 0; padding: 12px 0; font-size: 18px; font-weight: 900; color: var(--accent); }
+  .tape dd + dd { color: var(--blue); }
+  .fl { display: block; height: 1.6em; line-height: 1.6; overflow: hidden; }
+  .fl i { display: block; font-style: normal; animation: roll 8s steps(4) infinite; }
+  .tape dd + dd .fl i { animation-delay: -1s; }
+  @keyframes roll { to { transform: translateY(-100%); } }
+
+  /* 四個角 */
+  .ring { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 18px; background: #fff; border: 6px solid var(--accent); outline: 6px solid #fff; box-shadow: 0 0 0 12px var(--blue), 0 22px 30px -8px rgba(20, 22, 28, .5); margin: 12px; }
+  .ring p { margin: 0; }
+  .ring .scene { grid-column: 1 / -1; padding: 12px 4px; font-size: 15px; font-weight: 500; line-height: 1.8; text-align: center; }
+  .ring .c { display: grid; gap: 4px; align-content: start; padding: 12px; font-size: 14px; font-weight: 700; line-height: 1.55; background: var(--bg); border-radius: 8px; animation: pick 8s steps(1) infinite; }
+  .ring .c b { font-size: 24px; line-height: 1; }
+  .ring .c2 { animation-delay: 2s; } .ring .c3 { animation-delay: 4s; } .ring .c4 { animation-delay: 6s; }
+  @keyframes pick { 0% { background: var(--bell); } 25%, 100% { background: var(--bg); } }
+
+  /* 結尾：一起掛著 */
+  .ending { color: #fff; background: radial-gradient(60% 60% at 50% 34%, #3b4260, #14161c 75%); }
+  .hang { width: min(250px, 66%); margin: 0 auto 22px; transform-origin: 50% 4%; animation: hang 4s ease-in-out infinite alternate; }
+  @keyframes hang { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+  .ending .line { font-family: var(--sans); font-weight: 900; font-size: clamp(21px, 5.8vw, 30px); }
+  .ending .last { margin: 16px 0 0; font-size: 15px; color: #c6ccdb; }
+
+  @media (max-width: 520px) {
+    .rounds li { grid-template-columns: 42px 36px 1fr auto; gap: 9px; padding-right: 9px; }
+    .rounds .n { font-size: 27px; }
+    .rounds strong { font-size: 17px; }
+    .ok { font-size: 14px; padding: 1px 5px; }
+    .ring { padding: 12px; gap: 9px; }
+    .tape dd { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gl, .gr, .tie, .pow, .luv, .ropes i, .talk p, .ok, .lamp, .bob, .door, .bang, .jump, .judges li, .fl i, .ring .c, .hang { animation: none; }
+    .luv, .bang { opacity: 1; }
+    .door { transform: scaleX(.14); }
+    .foe, .rag { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <p class="kicker"><span>深情系列</span><span>場景角</span></p>
+    <h1><b>深情</b><b>分手</b><strong>擂台</strong></h1>
+    <figure class="corner"><img src="images/1.jpg" width="672" height="672" alt="擂台圍繩前，兩個人背靠著背。左邊的人穿紅色戰袍、手上夾著菸，右邊的人穿襯衫西裝褲、背後藏著一枝紅玫瑰，花瓣在旁邊飄"></figure>
+    <svg class="bout" viewBox="0 0 400 176" role="img" aria-label="一紅一藍兩隻拳擊手套，被同一條白色帶子繫在一起，碰一下分開，又再碰在一起">
+      <path class="tie" d="M40 74C70 190 330 190 360 74" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <g class="gl">
+        <path d="M52 40Q64 18 100 18Q142 20 144 60Q144 98 106 102L52 92Z" fill="#ff5563" stroke="#14161c" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M70 54Q78 34 102 40Q120 46 112 58Q100 66 80 64Q70 62 70 54Z" fill="#d11a2c" stroke="#14161c" stroke-width="5"/>
+        <rect x="20" y="38" width="36" height="56" rx="7" fill="#fff" stroke="#14161c" stroke-width="5"/>
+        <path d="M30 52l16 10M46 52L30 62M30 70l16 10M46 70L30 80" stroke="#d11a2c" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g class="gr">
+        <path d="M348 40Q336 18 300 18Q258 20 256 60Q256 98 294 102L348 92Z" fill="#5c86ff" stroke="#14161c" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M330 54Q322 34 298 40Q280 46 288 58Q300 66 320 64Q330 62 330 54Z" fill="#1644c4" stroke="#14161c" stroke-width="5"/>
+        <rect x="344" y="38" width="36" height="56" rx="7" fill="#fff" stroke="#14161c" stroke-width="5"/>
+        <path d="M354 52l16 10M370 52l-16 10M354 70l16 10M370 70l-16 10" stroke="#1644c4" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <path class="mv pow" d="M200 4l10 30 26-18-10 30 32 2-28 16 22 24-32-6-2 32-18-26-18 26-2-32-32 6 22-24-28-16 32-2-10-30 26 18Z" fill="#ffc52e" stroke="#14161c" stroke-width="5" stroke-linejoin="round"/>
+      <path class="mv luv" d="M200 62C176 44 168 34 168 22C168 4 192 2 200 18C208 2 232 4 232 22C232 34 224 44 200 62Z" fill="#fff" stroke="#14161c" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+    <p class="tagline">台上是你和前任，<br>你也坐在台下<span class="nw">看。</span><small>成人向・全性向・自訂開局</small></p>
+  </header>
+  <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- 為什麼分 -->
+  <section class="block">
+    <p class="label" data-reveal>賽前訪問</p>
+    <h2 data-reveal>先說，<br>當初為什麼分</h2>
+    <div class="why" data-reveal>
+      <input type="radio" name="why" id="w1" checked>
+      <input type="radio" name="why" id="w2">
+      <input type="radio" name="why" id="w3">
+      <div class="tabs">
+        <label class="t1" for="w1">劈腿</label>
+        <label class="t2" for="w2">工作</label>
+        <label class="t3" for="w3">就想分</label>
+      </div>
+      <div class="talk a1">
+        <p class="ex"><small>前任</small>「那天我真的只是去還傘。」</p>
+        <p class="me"><small>你</small>「傘呢？」</p>
+        <p class="cast">播報員：傘到現在還沒有出現。</p>
+      </div>
+      <div class="talk a2">
+        <p class="ex"><small>前任</small>「那半年，你最常跟我說的話是『在忙』。」</p>
+        <p class="me"><small>你</small>「我下班了。」</p>
+        <p class="cast">播報員：這句話晚了半年。</p>
+      </div>
+      <div class="talk a3">
+        <p class="ex"><small>前任</small>「分手總要有個理由吧。」</p>
+        <p class="me"><small>你</small>「沒有，就想分。」</p>
+        <p class="cast">播報員：兩邊都沒有要下台的意思。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五個回合 -->
+  <section class="block" style="padding-top:0">
+    <p class="label" data-reveal>賽程</p>
+    <h2 data-reveal>分手之後，<br>還可以做什麼</h2>
+    <ul class="rounds" data-reveal>
+      <li><span class="n">1</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#14161c" stroke-width="3.5" stroke-linejoin="round"><path d="M4 8h26v18H16l-7 7v-7H4Z" fill="#ffd9dc"/><path d="M20 32h14l6 7v-7h4V16h-9" fill="#d8e2ff"/></svg>
+        <div><strong>繼續當朋友</strong>半夜不傳訊息的那種。</div><span class="ok">可以</span></li>
+      <li><span class="n">2</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#14161c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24h38c0 10-7 17-14 17H19C12 41 5 34 5 24Z" fill="#ffd9dc"/><path d="M28 24L42 5M22 24L34 4"/></svg>
+        <div><strong>吃飯</strong>老位子，老闆還送了小菜。</div><span class="ok">可以</span></li>
+      <li><span class="n">3</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#14161c" stroke-width="3.5" stroke-linejoin="round"><circle cx="15" cy="14" r="7" fill="#fff3c9"/><circle cx="25" cy="10" r="7" fill="#fff3c9"/><circle cx="34" cy="15" r="7" fill="#fff3c9"/><path d="M8 18h32l-5 26H13Z" fill="#ffd9dc"/><path d="M19 18l2 26M29 18l-2 26"/></svg>
+        <div><strong>看電影</strong>中間那個扶手，沒有人敢放。</div><span class="ok">可以</span></li>
+      <li><span class="n">4</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#14161c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12C18 7 10 7 4 9v30c6-2 14-2 20 3 6-5 14-5 20-3V9c-6-2-14-2-20 3Z" fill="#d8e2ff"/><path d="M24 12v30M10 18h7M10 25h7M31 18h7M31 25h7"/></svg>
+        <div><strong>翻舊帳</strong>從三年前那個生日開始算。</div><span class="ok">可以</span></li>
+      <li class="off"><span class="n">5</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path class="lamp" d="M12 24L4 44h40l-8-20Z" fill="#ffc52e" stroke="none"/><path d="M24 2v8M10 24c0-8 6-14 14-14s14 6 14 14Z"/></svg>
+        <div><strong>OOXX</strong>燈都關了，還問。</div><span class="ok">還是可以</span></li>
+    </ul>
+  </section>
+
+  <!-- 白毛巾 -->
+  <section class="block blue-bg">
+    <p class="label" data-reveal>暫停</p>
+    <h2 data-reveal>白毛巾<br>在你手上</h2>
+    <div class="towel" data-reveal>
+      <input type="checkbox" id="tw">
+      <svg class="stage" viewBox="0 0 360 180" role="img" aria-label="擂台上紅色拳套靠近藍色拳套，丟出白毛巾之後，紅色拳套退回角落的凳子上">
+        <path d="M0 52h360M0 82h360M0 112h360" stroke="#fff" stroke-width="4" opacity=".35"/>
+        <path d="M0 146h360v34H0Z" fill="#e9ecf2"/>
+        <path d="M14 30h12v120H14Z" fill="#d11a2c"/><path d="M334 30h12v120h-12Z" fill="#5c86ff"/>
+        <path d="M44 128h56M52 128l-5 26M92 128l5 26" stroke="#ffc52e" stroke-width="6" stroke-linecap="round"/>
+        <g class="foe"><g class="bob"><path d="M46 88Q42 52 76 50Q110 52 108 90Q106 108 94 112H54Q46 104 46 88Z" fill="#ff5563" stroke="#14161c" stroke-width="4"/><path d="M84 82Q80 66 94 66Q108 70 106 88Q100 100 90 98Q84 94 84 82Z" fill="#d11a2c" stroke="#14161c" stroke-width="4"/><rect x="52" y="108" width="46" height="26" rx="6" fill="#fff" stroke="#14161c" stroke-width="4"/></g></g>
+        <path d="M314 88Q318 52 284 50Q250 52 252 90Q254 108 266 112H306Q314 104 314 88Z" fill="#5c86ff" stroke="#14161c" stroke-width="4"/><path d="M276 82Q280 66 266 66Q252 70 254 88Q260 100 270 98Q276 94 276 82Z" fill="#1644c4" stroke="#14161c" stroke-width="4"/><rect x="262" y="108" width="46" height="36" rx="6" fill="#fff" stroke="#14161c" stroke-width="4"/>
+        <path class="mv rag" d="M140 160q12-12 26-5 14-10 28 0 14-6 24 6-10 12-26 8-14 7-28 0-16 3-24-9Z" fill="#fff" stroke="#14161c" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+      <p class="quote before"><small>前任又往前站了一步</small>「你瘦了。最近有沒有好好吃飯？」</p>
+      <p class="quote after"><small>前任退回角落，坐下</small>「好，我退。⋯⋯我坐這裡看你，<span class="nw">總可以吧？」</span></p>
+      <label class="throw" for="tw"><span class="x">丟白毛巾</span><span class="y">把毛巾撿回來</span></label>
+    </div>
+    <p class="memo" data-reveal>你說不要，對方就退。自嘲兩句，<span class="nw">再換個方式靠近。</span></p>
+  </section>
+
+  <!-- 修羅場 -->
+  <section class="block red-bg">
+    <p class="label" data-reveal>修羅場</p>
+    <h2 data-reveal>門一開，<br>三個人都愣住</h2>
+    <svg data-reveal viewBox="0 0 360 190" role="img" aria-label="房間裡兩個人靠得很近，門突然打開，門口站著一個提著菜的人，三個人頭上都冒出驚嘆號">
+      <path d="M0 168h360v22H0Z" fill="#8f0e1c"/>
+      <path d="M258 34h84v134h-84Z" fill="#ffc52e" stroke="#14161c" stroke-width="5"/>
+      <g class="jump"><circle cx="298" cy="76" r="16" fill="#fff" stroke="#14161c" stroke-width="4"/><path d="M274 168v-46q0-24 24-24t24 24v46Z" fill="#fff" stroke="#14161c" stroke-width="4"/><path d="M280 128v20M270 146h20l-3 22h-14Z" fill="#7bd08a" stroke="#14161c" stroke-width="4"/><path d="M276 146l-6-20M283 146l4-22" stroke="#2f8f46" stroke-width="5" stroke-linecap="round"/></g>
+      <path class="door" d="M258 34h84v134h-84Z" fill="#5d0711" stroke="#14161c" stroke-width="5"/>
+      <g class="jump"><circle cx="96" cy="78" r="17" fill="#ff8a94" stroke="#14161c" stroke-width="4"/><path d="M70 168v-44q0-25 26-25t26 25v44Z" fill="#ff8a94" stroke="#14161c" stroke-width="4"/></g>
+      <g class="jump"><circle cx="142" cy="84" r="17" fill="#7fa0ff" stroke="#14161c" stroke-width="4"/><path d="M117 168v-38q0-25 25-25t25 25v38Z" fill="#7fa0ff" stroke="#14161c" stroke-width="4"/><path d="M122 132q-14-4-22 6" fill="none" stroke="#14161c" stroke-width="4" stroke-linecap="round"/></g>
+      <g class="bang" stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M94 22v18M94 52v.1M146 26v18M146 56v.1M300 4v12M300 25v.1"/></g>
+    </svg>
+    <ul class="judges" aria-label="三位評審舉牌">
+      <li><b>9.8</b>尷尬</li><li><b>10</b>好笑</li><li><b>10</b>想逃</li>
+    </ul>
+    <p class="memo" data-reveal>誰都沒有要動手，只是沒有人知道該先講什麼。手上那把蔥也<span class="nw">不知道。</span></p>
+  </section>
+  <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- 選手資料 -->
+  <section class="block" style="padding-top:34px">
+    <p class="label" data-reveal>選手資料</p>
+    <h2 data-reveal>兩邊的人，<br>都由你寫</h2>
+    <dl class="tape" data-reveal>
+      <div class="head"><span>前任</span><i>對</i><span>你</span></div>
+      <div><dt>年紀</dt><dd><span class="fl"><i>27<br>34<br>45<br>58</i></span></dd><dd><span class="fl"><i>31<br>25<br>52<br>40</i></span></dd></div>
+      <div><dt>個性</dt><dd><span class="fl"><i>嘴硬心軟<br>悶騷<br>狡黠<br>慵懶</i></span></dd><dd><span class="fl"><i>幽默<br>迷糊<br>溫柔<br>聰明</i></span></dd></div>
+      <div><dt>職業</dt><dd><span class="fl"><i>主廚<br>獸醫<br>調音師<br>消防員</i></span></dd><dd><span class="fl"><i>編輯<br>老師<br>店長<br>司機</i></span></dd></div>
+      <div><dt>特徵</dt><dd><span class="fl"><i>刺青<br>鬍子<br>銀髮<br>灰眼睛</i></span></dd><dd><span class="fl"><i>你填<br>你填<br>你填<br>你填</i></span></dd></div>
+    </dl>
+    <p class="memo" data-reveal>性別、個性、怎麼認識的，都可以自己決定。前任年紀 18 到 60 歲，來的不一定只有<span class="nw">一個。</span></p>
+  </section>
+
+  <!-- 玩法 -->
+  <section class="block" style="padding-top:0">
+    <p class="label" data-reveal>玩法</p>
+    <h2 data-reveal>擂台四個角，<br>選一個走過去</h2>
+    <div class="ring" data-reveal>
+      <p class="c c1"><b>1</b>讓對方上樓</p>
+      <p class="c c2"><b>2</b>只收下植物</p>
+      <p class="scene">前任站在你家樓下，<br>抱著你分手時沒帶走的<span class="nw">那盆植物。</span></p>
+      <p class="c c3"><b>3</b>問它怎麼胖了</p>
+      <p class="c c4"><b>4</b>假裝不在家</p>
+    </div>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="block ending">
+    <svg class="hang" viewBox="0 0 240 230" role="img" aria-label="紅色和藍色的拳套綁在同一條帶子上，一起掛在牆上的釘子">
+      <path d="M120 12L70 112M120 12L170 112" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="120" cy="12" r="8" fill="#ffc52e"/>
+      <rect x="46" y="106" width="48" height="30" rx="7" fill="#fff" stroke="#14161c" stroke-width="4"/>
+      <path d="M44 134H98Q122 150 118 184Q112 218 76 218Q36 216 36 178Q36 150 44 134Z" fill="#ff5563" stroke="#14161c" stroke-width="4"/>
+      <path d="M94 148Q112 152 108 176Q102 192 90 186Q82 178 84 160Q86 148 94 148Z" fill="#d11a2c" stroke="#14161c" stroke-width="4"/>
+      <rect x="146" y="106" width="48" height="30" rx="7" fill="#fff" stroke="#14161c" stroke-width="4"/>
+      <path d="M196 134H142Q118 150 122 184Q128 218 164 218Q204 216 204 178Q204 150 196 134Z" fill="#5c86ff" stroke="#14161c" stroke-width="4"/>
+      <path d="M146 148Q128 152 132 176Q138 192 150 186Q158 178 156 160Q154 148 146 148Z" fill="#1644c4" stroke="#14161c" stroke-width="4"/>
+    </svg>
+    <p class="line" data-reveal>吵不完的，繼續吵。<br>沒打完的，送房間<span class="nw">繼續打。</span></p>
+    <p class="last" data-reveal>要不要繼續，當然你說了算。</p>
+  </section>
+
+</main>
+</body>
+</html>
