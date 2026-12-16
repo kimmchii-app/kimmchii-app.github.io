@@ -9,6 +9,8 @@ MYMI 作品介紹頁的本文叫**詳細說明**。專家模式在「基本資�
 
 官方只說「可以混用一般文字、Markdown、HTML」和「安全不佳的程式碼會被過濾」，沒有公布標籤白名單，所以這份 skill 整理的是實際貼進去測出來的結果。還沒測到的寫法都標成「未測」，不要當成可用。
 
+創作者頁（個人檔案）的自我介紹也吃 HTML，但 `min-width` 沒有作用，`<img>` 的 `height:100%` 也會失效。替代寫法在 [references/support.md](references/support.md) 的「創作者頁」一節。
+
 ## 最重要的六條
 
 1. **整份最多 100,000 字元**：標籤、inline 樣式、內嵌圖片的 base64 全部算在內，以字元數計算。這個額度很寬，正常的角色頁用不到一半。
@@ -47,6 +49,7 @@ MYMI 作品介紹頁的本文叫**詳細說明**。專家模式在「基本資�
 - 外層一個 `<div>` 包住全部，設 `max-width` 和 `margin:0 auto`，在寬螢幕上才不會拉得太開。
 - `overflow:hidden` 搭配 `border-radius`，子元素的背景色才不會蓋出圓角。
 - 字距大的標題記得補 `padding-left`，抵銷最後一個字的字距，置中才會真的置中。
+- 要用明體時，字型寫 `'Noto Serif TC','Songti TC','Hiragino Mincho ProN','PMingLiU',serif`。少了 `Hiragino Mincho ProN`，iPhone 會退成黑體。
 
 ## 支援狀況
 
@@ -99,7 +102,7 @@ MYMI 作品介紹頁的本文叫**詳細說明**。專家模式在「基本資�
 `python scripts/check_html.py 檔案.html`，檔名可以用 `*`。
 
 - **錯誤**：超過 100,000 字元、`<style>`、`<link>`、`<script>`、事件屬性、`javascript:` 網址、`class` 屬性、相對路徑、已知會被拿掉的標籤、`<img>` 用 data:、`<img>` 的 `width`／`height` 屬性、`#` 錨點連結、`{{URL}}` 之類的巨集。
-- **警告**：字數接近上限、`<!doctype>` 之類的文件標籤、`http://` 資源、`id` 屬性、`target="_blank"`、寫死的大寬度、`100vw`、標成「未測」的寫法。
+- **警告**：字數接近上限、`<!doctype>` 之類的文件標籤、`http://` 資源、`id` 屬性、`target="_blank"`、寫死的大寬度、`100vw`、`min-width` 和 `<img>` 的 `height:100%`（創作者頁會失效）、標成「未測」的寫法。
 - **參考**：超過 2,000 字元的 data: 內嵌。
 
 測試卡裡面故意包含會被擋的寫法，所以拿測試卡跑這支腳本一定會報錯，那是預期中的。

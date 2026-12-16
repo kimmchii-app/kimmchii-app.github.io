@@ -137,6 +137,14 @@ def check(path):
     if wide:
         warnings.append(u"有寫死的大寬度（%s）：外面要包一層 overflow-x:auto，不然整個介紹頁會左右拉"
                         % u"、".join(sorted(set(wide))[:3]))
+    if re.search(r"(?<![-\w])min-width\s*:", text, re.I):
+        warnings.append(u"有 min-width：在創作者頁沒有作用。改用 width:max(39%,172px) 這種寫法，或用內距撐寬")
+    for m in re.finditer(r"<img\b[^>]*>", text, re.I):
+        tag = m.group(0)
+        if re.search(r"(?<![-\w])height\s*:\s*100%", tag, re.I) and not re.search(r"position\s*:\s*absolute", tag, re.I):
+            warnings.append(u"有 <img> 用 height:100%：在創作者頁會失效，圖片照原比例撐高外框。"
+                            u"改成外框 overflow:hidden、圖片絕對定位")
+            break
     for name, pat in UNTESTED:
         if re.search(pat, text, re.I):
             warnings.append(u"用到 %s：support.md 裡還是「未測」，請先做測試卡確認" % name)

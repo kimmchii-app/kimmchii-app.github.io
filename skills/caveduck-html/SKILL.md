@@ -9,6 +9,8 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「鴨�
 
 官方文件只寫「支援 Markdown 和有限的 HTML，不是所有標籤都支援」，沒有給白名單，所以這份 skill 整理的是實際貼進鴨答測出來的結果。還沒測到的寫法都標成「未測」，不要當成可用。
 
+創作者頁（個人檔案）的自我介紹也吃 HTML，實測差別在 [references/support.md](references/support.md) 的「創作者頁」一節。
+
 ## 最重要的五條規則
 
 1. **整份最多 15,000 字元**：標籤、inline 樣式、內嵌圖片的 base64 全部算在內，以字元數計算。
@@ -46,6 +48,8 @@ description: 把角色介紹、宣傳海報或任何網頁版面，做成「鴨�
 - 外層一個 `<div>` 包住全部，設 `max-width` 和 `margin:0 auto`，在寬螢幕上才不會拉得太開。
 - `overflow:hidden` 搭配 `border-radius`，子元素的背景色才不會蓋出圓角。
 - 字距大的標題記得補 `padding-left`，抵銷最後一個字的字距，置中才會真的置中。
+- 要用明體時，字型寫 `'Noto Serif TC','Songti TC','Hiragino Mincho ProN','PMingLiU',serif`。少了 `Hiragino Mincho ProN`，iPhone 會退成黑體。
+- 創作者頁的連結預設沒有底線，要在外層 `<div>` 寫 `text-decoration:underline`，讀者才看得出可以點。
 
 ## 支援狀況
 
