@@ -1,6 +1,8 @@
-"""產生創作者頁的上圖下曆月曆，鴨答和 MYMI 各一份。改排程只要動 MONTHS，再跑一次：python 產生.py
-輸出：鴨答.html、MYMI.html（貼進平台用），預覽.html、預覽-MYMI.html（本機看，圖片改讀專案裡的檔案）"""
+"""產生創作者頁的上圖下曆月曆，鴨答、MYMI、網站首頁各一份。改排程只要動 MONTHS，再跑一次：python 產生.py
+輸出：鴨答.html、MYMI.html（貼進平台用），預覽.html、預覽-MYMI.html（本機看，圖片改讀專案裡的檔案），
+網站根目錄的 calendar.js（首頁「月曆」分頁讀這份）"""
 import calendar
+import json
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -51,16 +53,25 @@ def button(sign, to, hot):
     return (f'<div style="{box}background:{hot}">'
             f'<a href="#user-content-m{to["m"]}" aria-label="{name}" style="display:block;height:36px;color:#1b2530;text-decoration:none">{sign}</a></div>')
 
+def site_button(sign, to, i, hot):
+    """網站版用真的按鈕，首頁的 JS 接手捲動；網址的 # 留給分頁用，不能拿來跳月份"""
+    box = "box-sizing:border-box;width:36px;height:36px;border-radius:50%;padding:0 0 4px;border:0;font:28px/1 Arial,sans-serif;"
+    if not to:
+        return f'<div style="{box}line-height:31px;opacity:.25">{sign}</div>'
+    name = f'{"上" if sign == "‹" else "下"}個月，{to["m"]} 月'
+    return f'<button type="button" data-cal="{i}" aria-label="{name}" style="{box}background:{hot};color:#1b2530;cursor:pointer">{sign}</button>'
+
 def slide_hint(to, left):
     """MYMI 會擋頁內連結，按鈕點了不會動，所以只提示可以滑"""
     t = "" if not to else f'‹ 滑到 {to["m"]} 月' if left else f'滑到 {to["m"]} 月 ›'
     return f'<div style="flex:1 1 0;font-size:11px;line-height:30px;color:{SUB};text-align:{"left" if left else "right"}">{t}</div>'
 
-def month(k, tap):
+def month(k, mode):
+    """mode：anchor＝鴨答（錨點按鈕）、hint＝MYMI（只提示可以滑）、site＝網站首頁（JS 按鈕）"""
     mo = MONTHS[k]
     g = "grid-area:1/1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));"
     wks = calendar.Calendar(6).monthdayscalendar(mo["y"], mo["m"])
-    row = (62, 54)[len(wks) == 6] if tap else (60, 50)[len(wks) == 6]   # 六週的月份壓低，各月總高才接近；MYMI 版整體再矮一點
+    row = (60, 50)[len(wks) == 6] if mode == "hint" else (62, 54)[len(wks) == 6]   # 六週的月份壓低，各月總高才接近；MYMI 版整體再矮一點
     lead, days = wks[0].index(1), calendar.monthrange(mo["y"], mo["m"])[1]
     a = b = c = ""
     for d in range(1, days + 1):
@@ -77,6 +88,8 @@ def month(k, tap):
         if d in mo["ev"]:
             name, codes = mo["ev"][d]
             pad = {1: "17px", 2: "13px", 3: "8px"}.get(len(name), "clamp(1px,1vw,10px)")   # 短名字用內距撐寬，MYMI 會拿掉 min-width
+            if mode == "site":   # 首頁的月曆比較窄：內距的 % 照格子寬度算，扣掉字寬後最多用到這麼寬，相鄰兩天的標籤至少隔 3px
+                pad = f"max(1px,min({pad},(100% - {len(name)}em - 3px)/2))"
             c += f'<div style="{at}background:{fill(codes)};color:#1b2530;padding:0 {pad}">{name}</div>'
     rows = f"grid-auto-rows:{row}px;"
     prev = MONTHS[k - 1] if k else None
@@ -84,10 +97,13 @@ def month(k, tap):
     # 錨點放兩層：平台會把 id 加上 user-content- 前綴時，外層剛好對得上；不加前綴時對到內層
     ident, jump, target = "", "", ""
     left, right = slide_hint(prev, True), slide_hint(nxt, False)
-    if tap:
+    if mode == "anchor":
         ident, jump = f'id="m{mo["m"]}" ', f"scroll-margin-top:{JUMP};"
         target = f'<div id="user-content-m{mo["m"]}" style="position:absolute;inset:0;scroll-margin-top:{JUMP};pointer-events:none"></div>'
         left, right = button("‹", prev, mo["hot"]), button("›", nxt, mo["hot"])
+    elif mode == "site":
+        ident = f'data-ym="{mo["y"]}-{mo["m"]}" '
+        left, right = site_button("‹", prev, k - 1, mo["hot"]), site_button("›", nxt, k + 1, mo["hot"])
     return (f'<div {ident}style="position:relative;flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;{jump}'
             f'padding:8px 12px 2px;background:{mo["bg"]}">{target}'
             f'<div style="box-sizing:border-box;position:relative;max-width:1000px;margin:0 auto;text-align:center">'
@@ -99,8 +115,14 @@ def month(k, tap):
             f'<div style="{g}{rows}padding-top:43px;margin-bottom:-23px;font-size:clamp(9px,max(1.5vw,min(2.8vw,10px)),12px);line-height:12px;white-space:nowrap;color:{SUB}">{b}</div>'
             f'<div style="{g}grid-template-rows:repeat({len(wks)},{row}px);padding-top:16px;margin-bottom:4px;align-items:end;justify-items:center;font-size:clamp(9.5px,1.5vw,12px);line-height:14px;white-space:nowrap">{c}</div></div></div></div>')
 
-def build(code, tap):
+def build(code, mode):
+    if code is None:   # 網站首頁：標題和連結上面的選單都有了，圖上不放字卡。外框寬度、圖片比例、寬螢幕左曆右圖寫在 index.html 的 .cal 樣式
+        return f'''<div class="cal" style="overflow:hidden;border-radius:14px;background:#0f1a25;color:#fff;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+<div class="cal-pic" style="position:relative;overflow:hidden"><img src="images/cal/{IMG}" alt="{ALT}" style="position:absolute;top:0;left:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:{POS}"></div>
+<div style="position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none">{"".join(month(k, mode) for k in range(len(MONTHS)))}</div>
+</div>'''
     site, color = PLATFORM[code]
+    tap = mode == "anchor"
     bar = "scrollbar-width:none" if tap else "scrollbar-width:thin;scrollbar-color:#5d7288 #0f1a25"
     a = 'style="color:#fff"'
     # 左下角的字：靠下對齊，鴨答在連結後面加字時會往上長高，不會蓋到月曆
@@ -110,13 +132,20 @@ def build(code, tap):
             f'<div style="display:flex;flex-wrap:wrap;gap:0 10px;font-size:clamp(11.5px,1.8vw,14px);line-height:1.9;text-decoration:underline"><a href="https://kimmchii.net" {a}>官方網站</a><a href="https://www.threads.com/@kimmchii.obg" {a}>Threads</a><a href="https://discord.gg/2vAfyc8fkt" {a}>Discord</a></div></div>')
     return f'''<div style="max-width:640px;margin:0 auto;overflow:hidden;border-radius:14px;background:#0f1a25;color:#fff;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
 <div style="position:relative;overflow:hidden;aspect-ratio:{"3/2" if tap else "8/5"};width:100%"><img src="{BASE}{IMG}" alt="{ALT}" style="position:absolute;top:0;left:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:{POS}">{card}</div>
-<div style="position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;{bar}">{"".join(month(k, tap) for k in range(len(MONTHS)))}</div>
+<div style="position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;{bar}">{"".join(month(k, mode) for k in range(len(MONTHS)))}</div>
 </div>'''
 
-# (平台代號, 按鈕能不能點, 輸出檔名, 預覽檔名)
-for code, tap, out, view in [("C", True, "鴨答.html", "預覽.html"), ("M", False, "MYMI.html", "預覽-MYMI.html")]:
-    html = build(code, tap)
+# (平台代號, 月份怎麼切換, 輸出檔名, 預覽檔名)
+for code, mode, out, view in [("C", "anchor", "鴨答.html", "預覽.html"), ("M", "hint", "MYMI.html", "預覽-MYMI.html")]:
+    html = build(code, mode)
     (HERE / out).write_text(html, encoding="utf-8")
     (HERE / view).write_text(f'<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{PLATFORM[code][0]}創作者月曆預覽</title><body style="margin:0">'
         + html.replace(BASE, "../../images/cal/") + "</body></html>", encoding="utf-8")
     print(out, len(html), "字元")
+
+# 網站首頁：包成 JS，首頁用 <script src="calendar.js"> 讀進來，跟 characters.js 同一種做法
+html = build(None, "site")
+(HERE.parent.parent / "calendar.js").write_text(
+    "// 首頁「月曆」分頁的內容。由 鴨答HTML/創作者月曆/產生.py 產生，不要手改：改排程請改那支腳本的 MONTHS 再跑一次\n"
+    "window.CALENDAR_HTML = " + json.dumps(html, ensure_ascii=False) + ";\n", encoding="utf-8")
+print("calendar.js", len(html), "字元")
