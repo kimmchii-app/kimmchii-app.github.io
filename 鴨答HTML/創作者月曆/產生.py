@@ -1,6 +1,7 @@
-"""產生創作者頁的上圖下曆月曆，鴨答、MYMI、網站首頁各一份。改排程只要動 MONTHS，再跑一次：python 產生.py
-輸出：鴨答.html、MYMI.html（貼進平台用），預覽.html、預覽-MYMI.html（本機看，圖片改讀專案裡的檔案），
-網站根目錄的 calendar.js（首頁「公開與事件紀錄月曆」分頁讀這份）"""
+"""產生創作者頁的上圖下曆月曆，MYMI、網站首頁各一份。改排程只要動 MONTHS，再跑一次：python 產生.py
+輸出：MYMI.html（貼進平台用）、預覽-MYMI.html（本機看，圖片改讀專案裡的檔案），
+網站根目錄的 calendar.js（首頁「公開與事件紀錄月曆」分頁讀這份）
+鴨答 2026-12-17 起不再發角色卡，鴨答版停止產生；資料夾裡的 鴨答.html、預覽.html 是最後一版的存檔"""
 import calendar
 import json
 from pathlib import Path
@@ -17,7 +18,9 @@ SUN, SAT, SUB, LINE = "#ffa08c", "#8fc8ff", "#c3d0da", "rgba(255,255,255,.2)"
 
 FEST = "#ffe9a8"          # 節日和節氣的字，刻意避開三個平台的顏色
 # 平台顏色：角色公開的標籤用，ev 裡寫代號就好，多個平台寫在一起（例如 "LCM"）會切成多色
-PLATFORM = {"L": ("卿卿我我", "#ff9fc4"), "C": ("鴨答", "#f5b06c"), "M": ("MYMI", "#cdb4ff")}
+PLATFORM = {"L": ("卿卿我我", "#ff9fc4"), "C": ("鴨答", "#f5b06c"), "M": ("MYMI", "#cdb4ff"), "F": ("fuwa", "#f7c94f")}   # fuwa 是蜂蜜色
+# 已經不再發角色卡的平台：不會有新標籤，月曆上還有它的舊紀錄時才放進顏色說明，那個月份拿掉後就自動消失
+RETIRED = {"C"}
 
 # lunar：(這個月 1 號是農曆第幾天, 下個農曆月的 1 號落在幾號, 那個月的名字)
 # fest：節日／節氣，會蓋掉當天的農曆；off：放假日（數字變紅）；ev：角色公開 {公開日期: (角色名, 平台代號)}，公開了才加，不預告
@@ -117,10 +120,12 @@ def month(k, mode):
 
 def build(code, mode):
     if code is None:   # 網站首頁：標題和連結上面的選單都有了，圖上不放字卡。外框寬度和圖片比例寫在 index.html 的 .cal 樣式
-        # 圖片上方的平台顏色說明（只有網站版有，鴨答和 MYMI 版不放）；字色跟著首頁的咖啡色
-        legend = ('<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;max-width:640px;margin:0 auto 14px;font-size:14px;line-height:1.6">'
-                  + "".join(f'<span style="display:inline-flex;align-items:center;gap:7px"><span style="width:20px;height:12px;border-radius:4px;background:{c}"></span>{n}</span>'
-                            for n, c in PLATFORM.values()) + "</div>\n")
+        # 圖片上方的平台顏色說明（只有網站版有，鴨答和 MYMI 版不放）；字色跟著首頁的咖啡色。窄手機上間距和色塊跟著縮，四個平台才排得進一列
+        used = {c for mo in MONTHS for _, codes in mo["ev"].values() for c in codes}
+        shown = [PLATFORM[k] for k in PLATFORM if k not in RETIRED or k in used]
+        legend = ('<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(10px,3.2vw,18px);max-width:640px;margin:0 auto 14px;font-size:clamp(13px,3.8vw,14px);line-height:1.6">'
+                  + "".join(f'<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:clamp(16px,5vw,20px);height:12px;border-radius:4px;background:{c}"></span>{n}</span>'
+                            for n, c in shown) + "</div>\n")
         return legend + f'''<div class="cal" style="overflow:hidden;border-radius:14px;background:#0f1a25;color:#fff;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
 <div class="cal-pic" style="position:relative;overflow:hidden"><img src="images/cal/{IMG}" alt="{ALT}" style="position:absolute;top:0;left:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:{POS}"></div>
 <div style="position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none">{"".join(month(k, mode) for k in range(len(MONTHS)))}</div>
@@ -139,8 +144,8 @@ def build(code, mode):
 <div style="position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;{bar}">{"".join(month(k, mode) for k in range(len(MONTHS)))}</div>
 </div>'''
 
-# (平台代號, 月份怎麼切換, 輸出檔名, 預覽檔名)
-for code, mode, out, view in [("C", "anchor", "鴨答.html", "預覽.html"), ("M", "hint", "MYMI.html", "預覽-MYMI.html")]:
+# (平台代號, 月份怎麼切換, 輸出檔名, 預覽檔名)。鴨答版停止產生，要恢復就把 ("C", "anchor", "鴨答.html", "預覽.html") 加回來
+for code, mode, out, view in [("M", "hint", "MYMI.html", "預覽-MYMI.html")]:
     html = build(code, mode)
     (HERE / out).write_text(html, encoding="utf-8")
     (HERE / view).write_text(f'<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{PLATFORM[code][0]}創作者月曆預覽</title><body style="margin:0">'
