@@ -1,6 +1,6 @@
 """產生創作者頁的上圖下曆月曆，鴨答、MYMI、網站首頁各一份。改排程只要動 MONTHS，再跑一次：python 產生.py
 輸出：鴨答.html、MYMI.html（貼進平台用），預覽.html、預覽-MYMI.html（本機看，圖片改讀專案裡的檔案），
-網站根目錄的 calendar.js（首頁「月曆」分頁讀這份）"""
+網站根目錄的 calendar.js（首頁「公開與事件紀錄月曆」分頁讀這份）"""
 import calendar
 import json
 from pathlib import Path
@@ -116,8 +116,12 @@ def month(k, mode):
             f'<div style="{g}grid-template-rows:repeat({len(wks)},{row}px);padding-top:16px;margin-bottom:4px;align-items:end;justify-items:center;font-size:clamp(9.5px,1.5vw,12px);line-height:14px;white-space:nowrap">{c}</div></div></div></div>')
 
 def build(code, mode):
-    if code is None:   # 網站首頁：標題和連結上面的選單都有了，圖上不放字卡。外框寬度、圖片比例、寬螢幕左曆右圖寫在 index.html 的 .cal 樣式
-        return f'''<div class="cal" style="overflow:hidden;border-radius:14px;background:#0f1a25;color:#fff;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+    if code is None:   # 網站首頁：標題和連結上面的選單都有了，圖上不放字卡。外框寬度和圖片比例寫在 index.html 的 .cal 樣式
+        # 圖片上方的平台顏色說明（只有網站版有，鴨答和 MYMI 版不放）；字色跟著首頁的咖啡色
+        legend = ('<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;max-width:640px;margin:0 auto 14px;font-size:14px;line-height:1.6">'
+                  + "".join(f'<span style="display:inline-flex;align-items:center;gap:7px"><span style="width:20px;height:12px;border-radius:4px;background:{c}"></span>{n}</span>'
+                            for n, c in PLATFORM.values()) + "</div>\n")
+        return legend + f'''<div class="cal" style="overflow:hidden;border-radius:14px;background:#0f1a25;color:#fff;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
 <div class="cal-pic" style="position:relative;overflow:hidden"><img src="images/cal/{IMG}" alt="{ALT}" style="position:absolute;top:0;left:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:{POS}"></div>
 <div style="position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none">{"".join(month(k, mode) for k in range(len(MONTHS)))}</div>
 </div>'''
@@ -146,6 +150,6 @@ for code, mode, out, view in [("C", "anchor", "鴨答.html", "預覽.html"), ("M
 # 網站首頁：包成 JS，首頁用 <script src="calendar.js"> 讀進來，跟 characters.js 同一種做法
 html = build(None, "site")
 (HERE.parent.parent / "calendar.js").write_text(
-    "// 首頁「月曆」分頁的內容。由 鴨答HTML/創作者月曆/產生.py 產生，不要手改：改排程請改那支腳本的 MONTHS 再跑一次\n"
+    "// 首頁「公開與事件紀錄月曆」分頁的內容。由 鴨答HTML/創作者月曆/產生.py 產生，不要手改：改排程請改那支腳本的 MONTHS 再跑一次\n"
     "window.CALENDAR_HTML = " + json.dumps(html, ensure_ascii=False) + ";\n", encoding="utf-8")
 print("calendar.js", len(html), "字元")
