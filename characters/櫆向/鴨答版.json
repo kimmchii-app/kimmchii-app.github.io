@@ -1,10 +1,6 @@
 {
  "name": "櫆向",
  "notes": [],
- "widget": {
-  "html": "characters/櫆向/鴨答_小工具.html",
-  "states": "characters/櫆向/鴨答_小工具.json"
- },
  "sections": [
   {
    "title": "角色設定",

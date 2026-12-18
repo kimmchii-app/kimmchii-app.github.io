@@ -657,9 +657,6 @@
   .copy-keys .btn { padding: 2px 10px; font-size: 12.5px; }
   .copy-notes { margin: 0; padding-left: 1.5em; font-size: 14px; }
   .copy-notes li + li { margin-top: 10px; }
-  /* 鴨答小工具的預覽：畫在 shadow DOM 裡，網站的樣式不會滲進去 */
-  .copy-preview { margin-bottom: 8px; }
-  .copy-preview + .copybox-hint { margin-bottom: 10px; text-align: center; }
   /* 可視故事：沿用鴨答版燈箱，內文放大、行距拉開，方便閱讀長文 */
   .story-text { padding: 4px 2px 8px; font-family: var(--serif); font-size: 16px; line-height: 2; color: var(--secondary-deep); }
   .story-text p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
@@ -1132,7 +1129,7 @@
   </div>
 </footer>
 
-<!-- 鴨答版燈箱：內容由 characters.js 的 caveduck 檔案產生 -->
+<!-- 自由欄位後台燈箱（鴨答、MYMI 共用）：內容由 characters.js 的 caveduck 檔案產生 -->
 <!-- 菜園廣播的功能介紹：VIBE程式那張卡片點下去，整塊搬進燈箱。
      只列一般成員用得到的指令，管理功能不放上來 -->
 <template id="bot-guide">
@@ -1884,14 +1881,8 @@
   }
 
   // 一段內容：上面是文字框，下面左邊標題、右邊複製鈕；關鍵字書多一排可單獨複製的關鍵字
-  // 有 preview（一段 HTML）的項目，文字框上面先畫出預覽
-  function copyItem({ title, text, keys, preview }) {
+  function copyItem({ title, text, keys }) {
     const item = makeEl('article', 'copy-item');
-    if (preview) {
-      const view = makeEl('div', 'copy-preview');
-      view.attachShadow({ mode: 'open' }).innerHTML = preview;
-      item.append(view, makeEl('p', 'copybox-hint', '預覽，欄位填的是各狀態值的輸出範例。'));
-    }
     const box = makeEl('pre', 'copy-text', text);
     box.tabIndex = 0;
     const foot = makeEl('div', 'copy-foot');
@@ -1991,35 +1982,7 @@
     }
   }
 
-  // 鴨答版內容檔有 widget 就多一個「小工具」分頁：最前面是小工具的 HTML 和預覽，後面接各個狀態值的指示事項
-  //   widget.html   小工具 HTML 檔的路徑，裡面的 {{名稱}} 是鴨答會代入的狀態值
-  //   widget.states 狀態值設定檔的路徑；標題跟 {{名稱}} 相同的項目才會列出來，內文是要貼進鴨答的指示事項
-  async function loadCaveduck(res) {
-    const card = await res.json();
-    if (!card.widget) return card;
-    const [htmlRes, statesRes] = await Promise.all([fetch(card.widget.html), fetch(card.widget.states)]);
-    if (!htmlRes.ok || !statesRes.ok) throw new Error('widget');
-    const html = (await htmlRes.text()).trim();
-    const names = new Set([...html.matchAll(/\{\{(.+?)\}\}/g)].map(match => match[1]));
-    const states = (await statesRes.json()).sections.flatMap(section => section.items).filter(item => names.has(item.title));
-    // 預覽的欄位內容：拿指示事項最後的「輸出範例」來填，沒寫範例就顯示狀態值的名稱
-    const sample = name => {
-      const state = states.find(item => item.title === name);
-      const text = ((state && state.text.split('輸出範例：')[1]) || name).trim();
-      return text.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]);
-    };
-    card.sections.push({
-      title: '小工具',
-      hint: `先在鴨答的創作者小工具新增 ${states.length} 個狀態值並貼上指示事項，再把小工具內容貼進去。點狀態值的名稱可以單獨複製。`,
-      items: [
-        { title: '小工具內容', text: html, preview: html.replace(/\{\{(.+?)\}\}/g, (_, name) => sample(name)) },
-        ...states.map(state => ({ title: `狀態值：${state.title}`, text: state.text, keys: [state.title] })),
-      ],
-    });
-    return card;
-  }
-
-  const openCaveduck = c => openCopybox(c.name + '｜鴨答版', c.caveduck, loadCaveduck, fillCopybox);
+  const openCaveduck = c => openCopybox(c.name + '｜自由欄位後台', c.caveduck, res => res.json(), fillCopybox);
   const openBackend = c => openCopybox(c.name + '｜卿卿我我後台版', c.backend, res => res.json(), fillCopybox);
   const openMymi = c => openCopybox(c.name + '｜MYMI 版', c.mymi, res => res.json(), fillCopybox);
   const openStory = (c, story) => openCopybox(`${c.name}｜${story.title}`, story.file, res => res.text(),
@@ -2437,7 +2400,7 @@
     box.classList.toggle('empty', !box.children.length);
   }
 
-  // 後台資訊：JSON 卡一鍵下載；鴨答版、卿卿我我後台版、MYMI 版開燈箱，讓使用者逐欄複製
+  // 後台資訊：JSON 卡一鍵下載；自由欄位後台（鴨答、MYMI 共用，內容檔是 caveduck 欄位）、卿卿我我後台版、MYMI 版開燈箱，讓使用者逐欄複製
   function setDownloads(c) {
     const box = document.getElementById('detail-downloads');
     box.replaceChildren();
@@ -2446,7 +2409,7 @@
       a.download = c.name + '.json';
       box.append(a);
     }
-    if (c.caveduck) box.append(dialogButton('i-copy', '鴨答版', () => openCaveduck(c)));
+    if (c.caveduck) box.append(dialogButton('i-copy', '自由欄位後台', () => openCaveduck(c)));
     if (c.backend) box.append(dialogButton('i-copy', '卿卿我我後台版', () => openBackend(c)));
     if (c.mymi) box.append(dialogButton('i-copy', 'MYMI 版', () => openMymi(c)));
     if (!box.children.length) box.textContent = '尚未提供';
