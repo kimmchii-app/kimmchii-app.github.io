@@ -23,12 +23,13 @@ PLATFORM = {"L": ("卿卿我我", "#ff9fc4"), "C": ("鴨答", "#f5b06c"), "M": (
 RETIRED = {"C"}
 
 # lunar：(這個月 1 號是農曆第幾天, 下個農曆月的 1 號落在幾號, 那個月的名字)
-# fest：節日／節氣，會蓋掉當天的農曆；off：放假日（數字變紅）；ev：角色公開 {公開日期: (角色名, 平台代號)}，公開了才加，不預告
+# fest：節日／節氣，會蓋掉當天的農曆；off：放假日（數字變紅）；ev：角色公開 {公開日期: (角色名, 平台代號)}，公開了才加，不預告；
+# 同一天公開兩個角色就寫成清單 [(角色名, 代號), (角色名, 代號)]，標籤上下疊，那天的農曆／節日字讓出來不顯示
 # bg：月曆底色；hot：左右按鈕的顏色
 MONTHS = [
  dict(y=2026, m=12, bg="#14293f", hot="#f5b06c",
       lunar=(23, 9, "冬月"), fest={7:"大雪",14:"擁抱情人節",22:"冬至",24:"平安夜",25:"聖誕節",31:"跨年夜"}, off=[25],
-      ev={7:("尚川","LCM"), 11:("櫆向","M"), 12:("櫆向","C"), 13:("分手擂台","L"), 18:("更衣室","M")}),
+      ev={7:("尚川","LCM"), 11:("櫆向","M"), 12:("櫆向","C"), 13:("分手擂台","L"), 18:[("更衣室","M"), ("言鐶舂","M")]}),
  dict(y=2027, m=1, bg="#33241d", hot="#ffd98a",
       lunar=(24, 8, "臘月"), fest={1:"元旦",6:"小寒",14:"日記情人節",15:"臘八節",20:"大寒",21:"擁抱日",23:"尾牙"}, off=[1], ev={}),
  dict(y=2027, m=2, bg="#421d2e", hot="#ffb3bd",
@@ -41,6 +42,11 @@ def fill(codes):
     if len(cs) == 1: return cs[0]
     n = len(cs)
     return "linear-gradient(90deg," + ",".join(f"{c} {100*i//n}% {100*(i+1)//n}%" for i, c in enumerate(cs)) + ")"
+
+def events(mo, d):
+    """這一天公開的角色，一律回傳清單：沒有是 []，一個是 [(角色名, 代號)]"""
+    v = mo["ev"].get(d)
+    return [] if v is None else v if isinstance(v, list) else [v]
 
 def lunar(mo, d):
     start, nd, name = mo["lunar"]
@@ -74,7 +80,9 @@ def month(k, mode):
     mo = MONTHS[k]
     g = "grid-area:1/1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));"
     wks = calendar.Calendar(6).monthdayscalendar(mo["y"], mo["m"])
-    row = (60, 50)[len(wks) == 6] if mode == "hint" else (62, 54)[len(wks) == 6]   # 六週的月份壓低，各月總高才接近；MYMI 版整體再矮一點
+    # 六週的月份壓低，各月總高才接近；MYMI 版整體再矮一點。有一天疊兩個標籤時不壓低，不然標籤會蓋到日期數字
+    low = len(wks) == 6 and not any(len(events(mo, d)) > 1 for d in mo["ev"])
+    row = (60, 50)[low] if mode == "hint" else (62, 54)[low]
     lead, days = wks[0].index(1), calendar.monthrange(mo["y"], mo["m"])[1]
     a = b = c = ""
     for d in range(1, days + 1):
@@ -83,17 +91,23 @@ def month(k, mode):
         col = SUN if i == 0 or d in mo["off"] else SAT if i == 6 else ""
         sa = ";".join(st + ([f"color:{col}"] if col else []))
         a += f'<div style="{sa}">{d}</div>' if sa else f"<div>{d}</div>"
+        evs = events(mo, d)
         f = mo["fest"].get(d)
         sb = ";".join(st + ([f'color:{SUN if d in mo["off"] else FEST}'] if f else []))
-        t = f or lunar(mo, d)
+        t = "" if len(evs) > 1 else f or lunar(mo, d)   # 兩個標籤要疊兩層，農曆那行的位置讓給標籤
         b += f'<div style="{sb}">{t}</div>' if sb else f"<div>{t}</div>"
         at = f"grid-area:{w+1}/{i+1};border-radius:4px;"
-        if d in mo["ev"]:
-            name, codes = mo["ev"][d]
+        tags = []
+        for name, codes in evs:
             pad = {1: "17px", 2: "13px", 3: "8px"}.get(len(name), "clamp(1px,1vw,10px)")   # 短名字用內距撐寬，MYMI 會拿掉 min-width
             if mode == "site":   # 首頁的月曆比較窄：內距的 % 照格子寬度算，扣掉字寬後最多用到這麼寬，相鄰兩天的標籤至少隔 3px
                 pad = f"max(1px,min({pad},(100% - {len(name)}em - 3px)/2))"
-            c += f'<div style="{at}background:{fill(codes)};color:#1b2530;padding:0 {pad}">{name}</div>'
+            tags.append((f"background:{fill(codes)};color:#1b2530;padding:0 {pad}", name))
+        if len(tags) == 1:
+            c += f'<div style="{at}{tags[0][0]}">{tags[0][1]}</div>'
+        elif tags:   # 外框撐滿整格，內距的 % 才會照格子寬度算
+            c += (f'<div style="grid-area:{w+1}/{i+1};justify-self:stretch;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:13px">'
+                  + "".join(f'<div style="border-radius:4px;{s}">{n}</div>' for s, n in tags) + "</div>")
     rows = f"grid-auto-rows:{row}px;"
     prev = MONTHS[k - 1] if k else None
     nxt = MONTHS[k + 1] if k + 1 < len(MONTHS) else None
@@ -121,7 +135,7 @@ def month(k, mode):
 def build(code, mode):
     if code is None:   # 網站首頁：標題和連結上面的選單都有了，圖上不放字卡。外框寬度和圖片比例寫在 index.html 的 .cal 樣式
         # 圖片上方的平台顏色說明（只有網站版有，鴨答和 MYMI 版不放）；字色跟著首頁的咖啡色。窄手機上間距和色塊跟著縮，四個平台才排得進一列
-        used = {c for mo in MONTHS for _, codes in mo["ev"].values() for c in codes}
+        used = {c for mo in MONTHS for d in mo["ev"] for _, codes in events(mo, d) for c in codes}
         shown = [PLATFORM[k] for k in PLATFORM if k not in RETIRED or k in used]
         legend = ('<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(10px,3.2vw,18px);max-width:640px;margin:0 auto 14px;font-size:clamp(13px,3.8vw,14px);line-height:1.6">'
                   + "".join(f'<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:clamp(16px,5vw,20px);height:12px;border-radius:4px;background:{c}"></span>{n}</span>'
