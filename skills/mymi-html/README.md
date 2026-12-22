@@ -77,7 +77,7 @@ python scripts/check_html.py 檔案.html
 ## 注意
 
 - 支援狀況是 2026 年 12 月在詳細說明欄位的預覽裡測出來的。發布後的頁面跟預覽有沒有差別，還沒確認；MYMI 改版後結果也可能不同。
-- 創作者頁的自我介紹也吃 HTML，2026 年 12 月用 iPhone 測過。那裡的 `min-width` 沒有作用，`<img>` 的 `height:100%` 也會失效，替代寫法在 `references/support.md`。
+- 創作者頁的自我介紹也吃 HTML，2026 年 12 月用 iPhone 測過。那裡的上限只有 10,000 字元，`min-width` 沒有作用，`<img>` 的 `height:100%` 也會失效，替代寫法和省字數的做法在 `references/support.md`。
 - 官方只說可以混用一般文字、Markdown、HTML，以及不安全的程式碼會被過濾，沒有公布標籤白名單，細節都是靠實測補的。
 - 標成「未測」的寫法，例如 `<img srcset>`、`word-break`，要用之前先做測試卡貼進預覽確認。
 - 卿卿我我、鴨答、MYMI 三邊的規則不同，同一份 HTML 不能互貼。卿卿我我請用 [loveydovey-html](../loveydovey-html)。

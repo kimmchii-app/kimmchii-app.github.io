@@ -3,6 +3,7 @@
 網站根目錄的 calendar.js（首頁「公開與事件紀錄月曆」分頁讀這份）
 鴨答 2026-12-17 起不再發角色卡，鴨答版停止產生；資料夾裡的 鴨答.html、預覽.html 是最後一版的存檔"""
 import calendar
+import datetime
 import json
 from pathlib import Path
 
@@ -17,6 +18,10 @@ JUMP = "max(70px,calc(100vh - 398px))"
 SUN, SAT, SUB, LINE = "#ffa08c", "#8fc8ff", "#c3d0da", "rgba(255,255,255,.2)"
 
 FEST = "#ffe9a8"          # 節日和節氣的字，刻意避開三個平台的顏色
+# MYMI 創作者頁上限 10,000 字，樣式能共用就共用：會繼承的字色、字級、行高、置中、不換行寫在月份外面那層一次就好，
+# 各月份、各格只寫跟這裡不一樣的地方
+SHARED = f"color:{SUB};font-size:11px;line-height:18px;white-space:nowrap;text-align:center"
+COL7 = "repeat(7,minmax(0,1fr))"
 # 平台顏色：角色公開的標籤用，ev 裡寫代號就好，多個平台寫在一起（例如 "LCM"）會切成多色
 PLATFORM = {"L": ("卿卿我我", "#ff9fc4"), "C": ("鴨答", "#f5b06c"), "M": ("MYMI", "#cdb4ff"), "F": ("fuwa", "#f7c94f")}   # fuwa 是蜂蜜色
 # 已經不再發角色卡的平台：不會有新標籤，月曆上還有它的舊紀錄時才放進顏色說明，那個月份拿掉後就自動消失
@@ -57,7 +62,7 @@ def button(sign, to, hot):
     """鴨答會在連結後面自動加字，外層固定大小＋overflow:hidden，按鈕才不會被撐開"""
     box = "width:36px;height:36px;border-radius:50%;overflow:hidden;font:28px/31px Arial,sans-serif;text-align:center;"
     if not to:
-        return f'<div style="{box}opacity:.25">{sign}</div>'
+        return f'<div style="{box}color:#fff;opacity:.25">{sign}</div>'
     name = f'{"上" if sign == "‹" else "下"}個月，{to["m"]} 月'
     return (f'<div style="{box}background:{hot}">'
             f'<a href="#user-content-m{to["m"]}" aria-label="{name}" style="display:block;height:36px;color:#1b2530;text-decoration:none">{sign}</a></div>')
@@ -66,19 +71,21 @@ def site_button(sign, to, i, hot):
     """網站版用真的按鈕，首頁的 JS 接手捲動；網址的 # 留給分頁用，不能拿來跳月份"""
     box = "box-sizing:border-box;width:36px;height:36px;border-radius:50%;padding:0 0 4px;border:0;font:28px/1 Arial,sans-serif;"
     if not to:
-        return f'<div style="{box}line-height:31px;opacity:.25">{sign}</div>'
+        return f'<div style="{box}line-height:31px;color:#fff;opacity:.25">{sign}</div>'
     name = f'{"上" if sign == "‹" else "下"}個月，{to["m"]} 月'
     return f'<button type="button" data-cal="{i}" aria-label="{name}" style="{box}background:{hot};color:#1b2530;cursor:pointer">{sign}</button>'
 
 def slide_hint(to, left):
     """MYMI 會擋頁內連結，按鈕點了不會動，所以只提示可以滑"""
-    t = "" if not to else f'‹ 滑到 {to["m"]} 月' if left else f'滑到 {to["m"]} 月 ›'
-    return f'<div style="flex:1 1 0;font-size:11px;line-height:30px;color:{SUB};text-align:{"left" if left else "right"}">{t}</div>'
+    if not to:
+        return '<div style="flex:1"></div>'
+    t = f'‹ 滑到 {to["m"]} 月' if left else f'滑到 {to["m"]} 月 ›'
+    return f'<div style="flex:1;text-align:{"left" if left else "right"}">{t}</div>'
 
-def month(k, mode):
+def month(ms, k, mode):
     """mode：anchor＝鴨答（錨點按鈕）、hint＝MYMI（只提示可以滑）、site＝網站首頁（JS 按鈕）"""
-    mo = MONTHS[k]
-    g = "grid-area:1/1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));"
+    mo = ms[k]   # ms：這一版要放的月份，前後月的提示和按鈕只看這幾個月
+    g = "grid-area:1/1;display:grid;"   # 四層疊在同一格：星期、日期、農曆、標籤
     wks = calendar.Calendar(6).monthdayscalendar(mo["y"], mo["m"])
     # 六週的月份壓低，各月總高才接近；MYMI 版整體再矮一點。有一天疊兩個標籤時不壓低，不然標籤會蓋到日期數字
     low = len(wks) == 6 and not any(len(events(mo, d)) > 1 for d in mo["ev"])
@@ -90,7 +97,7 @@ def month(k, mode):
         st = [f"grid-column:{lead+1}"] if d == 1 and lead else []
         col = SUN if i == 0 or d in mo["off"] else SAT if i == 6 else ""
         sa = ";".join(st + ([f"color:{col}"] if col else []))
-        a += f'<div style="{sa}">{d}</div>' if sa else f"<div>{d}</div>"
+        a += f'<i style="{sa}">{d}</i>' if sa else f"<i>{d}</i>"   # 日期那層本來就是斜體，用 <i> 比 <div> 短
         evs = events(mo, d)
         f = mo["fest"].get(d)
         sb = ";".join(st + ([f'color:{SUN if d in mo["off"] else FEST}'] if f else []))
@@ -102,15 +109,15 @@ def month(k, mode):
             pad = {1: "17px", 2: "13px", 3: "8px"}.get(len(name), "clamp(1px,1vw,10px)")   # 短名字用內距撐寬，MYMI 會拿掉 min-width
             if mode == "site":   # 首頁的月曆比較窄：內距的 % 照格子寬度算，扣掉字寬後最多用到這麼寬，相鄰兩天的標籤至少隔 3px
                 pad = f"max(1px,min({pad},(100% - {len(name)}em - 3px)/2))"
-            tags.append((f"background:{fill(codes)};color:#1b2530;padding:0 {pad}", name))
+            tags.append((f"background:{fill(codes)};padding:0 {pad}", name))
         if len(tags) == 1:
             c += f'<div style="{at}{tags[0][0]}">{tags[0][1]}</div>'
         elif tags:   # 外框撐滿整格，內距的 % 才會照格子寬度算
             c += (f'<div style="grid-area:{w+1}/{i+1};justify-self:stretch;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:13px">'
                   + "".join(f'<div style="border-radius:4px;{s}">{n}</div>' for s, n in tags) + "</div>")
-    rows = f"grid-auto-rows:{row}px;"
-    prev = MONTHS[k - 1] if k else None
-    nxt = MONTHS[k + 1] if k + 1 < len(MONTHS) else None
+    rows = f"grid:auto-flow {row}px/{COL7};"
+    prev = ms[k - 1] if k else None
+    nxt = ms[k + 1] if k + 1 < len(ms) else None
     # 錨點放兩層：平台會把 id 加上 user-content- 前綴時，外層剛好對得上；不加前綴時對到內層
     ident, jump, target = "", "", ""
     left, right = slide_hint(prev, True), slide_hint(nxt, False)
@@ -121,18 +128,19 @@ def month(k, mode):
     elif mode == "site":
         ident = f'data-ym="{mo["y"]}-{mo["m"]}" '
         left, right = site_button("‹", prev, k - 1, mo["hot"]), site_button("›", nxt, k + 1, mo["hot"])
-    return (f'<div {ident}style="position:relative;flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;{jump}'
+    # 字色、字級、置中、不換行從 SHARED 繼承；MYMI 版左右是滑動提示，各自撐開，不用 space-between
+    spread = "" if mode == "hint" else "justify-content:space-between;"
+    return (f'<div {ident}style="{"position:relative;" if target else ""}flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;{jump}'
             f'padding:8px 12px 2px;background:{mo["bg"]}">{target}'
-            f'<div style="box-sizing:border-box;position:relative;max-width:1000px;margin:0 auto;text-align:center">'
-            f'<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:2px">{left}'
-            f'<div style="font:600 23px/1.2 {N2}">{mo["m"]} 月 <span style="font:italic 16px {N1};color:{SUB}">{mo["y"]}</span></div>{right}</div>'
+            f'<div style="display:flex;{spread}align-items:center;padding-bottom:2px;line-height:30px">{left}'
+            f'<div style="font:600 23px/1.2 {N2};color:#fff">{mo["m"]} 月 <span style="font:italic 16px {N1};color:{SUB}">{mo["y"]}</span></div>{right}</div>'
             f'<div style="display:grid;background:repeating-linear-gradient({LINE} 0 1px,transparent 1px {row}px) 0 20px no-repeat">'
-            f'<div style="{g}font-size:11px;line-height:18px;height:20px;color:{SUB}">' + "".join(f"<div>{x}</div>" for x in "日一二三四五六") + "</div>"
-            f'<div style="{g}{rows}padding-top:25px;margin-bottom:-5px;font:italic 17px/17px {N1}">{a}</div>'
-            f'<div style="{g}{rows}padding-top:43px;margin-bottom:-23px;font-size:clamp(9px,max(1.5vw,min(2.8vw,10px)),12px);line-height:12px;white-space:nowrap;color:{SUB}">{b}</div>'
-            f'<div style="{g}grid-template-rows:repeat({len(wks)},{row}px);padding-top:16px;margin-bottom:4px;align-items:end;justify-items:center;font-size:clamp(9.5px,1.5vw,12px);line-height:14px;white-space:nowrap">{c}</div></div></div></div>')
+            f'<div style="{g}grid:auto/{COL7};height:20px">' + "".join(f"<div>{x}</div>" for x in "日一二三四五六") + "</div>"
+            f'<div style="{g}{rows}padding-top:25px;margin-bottom:-5px;font:italic 17px/17px {N1};color:#fff">{a}</div>'
+            f'<div style="{g}{rows}padding-top:43px;margin-bottom:-23px;font-size:clamp(9px,max(1.5vw,min(2.8vw,10px)),12px);line-height:12px">{b}</div>'
+            f'<div style="{g}grid:repeat({len(wks)},{row}px)/{COL7};padding-top:16px;margin-bottom:4px;align-items:end;justify-items:center;font-size:clamp(9.5px,1.5vw,12px);line-height:14px;color:#1b2530">{c}</div></div></div>')
 
-def build(code, mode):
+def build(code, mode, ms=MONTHS):
     if code is None:   # 網站首頁：標題和連結上面的選單都有了，圖上不放字卡。外框寬度和圖片比例寫在 index.html 的 .cal 樣式
         # 圖片上方的平台顏色說明（只有網站版有，鴨答和 MYMI 版不放）；字色跟著首頁的咖啡色。窄手機上間距和色塊跟著縮，四個平台才排得進一列
         used = {c for mo in MONTHS for d in mo["ev"] for _, codes in events(mo, d) for c in codes}
@@ -142,7 +150,7 @@ def build(code, mode):
                             for n, c in shown) + "</div>\n")
         return legend + f'''<div class="cal" style="overflow:hidden;border-radius:14px;background:#0f1a25;color:#fff;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
 <div class="cal-pic" style="position:relative;overflow:hidden"><img src="images/cal/{IMG}" alt="{ALT}" style="position:absolute;top:0;left:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:{POS}"></div>
-<div style="position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none">{"".join(month(k, mode) for k in range(len(MONTHS)))}</div>
+<div style="position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;{SHARED}">{"".join(month(ms, k, mode) for k in range(len(ms)))}</div>
 </div>'''
     site, color = PLATFORM[code]
     tap = mode == "anchor"
@@ -155,12 +163,19 @@ def build(code, mode):
             f'<div style="display:flex;flex-wrap:wrap;gap:0 10px;font-size:clamp(11.5px,1.8vw,14px);line-height:1.9;text-decoration:underline"><a href="https://kimmchii.net" {a}>官方網站</a><a href="https://www.threads.com/@kimmchii.obg" {a}>Threads</a><a href="https://discord.gg/2vAfyc8fkt" {a}>Discord</a></div></div>')
     return f'''<div style="max-width:640px;margin:0 auto;overflow:hidden;border-radius:14px;background:#0f1a25;color:#fff;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
 <div style="position:relative;overflow:hidden;aspect-ratio:{"3/2" if tap else "8/5"};width:100%"><img src="{BASE}{IMG}" alt="{ALT}" style="position:absolute;top:0;left:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:{POS}">{card}</div>
-<div style="position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;{bar}">{"".join(month(k, mode) for k in range(len(MONTHS)))}</div>
+<div style="position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;{bar};{SHARED}">{"".join(month(ms, k, mode) for k in range(len(ms)))}</div>
 </div>'''
 
 # (平台代號, 月份怎麼切換, 輸出檔名, 預覽檔名)。鴨答版停止產生，要恢復就把 ("C", "anchor", "鴨答.html", "預覽.html") 加回來
+def upcoming(n):
+    """從這個月起算的 n 個月；排程裡已經沒有這個月以後的月份，就放最後 n 個月"""
+    now = datetime.date.today()
+    start = next((i for i, mo in enumerate(MONTHS) if (mo["y"], mo["m"]) >= (now.year, now.month)), max(len(MONTHS) - n, 0))
+    return MONTHS[start:start + n]
+
+# MYMI 創作者頁上限 10,000 字，三個月放不下：只放這個月和下個月，過去的月份留在首頁。日期過了要重跑一次才會換月
 for code, mode, out, view in [("M", "hint", "MYMI.html", "預覽-MYMI.html")]:
-    html = build(code, mode)
+    html = build(code, mode, upcoming(2))
     (HERE / out).write_text(html, encoding="utf-8")
     (HERE / view).write_text(f'<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{PLATFORM[code][0]}創作者月曆預覽</title><body style="margin:0">'
         + html.replace(BASE, "../../images/cal/") + "</body></html>", encoding="utf-8")

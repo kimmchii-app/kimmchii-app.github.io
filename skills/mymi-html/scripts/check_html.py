@@ -16,6 +16,7 @@ import sys
 
 LIMIT = 100000
 WARN_AT = 90000
+CREATOR_LIMIT = 10000   # 創作者頁（自我介紹）的上限，詳細說明欄位是 LIMIT
 
 # 實測會被 MYMI 拿掉的標籤。被拿掉時裡面的文字還會留下來黏成一段，所以算錯誤。
 BROKEN_TAGS = [
@@ -122,6 +123,9 @@ def check(path):
     if WARN_AT < n <= LIMIT:
         warnings.append(u"字數 %s，離 %s 上限不遠了，再加內容前先精簡"
                         % (format(n, ","), format(LIMIT, ",")))
+    if CREATOR_LIMIT < n <= LIMIT:
+        warnings.append(u"字數 %s：貼在創作者頁（自我介紹）會超過 %s 字元上限；詳細說明欄位不受影響"
+                        % (format(n, ","), format(CREATOR_LIMIT, ",")))
     for tag in ("!doctype", "html", "head", "body"):
         if re.search(r"<%s\b" % re.escape(tag), text, re.I):
             warnings.append(u"有 <%s>：貼得進去但不會解鎖任何東西，從外層 <div> 開始貼就好" % tag)
