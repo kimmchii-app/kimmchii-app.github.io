@@ -84,13 +84,19 @@
   .divider::after  { background: linear-gradient(90deg, var(--gold), transparent); }
   .divider .icon { width: 20px; height: 20px; stroke-width: 1.5; }
 
-  /* 標題列 */
-  header { padding: 56px 0 28px; text-align: center; }
+  /* 標題列：白菜星球在上、站名在下 */
+  header { --title-size: clamp(40px, 7vw, 60px); padding: 40px 0 28px; text-align: center; }
+  header .logo-mark {
+    display: block;
+    width: calc(var(--title-size) * 2.2);
+    height: auto;
+    margin: 0 auto 6px;
+  }
   header h1 {
     margin: 0;
     font-family: var(--serif);
     font-weight: 700;
-    font-size: clamp(40px, 7vw, 60px);
+    font-size: var(--title-size);
     line-height: 1.2;
     letter-spacing: .2em;
     padding-left: .2em; /* 抵銷最後一個字後面的字距，讓標題真的置中 */
@@ -947,7 +953,7 @@
 
   /* 手機 */
   @media (max-width: 640px) {
-    header { padding: 40px 0 22px; }
+    header { padding: 28px 0 22px; }
     #calendar { margin: -10px -10px 0; } /* 月曆格子窄，吃掉一點面板內距 */
     .stage { min-height: 360px; padding: 22px 16px; border-radius: 18px; }
     .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -1003,6 +1009,46 @@
 
 <header>
   <div class="wrap">
+    <!-- 白菜星球（原檔在 logo/白菜星球.svg，id 加了 logo- 前綴避免跟頁面撞名） -->
+    <svg class="logo-mark" viewBox="5 12 118 94.2" width="132" height="105" aria-hidden="true">
+      <defs>
+        <linearGradient id="logo-ring" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8a6420"/>
+          <stop offset=".45" stop-color="#e2c272"/>
+          <stop offset="1" stop-color="#b08a3a"/>
+        </linearGradient>
+        <linearGradient id="logo-leafy" x1="0" y1="30" x2="0" y2="88" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#a6d585"/>
+          <stop offset=".55" stop-color="#5a9c5f"/>
+          <stop offset="1" stop-color="#3f7d50"/>
+        </linearGradient>
+        <linearGradient id="logo-stalk" x1="0" y1="60" x2="0" y2="102" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fbf6e4"/>
+          <stop offset="1" stop-color="#e8ddb6"/>
+        </linearGradient>
+        <clipPath id="logo-ball"><circle cx="64" cy="66" r="36"/></clipPath>
+        <mask id="logo-gap">
+          <rect width="128" height="128" fill="#fff"/>
+          <path transform="rotate(-20 64 66)" d="M6 66A58 15 0 0 0 122 66" fill="none" stroke="#000" stroke-width="10"/>
+        </mask>
+      </defs>
+      <path transform="rotate(-20 64 66)" d="M6 66A58 15 0 0 1 122 66" fill="none" stroke="#a8843a" stroke-width="4.5" stroke-linecap="round"/>
+      <g mask="url(#logo-gap)">
+        <g clip-path="url(#logo-ball)">
+          <rect x="28" y="30" width="72" height="72" fill="url(#logo-stalk)"/>
+          <path d="M20 20H108V58Q92 62 83.5 84Q78 66 73 64Q66 68 64 88Q62 68 55 64Q50 66 44.5 84Q36 62 20 58Z" fill="url(#logo-leafy)"/>
+          <path d="M64 62Q60 56 55 52M64 62Q68 56 73 52M44 62Q38 56 33 54M84 62Q90 56 95 54" fill="none" stroke="#c4e3a8" stroke-width="1.3" stroke-linecap="round"/>
+          <path fill="#fffdf3" d="M59.5 104C60.5 80 62.6 58 63.4 47H64.6C65.4 58 67.5 80 68.5 104ZM75.5 103Q82.5 78 83.4 53H84.6Q89.5 78 84.5 102ZM52.5 103Q45.5 78 44.6 53H43.4Q38.5 78 43.5 102Z"/>
+        </g>
+        <path d="M38 52A30 30 0 0 1 52 38" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+      </g>
+      <path transform="rotate(-20 64 66)" d="M6 66A58 15 0 0 0 122 66" fill="none" stroke="url(#logo-ring)" stroke-width="4.5" stroke-linecap="round"/>
+      <g fill="#c9a24a">
+        <path d="M104 14Q104 24 114 24Q104 24 104 34Q104 24 94 24Q104 24 104 14Z"/>
+        <path d="M22 22Q22 27 27 27Q22 27 22 32Q22 27 17 27Q22 27 22 22Z"/>
+        <circle cx="112" cy="102" r="2.2"/>
+      </g>
+    </svg>
     <h1>菜園宇宙</h1>
     <div class="divider" aria-hidden="true"><svg class="icon"><use href="#i-sprout"/></svg></div>
     <p>菜菜子的角色卡總整理</p>
