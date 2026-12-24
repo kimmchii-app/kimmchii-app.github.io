@@ -11,7 +11,7 @@ function CharacterStatus({ location = "洋館二樓起居室", time = "11/03 21:
   const kuiAct = clean(kuiAction, "無動作");
   const inner = clean(thought, "（沉默不語）");
 
-  const hourMatch = timeText.match(/(\d{1,2}):\d{2}/);
+  const hourMatch = timeText.match(/(\d{1,2})\s*[:：]\s*\d{2}/);
   const hour = hourMatch ? Number(hourMatch[1]) : 21;
   const isNight = hour >= 19 || hour < 6;
   const isDusk = hour >= 17 && hour < 19;
@@ -28,8 +28,8 @@ function CharacterStatus({ location = "洋館二樓起居室", time = "11/03 21:
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[380px] rounded-[50%_50%_10px_10px/84px_84px_10px_10px] border border-[rgba(201,166,107,0.7)] bg-[#1F130C] p-[5px] font-['Noto_Serif_TC','Songti_TC','PMingLiU',serif] text-sm font-medium text-[#EFE4DC] shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
-      <div className={`overflow-hidden rounded-[50%_50%_6px_6px/79px_79px_6px_6px] border border-[rgba(201,166,107,0.3)] transition-colors duration-300 ${windowTone}`}>
+    <div className="mx-auto w-full max-w-[380px] rounded-[50%_50%_10px_10px/84px_84px_10px_10px] border border-[rgba(201,166,107,0.7)] bg-[#1F130C] p-[5px] font-['Noto_Serif_TC','Songti_TC','Hiragino_Mincho_ProN','PMingLiU',serif] text-sm font-medium text-[#EFE4DC] shadow-[0_6px_18px_rgba(0,0,0,0.65)]">
+      <div className={`overflow-hidden rounded-[50%_50%_6px_6px/79px_79px_6px_6px] border border-[rgba(201,166,107,0.3)] ${windowTone}`}>
         <div aria-hidden="true" className="relative h-[56px] overflow-hidden border-b border-[rgba(201,166,107,0.4)]">
           {spokes.map((angle) => (
             <span key={angle} className={`absolute bottom-0 left-1/2 h-px w-[240px] origin-left bg-[rgba(201,166,107,0.3)] ${angle}`} />
@@ -44,7 +44,7 @@ function CharacterStatus({ location = "洋館二樓起居室", time = "11/03 21:
             <span
               aria-hidden="true"
               className={isNight || isDusk
-                ? "h-1.5 w-1.5 rounded-full bg-[#F1CF7D] shadow-[0_0_6px_#F1CF7D] animate-pulse motion-reduce:animate-none"
+                ? "h-1.5 w-1.5 rounded-full bg-[#F1CF7D] shadow-[0_0_6px_#F1CF7D]"
                 : "h-1.5 w-1.5 rounded-full bg-[#F1CF7D]"}
             />
             <Clock className="h-3 w-3 shrink-0" />

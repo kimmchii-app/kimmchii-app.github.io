@@ -16,7 +16,7 @@ function CharacterStatus({ location = "合租房・尚川的房間", time = "11/
   const isRec = !camOff && /開|錄|拍|rec|on/i.test(camText);
   const chuanName = isRec ? "小河老師" : "尚川";
 
-  const hourMatch = timeText.match(/(\d{1,2}):\d{2}/);
+  const hourMatch = timeText.match(/(\d{1,2})\s*[:：]\s*\d{2}/);
   const hour = hourMatch ? Number(hourMatch[1]) : 20;
   const isNight = hour >= 19 || hour < 6;
   const isDusk = hour >= 17 && hour < 19;
@@ -36,7 +36,7 @@ function CharacterStatus({ location = "合租房・尚川的房間", time = "11/
       <div className="mb-1 flex items-center justify-between gap-2 px-1.5 pt-0.5 text-[11px] font-medium">
         {isRec ? (
           <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#FF4D4D] px-2 py-px tracking-[0.14em] text-[#FF8A8A]">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#FF4D4D] shadow-[0_0_8px_#FF4D4D] animate-pulse motion-reduce:animate-none" />
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#FF4D4D] shadow-[0_0_8px_#FF4D4D]" />
             <span>REC 錄影中</span>
           </span>
         ) : camOff ? (
@@ -50,8 +50,8 @@ function CharacterStatus({ location = "合租房・尚川的房間", time = "11/
         <span className="min-w-0 truncate tracking-[0.2em] text-[#9A7AE2]">小河老師・鏡位筆記</span>
       </div>
 
-      <div className={`relative overflow-hidden rounded-xl border bg-[#15111C] transition-colors duration-300 ${frameTone}`}>
-        <div className={`relative border-b border-[#2A2338] px-4 py-3 transition-colors duration-300 ${headerTone}`}>
+      <div className={`relative overflow-hidden rounded-xl border bg-[#15111C] ${frameTone}`}>
+        <div className={`relative border-b border-[#2A2338] px-4 py-3 ${headerTone}`}>
           <span aria-hidden="true" className="pointer-events-none absolute left-1/3 top-0 h-full w-px bg-[rgba(255,255,255,0.05)]" />
           <span aria-hidden="true" className="pointer-events-none absolute left-2/3 top-0 h-full w-px bg-[rgba(255,255,255,0.05)]" />
           <span aria-hidden="true" className="pointer-events-none absolute left-0 top-1/3 h-px w-full bg-[rgba(255,255,255,0.05)]" />
@@ -138,7 +138,7 @@ function CharacterStatus({ location = "合租房・尚川的房間", time = "11/
             <span>尚川・內心想法</span>
             {isRec ? <span className="font-medium text-[#A39DB2]">鏡頭拍不到的</span> : null}
           </div>
-          <p className="mt-0.5 break-words font-['Noto_Serif_TC','Songti_TC','PMingLiU',serif] text-[15px] font-semibold leading-snug text-white">
+          <p className="mt-0.5 break-words font-['Noto_Serif_TC','Songti_TC','Hiragino_Mincho_ProN','PMingLiU',serif] text-[15px] font-semibold leading-snug text-white">
             {inner}
           </p>
         </div>

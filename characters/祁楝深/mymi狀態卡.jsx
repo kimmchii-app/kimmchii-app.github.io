@@ -11,7 +11,7 @@ function CharacterStatus({ location = "工程部課長辦公室", time = "10/02 
   const qiAct = clean(qiAction, "無動作");
   const inner = clean(thought, "（沉默不語）");
 
-  const hourMatch = timeText.match(/(\d{1,2}):\d{2}/);
+  const hourMatch = timeText.match(/(\d{1,2})\s*[:：]\s*\d{2}/);
   const hour = hourMatch ? Number(hourMatch[1]) : 18;
   const isNight = hour >= 19 || hour < 6;
   const isDusk = hour >= 17 && hour < 19;
@@ -31,7 +31,7 @@ function CharacterStatus({ location = "工程部課長辦公室", time = "10/02 
       </div>
 
       <div className="relative overflow-hidden rounded-sm border border-[#2C4A66] bg-[#0F2740] shadow-[inset_0_1px_0_rgba(140,198,239,0.14)]">
-        <div className={`relative border-b border-[#2C4A66] px-3 py-2 transition-colors duration-300 ${headerTone}`}>
+        <div className={`relative border-b border-[#2C4A66] px-3 py-2 ${headerTone}`}>
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(150,200,240,0.09)_1px,transparent_1px),linear-gradient(90deg,rgba(150,200,240,0.09)_1px,transparent_1px)] bg-[length:16px_16px]" />
           <div className="relative flex flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-1 text-xs font-medium text-[#9CB3C7]">
@@ -42,7 +42,7 @@ function CharacterStatus({ location = "工程部課長辦公室", time = "10/02 
               <span
                 aria-hidden="true"
                 className={isNight || isDusk
-                  ? "h-2 w-2 rounded-full bg-[#F0B429] shadow-[0_0_6px_#F0B429] animate-pulse motion-reduce:animate-none"
+                  ? "h-2 w-2 rounded-full bg-[#F0B429] shadow-[0_0_6px_#F0B429]"
                   : "h-2 w-2 rounded-full bg-[#F0B429]"}
               />
               <Clock className="h-3 w-3 shrink-0 text-[#F5C75A]" />
