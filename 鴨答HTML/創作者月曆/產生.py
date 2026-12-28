@@ -12,7 +12,7 @@ BASE = "https://kimmchii.net/images/cal/"
 N1, N2 = "Palatino,'Palatino Linotype',Georgia,serif", "'Noto Serif TC','Songti TC','Hiragino Mincho ProN','PMingLiU',serif"
 LN = "初一 初二 初三 初四 初五 初六 初七 初八 初九 初十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十 廿一 廿二 廿三 廿四 廿五 廿六 廿七 廿八 廿九 三十".split()
 # 上半圖片：檔名、寬螢幕裁切時對齊的位置、圖片說明
-IMG, POS, ALT = "bg-left.webp", "50% 0", "深夜的房間，藍色長髮的人端著熱茶打電腦，橘貓睡在腿上"
+IMG, POS, ALT = "bg-knit.webp", "50% 0", "戴防毒面具、黑藍長髮的人窩在沙發上打毛線，旁邊有南瓜燈和毛線球"
 # 點按鈕時瀏覽器會捲動頁面，留這段距離，整張月曆剛好落在畫面下緣，上面看得到圖
 JUMP = "max(70px,calc(100vh - 398px))"
 SUN, SAT, SUB, LINE = "#ffa08c", "#8fc8ff", "#c3d0da", "rgba(255,255,255,.2)"
@@ -34,7 +34,7 @@ RETIRED = {"C"}
 MONTHS = [
  dict(y=2026, m=12, bg="#14293f", hot="#f5b06c",
       lunar=(23, 9, "冬月"), fest={7:"大雪",14:"擁抱情人節",22:"冬至",24:"平安夜",25:"聖誕節",31:"跨年夜"}, off=[25],
-      ev={7:("尚川","LCM"), 11:("櫆向","M"), 12:("櫆向","C"), 13:("分手擂台","L"), 18:[("更衣室","M"), ("言鐶舂","M")], 23:("祁楝深","M")}),
+      ev={7:("尚川","LCM"), 11:("櫆向","M"), 12:("櫆向","C"), 13:("分手擂台","L"), 18:[("更衣室","M"), ("言鐶舂","M")], 23:("祁楝深","M"), 24:("分手擂台","M")}),
  dict(y=2027, m=1, bg="#33241d", hot="#ffd98a",
       lunar=(24, 8, "臘月"), fest={1:"元旦",6:"小寒",14:"日記情人節",15:"臘八節",20:"大寒",21:"擁抱日",23:"尾牙"}, off=[1], ev={}),
  dict(y=2027, m=2, bg="#421d2e", hot="#ffb3bd",
@@ -107,8 +107,8 @@ def month(ms, k, mode):
         tags = []
         for name, codes in evs:
             pad = {1: "17px", 2: "13px", 3: "8px"}.get(len(name), "clamp(1px,1vw,10px)")   # 短名字用內距撐寬，MYMI 會拿掉 min-width
-            if mode == "site":   # 首頁的月曆比較窄：內距的 % 照格子寬度算，扣掉字寬後最多用到這麼寬，相鄰兩天的標籤至少隔 3px
-                pad = f"max(1px,min({pad},(100% - {len(name)}em - 3px)/2))"
+            # 格子窄的時候（首頁、手機 360 寬以下）內距跟著縮：% 照格子寬度算，扣掉字寬後最多用到這麼寬，相鄰兩天的標籤至少隔 3px
+            pad = f"max(1px,min({pad},(100% - {len(name)}em - 3px)/2))"
             tags.append((f"background:{fill(codes)};padding:0 {pad}", name))
         if len(tags) == 1:
             c += f'<div style="{at}{tags[0][0]}">{tags[0][1]}</div>'
