@@ -110,7 +110,7 @@
   /* 分頁按鈕：毛玻璃底座 */
   nav {
     display: grid;
-    grid-template-columns: repeat(5, auto); /* 每欄先照字數給寬，多的空間再平均分；第一顆名字比較長 */
+    grid-template-columns: repeat(5, 1fr); /* 月曆自己佔上面一整列，下面五顆等寬 */
     gap: 6px;
     padding: 6px;
     border-radius: 18px;
@@ -132,6 +132,7 @@
     -webkit-tap-highlight-color: transparent;
     transition: background-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
   }
+  nav button:first-child { grid-column: 1 / -1; }
   nav button .icon { color: var(--gold); transition: color .2s var(--ease); }
   @media (hover: hover) {
     nav button:not([aria-selected="true"]):hover { background: rgba(255, 255, 255, .8); }
@@ -373,6 +374,13 @@
   [data-tag="親密"] { --accent: #8b3687; --accent-soft: #f5e3f3; }
   [data-tag="親子"] { --accent: #5b6a14; --accent-soft: #eef2d4; }
   [data-tag="參考來源"] { --accent: #655c50; --accent-soft: #eeeae3; }
+  /* 捏圖提示詞：畫面裡是誰各一個顏色（花、藍莓、茄子、土壤），其他標籤用預設的葉菜綠；難度註記用番茄和蜂蜜 */
+  [data-tag="女詞"] { --accent: #9c4672; --accent-soft: #fae6ef; }
+  [data-tag="男詞"] { --accent: #2f5f8f; --accent-soft: #e1ecf7; }
+  [data-tag="雙人詞"] { --accent: #5e4a91; --accent-soft: #ece6f6; }
+  [data-tag="無人詞"] { --accent: #655c50; --accent-soft: #eeeae3; }
+  [data-tag="極度困難"] { --accent: #a63a28; --accent-soft: #fbe7e1; }
+  [data-tag="半成品"] { --accent: #76570b; --accent-soft: #faefc9; }
 
   .spell-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .spell-filter button {
@@ -395,6 +403,9 @@
   .spell-filter button:active { transform: scale(.97); }
   .spell-filter button[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
   .spell-filter button[aria-pressed="true"]::before { background: #fff; }
+  /* 捏圖提示詞的標籤多，少用的先收起來，按虛線那顆才展開 */
+  .spell-filter button[hidden] { display: none; }
+  .spell-filter button.more { color: var(--secondary-muted); border-style: dashed; }
 
   /* 角色選單：放大鏡搜尋標籤，每張卡片底下列出自己的標籤 */
   .card[hidden] { display: none; }
@@ -503,6 +514,134 @@
   /* 咒語燈箱：本文整段顯示，底部固定一排標籤和複製鈕，長咒語捲到哪都按得到 */
   .spell-desc { margin: 0 0 12px; font-size: 14px; color: var(--secondary-muted); }
   .copy-text.spell-text { max-height: none; font-size: 14.5px; }
+
+  /* 捏圖提示詞的範例圖：有圖的卡片佔兩列高，上半放第一張當封面，其他卡片照樣一列一張往下排 */
+  .spell-card.has-cover { grid-row: span 2; }
+  .prompt-cover {
+    position: relative;
+    align-self: stretch;
+    flex: 1 1 180px; min-height: 180px;
+    margin: -16px -18px 4px; /* 貼齊卡片上緣和左右，左邊留著那條色條 */
+    overflow: hidden;
+    background: var(--accent-soft);
+  }
+  .prompt-cover img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 22%; /* 直式的圖裁成橫的，臉多半在上面三分之一 */
+    transition: transform .5s var(--ease);
+  }
+  @media (hover: hover) { .spell-card:hover .prompt-cover img { transform: scale(1.04); } }
+  /* 卡片排成單欄時（手機）旁邊沒有別的卡片要對齊，封面留高一點 */
+  #prompt-grid { container-type: inline-size; }
+  @container (max-width: 513px) { .prompt-cover { flex-basis: auto; aspect-ratio: 4 / 3; } }
+  .prompt-cover-count {
+    position: absolute; right: 8px; bottom: 8px;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 9px;
+    font-size: 12px; font-weight: 700; line-height: 1.7;
+    color: #fff;
+    background: rgba(27, 37, 48, .62);
+    border-radius: 99px;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  }
+  .prompt-cover-count .icon { width: 13px; height: 13px; }
+
+  /* 燈箱裡的範例圖：排成一列左右滑，點一張放大 */
+  .prompt-shots {
+    --pad: 22px; /* 跟燈箱內容的左右留白一樣，圖才能滑到貼邊 */
+    display: flex; gap: 10px;
+    margin: 0 calc(var(--pad) * -1) 14px;
+    padding: 2px var(--pad) 10px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 var(--pad);
+    overscroll-behavior-x: contain;
+  }
+  /* 捲軸做成一條細線，對齊圖的左右邊 */
+  .prompt-shots::-webkit-scrollbar { height: 6px; }
+  .prompt-shots::-webkit-scrollbar-track { margin: 0 var(--pad); background: transparent; }
+  .prompt-shots::-webkit-scrollbar-thumb { background: #b5c9ad; border-radius: 99px; }
+  @supports not selector(::-webkit-scrollbar) { .prompt-shots { scrollbar-width: thin; scrollbar-color: #b5c9ad transparent; } }
+  .prompt-shots button {
+    flex: none;
+    height: min(38vh, 300px);
+    aspect-ratio: 3 / 4;
+    padding: 0;
+    overflow: hidden;
+    background: var(--primary-tint);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    cursor: zoom-in;
+    scroll-snap-align: start;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .prompt-shots img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+  @media (hover: hover) { .prompt-shots button:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); } }
+  .prompt-shots button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  @media (max-width: 640px) { .prompt-shots { --pad: 16px; } }
+
+  /* 範例圖放大：整個畫面一張，手機左右滑，桌機按箭頭或方向鍵 */
+  .shotbox {
+    width: 100%; height: 100%; /* 不用 100vw：那會把頁面捲軸的寬度也算進去，右邊的按鈕會被捲軸壓到 */
+    max-width: none; max-height: none;
+    margin: 0; padding: 0;
+    color: #fff;
+    background: rgba(20, 28, 22, .94);
+    border: 0;
+    overflow: hidden;
+  }
+  .shotbox[open] { display: block; animation: shot-in .2s var(--ease); }
+  @keyframes shot-in { from { opacity: 0; } }
+  .shotbox::backdrop { background: none; }
+  .shotbox-track {
+    display: flex;
+    width: 100%; height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .shotbox-track::-webkit-scrollbar { display: none; }
+  .shotbox-track figure {
+    flex: 0 0 100%;
+    display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
+    margin: 0; padding: 56px 16px 52px;
+    scroll-snap-align: center; scroll-snap-stop: always;
+    cursor: zoom-out;
+  }
+  .shotbox-track img {
+    max-width: 100%; max-height: 100%; /* 整張縮到格子裡，不裁切 */
+    width: auto; height: auto;
+    border-radius: 6px;
+    box-shadow: 0 18px 48px -18px rgba(0, 0, 0, .7);
+    cursor: default;
+  }
+  .shotbox-count { position: absolute; left: 0; right: 0; bottom: 16px; margin: 0; font-size: 13.5px; letter-spacing: .1em; text-align: center; pointer-events: none; }
+  .shotbox button {
+    position: absolute;
+    display: grid; place-items: center;
+    width: 40px; height: 40px; padding: 0;
+    color: #fff;
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 50%;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .2s var(--ease), opacity .2s var(--ease);
+  }
+  @media (hover: hover) { .shotbox button:hover { background: rgba(255, 255, 255, .3); } }
+  .shotbox button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .shotbox button:disabled { opacity: .3; cursor: default; }
+  .shotbox button[hidden] { display: none; }
+  .shotbox-close { top: 10px; right: 12px; }
+  .shotbox-nav { top: 50%; margin-top: -20px; }
+  .shotbox-nav.prev { left: 12px; }
+  .shotbox-nav.prev .icon { transform: scaleX(-1); }
+  .shotbox-nav.next { right: 12px; }
+  /* 手機用滑的就好，箭頭會擋到圖 */
+  @media (max-width: 640px) { .shotbox .shotbox-nav { display: none; } }
 
   /* 抽卡：咒語卡片最前面放一疊牌，點了先洗牌再翻出一張 */
   .spell-deck {
@@ -945,10 +1084,73 @@
   .cal { max-width: 640px; margin: 0 auto; }
   .cal-pic { aspect-ratio: 3 / 2; }
 
-  /* 五個分頁排一列太擠時改兩欄，第一顆「公開與事件紀錄月曆」自己佔一整列 */
+  /* 公告欄。窄螢幕：疊在月曆上面，一則一張小卡，左右滑著看，不會把月曆推太下面 */
+  .notice { max-width: 640px; margin: 0 auto 16px; }
+  .notice h2 {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 10px;
+    font-size: 17px; line-height: 22.4px; letter-spacing: .1em; /* 行高跟月曆的平台圖例一樣，寬螢幕才對得齊 */
+  }
+  .notice h2 .icon { color: var(--gold); }
+  .notice-list {
+    display: flex; gap: 10px;
+    margin: 0; padding: 0 0 4px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .notice-list::-webkit-scrollbar { display: none; }
+  .notice-list li {
+    flex: 0 0 min(78%, 300px);
+    scroll-snap-align: start;
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .notice-meta { display: flex; align-items: center; gap: 8px; }
+  .notice-meta time { font: italic 15px/1 Palatino, "Palatino Linotype", Georgia, serif; color: var(--secondary-muted); }
+  .notice-tag {
+    padding: 0 9px;
+    border-radius: 999px;
+    font-size: 12px; font-weight: 500; line-height: 1.7; letter-spacing: .04em;
+    color: #1b2530;
+    background: var(--tag, var(--primary-tint));
+  }
+  .notice h3 { margin: 6px 0 2px; font-family: var(--serif); font-size: 16px; line-height: 1.45; color: var(--secondary-deep); }
+  .notice p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--secondary-muted); }
+
+  /* 寬螢幕：月曆靠左，公告排在右邊一欄。標題跟平台圖例同一列，卡片頂端對齊月曆的圖。
+     不能直接寫 #calendar，會蓋掉分頁收起來時的 display: none */
+  @media (min-width: 1020px) {
+    #calendar:not([hidden]) { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 0 24px; align-items: start; }
+    #calendar-box { grid-area: 1 / 1; }
+    .notice { grid-area: 1 / 2; max-width: none; margin: 0; }
+    .notice h2 { margin-bottom: 14px; }
+    .notice-list {
+      display: block;
+      padding: 0;
+      overflow: visible;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .notice-list li { padding: 14px 16px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+    .notice-list li + li { border-top: 1px solid var(--line); }
+  }
+
+  /* 下排五顆排一列太擠時拆成三顆加兩顆，每列各自等寬 */
   @media (max-width: 820px) {
-    nav { grid-template-columns: repeat(2, 1fr); }
-    nav button:first-child { grid-column: 1 / -1; }
+    nav { grid-template-columns: repeat(6, 1fr); }
+    nav button { grid-column: span 2; }
+    nav button:nth-child(n+5) { grid-column: span 3; }
+  }
+  /* 再窄就把圖示疊到字上面，三顆才排得下 */
+  @media (max-width: 560px) {
+    nav button:not(:first-child) { flex-direction: column; gap: 4px; padding: 9px 4px; font-size: 13.5px; letter-spacing: .02em; }
   }
 
   /* 手機 */
@@ -1004,6 +1206,7 @@
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
   <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.4" r="1.2"/><path d="M9.5 13v1.6M14.5 13v1.6"/><path d="M10 17.3h4"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 5 4"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7c-2-1.7-4.700-2.300-8-2v13c3.300-.3 6 .3 8 2 2-1.700 4.700-2.300 8-2V5c-3.300-.3-6 .3-8 2z"/><path d="M12 7v13"/></symbol>
 </svg>
 
@@ -1061,6 +1264,7 @@
     <button role="tab" id="tab-characters" aria-controls="characters" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg>角色選單</button>
     <button role="tab" id="tab-vibe" aria-controls="vibe" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>VIBE程式</button>
     <button role="tab" id="tab-spells" aria-controls="spells" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg>隨機掉落咒語</button>
+    <button role="tab" id="tab-prompts" aria-controls="prompts" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>捏圖提示詞</button>
     <button role="tab" id="tab-links" aria-controls="links" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>向外連結</button>
   </nav>
 </div>
@@ -1071,6 +1275,27 @@
 
       <!-- 月曆：首頁預設畫面。內容由 calendar.js 產生，改排程請改 鴨答HTML/創作者月曆/產生.py -->
       <section role="tabpanel" id="calendar" aria-labelledby="tab-calendar">
+        <!-- 公告欄：一則公告一個 li，新的放最上面。標籤顏色用 style="--tag:#色碼"（粉 #ff9fc4 卿卿我我、橘 #f5b06c 鴨答、紫 #cdb4ff MYMI、蜂蜜 #f7c94f fuwa），不寫就是綠色 -->
+        <aside class="notice" aria-labelledby="notice-title">
+          <h2 id="notice-title"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>公告</h2>
+          <ul class="notice-list">
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-24">12/24</time><span class="notice-tag" style="--tag:#cdb4ff">MYMI</span></div>
+              <h3>深情分手擂台 MYMI 版公開</h3>
+              <p>12/24 起可以在 MYMI 玩到，月曆封面也換成打毛線的新圖。</p>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-17">12/17</time><span class="notice-tag" style="--tag:#f5b06c">鴨答</span></div>
+              <h3>鴨答停止發布新作品</h3>
+              <p>12/17 之後的新角色不會再上鴨答。</p>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-01">12/01</time><span class="notice-tag">站務</span></div>
+              <h3>月曆可以翻月</h3>
+              <p>按月份右邊的箭頭看下個月，手機直接左右滑。</p>
+            </li>
+          </ul>
+        </aside>
         <div id="calendar-box"></div>
       </section>
 
@@ -1143,6 +1368,14 @@
         <!-- 篩選鈕和卡片都由 spells.js 的清單產生 -->
         <div class="spell-filter" id="spell-filter" role="group" aria-label="依用途篩選"></div>
         <div class="spell-grid" id="spell-grid"></div>
+      </section>
+
+      <section role="tabpanel" id="prompts" aria-labelledby="tab-prompts" hidden>
+        <div class="panel-head"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><h2>捏圖提示詞</h2></div>
+        <p class="hint" id="prompt-count" aria-live="polite">Niji 用的生圖提示詞，點卡片打開就能複製。</p>
+        <!-- 篩選鈕和卡片都由 prompts.js 的清單產生 -->
+        <div class="spell-filter" id="prompt-filter" role="group" aria-label="依標籤篩選"></div>
+        <div class="spell-grid" id="prompt-grid"></div>
       </section>
 
       <section role="tabpanel" id="links" aria-labelledby="tab-links" hidden>
@@ -1665,6 +1898,15 @@
   <div class="copybox-foot" id="copybox-foot"></div>
 </dialog>
 
+<!-- 捏圖提示詞的範例圖放大：從提示詞燈箱裡點圖打開，疊在燈箱上面 -->
+<dialog class="shotbox" id="shotbox" aria-label="範例圖">
+  <button type="button" class="shotbox-close" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <div class="shotbox-track" id="shotbox-track"></div>
+  <p class="shotbox-count" id="shotbox-count" aria-live="polite"></p>
+  <button type="button" class="shotbox-nav prev" aria-label="上一張"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+  <button type="button" class="shotbox-nav next" aria-label="下一張"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+</dialog>
+
 <!-- 成人向提醒：characters.js 的 adult 為 1 的角色，進角色頁前先確認 -->
 <dialog class="agegate" id="agegate" aria-labelledby="agegate-title" aria-describedby="agegate-text">
   <h2 id="agegate-title">成人向角色提醒</h2>
@@ -1677,6 +1919,7 @@
 
 <script src="characters.js"></script>
 <script src="spells.js"></script>
+<script src="prompts.js"></script>
 <script src="calendar.js"></script>
 <script>
   const characters = (window.CHARACTERS || []).filter(c => !c.hidden);
@@ -2714,6 +2957,205 @@
     spellCount.textContent = `${tag ? `「${tag}」` : ''}共 ${shown} 則咒語${shown ? '，點卡片打開就能複製。' : '。'}`;
   }
   filterSpells('');
+
+  // 捏圖提示詞：卡片和燈箱沿用咒語的樣式，清單在 prompts.js
+  const prompts = window.PROMPTS || [];
+  const PROMPT_SUBJECTS = ['女詞', '男詞', '雙人詞', '無人詞']; // 畫面裡是誰：篩選鈕排最前面，卡片左邊色條也跟著它
+  const PROMPT_TAG_MIN = 3; // 用不到這麼多次的標籤先收起來
+  const promptGrid = document.getElementById('prompt-grid');
+  const promptCount = document.getElementById('prompt-count');
+  const promptEmpty = makeEl('p', 'spell-empty', '這個標籤還沒有提示詞，換一個看看。');
+
+  // 範例圖的檔名照編號排：大圖 1.webp、2.webp…，縮圖 1-s.webp、2-s.webp…（放在 prompts.js 寫的 images.dir 裡）
+  const promptImagePath = (prompt, index, small) => `${prompt.images.dir}/${index + 1}${small ? '-s' : ''}.webp`;
+  function promptImage(prompt, index, small, lazy) {
+    const img = document.createElement('img');
+    img.alt = small ? '' : `「${prompt.title}」範例圖 ${index + 1}`;
+    img.decoding = 'async';
+    img.draggable = false;
+    if (lazy) img.loading = 'lazy'; // 要寫在 src 前面才有用
+    if (small) img.src = promptImagePath(prompt, index, true);
+    else img.dataset.src = promptImagePath(prompt, index, false); // 大圖等翻到附近才載入，見 loadShots
+    return img;
+  }
+
+  // 燈箱裡的那一列縮圖
+  function promptShots(prompt) {
+    const row = makeEl('div', 'prompt-shots');
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', `範例圖，共 ${prompt.images.count} 張`);
+    for (let i = 0; i < prompt.images.count; i++) {
+      const btn = makeEl('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', `放大第 ${i + 1} 張範例圖`);
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.append(promptImage(prompt, i, true));
+      btn.addEventListener('click', () => openShots(prompt, i));
+      row.append(btn);
+    }
+    return row;
+  }
+
+  // 範例圖放大：一張一頁橫著排，靠捲動換張，所以手機能直接滑
+  const shotbox = document.getElementById('shotbox');
+  const shotTrack = document.getElementById('shotbox-track');
+  const shotCount = document.getElementById('shotbox-count');
+  const [shotPrev, shotNext] = shotbox.querySelectorAll('.shotbox-nav');
+  let shotIndex = 0;
+  let shotSettle = 0;
+
+  // 只載入現在這張和左右兩張，不會一打開就把十張大圖全抓下來
+  function loadShots() {
+    for (const slide of [...shotTrack.children].slice(Math.max(0, shotIndex - 1), shotIndex + 2)) {
+      const img = slide.firstElementChild;
+      if (img.dataset.src) {
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+    }
+  }
+  function updateShot() {
+    const total = shotTrack.children.length;
+    shotCount.textContent = `${shotIndex + 1} / ${total}`;
+    shotPrev.disabled = shotIndex === 0;
+    shotNext.disabled = shotIndex === total - 1;
+    loadShots();
+  }
+  function showShot(index, smooth) {
+    shotIndex = Math.max(0, Math.min(shotTrack.children.length - 1, index));
+    updateShot();
+    shotTrack.scrollTo({ left: shotIndex * shotTrack.clientWidth, behavior: smooth && !reduceMotion.matches ? 'smooth' : 'auto' });
+  }
+  function openShots(prompt, index) {
+    const total = prompt.images.count;
+    shotTrack.replaceChildren(...Array.from({ length: total }, (_, i) => {
+      const slide = makeEl('figure');
+      slide.append(promptImage(prompt, i, false));
+      return slide;
+    }));
+    shotPrev.hidden = shotNext.hidden = shotCount.hidden = total < 2;
+    shotbox.showModal();
+    showShot(index, false);
+  }
+  // 用手滑的時候，等停下來再對一次現在是第幾張
+  shotTrack.addEventListener('scroll', () => {
+    clearTimeout(shotSettle);
+    shotSettle = setTimeout(() => {
+      const index = Math.round(shotTrack.scrollLeft / shotTrack.clientWidth);
+      if (index !== shotIndex) { shotIndex = index; updateShot(); }
+    }, 90);
+  }, { passive: true });
+  shotPrev.addEventListener('click', () => showShot(shotIndex - 1, true));
+  shotNext.addEventListener('click', () => showShot(shotIndex + 1, true));
+  shotbox.querySelector('.shotbox-close').addEventListener('click', () => shotbox.close());
+  shotTrack.addEventListener('click', e => { if (e.target.tagName !== 'IMG') shotbox.close(); }); // 點圖以外的暗處就關掉
+  shotbox.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    showShot(shotIndex + (e.key === 'ArrowRight' ? 1 : -1), true);
+  });
+  shotbox.addEventListener('close', () => { clearTimeout(shotSettle); shotTrack.replaceChildren(); });
+  copybox.addEventListener('close', () => { if (shotbox.open) shotbox.close(); });
+
+  function openPrompt(prompt) {
+    copyboxRequest++;
+    drawToken++;
+    document.getElementById('copybox-title').textContent = prompt.title;
+    copyboxTabs.replaceChildren();
+    const text = makeEl('pre', 'copy-text spell-text', prompt.text);
+    text.tabIndex = 0;
+    copyboxBody.replaceChildren(
+      ...(prompt.images ? [promptShots(prompt)] : []),
+      ...(prompt.desc ? [makeEl('p', 'spell-desc', prompt.desc)] : []),
+      text,
+    );
+    copyboxBody.scrollTop = 0;
+    const actions = makeEl('div', 'spell-actions');
+    actions.append(copyButton('複製提示詞', prompt.text, true));
+    copyboxFoot.replaceChildren(tagChips(prompt.tags || []), actions);
+    if (!copybox.open) copybox.showModal();
+  }
+
+  const promptCards = prompts.map(prompt => {
+    const tags = prompt.tags || [];
+    const card = makeEl('article', 'spell-card');
+    const subject = tags.find(tag => PROMPT_SUBJECTS.includes(tag)) || tags[0];
+    if (subject) card.dataset.tag = subject;
+    const open = makeEl('button', '', prompt.title);
+    open.type = 'button';
+    open.setAttribute('aria-haspopup', 'dialog');
+    open.addEventListener('click', () => openPrompt(prompt));
+    const title = makeEl('h3');
+    title.append(open);
+    const excerpt = makeEl('p', '', prompt.text);
+    excerpt.lang = 'en';
+    const more = makeEl('span', 'spell-open', '打開複製');
+    more.setAttribute('aria-hidden', 'true');
+    more.insertAdjacentHTML('beforeend', '<svg class="icon icon-arrow"><use href="#i-arrow"/></svg>');
+    card.append(tagChips(tags), title, excerpt, more);
+    if (prompt.images) {
+      // 有範例圖的卡片：第一張的縮圖當封面，角落標張數
+      card.classList.add('has-cover');
+      const cover = makeEl('div', 'prompt-cover');
+      cover.setAttribute('aria-hidden', 'true');
+      const img = promptImage(prompt, 0, true, true);
+      const total = makeEl('span', 'prompt-cover-count', String(prompt.images.count));
+      total.insertAdjacentHTML('afterbegin', '<svg class="icon"><use href="#i-image"/></svg>');
+      cover.append(img, total);
+      card.prepend(cover);
+    }
+    promptGrid.append(card);
+    return { card, tags };
+  });
+
+  // 篩選鈕：先排畫面裡是誰，其他照用到的次數由多到少
+  const promptTagCount = new Map();
+  for (const { tags } of promptCards) for (const tag of tags) promptTagCount.set(tag, (promptTagCount.get(tag) || 0) + 1);
+  const promptTags = [
+    ...PROMPT_SUBJECTS.filter(tag => promptTagCount.has(tag)),
+    ...[...promptTagCount.keys()].filter(tag => !PROMPT_SUBJECTS.includes(tag)).sort((a, b) => promptTagCount.get(b) - promptTagCount.get(a)),
+  ];
+  const isRareTag = tag => !!tag && !PROMPT_SUBJECTS.includes(tag) && promptTagCount.get(tag) < PROMPT_TAG_MIN;
+  let promptTag = '';
+  let promptTagsOpen = false;
+
+  const promptButtons = ['', ...promptTags].map(tag => {
+    const btn = makeEl('button', '', tag || '全部');
+    btn.type = 'button';
+    if (tag) btn.dataset.tag = tag;
+    btn.append(makeEl('span', 'count', String(tag ? promptTagCount.get(tag) : promptCards.length)));
+    btn.addEventListener('click', () => filterPrompts(tag));
+    return btn;
+  });
+  const rareTagTotal = promptTags.filter(isRareTag).length;
+  const promptMore = makeEl('button', 'more');
+  promptMore.type = 'button';
+  promptMore.hidden = !rareTagTotal;
+  promptMore.addEventListener('click', () => {
+    promptTagsOpen = !promptTagsOpen;
+    filterPrompts(promptTag);
+  });
+  document.getElementById('prompt-filter').append(...promptButtons, promptMore);
+
+  function filterPrompts(tag) {
+    promptTag = tag;
+    for (const btn of promptButtons) {
+      const own = btn.dataset.tag || '';
+      btn.setAttribute('aria-pressed', own === tag);
+      btn.hidden = isRareTag(own) && !promptTagsOpen && own !== tag; // 收起來時，正在用的那顆留著
+    }
+    promptMore.textContent = promptTagsOpen ? '收起少用的標籤' : `其他 ${rareTagTotal} 個標籤`;
+    promptMore.setAttribute('aria-expanded', promptTagsOpen);
+    let shown = 0;
+    for (const { card, tags } of promptCards) {
+      card.hidden = !!tag && !tags.includes(tag);
+      if (!card.hidden) shown++;
+    }
+    if (shown) promptEmpty.remove();
+    else promptGrid.append(promptEmpty);
+    promptCount.textContent = `${tag ? `「${tag}」` : ''}共 ${shown} 則提示詞${shown ? '，點卡片打開就能複製。{人設} 這類括號要換成自己的設定。' : '。'}`;
+  }
+  filterPrompts('');
 </script>
 </body>
 </html>
