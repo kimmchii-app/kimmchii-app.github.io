@@ -1121,18 +1121,27 @@
   }
   .notice h3 { margin: 6px 0 2px; font-family: var(--serif); font-size: 16px; line-height: 1.45; color: var(--secondary-deep); }
   .notice p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--secondary-muted); }
+  .notice-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--primary-deep); text-decoration: none; }
+  .notice-link .icon { width: 1em; height: 1em; }
+  @media (hover: hover) { .notice-link:hover { text-decoration: underline; } }
 
   /* 寬螢幕：月曆靠左，公告排在右邊一欄。標題跟平台圖例同一列，卡片頂端對齊月曆的圖。
      不能直接寫 #calendar，會蓋掉分頁收起來時的 display: none */
   @media (min-width: 1020px) {
     #calendar:not([hidden]) { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 0 24px; align-items: start; }
     #calendar-box { grid-area: 1 / 1; }
-    .notice { grid-area: 1 / 2; max-width: none; margin: 0; }
-    .notice h2 { margin-bottom: 14px; }
+    /* 公告欄跟月曆等高：外層拉到整列的高度，內層絕對定位，公告多了在卡片裡面捲，不會把面板撐得比月曆高 */
+    .notice { grid-area: 1 / 2; align-self: stretch; position: relative; max-width: none; margin: 0; }
+    .notice-in { position: absolute; inset: 0; display: flex; flex-direction: column; }
+    .notice h2 { flex: none; margin-bottom: 14px; }
     .notice-list {
       display: block;
+      flex: 0 1 auto; min-height: 0;
       padding: 0;
-      overflow: visible;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(76, 138, 94, .35) transparent;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -1275,26 +1284,110 @@
 
       <!-- 月曆：首頁預設畫面。內容由 calendar.js 產生，改排程請改 鴨答HTML/創作者月曆/產生.py -->
       <section role="tabpanel" id="calendar" aria-labelledby="tab-calendar">
-        <!-- 公告欄：一則公告一個 li，新的放最上面。標籤顏色用 style="--tag:#色碼"（粉 #ff9fc4 卿卿我我、橘 #f5b06c 鴨答、紫 #cdb4ff MYMI、蜂蜜 #f7c94f fuwa），不寫就是綠色 -->
+        <!-- 公告欄：內容照試算表「菜園廣播電台」的公告工作表（狀態是已發送的），標題用原文、內文濃縮成一兩句。
+             網站本身有訪客看得到的更新（新分頁、改版、新功能）也要在這裡加一則，標籤用「站務」。
+             一則公告一個 li，新的放最上面。標籤顏色用 style="--tag:#色碼"（粉 #ff9fc4 卿卿我我、橘 #f5b06c 鴨答、紫 #cdb4ff MYMI、蜂蜜 #f7c94f fuwa），不寫就是綠色 -->
         <aside class="notice" aria-labelledby="notice-title">
+          <div class="notice-in">
           <h2 id="notice-title"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>公告</h2>
-          <ul class="notice-list">
+          <ul class="notice-list" tabindex="0" aria-labelledby="notice-title">
             <li>
-              <div class="notice-meta"><time datetime="2026-12-24">12/24</time><span class="notice-tag" style="--tag:#cdb4ff">MYMI</span></div>
-              <h3>深情分手擂台 MYMI 版公開</h3>
-              <p>12/24 起可以在 MYMI 玩到，月曆封面也換成打毛線的新圖。</p>
+              <div class="notice-meta"><time datetime="2026-12-28">12/28</time><span class="notice-tag">站務</span></div>
+              <h3>首頁新增公告欄</h3>
+              <p>月曆旁邊多了公告欄，Discord 發過的公告和網站更新都會留在這裡。</p>
             </li>
             <li>
-              <div class="notice-meta"><time datetime="2026-12-17">12/17</time><span class="notice-tag" style="--tag:#f5b06c">鴨答</span></div>
-              <h3>鴨答停止發布新作品</h3>
-              <p>12/17 之後的新角色不會再上鴨答。</p>
+              <div class="notice-meta"><time datetime="2026-12-28">12/28</time><span class="notice-tag">站務</span></div>
+              <h3>主選單改版，新增捏圖提示詞分頁</h3>
+              <p>主選單重新排過，月曆自己佔一列。新分頁放 Niji 用的生圖提示詞，點卡片打開就能複製。</p>
+              <a class="notice-link" href="#prompts">看捏圖提示詞<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </li>
             <li>
-              <div class="notice-meta"><time datetime="2026-12-01">12/01</time><span class="notice-tag">站務</span></div>
-              <h3>月曆可以翻月</h3>
-              <p>按月份右邊的箭頭看下個月，手機直接左右滑。</p>
+              <div class="notice-meta"><time datetime="2026-12-23">12/23</time><span class="notice-tag">機器人</span></div>
+              <h3>機器人功能更新 - 放圖片</h3>
+              <p>「/聯繫菜菜子」的匿名投稿除了文字，現在可以附一張圖片，上限 8MB。</p>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-23">12/23</time><span class="notice-tag" style="--tag:#cdb4ff">MYMI</span></div>
+              <h3>MYMI - 更新元件</h3>
+              <p>所有公開角色都加上元件當狀態列，深情系列另外附選項欄位。</p>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-23">12/23</time><span class="notice-tag" style="--tag:#cdb4ff">MYMI</span></div>
+              <h3>MYMI - 角色更新</h3>
+              <p>祁楝深搬上 MYMI，已經審核通過開放遊玩，首推 MYMI PRO。</p>
+              <a class="notice-link" href="#characters/祁楝深">看角色頁<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-23">12/23</time><span class="notice-tag">站務</span></div>
+              <h3>首頁標題換上白菜星球 LOGO</h3>
+              <p>標題區改成上圖下字，LOGO 在上、站名在下。</p>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-22">12/22</time><span class="notice-tag">政策</span></div>
+              <h3>政策更新說明</h3>
+              <p>配合新版準則，可能違規的角色都已轉為私人，連結不再開放。之後收到官方警告或被暫緩公開的角色，也不會再申請重新公開。</p>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-18">12/18</time><span class="notice-tag" style="--tag:#cdb4ff">MYMI</span></div>
+              <h3>MYMI更新 言鐶舂</h3>
+              <p>言鐶舂上 MYMI，實測 Gem 3.8 很順，也用上了元件功能。</p>
+              <a class="notice-link" href="#characters/言鐶舂">看角色頁<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-18">12/18</time><span class="notice-tag" style="--tag:#cdb4ff">MYMI</span></div>
+              <h3>MYMI - 更新深情更衣室</h3>
+              <p>場景角色深情更衣室上 MYMI，玩法跟卿卿我我版一樣，劇情路線四選一，首推 Gem 3 系列。</p>
+              <a class="notice-link" href="#characters/深情更衣室">看角色頁<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-17">12/17</time><span class="notice-tag">站務</span></div>
+              <h3>咒語更新與net主頁更新</h3>
+              <p>隨機掉落咒語新增「吉娃娃狂吠」。首頁改成公開與事件紀錄月曆，固定放這個月和下個月的排程。</p>
+              <a class="notice-link" href="#spells">看咒語<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-16">12/16</time><span class="notice-tag" style="--tag:#ff9fc4">卿卿我我</span></div>
+              <h3>深情系列更新</h3>
+              <p>深情分手擂台的 HTML 宣傳看板做好了，角色已經開放遊玩。</p>
+              <a class="notice-link" href="#characters/深情分手擂台">看角色頁<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-13">12/13</time><span class="notice-tag" style="--tag:#ff9fc4">卿卿我我</span></div>
+              <h3>深情系列更新 深情分手擂台</h3>
+              <p>深情分手擂台登場。分手之後還能當朋友、吃飯、看電影、翻舊帳，要不要繼續你說了算。</p>
+              <a class="notice-link" href="#characters/深情分手擂台">看角色頁<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-07">12/07</time><span class="notice-tag" style="--tag:#ff9fc4">卿卿我我</span><span class="notice-tag" style="--tag:#cdb4ff">MYMI</span><span class="notice-tag" style="--tag:#f5b06c">鴨答</span></div>
+              <h3>尚川 公開腳色</h3>
+              <p>尚川已經公開，卿卿我我、MYMI、鴨答三個平台都玩得到。</p>
+              <a class="notice-link" href="#characters/尚川">看角色頁<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-04">12/04</time><span class="notice-tag" style="--tag:#ff9fc4">卿卿我我</span></div>
+              <h3>新角色測試</h3>
+              <p>內部私測新角色尚川，提供專屬模式 Gem 10 醬版、Gem 5 醬版，自測以專屬、LP01 為主。</p>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-02">12/02</time><span class="notice-tag" style="--tag:#ff9fc4">卿卿我我</span></div>
+              <h3>配合官方的html skill已經新增</h3>
+              <p>配合卿卿我我的 HTML 新功能，整理了一份 skill，內容有初步設計、語法使用範圍和字數限制。</p>
+              <a class="notice-link" href="#vibe">看 VIBE 程式<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-11-23">11/23</time><span class="notice-tag">咒語</span></div>
+              <h3>咒語更新</h3>
+              <p>之前寫過的咒語已經放進去幾則，之後每週一下午兩點公告當週更新的咒語。</p>
+              <a class="notice-link" href="#spells">看咒語<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-11-17">11/17</time><span class="notice-tag">機器人</span></div>
+              <h3>🥬功能更新</h3>
+              <p>角色卡分成成人角色和普通角色，指令是 /角色、/成人角色。分級以 Discord 帳號年齡為準，未成年的帳號不能用 /成人角色。</p>
             </li>
           </ul>
+          </div>
         </aside>
         <div id="calendar-box"></div>
       </section>
