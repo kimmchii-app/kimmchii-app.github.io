@@ -441,6 +441,15 @@
   }
   .char-search .clear[hidden] { display: none; }
   .char-search .clear .icon { width: 14px; height: 14px; }
+  /* 捏圖提示詞的搜尋框沿用上面的樣式，放在標題右邊；底線改由外框畫，才會橫跨整個寬度 */
+  .prompt-top {
+    display: grid; grid-template-columns: minmax(0, 1fr) 270px; column-gap: 24px; align-items: center;
+    margin-bottom: 22px; padding-bottom: 16px;
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(90deg, rgba(201, 162, 74, .55), transparent 70%) 1;
+  }
+  .prompt-top .char-search { grid-area: 1 / 2 / span 2; margin: 0; }
+  .prompt-top .hint { margin: 2px 0 0; padding: 0; border: 0; }
   @media (hover: hover) { .char-search .clear:hover { color: var(--primary-deep); background: var(--primary-tint); } }
 
   .card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 8px; }
@@ -1172,6 +1181,8 @@
     .card h3 { font-size: 16px; }
     .card-tags span { padding: 0 7px; font-size: 11.5px; }
     .char-search { max-width: none; }
+    .prompt-top { display: block; }
+    .prompt-top .char-search { margin: 14px 0 6px; }
     .detail { grid-template-columns: 1fr; gap: 16px; }
     /* 照片佔四成寬；照片和右邊資料卡上下齊平（誰比較高，另一邊就拉到一樣高） */
     .detail-side { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: stretch; }
@@ -1291,6 +1302,12 @@
           <div class="notice-in">
           <h2 id="notice-title"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>公告</h2>
           <ul class="notice-list" tabindex="0" aria-labelledby="notice-title">
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-29">12/29</time><span class="notice-tag">站務</span></div>
+              <h3>捏圖提示詞可以搜尋了</h3>
+              <p>分頁上方多了搜尋框，名稱、標籤和提示詞內文都能找。用空白隔開，可以一次搜好幾個詞。</p>
+              <a class="notice-link" href="#prompts">看捏圖提示詞<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
             <li>
               <div class="notice-meta"><time datetime="2026-12-29">12/29</time><span class="notice-tag">站務</span></div>
               <h3>捏圖提示詞新增「燈塔佳人」</h3>
@@ -1476,8 +1493,15 @@
       </section>
 
       <section role="tabpanel" id="prompts" aria-labelledby="tab-prompts" hidden>
-        <div class="panel-head"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><h2>捏圖提示詞</h2></div>
-        <p class="hint" id="prompt-count" aria-live="polite">Niji 用的生圖提示詞，點卡片打開就能複製。</p>
+        <div class="prompt-top">
+          <div class="panel-head"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><h2>捏圖提示詞</h2></div>
+          <div class="char-search" role="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="prompt-search" placeholder="搜尋名稱、標籤或內文" aria-label="搜尋提示詞的名稱、標籤或內文" autocomplete="off" enterkeyhint="search">
+            <button type="button" class="clear" id="prompt-search-clear" aria-label="清除搜尋" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+          <p class="hint" id="prompt-count" aria-live="polite">Niji 用的生圖提示詞，點卡片打開就能複製。</p>
+        </div>
         <!-- 篩選鈕和卡片都由 prompts.js 的清單產生 -->
         <div class="spell-filter" id="prompt-filter" role="group" aria-label="依標籤篩選"></div>
         <div class="spell-grid" id="prompt-grid"></div>
@@ -3069,7 +3093,9 @@
   const PROMPT_TAG_MIN = 3; // 用不到這麼多次的標籤先收起來
   const promptGrid = document.getElementById('prompt-grid');
   const promptCount = document.getElementById('prompt-count');
-  const promptEmpty = makeEl('p', 'spell-empty', '這個標籤還沒有提示詞，換一個看看。');
+  const promptSearch = document.getElementById('prompt-search');
+  const promptSearchClear = document.getElementById('prompt-search-clear');
+  const promptEmpty = makeEl('p', 'spell-empty');
 
   // 範例圖的檔名照編號排：大圖 1.webp、2.webp…，縮圖 1-s.webp、2-s.webp…（放在 prompts.js 寫的 images.dir 裡）
   const promptImagePath = (prompt, index, small) => `${prompt.images.dir}/${index + 1}${small ? '-s' : ''}.webp`;
@@ -3210,7 +3236,7 @@
       card.prepend(cover);
     }
     promptGrid.append(card);
-    return { card, tags };
+    return { card, tags, names: [prompt.title, ...tags, prompt.desc || ''].map(normTag), text: normTag(prompt.text) };
   });
 
   // 篩選鈕：先排畫面裡是誰，其他照用到的次數由多到少
@@ -3242,8 +3268,19 @@
   });
   document.getElementById('prompt-filter').append(...promptButtons, promptMore);
 
+  // 搜尋：比對名稱、標籤、說明和提示詞本文，空白或逗號隔開可以一次搜好幾個，要每個都符合才會顯示
+  function promptMatcher(word) {
+    const term = normTag(word);
+    // 本文的英文從單字開頭比對，搜 cat 才不會跑出 delicate
+    const inText = /^[a-z0-9]/.test(term) && new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+    return ({ names, text }) => names.some(name => name.includes(term)) || (inText ? inText.test(text) : text.includes(term));
+  }
+
   function filterPrompts(tag) {
     promptTag = tag;
+    // 注音還沒選字的時候先不算進去，卡片才不會一直閃
+    const words = promptSearch.value.replace(/[ㄅ-ㄯˉˊˇˋ˙]+/g, ' ').split(/[\s,，、#]+/).filter(Boolean);
+    const matchers = words.map(promptMatcher);
     for (const btn of promptButtons) {
       const own = btn.dataset.tag || '';
       btn.setAttribute('aria-pressed', own === tag);
@@ -3252,14 +3289,28 @@
     promptMore.textContent = promptTagsOpen ? '收起少用的標籤' : `其他 ${rareTagTotal} 個標籤`;
     promptMore.setAttribute('aria-expanded', promptTagsOpen);
     let shown = 0;
-    for (const { card, tags } of promptCards) {
-      card.hidden = !!tag && !tags.includes(tag);
-      if (!card.hidden) shown++;
+    for (const entry of promptCards) {
+      entry.card.hidden = (!!tag && !entry.tags.includes(tag)) || !matchers.every(match => match(entry));
+      if (!entry.card.hidden) shown++;
     }
+    promptSearchClear.hidden = !promptSearch.value;
+    promptEmpty.textContent = tag
+      ? `「${tag}」裡沒有符合的提示詞，換個關鍵字，或按「全部」再找一次。`
+      : '找不到符合的提示詞，換個關鍵字看看。';
     if (shown) promptEmpty.remove();
     else promptGrid.append(promptEmpty);
-    promptCount.textContent = `${tag ? `「${tag}」` : ''}共 ${shown} 則提示詞${shown ? '，點卡片打開就能複製。{人設} 這類括號要換成自己的設定。' : '。'}`;
+    promptCount.textContent = words.length
+      ? `${tag ? `在「${tag}」裡` : ''}搜尋${words.map(w => `「${w}」`).join('')}找到 ${shown} 則提示詞${shown ? '，點卡片打開就能複製。' : '。'}`
+      : `${tag ? `「${tag}」` : ''}共 ${shown} 則提示詞，點卡片打開就能複製。{人設} 這類括號要換成自己的設定。`;
   }
+
+  function setPromptSearch(text) {
+    promptSearch.value = text;
+    filterPrompts(promptTag);
+  }
+  promptSearch.addEventListener('input', () => filterPrompts(promptTag));
+  promptSearch.addEventListener('keydown', e => { if (e.key === 'Escape' && promptSearch.value) { e.preventDefault(); setPromptSearch(''); } });
+  promptSearchClear.addEventListener('click', () => { setPromptSearch(''); promptSearch.focus(); });
   filterPrompts('');
 </script>
 </body>
