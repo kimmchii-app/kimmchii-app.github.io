@@ -106,13 +106,15 @@ def month(ms, k, mode):
         at = f"grid-area:{w+1}/{i+1};border-radius:4px;"
         tags = []
         for name, codes in evs:
-            pad = {1: "17px", 2: "13px", 3: "8px"}.get(len(name), "clamp(1px,1vw,10px)")   # 短名字用內距撐寬，MYMI 會拿掉 min-width
-            # 格子窄的時候（首頁、手機 360 寬以下）內距跟著縮：% 照格子寬度算，扣掉字寬後最多用到這麼寬，相鄰兩天的標籤至少隔 3px
-            pad = f"max(1px,min({pad},(100% - {len(name)}em - 3px)/2))"
-            tags.append((f"background:{fill(codes)};padding:0 {pad}", name))
+            n = len(name)
+            pad = {1: "34px", 2: "26px", 3: "16px"}.get(n, "clamp(2px,2vw,20px)")   # 字左右留白的總和，短名字留多一點（MYMI 會拿掉 min-width）
+            # 寬度直接算出來：字寬加留白；格子窄的時候最寬到格子寬減 3px（相鄰兩天的標籤才有間隔），最窄也比字多 2px。
+            # 不能用 % 內距撐寬：MYMI 和首頁都是 border-box，iPhone 會先把 % 內距當 0 算出標籤寬度，再把內距塞進去，
+            # 字被擠出標籤外、深色字落在深色底上，看起來就像被切掉（2026-12-29 iPhone 截圖）
+            tags.append((f"background:{fill(codes)};width:max({n}em + 2px,min(100% - 3px,{n}em + {pad}))", name))
         if len(tags) == 1:
             c += f'<div style="{at}{tags[0][0]}">{tags[0][1]}</div>'
-        elif tags:   # 外框撐滿整格，內距的 % 才會照格子寬度算
+        elif tags:   # 外框撐滿整格，標籤寬度的 % 才會照格子寬度算
             c += (f'<div style="grid-area:{w+1}/{i+1};justify-self:stretch;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:13px">'
                   + "".join(f'<div style="border-radius:4px;{s}">{n}</div>' for s, n in tags) + "</div>")
     rows = f"grid:auto-flow {row}px/{COL7};"
