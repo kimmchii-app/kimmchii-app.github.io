@@ -249,4 +249,16 @@ window.PROMPTS = [
 
 A woman with a mature and graceful aura, she has {人設}, a sun and a moon decorative Orb are Surrounding by her side, orb are emitting a soft orange glow, she is holding a magic book in her hands, sleepy expression on her face, wearing a puffy pure white pajama with sleeves and edges decorated with lace, the book cover made of brown leather with four golden corners is opened and resting in her hands, golden Baroque ornament border on A sky stone-carved background's side`,
   },
+  {
+    title: '燈塔佳人',
+    tags: ['女詞', '海邊', '禮服', '言鐶舂'],
+    images: { dir: 'images/prompts/燈塔佳人', count: 2 },
+    text: `full body shot, three-quarter back view, eye-level angle, an elegant seaside scene, a woman standing at the railing of a seaside balcony, resting her hands on the rail, glancing back over her shoulder at the viewer, a tall white and pale blue lighthouse rising behind her, its lantern room above her head, wearing a flowing white off-shoulder dress with a lace-up corset back, seashell and starfish motifs on the skirt, flower garlands wrapped around her wrists and upper arms, (頭髮造型+顏色), blowing in the wind, (眼睛顏色), soft gentle gaze, seagulls flying across a clear sky, pastel ribbons fluttering in the sea breeze, small fishing boats on the distant sea, soft diffused light, pastel colors, low saturation, an ornate muted gold art nouveau ocean-themed decorative border frame, a squid in the bottom corner with its tentacles curling around the frame, masterpiece`,
+  },
+  {
+    title: '燈塔佳人(男)',
+    tags: ['男詞', '海邊', '言鐶舂'],
+    images: { dir: 'images/prompts/燈塔佳人(男)', count: 2 },
+    text: `full body shot, three-quarter back view, eye-level angle, an elegant seaside scene, a young man standing at the railing of a seaside balcony, resting his hands on the rail, glancing back over his shoulder at the viewer, a tall white and pale blue lighthouse rising behind him, its lantern room above his head, wearing a loose flowing white shirt with a lace-up back, tucked into light blue trousers, seashell and starfish embroidery on the shirt, flower garlands wrapped around his wrists and upper arms, (頭髮顏色與造型), blowing in the wind, (眼睛), soft gentle gaze, seagulls flying across a clear sky, pastel ribbons fluttering in the sea breeze, small fishing boats on the distant sea, soft diffused light, pastel colors, low saturation, an ornate muted gold art nouveau ocean-themed decorative border frame, a squid in the bottom corner with its tentacles curling around the frame, masterpiece`,
+  },
 ];
