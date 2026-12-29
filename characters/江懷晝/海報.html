@@ -6,11 +6,17 @@
 <title>江懷晝｜大港觀光導覽</title>
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <script src="../../assets/poster.js"></script>
-<!-- 主題：大港漁會發行的觀光導覽。前半是陽光下的港都，導覽結束後潛進夜裡的鐵鉤 -->
+<!-- 主題：整張海報由光到暗只走一次。上半是大港漁會發行的觀光導覽：「嗨呀！」的大字、拱門照片、招牌標題、導覽地圖，
+     平民、熱鬧的市場味；黃昏牆上的漁網投下網影之後，導覽結束，換成鐵鉤：墨綠、黃銅細線、留白，低調的黑道。
+     跟言鐶舂的海報互為對照：他那張由暗到光（外黑內白）。這個對照只靠兩張海報的明暗走向呈現，不另外用標語講出來。
+     上半的版面是使用者選定的舊版（2026-12）。舊版的棋盤格魚磁磚和色塊地圖像素感太重，換成細線的漁網和線稿地圖。
+     證件照不能用在 HTML 裡（images/1.jpg 不要放進來）。
+     這個檔案是產生出來的：版面和文案改 備份/characters/江懷晝/海報腳本/海報樣板.html，
+     漁網的路徑由同資料夾的 build_poster.py 算出來填進去，改完執行那支腳本。 -->
 <style>
   :root {
     --cream: #f7efdc;
-    --paper: #fffaf0;
+    --white: #fffaf0;
     --sand: #f3d999;
     --teal: #0e5f57;
     --coral: #d8492f;
@@ -18,17 +24,17 @@
     --mustard: #e5a823;
     --ink: #17322e;
     --ink-2: #47605a;
-    --night: #06191b;
-    --night-2: #0d2a2b;
-    --moon: #efe6cf;
-    --moon-2: #a9bdb6;
+    --night: #0a1513;
+    --night-2: #0f201d;
+    --night-3: #17322d;
+    --brass: #b89a5c;
+    --brass-l: #d9c391;
+    --bone: #e8e1cf;
+    --bone-2: #a3b3ab;
     --serif: "Noto Serif TC", "Songti TC", serif;
     --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
     --gutter: clamp(18px, 6vw, 48px);
     --ease: cubic-bezier(.22, .61, .36, 1);
-    /* 大港街角的魚磁磚 */
-    --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cdefs%3E%3Cpath id='f' d='M8 24c7-10 20-10 27 0-7 10-20 10-27 0Zm26 0 9-7v14Z'/%3E%3C/defs%3E%3Crect width='96' height='96' fill='%230e5f57'/%3E%3Cpath fill='%23f7efdc' d='M48 0h48v48H48zM0 48h48v48H0z'/%3E%3Cuse href='%23f' fill='%23f7efdc'/%3E%3Cuse href='%23f' x='48' y='48' fill='%23f7efdc'/%3E%3Cuse href='%23f' transform='matrix(-1 0 0 1 96 0)' fill='%23d8492f'/%3E%3Cuse href='%23f' transform='matrix(-1 0 0 1 48 48)' fill='%23e5a823'/%3E%3C/svg%3E");
-    --tile-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cdefs%3E%3Cpath id='f' d='M8 24c7-10 20-10 27 0-7 10-20 10-27 0Zm26 0 9-7v14Z'/%3E%3C/defs%3E%3Crect width='96' height='96' fill='%2306191b'/%3E%3Cpath fill='%230d2a2b' d='M48 0h48v48H48zM0 48h48v48H0z'/%3E%3Cg fill='%23e5a823' fill-opacity='.5'%3E%3Cuse href='%23f'/%3E%3Cuse href='%23f' x='48' y='48'/%3E%3Cuse href='%23f' transform='matrix(-1 0 0 1 96 0)'/%3E%3Cuse href='%23f' transform='matrix(-1 0 0 1 48 48)'/%3E%3C/g%3E%3C/svg%3E");
     --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='18'%3E%3Cpath d='M0 18V9c12 0 12-8 18-8s6 8 18 8 12-8 18-8 6 8 18 8v9Z'/%3E%3C/svg%3E");
   }
 
@@ -42,18 +48,30 @@
     line-height: 1.85;
     -webkit-font-smoothing: antialiased;
   }
-  .sheet { max-width: 720px; margin: 0 auto; overflow: hidden; background: var(--cream); }
-  h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; }
-  ol { list-style: none; }
+  .sheet { display: flow-root; max-width: 720px; margin: 0 auto; overflow: hidden; overflow: clip; background: var(--cream); }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
 
   /* 照片不給存 */
-  img { display: block; width: 100%; pointer-events: none; -webkit-user-drag: none; }
+  img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
   figure { margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
-  section { padding: clamp(46px, 9vw, 72px) var(--gutter); }
-  .tiles { height: 48px; background: var(--tile) 0 0 / 48px 48px; }
+  section { position: relative; padding: clamp(44px, 9vw, 70px) var(--gutter); }
+  .gap > * + * { margin-top: 1em; }
+  .scene { margin: 22px calc(var(--gutter) * -1); }
+  .scene svg, .pic svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .ln { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .note { font-size: 14px; }
+
+  /* 共用的小動畫 */
+  .sw { animation: sw 5.2s ease-in-out infinite; }
+  @keyframes sw { 0%, 100% { transform: rotate(-2.6deg); } 50% { transform: rotate(2.6deg); } }
+  .st { animation: st 4.6s ease-in-out infinite; }
+  .st.s2 { animation-delay: -1.5s; }
+  @keyframes st { 0% { transform: translateY(10px); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-16px); opacity: 0; } }
+
   /* 區塊上緣的浪：顏色跟著該區塊的底色 */
-  .wavy { position: relative; }
   .wavy::before {
     content: "";
     position: absolute; left: 0; right: 0; top: -17px;
@@ -76,9 +94,15 @@
     border-radius: 6px;
   }
 
-  /* 封面 */
+  /* 封面：最上面一張掛在繩上曬的網（舊版這裡是一排魚磁磚） */
   .cover { padding-bottom: clamp(52px, 10vw, 76px); }
-  .cover-in { padding: 22px var(--gutter) 0; }
+  .dry { display: block; width: 100%; height: auto; }
+  .dry .net { fill: none; stroke: var(--teal); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transform-origin: 50% 0; animation: breeze 8s ease-in-out infinite; }
+  .dry .ends { fill: var(--teal); transform-origin: 50% 0; animation: breeze 8s ease-in-out infinite; }
+  .dry .rope { fill: none; stroke: #8a6a3c; stroke-width: 3; stroke-linecap: round; }
+  .dry .floats { fill: var(--coral); stroke: var(--ink); stroke-width: 1.4; }
+  @keyframes breeze { 0%, 100% { transform: skewX(-1.6deg); } 50% { transform: skewX(1.6deg); } }
+  .cover-in { padding: 4px var(--gutter) 0; }
   .issuer { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--teal); }
   .hiya {
     margin-top: 6px;
@@ -120,28 +144,29 @@
     display: grid; place-content: center;
     width: 104px; height: 104px;
     font-size: 12.5px; font-weight: 700; line-height: 1.45; text-align: center;
-    color: var(--paper);
+    color: var(--white);
     background: var(--coral-text);
     border-radius: 50%;
     box-shadow: 0 0 0 4px var(--cream);
     transform: rotate(-10deg);
   }
 
-  /* 認識代言人 */
-  .meet { background: var(--teal); color: var(--paper); }
+  /* 認識代言人：卡片左邊原本是證件照，換成他隨身帶的小漁網 */
+  .meet { background: var(--teal); color: var(--white); }
   .meet .sign { color: var(--teal); background: var(--mustard); }
   .card {
     display: grid;
-    grid-template-columns: minmax(104px, 30%) 1fr;
+    grid-template-columns: clamp(56px, 18%, 92px) minmax(0, 1fr);
     gap: clamp(16px, 4vw, 26px);
+    align-items: center;
     margin: 22px 0;
     padding: clamp(16px, 4vw, 24px);
     color: var(--ink);
-    background: var(--paper);
+    background: var(--white);
     border-radius: 10px;
     box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .6);
   }
-  .card img { aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; border-radius: 6px; }
+  .card svg { display: block; width: 100%; height: auto; }
   .org { font-size: 13px; font-weight: 700; letter-spacing: .16em; color: var(--coral-text); }
   .card-name { font-family: var(--serif); font-size: clamp(30px, 7vw, 40px); font-weight: 700; line-height: 1.3; letter-spacing: .12em; }
   .stats { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 6px 0 8px; font-weight: 700; color: var(--teal); }
@@ -149,9 +174,9 @@
   .stats dd { display: inline; }
   .looks { font-size: 14px; line-height: 1.75; color: var(--ink-2); }
 
-  /* 導覽地圖 */
+  /* 導覽地圖：線稿（舊版是色塊） */
   .guide { background: var(--cream); }
-  .map { overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 3px var(--teal); }
+  .map { overflow: hidden; background: var(--white); border: 1.5px solid var(--ink); border-radius: 10px; }
   .map svg { display: block; width: 100%; height: auto; }
   .spots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-top: 26px; counter-reset: spot; }
   .spots li { position: relative; padding-left: 38px; counter-increment: spot; font-size: 14px; line-height: 1.75; color: var(--ink-2); }
@@ -160,116 +185,135 @@
     position: absolute; left: 0; top: 2px;
     width: 28px; height: 28px;
     font-size: 15px; font-weight: 700; line-height: 28px; text-align: center;
-    color: var(--paper);
+    color: var(--white);
     background: var(--coral-text);
     border-radius: 50%;
   }
   .spots b { display: block; font-family: var(--serif); font-size: 17px; color: var(--ink); }
 
   /* 哪裡遇得到會長 */
-  .tips { background: var(--sand); }
+  .tips { padding-bottom: clamp(30px, 6vw, 44px); background: var(--sand); }
   .tips-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 36px); align-items: end; }
   .tips .arch { box-shadow: 0 0 0 5px var(--sand), 0 0 0 9px var(--coral-text); }
   .tips dt { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--teal); }
   .tips dd { margin-bottom: 14px; font-size: 14px; line-height: 1.75; }
   .tips dd:last-child { margin-bottom: 0; }
 
-  /* 導覽結束 */
-  .turn { padding-bottom: clamp(40px, 8vw, 60px); text-align: center; color: var(--paper); background: var(--teal); }
-  .hook { font-size: 15px; color: #cfe5dd; }
-  .punch { margin-top: 4px; font-family: var(--serif); font-size: clamp(25px, 6.4vw, 38px); font-weight: 700; line-height: 1.45; color: var(--mustard); }
-  .closed {
-    display: inline-block;
-    margin-top: 28px;
-    padding: 8px 20px;
-    font-size: 14px; line-height: 1.7; letter-spacing: .08em;
-    border: 1px dashed rgba(255, 250, 240, .6);
-    border-radius: 6px;
-  }
+  /* 黃昏：牆上掛著的網，在地上拉出越來越長的網影。整張海報從這裡暗下來 */
+  .dusk { padding-top: clamp(10px, 3vw, 20px); padding-bottom: clamp(40px, 8vw, 60px); background: linear-gradient(var(--sand), #e9cf91 18%, #b98c52 44%, #3a3829 66%, var(--night) 88%); }
+  .say { font-family: var(--serif); font-size: clamp(19px, 4.8vw, 26px); font-weight: 700; letter-spacing: .06em; }
+  .shadow { position: relative; margin: 18px calc(var(--gutter) * -1) 0; }
+  .shadow svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .shadow .net { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .shadow .cast { transform-origin: 50% 0; animation: lengthen 14s ease-in-out infinite alternate; }
+  @keyframes lengthen { from { transform: translateY(196px) skewX(-14deg) scaleY(1.5); } to { transform: translateY(196px) skewX(-24deg) scaleY(1.95); } }
+  .punch { position: relative; margin-top: clamp(-70px, -11vw, -44px); font-family: var(--serif); font-size: clamp(26px, 6.6vw, 40px); font-weight: 700; line-height: 1.5; letter-spacing: .06em; text-align: center; color: var(--brass-l); }
 
-  /* 往下潛：五個深度 */
-  .depth { padding: 0; color: var(--moon); }
-  .depth li { padding: 0 var(--gutter); background: var(--level); }
-  .depth li > div {
-    position: relative;
-    display: grid;
-    grid-template-columns: 3.4em minmax(0, 1fr);
-    gap: 14px;
-    padding: 24px 0 24px 22px;
-    border-left: 1px solid rgba(229, 168, 35, .55);
-  }
-  .depth li > div::before {
-    content: "";
-    position: absolute; left: -5px; top: 33px;
-    width: 9px; height: 9px;
-    background: var(--mustard);
-    transform: rotate(45deg);
-  }
-  .level { font-size: 13px; font-weight: 700; letter-spacing: .1em; line-height: 2; color: var(--mustard); }
-  .depth h3 { font-family: var(--serif); font-size: 18px; letter-spacing: .06em; line-height: 1.6; }
-  .depth p:last-child { font-size: 14px; line-height: 1.8; color: #d5e0da; }
+  .closed { display: table; margin: clamp(26px, 6vw, 38px) auto 0; padding: 8px 20px; font-size: 14px; line-height: 1.7; letter-spacing: .08em; text-align: center; color: var(--bone-2); border: 1px dashed rgba(184, 154, 92, .6); border-radius: 6px; }
 
-  /* 名片背面 */
-  .back { padding: 0 0 clamp(46px, 9vw, 72px); color: var(--moon); background: var(--night); }
-  .back figure { -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
-  .back img { aspect-ratio: 5 / 4; object-fit: cover; object-position: center 22%; }
-  .back-in { position: relative; margin-top: -74px; padding: 0 var(--gutter); }
-  .card-back {
-    width: min(100%, 330px);
-    margin-bottom: 26px;
-    padding: 18px 22px;
-    background: var(--night-2);
-    border: 1px solid rgba(229, 168, 35, .6);
-    border-radius: 10px;
-  }
-  .card-back .org { color: var(--mustard); }
-  .card-back small { display: block; font-size: 13px; color: var(--moon-2); }
-  .back-in > p { margin-bottom: 1em; }
-  .gear { margin-top: 24px; padding-left: 14px; font-size: 14px; color: var(--moon-2); border-left: 2px solid var(--mustard); }
-  .gear b { display: block; font-family: var(--serif); font-size: 16px; color: var(--moon); }
+  /* 鐵鉤這一半：字小、字距鬆、黃銅細線，其他都留黑 */
+  .night { color: var(--bone); background: var(--night); }
+  .night .kicker { margin-bottom: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .34em; color: var(--brass); }
+  .night h2 { margin-bottom: 22px; font-family: var(--serif); font-size: clamp(25px, 6vw, 36px); font-weight: 600; line-height: 1.35; letter-spacing: .14em; color: var(--bone); }
+  .night h2::after { content: ""; display: block; width: 44px; height: 1px; margin-top: 16px; background: var(--brass); }
+  .night .ln { stroke: var(--brass); stroke-width: 1.5; }
+  .night .note { color: var(--bone-2); }
+  .flush { padding-top: 0; }
+  /* 暗色段落裡的照片：滿版，四邊用底色（--c）蓋掉，溶進背景 */
+  .sink { position: relative; margin: 0 calc(var(--gutter) * -1) clamp(-70px, -12vw, -40px); }
+  .sink img { aspect-ratio: 5 / 4; object-fit: cover; }
+  .sink::after { content: ""; position: absolute; inset: -1px; background: linear-gradient(var(--c, var(--night)), transparent 22%, transparent 52%, var(--c, var(--night)) 97%), linear-gradient(90deg, var(--c, var(--night)), transparent 18%, transparent 82%, var(--c, var(--night))); }
+  .sink ~ * { position: relative; }
 
-  /* 夜裡的標題：沒有招牌，只有一行字 */
-  .night-title { margin-bottom: 20px; font-family: var(--serif); font-size: clamp(23px, 5.4vw, 30px); letter-spacing: .14em; color: var(--mustard); }
+  /* 名片背面：收攏的網掛在鐵鉤上。結尾撒開的就是這一張 */
+  .hung { width: min(100%, 320px); margin-bottom: 18px; }
+  .hung svg { display: block; width: 72%; height: auto; margin: 0 auto; overflow: visible; }
+  .hung .mesh { fill: none; stroke: var(--brass); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .hung .lead { fill: var(--brass-l); }
+  .hung .sway { transform-origin: 0 0; animation: sway 9s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+  .bcard { width: min(100%, 320px); margin-bottom: 26px; padding: 18px 22px 20px; border: 1px solid rgba(184, 154, 92, .7); outline: 1px solid rgba(184, 154, 92, .22); outline-offset: 5px; background: rgba(10, 21, 19, .6); }
+  .bcard p { font-size: 12.5px; letter-spacing: .3em; color: var(--brass); }
+  .bcard h3 { margin: 4px 0 6px; font-family: var(--serif); font-size: clamp(30px, 7vw, 38px); line-height: 1.3; letter-spacing: .16em; }
+  .bcard small { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--bone-2); }
+  .bcard svg { flex: none; width: 22px; height: 22px; }
 
-  /* 漁網守則 */
-  .rules { color: var(--moon); background: var(--night) var(--tile-night) 0 0 / 72px 72px; }
-  .rules-box { padding: clamp(22px, 5vw, 34px); background: rgba(6, 25, 27, .93); border-radius: 10px; }
-  .rules li { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 11px 0; border-top: 1px solid rgba(239, 230, 207, .16); }
-  .rules li:first-child { border-top: 0; }
-  .rules i { font-family: var(--serif); font-size: 28px; font-style: normal; font-weight: 700; line-height: 1.2; color: var(--mustard); }
+  /* 貴賓室 */
+  .room { background: var(--night-2); }
+  .tea { width: min(100%, 320px); margin-bottom: 22px; }
+
+  /* 一條網繩：最上面是浮球，最底下是鉛墜 */
+  .line { padding-bottom: clamp(30px, 6vw, 44px); background: linear-gradient(var(--night-3), var(--night) 88%); }
+  .line ol { position: relative; margin-top: 6px; }
+  .line ol::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 3px; background: repeating-linear-gradient(135deg, var(--brass) 0, var(--brass) 2px, rgba(184, 154, 92, .25) 2px, rgba(184, 154, 92, .25) 5px); border-radius: 2px; }
+  .line li { position: relative; display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: 12px; padding: 20px 0 20px 46px; }
+  .line li > svg { position: absolute; left: 0; top: 16px; width: 31px; height: 44px; overflow: visible; }
+  .line li > span { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; line-height: 2.2; color: var(--brass); }
+  .line h3 { font-family: var(--serif); font-size: 18px; line-height: 1.6; letter-spacing: .08em; }
+  .line li p { font-size: 14px; line-height: 1.8; color: #c5d0c9; }
+  .bob { animation: bob 5s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(2px); } }
+
+  /* 漁網守則：每一條前面一個網結 */
+  .rules { padding-top: clamp(20px, 4vw, 30px); }
+  .rules ol { padding: clamp(8px, 2.4vw, 14px) clamp(16px, 4.6vw, 28px); border-block: 1px solid rgba(184, 154, 92, .55); }
+  .rules li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; align-items: start; padding: 13px 0; }
+  .rules li + li { border-top: 1px solid rgba(232, 225, 207, .12); }
+  .rules svg { width: 20px; height: 20px; margin-top: 4px; }
+
+  /* 戰友：發射器，網子每隔幾秒打出去一次 */
+  .gear .shot { transform-origin: 236px 128px; animation: shot 7s cubic-bezier(.1, .7, .2, 1) infinite; }
+  .gear .shot path { fill: none; stroke: var(--brass-l); stroke-width: 1.2; stroke-linecap: round; }
+  .gear .shot circle { fill: var(--brass); }
+  @keyframes shot { 0%, 12% { transform: scale(.04); opacity: 0; } 16% { opacity: 1; } 55%, 82% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.03); opacity: 0; } }
 
   /* 海面下的人 */
-  .people { color: var(--moon); background: var(--night); }
-  .people-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 5vw, 36px); }
-  .rel { font-family: var(--serif); font-size: clamp(38px, 9vw, 54px); font-weight: 700; line-height: 1.2; letter-spacing: .08em; color: #5a938a; }
-  .people h3 { margin-top: 2px; font-family: var(--serif); font-size: 20px; letter-spacing: .1em; }
-  .people-grid p:last-child { font-size: 14px; line-height: 1.8; color: var(--moon-2); }
-  .footnote { margin-top: 34px; font-size: 12.5px; color: var(--moon-2); }
+  .rel { margin-bottom: 2px; font-family: var(--serif); font-size: clamp(38px, 9vw, 54px); font-weight: 700; line-height: 1.2; letter-spacing: .1em; color: #4f877d; }
+  .bro h3, .foe h3 { margin-bottom: 12px; font-family: var(--serif); font-size: 20px; letter-spacing: .12em; }
+  .prank { display: grid; grid-template-columns: clamp(96px, 28%, 150px) minmax(0, 1fr); gap: clamp(14px, 4vw, 24px); align-items: center; margin-top: 22px; padding: 14px clamp(14px, 4vw, 22px); border-left: 1px solid var(--brass); background: rgba(23, 50, 45, .5); }
+  .prank p { font-size: 14px; line-height: 1.8; color: #c5d0c9; }
+  .peek { animation: peek 6s ease-in-out infinite; }
+  @keyframes peek { 0%, 20%, 100% { transform: translate(0, 16px); } 45%, 78% { transform: none; } }
+  .foe { --c: #07100f; background: #07100f; }
+  .foe .sink img { object-position: center 24%; }
+  .haul .wh { animation: drift 9s ease-in-out infinite; }
+  @keyframes drift { 0%, 100% { transform: translate(0, 0) rotate(-.6deg); } 50% { transform: translate(4px, 3px) rotate(.6deg); } }
+  .secret { display: flex; align-items: center; gap: 12px; margin-top: 30px; font-size: 13px; color: var(--bone-2); }
+  .secret svg { flex: none; width: 54px; height: 30px; }
+  .glide { animation: glide 5s ease-in-out infinite; }
+  @keyframes glide { 0%, 100% { transform: translate(-3px, 1px) rotate(-3deg); } 50% { transform: translate(3px, -1px) rotate(3deg); } }
 
-  /* 結尾 */
-  .end { position: relative; padding: 0; background: var(--night); }
-  .end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 25, 27, .9), rgba(6, 25, 27, .45) 26%, transparent 48%); }
-  .vline {
-    position: absolute; z-index: 1; top: clamp(22px, 6vw, 44px); left: clamp(14px, 4vw, 34px);
-    display: flex; flex-direction: column; gap: .5em;
-    writing-mode: vertical-rl;
-    font-family: var(--serif);
-    font-size: clamp(15px, 3.4vw, 22px);
-    font-weight: 700;
-    line-height: 1.6;
-    letter-spacing: .14em;
-    color: var(--moon);
-  }
+  /* 結尾：整張網撒開，這裡是全張最暗的地方 */
+  .end { padding: 0 0 clamp(50px, 10vw, 80px); background: #050b0a; }
+  .end .sink { --c: #050b0a; margin: 0 0 clamp(-120px, -20vw, -70px); }
+  .end .sink img { aspect-ratio: 4 / 5; }
+  .cast { position: relative; margin: 0 auto; width: min(100%, 620px); }
+  .cast svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .cast path { fill: none; stroke: var(--brass); stroke-width: 1.1; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .cast circle { fill: var(--brass-l); }
+  .cast .spin { animation: turn 90s linear infinite; }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  .js .cast .open { transition: transform 1.8s var(--ease), opacity 1.2s var(--ease); }
+  .js .cast:not(.is-visible) .open { transform: translateY(-120px) scale(.12); opacity: 0; }
+  .last { position: relative; margin-top: clamp(22px, 5vw, 36px); padding: 0 var(--gutter); font-family: var(--serif); font-size: clamp(22px, 5.6vw, 34px); font-weight: 700; line-height: 1.7; letter-spacing: .14em; text-align: center; color: var(--bone); }
+  .last small { display: block; font-size: .62em; font-weight: 400; letter-spacing: .2em; color: var(--bone-2); }
 
   /* 捲到才淡入（poster.js 會加上 .js） */
   .js [data-reveal] { opacity: 0; translate: 0 16px; transition: opacity .7s var(--ease), translate .7s var(--ease); }
   .js [data-reveal].is-visible { opacity: 1; translate: none; }
   @media (prefers-reduced-motion: reduce) {
+    .sheet *, .sheet *::before, .sheet *::after { animation: none !important; }
     .js [data-reveal] { opacity: 1; translate: none; transition: none; }
+    .js .cast .open { transform: none !important; opacity: 1 !important; transition: none; }
+  }
+
+  @media (max-width: 520px) {
+    .line li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .line li > span { line-height: 1.6; }
   }
 
   @media (max-width: 480px) {
-    .spots, .people-grid, .tips-grid { grid-template-columns: minmax(0, 1fr); }
+    .spots, .tips-grid { grid-template-columns: minmax(0, 1fr); }
     .tips .arch { width: min(230px, 76%); margin: 0 auto; }
     .badge { width: 88px; height: 88px; font-size: 11px; }
   }
@@ -281,11 +325,16 @@
 <body>
 <main class="sheet">
 
-  <!-- 封面 -->
+  <!-- 封面：大港漁會發行的觀光導覽 -->
   <header class="cover">
-    <div class="tiles"></div>
+    <svg class="dry" viewBox="0 0 720 138" aria-hidden="true">
+      <path class="net" d="M0.5 53.2L21.9 83M-0.1 14.8L20.7 44.9L41.4 74L60.2 101M42.1 32.1L59.3 59.3L80.7 82.3L98.5 105.8M81 38.8L97.8 62.1L121.8 78.8L139.1 96.8L160.6 105M120 35.4L139.8 53.6L160.8 63.5M160.3 22.5L181.1 33.7L197.6 64.4L219.4 97L239 122.1M198.8 23.5L220.2 53.8L238 80.9L261.3 106.1M237.8 37.8L260.9 62L280.1 84.3L301.9 101.2M280.2 41.6L301.3 58.3L319.9 74.7L340.1 83.1M321.4 34.1L338.8 43.1L361 52.4L379.4 83.3M360.5 15.3L378.2 42.7L402.8 74.7L419.4 101.5L439.8 129.7M401.1 31.8L420 57.6L440.6 84.3L458.5 105.9L478.6 124.9M440.9 38.3L460 61.7L478 81L499.1 96L520 104.6M478.3 35.2L500 54.5L518.9 64.6M518.1 22.9L541.8 35.2L559 63.7L581.5 95.8M560.1 23.9L581.2 54.9L598.7 79L620.4 106.1M600.2 37.7L618.7 62.2L641.5 82.2L660.4 102.6M640.5 40.6L659.1 57.8L682.9 73.7M682.1 32.8L699.7 42.6L720.3 52.9M42.1 32.1L20.7 44.9L0.5 53.2M81 38.8L59.3 59.3L41.4 74L21.9 83M120 35.4L97.8 62.1L80.7 82.3L60.2 101M160.3 22.5L139.8 53.6L121.8 78.8L98.5 105.8M198.8 23.5L181.1 33.7L160.8 63.5L139.1 96.8M237.8 37.8L220.2 53.8L197.6 64.4M280.2 41.6L260.9 62L238 80.9L219.4 97M321.4 34.1L301.3 58.3L280.1 84.3L261.3 106.1L239 122.1M360.5 15.3L338.8 43.1L319.9 74.7L301.9 101.2M401.1 31.8L378.2 42.7L361 52.4L340.1 83.1M440.9 38.3L420 57.6L402.8 74.7L379.4 83.3M478.3 35.2L460 61.7L440.6 84.3L419.4 101.5M518.1 22.9L500 54.5L478 81L458.5 105.9L439.8 129.7M560.1 23.9L541.8 35.2L518.9 64.6L499.1 96L478.6 124.9M600.2 37.7L581.2 54.9L559 63.7M640.5 40.6L618.7 62.2L598.7 79L581.5 95.8M682.1 32.8L659.1 57.8L641.5 82.2L620.4 106.1M720.8 14.5L699.7 42.6L682.9 73.7L660.4 102.6"/>
+      <g class="ends"><circle cx="60.2" cy="101" r="2.2"/><circle cx="139.1" cy="96.8" r="2.2"/><circle cx="219.4" cy="97" r="2.2"/><circle cx="261.3" cy="106.1" r="2.2"/><circle cx="419.4" cy="101.5" r="2.2"/><circle cx="458.5" cy="105.9" r="2.2"/><circle cx="499.1" cy="96" r="2.2"/><circle cx="620.4" cy="106.1" r="2.2"/></g>
+      <path class="rope" d="M0 13L10 18.5L20 23.3L30 27.4L40 31L50 33.9L60 36.1L70 37.7L80 38.7L90 39L100 38.7L110 37.7L120 36.1L130 33.9L140 31L150 27.4L160 23.3L170 18.5L180 13L190 18.5L200 23.3L210 27.4L220 31L230 33.9L240 36.1L250 37.7L260 38.7L270 39L280 38.7L290 37.7L300 36.1L310 33.9L320 31L330 27.4L340 23.3L350 18.5L360 13L370 18.5L380 23.3L390 27.4L400 31L410 33.9L420 36.1L430 37.7L440 38.7L450 39L460 38.7L470 37.7L480 36.1L490 33.9L500 31L510 27.4L520 23.3L530 18.5L540 13L550 18.5L560 23.3L570 27.4L580 31L590 33.9L600 36.1L610 37.7L620 38.7L630 39L640 38.7L650 37.7L660 36.1L670 33.9L680 31L690 27.4L700 23.3L710 18.5L720 13"/>
+      <g class="floats"><ellipse cx="0" cy="13" rx="9" ry="6"/><ellipse cx="180" cy="13" rx="9" ry="6"/><ellipse cx="360" cy="13" rx="9" ry="6"/><ellipse cx="540" cy="13" rx="9" ry="6"/><ellipse cx="720" cy="13" rx="9" ry="6"/></g>
+    </svg>
     <div class="cover-in">
-      <p class="issuer"><span>大港觀光導覽</span><span class="nw">大港<span class="nw">漁會 發行</span></span></p>
+      <p class="issuer"><span>大港觀光導覽</span><span class="nw">大港漁會 發行</span></p>
       <p class="hiya">嗨呀！</p>
       <p class="welcome">歡迎來到大港</p>
       <div class="cover-art">
@@ -301,10 +350,19 @@
 
   <!-- 認識代言人 -->
   <section class="meet wavy">
-    <h2 class="sign">認識代言人</h2>
+    <h2 class="sign" data-reveal>認識代言人</h2>
     <p data-reveal>這座很大的港灣養活了好幾代人，整個城鎮因此叫做大港。街上的每個角落，都看得到魚類的地磚、磁<span class="nw">磚和彩繪。</span></p>
     <article class="card" data-reveal>
-      <figure><img src="images/1.jpg" width="600" height="800" alt="江懷晝的證件照"></figure>
+      <svg viewBox="0 0 90 150" role="img" aria-label="掛在鉤子上的一張小漁網">
+        <defs><clipPath id="jhPouch"><path d="M45 34C30 52 10 74 10 102a35 35 0 0 0 70 0C80 74 60 52 45 34Z"/></clipPath></defs>
+        <g class="sw" style="transform-origin:45px 6px">
+          <path class="ln" d="M45 4v9a6.5 6.5 0 1 1-6 9M45 26v8"/>
+          <g clip-path="url(#jhPouch)" fill="none" stroke="#0e5f57" stroke-width="1.1"><path d="M-70 30l110 110M-50 30l110 110M-30 30l110 110M-10 30l110 110M10 30l110 110M30 30l110 110M50 30l110 110M40 30l-110 110M60 30l-110 110M80 30l-110 110M100 30l-110 110M120 30l-110 110M140 30l-110 110M160 30l-110 110"/></g>
+          <path class="ln" d="M45 34C30 52 10 74 10 102a35 35 0 0 0 70 0C80 74 60 52 45 34Z"/>
+          <circle cx="45" cy="34" r="4" fill="#d8492f" stroke="#17322e" stroke-width="1.2"/>
+          <g fill="#17322e"><circle cx="21" cy="127" r="2.4"/><circle cx="45" cy="137" r="2.4"/><circle cx="69" cy="127" r="2.4"/></g>
+        </g>
+      </svg>
       <div>
         <p class="org">大港漁會　會長</p>
         <p class="card-name">江懷晝</p>
@@ -320,59 +378,49 @@
 
   <!-- 導覽地圖 -->
   <section class="guide wavy">
-    <h2 class="sign">導覽地圖</h2>
+    <h2 class="sign" data-reveal>導覽地圖</h2>
     <figure class="map" data-reveal>
       <svg viewBox="0 0 640 400" role="img" aria-label="大港導覽地圖，標出大港漁會、嗨呀魚市場、碼頭和燈塔觀景台的位置">
-        <rect width="640" height="400" fill="#a8d8cd"/>
-        <g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round">
-          <path d="M36 318q12-12 24 0t24 0"/>
-          <path d="M170 366q12-12 24 0t24 0"/>
-          <path d="M236 282q12-12 24 0t24 0"/>
-          <path d="M486 352q12-12 24 0t24 0"/>
-          <path d="M548 262q12-12 24 0t24 0"/>
-        </g>
-        <g fill="#0e5f57" fill-opacity=".55">
+        <defs><clipPath id="jhCone"><path d="M62 172 106 48l44 124Z"/></clipPath></defs>
+        <!-- 陸地只上一層很淡的紙色，海是留白加細浪 -->
+        <path fill="#f7efdc" d="M-4-4H644V158C610 182 585 208 545 203 500 197 490 152 430 152 370 152 350 207 290 217 225 227 190 182 130 197 80 209 40 237-4 232Z"/>
+        <path d="M36 318q12-10 24 0t24 0t24 0M150 366q12-10 24 0t24 0t24 0t24 0M236 282q12-10 24 0t24 0t24 0M60 272q12-10 24 0t24 0M486 352q12-10 24 0t24 0t24 0t24 0M548 262q12-10 24 0t24 0t24 0M372 372q12-10 24 0t24 0M250 330q12-10 24 0t24 0M560 300q12-10 24 0t24 0M30 372q12-10 24 0t24 0t24 0" fill="none" stroke="#0e5f57" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+        <path d="M-4 243C40 248 80 220 130 208 190 193 225 238 290 228 350 218 370 163 430 163 490 163 500 208 545 214 585 219 610 193 644 169" fill="none" stroke="#0e5f57" stroke-width="1" stroke-dasharray="2 6" stroke-linecap="round" opacity=".6"/>
+        <path class="ln" d="M-4 232C40 237 80 209 130 197 190 182 225 227 290 217 350 207 370 152 430 152 490 152 500 197 545 203 585 208 610 182 644 158"/>
+        <g fill="none" stroke="#0e5f57" stroke-width="1.3" stroke-linejoin="round">
           <path d="M110 268c7-10 20-10 27 0-7 10-20 10-27 0Zm26 0 9-7v14Z"/>
           <path d="M320 352c7-10 20-10 27 0-7 10-20 10-27 0Zm26 0 9-7v14Z"/>
-          <path d="M556 326c7-10 20-10 27 0-7 10-20 10-27 0Zm26 0 9-7v14Z"/>
+          <path d="M556 336c7-10 20-10 27 0-7 10-20 10-27 0Zm26 0 9-7v14Z"/>
         </g>
-        <!-- 陸地 -->
-        <path fill="#f3e2b4" stroke="#0e5f57" stroke-width="4" d="M-4-4H644V158C610 182 585 208 545 203 500 197 490 152 430 152 370 152 350 207 290 217 225 227 190 182 130 197 80 209 40 237-4 232Z"/>
-        <!-- 大港漁會：白色網狀錐形小樓 -->
-        <g stroke="#0e5f57" stroke-width="3" stroke-linejoin="round">
-          <path fill="#fff" d="M62 172 106 48l44 124Z"/>
-          <path fill="none" stroke-width="2" d="M88 100h36M76 136h60M106 48 84 172M106 48l22 124"/>
-        </g>
-        <!-- 嗨呀魚市場 -->
-        <g stroke="#0e5f57" stroke-width="3" stroke-linejoin="round">
-          <path fill="#fffaf0" d="M216 112h92v62h-92Z"/>
-          <path fill="#d8492f" d="M208 88h108l6 26H202Z"/>
-          <path fill="#fffaf0" d="M232 88h20l-3 26h-26ZM276 88h20l7 26h-26Z"/>
-          <path fill="#0e5f57" stroke="none" d="M238 146c6-8 17-8 23 0-6 8-17 8-23 0Zm22 0 8-6v12Z"/>
-        </g>
-        <!-- 碼頭與船 -->
-        <path fill="#b9793f" stroke="#0e5f57" stroke-width="3" stroke-linejoin="round" d="M394 154h30l10 150h-50Z"/>
-        <path fill="none" stroke="#0e5f57" stroke-width="2" d="M392 190h34M390 226h40M388 262h46"/>
-        <g stroke="#0e5f57" stroke-width="3" stroke-linejoin="round">
-          <path fill="#d8492f" d="M300 292h58l-10 18h-38Z"/>
-          <path fill="#fffaf0" d="M328 288v-44l24 44Z"/>
-          <path fill="#e5a823" d="M462 262h58l-10 18h-38Z"/>
-          <path fill="#fffaf0" d="M490 258v-44l-24 44Z"/>
-        </g>
-        <!-- 燈塔 -->
-        <path fill="#e5a823" fill-opacity=".4" d="M564 66 410 18v84Z"/>
-        <g stroke="#0e5f57" stroke-width="3" stroke-linejoin="round">
-          <path fill="#fff" d="m546 168 9-96h20l9 96Z"/>
-          <path fill="#d8492f" d="M551 116h28l2 22h-32Z"/>
-          <path fill="#e5a823" d="M552 56h26v16h-26Z"/>
-          <path fill="#0e5f57" d="m548 56 17-16 17 16Z"/>
-        </g>
-        <!-- 編號 -->
-        <g font-family="Noto Sans TC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#fffaf0">
-          <g><circle cx="162" cy="66" r="18" fill="#b5351e" stroke="#fffaf0" stroke-width="3"/><text x="162" y="74">1</text></g>
-          <g><circle cx="262" cy="56" r="18" fill="#b5351e" stroke="#fffaf0" stroke-width="3"/><text x="262" y="64">2</text></g>
-          <g><circle cx="452" cy="200" r="18" fill="#b5351e" stroke="#fffaf0" stroke-width="3"/><text x="452" y="208">3</text></g>
-          <g><circle cx="608" cy="62" r="18" fill="#b5351e" stroke="#fffaf0" stroke-width="3"/><text x="608" y="70">4</text></g>
+        <!-- 1 大港漁會：網狀的錐形小樓 -->
+        <path d="M62 172 106 48l44 124Z" fill="#fffaf0"/>
+        <path clip-path="url(#jhCone)" d="M-20 40l96 140M0 40l96 140M20 40l96 140M40 40l96 140M60 40l96 140M80 40l96 140M100 40l96 140M120 40l96 140M92 40l-96 140M112 40l-96 140M132 40l-96 140M152 40l-96 140M172 40l-96 140M192 40l-96 140M212 40l-96 140M232 40l-96 140" fill="none" stroke="#17322e" stroke-width="1"/>
+        <path class="ln" d="M62 172 106 48l44 124ZM106 48V32"/>
+        <path d="M106 32h14l-4 5 4 5h-14" fill="#d8492f" stroke="#17322e" stroke-width="1.2" stroke-linejoin="round"/>
+        <!-- 2 嗨呀魚市場 -->
+        <path class="ln" d="M216 114h92v60h-92Z" style="fill:#fffaf0"/>
+        <path d="M208 88h108l6 26H202Z" fill="#fffaf0"/>
+        <path d="M226 88l-5 26M244 88l-3 26M262 88v26M280 88l3 26M298 88l5 26" fill="none" stroke="#d8492f" stroke-width="4"/>
+        <path class="ln" d="M208 88h108l6 26H202ZM202 114q10 9 20 0t20 0t20 0t20 0t20 0t20 0"/>
+        <path class="ln" d="M232 146c6-8 17-8 23 0-6 8-17 8-23 0Zm22 0 8-6v12ZM278 174v-30h20v30" style="stroke-width:1.5"/>
+        <!-- 3 碼頭和船 -->
+        <path class="ln" d="M394 154h30l10 150h-50Z" style="fill:#fffaf0"/>
+        <path d="M392 180h34M391 206h37M389 232h40M388 258h43M386 284h46" fill="none" stroke="#17322e" stroke-width="1"/>
+        <path class="ln" d="M300 292h58l-10 18h-38ZM328 288v-44l24 44Z" style="fill:#fffaf0"/>
+        <path d="M306 299h46" stroke="#d8492f" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="ln" d="M462 262h58l-10 18h-38ZM490 258v-44l-24 44Z" style="fill:#fffaf0"/>
+        <path d="M468 269h46" stroke="#e5a823" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M514 284q34 14 28 52" fill="none" stroke="#17322e" stroke-width="1" stroke-dasharray="1 5" stroke-linecap="round"/>
+        <g fill="#d8492f" stroke="#17322e" stroke-width="1"><circle cx="524" cy="289" r="3"/><circle cx="538" cy="303" r="3"/><circle cx="543" cy="322" r="3"/></g>
+        <!-- 4 燈塔觀景台 -->
+        <path d="M554 64 420 26M552 66 410 62M554 70 424 100" fill="none" stroke="#e5a823" stroke-width="1.6" stroke-dasharray="3 6" stroke-linecap="round"/>
+        <path class="ln" d="m546 168 9-96h20l9 96ZM552 56h26v16h-26Zm-4 0 17-16 17 16Z" style="fill:#fffaf0"/>
+        <path d="M551.5 112h27M549.5 134h31" fill="none" stroke="#d8492f" stroke-width="5"/>
+        <g font-size="18" font-weight="700" text-anchor="middle" fill="#fffaf0">
+          <circle cx="162" cy="78" r="15" fill="#b5351e"/><text x="162" y="84.5">1</text>
+          <circle cx="262" cy="60" r="15" fill="#b5351e"/><text x="262" y="66.5">2</text>
+          <circle cx="452" cy="200" r="15" fill="#b5351e"/><text x="452" y="206.5">3</text>
+          <circle cx="610" cy="62" r="15" fill="#b5351e"/><text x="610" y="68.5">4</text>
         </g>
       </svg>
     </figure>
@@ -386,9 +434,9 @@
 
   <!-- 哪裡遇得到會長 -->
   <section class="tips wavy">
-    <h2 class="sign">哪裡遇得到會長</h2>
+    <h2 class="sign" data-reveal>哪裡遇得到會長</h2>
     <div class="tips-grid">
-      <figure class="arch" data-reveal><img src="images/3.jpg" width="600" height="750" alt="帶著笑容的江懷晝"></figure>
+      <figure class="arch" data-reveal><img src="images/6.jpg" width="600" height="797" alt="靠著椅背的江懷晝，鏡片後的綠色眼睛帶著笑"></figure>
       <dl data-reveal>
         <dt>嗨呀魚市場</dt>
         <dd>魚販阿姨和大嬸們經常投餵他，他也很喜歡拿攤販送的漁產。來這裡時，他會換上親<span class="nw">民的便服。</span></dd>
@@ -400,89 +448,189 @@
     </div>
   </section>
 
-  <!-- 導覽結束 -->
-  <section class="turn wavy">
-    <p class="hook" data-reveal>他說，那張小漁網隨時<span class="nw">可以抓魚。</span></p>
-    <p class="punch" data-reveal>基本上，是拿來抓人用的。</p>
+  <!-- 黃昏：導覽到這裡結束 -->
+  <section class="dusk">
+    <p class="say" data-reveal>他說，那張小漁網隨時<span class="nw">可以抓魚。</span></p>
+    <figure class="shadow" data-reveal role="img" aria-label="牆上掛著一張漁網，夕陽把網影拉得很長，一路拖進暗處">
+      <svg viewBox="0 0 720 560">
+        <defs>
+          <linearGradient id="jhShade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="250"><stop offset="0" stop-color="#1c2b27" stop-opacity=".5"/><stop offset=".42" stop-color="#1c2b27" stop-opacity=".3"/><stop offset=".62" stop-color="#b89a5c" stop-opacity=".2"/><stop offset=".86" stop-color="#b89a5c" stop-opacity=".5"/><stop offset="1" stop-color="#b89a5c" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g class="cast"><path class="net" d="M-2.6 134.4L26.2 171.4M-2.4 96.2L24.4 129.6L46 166.2L68.3 197.4M-1.2 54.7L22.5 88.1L45.3 123.8L67.6 152.1L90.6 184L110.3 209L130.7 235.2M0.7 13.4L21.1 45.5L44.7 79L66.1 109L91.3 138L109.7 162L131.3 187.4L153.4 205.7M44.3 32.8L64.6 64.2L91 92L109.7 117.8L132.2 139.5L152.2 159.4L176.6 176.4L194.5 187M89.6 43.9L109.8 72.8L133 93.6L152.2 114.6L175.8 129L195.8 143.8L220.8 150.6L238.4 156.4M133.4 46.7L153.2 70.4L174.9 84.3L196.7 99.6L220.5 106.8L240.8 117.6L260.8 152.5L286.8 189.4M174.6 40.5L197.6 56.9L219.5 64.5L242.8 76L261.3 110.1L286.8 147.1L306.1 175.7L332.9 207.3L354.5 231.9M218.4 24.9L243.9 35.2L262.5 67.2L287.1 101.7L305.5 132.1L332.2 162L354.2 185.2L376.1 210.2L396.1 227.7M263.7 26.9L287.3 55.8L305.9 86.7L330.7 115.4L353.8 141.2L376 163L396.6 181.3L420.3 197.9M307.4 42.2L329.2 67.1L353 95.6L375.1 117L397.8 137.3L418.6 150.8L440 163.8M352.2 48.3L373.7 69.3L398.6 92.9L417.8 106.5L440.2 120.5L460.8 126.1L486.6 139.1L502.1 175.6L527.1 212.8M398.3 45.4L417.5 62.1L440.7 78.3L460 84.5L485.9 97.5L503.7 132.1L527.9 170.2L546.6 199.5M441.1 33.4L460.2 44.8L484.4 57.3L505 89.3L528.3 124.4L548.2 155.1L568.4 186L593.9 208.6M483 16.5L505.9 49.2L528.1 79L550.2 109.4L568.5 138.8L594 164.5L615.5 186.6M527.4 35.4L551.9 65.5L569.5 90.4L594.2 118.2L614.4 140.2L639.7 159.9L661 172.8L684.4 183.7M571.2 45L594.7 71.6L613.8 91.9L639.2 115.1L661.1 128.6L684.2 141.4L703 145.4M614.4 45.8L638 67.8L661 83.4L683.7 99.4L703.9 104.4M660.5 38.2L682.6 54.2L705.3 64.2M44.3 32.8L21.1 45.5L-1.2 54.7M89.6 43.9L64.6 64.2L44.7 79L22.5 88.1L-2.4 96.2M133.4 46.7L109.8 72.8L91 92L66.1 109L45.3 123.8L24.4 129.6L-2.6 134.4M174.6 40.5L153.2 70.4L133 93.6L109.7 117.8L91.3 138L67.6 152.1L46 166.2L26.2 171.4M218.4 24.9L197.6 56.9L174.9 84.3L152.2 114.6L132.2 139.5L109.7 162L90.6 184L68.3 197.4M263.7 26.9L243.9 35.2L219.5 64.5L196.7 99.6L175.8 129L152.2 159.4L131.3 187.4L110.3 209M307.4 42.2L287.3 55.8L262.5 67.2L242.8 76L220.5 106.8L195.8 143.8L176.6 176.4L153.4 205.7L130.7 235.2M352.2 48.3L329.2 67.1L305.9 86.7L287.1 101.7L261.3 110.1L240.8 117.6L220.8 150.6L194.5 187M398.3 45.4L373.7 69.3L353 95.6L330.7 115.4L305.5 132.1L286.8 147.1L260.8 152.5L238.4 156.4M441.1 33.4L417.5 62.1L398.6 92.9L375.1 117L353.8 141.2L332.2 162L306.1 175.7L286.8 189.4M483 16.5L460.2 44.8L440.7 78.3L417.8 106.5L397.8 137.3L376 163L354.2 185.2L332.9 207.3M527.4 35.4L505.9 49.2L484.4 57.3L460 84.5L440.2 120.5L418.6 150.8L396.6 181.3L376.1 210.2L354.5 231.9M571.2 45L551.9 65.5L528.1 79L505 89.3L485.9 97.5L460.8 126.1L440 163.8L420.3 197.9L396.1 227.7M614.4 45.8L594.7 71.6L569.5 90.4L550.2 109.4L528.3 124.4L503.7 132.1L486.6 139.1M660.5 38.2L638 67.8L613.8 91.9L594.2 118.2L568.5 138.8L548.2 155.1L527.9 170.2L502.1 175.6M706.2 22.3L682.6 54.2L661 83.4L639.2 115.1L614.4 140.2L594 164.5L568.4 186L546.6 199.5L527.1 212.8M705.3 64.2L683.7 99.4L661.1 128.6L639.7 159.9L615.5 186.6L593.9 208.6M703.9 104.4L684.2 141.4L661 172.8M703 145.4L684.4 183.7L661 219.2" stroke="url(#jhShade)" stroke-width="2.6"/></g>
+        <path class="net" d="M-2.6 134.4L26.2 171.4M-2.4 96.2L24.4 129.6L46 166.2L68.3 197.4M-1.2 54.7L22.5 88.1L45.3 123.8L67.6 152.1L90.6 184L110.3 209L130.7 235.2M0.7 13.4L21.1 45.5L44.7 79L66.1 109L91.3 138L109.7 162L131.3 187.4L153.4 205.7M44.3 32.8L64.6 64.2L91 92L109.7 117.8L132.2 139.5L152.2 159.4L176.6 176.4L194.5 187M89.6 43.9L109.8 72.8L133 93.6L152.2 114.6L175.8 129L195.8 143.8L220.8 150.6L238.4 156.4M133.4 46.7L153.2 70.4L174.9 84.3L196.7 99.6L220.5 106.8L240.8 117.6L260.8 152.5L286.8 189.4M174.6 40.5L197.6 56.9L219.5 64.5L242.8 76L261.3 110.1L286.8 147.1L306.1 175.7L332.9 207.3L354.5 231.9M218.4 24.9L243.9 35.2L262.5 67.2L287.1 101.7L305.5 132.1L332.2 162L354.2 185.2L376.1 210.2L396.1 227.7M263.7 26.9L287.3 55.8L305.9 86.7L330.7 115.4L353.8 141.2L376 163L396.6 181.3L420.3 197.9M307.4 42.2L329.2 67.1L353 95.6L375.1 117L397.8 137.3L418.6 150.8L440 163.8M352.2 48.3L373.7 69.3L398.6 92.9L417.8 106.5L440.2 120.5L460.8 126.1L486.6 139.1L502.1 175.6L527.1 212.8M398.3 45.4L417.5 62.1L440.7 78.3L460 84.5L485.9 97.5L503.7 132.1L527.9 170.2L546.6 199.5M441.1 33.4L460.2 44.8L484.4 57.3L505 89.3L528.3 124.4L548.2 155.1L568.4 186L593.9 208.6M483 16.5L505.9 49.2L528.1 79L550.2 109.4L568.5 138.8L594 164.5L615.5 186.6M527.4 35.4L551.9 65.5L569.5 90.4L594.2 118.2L614.4 140.2L639.7 159.9L661 172.8L684.4 183.7M571.2 45L594.7 71.6L613.8 91.9L639.2 115.1L661.1 128.6L684.2 141.4L703 145.4M614.4 45.8L638 67.8L661 83.4L683.7 99.4L703.9 104.4M660.5 38.2L682.6 54.2L705.3 64.2M44.3 32.8L21.1 45.5L-1.2 54.7M89.6 43.9L64.6 64.2L44.7 79L22.5 88.1L-2.4 96.2M133.4 46.7L109.8 72.8L91 92L66.1 109L45.3 123.8L24.4 129.6L-2.6 134.4M174.6 40.5L153.2 70.4L133 93.6L109.7 117.8L91.3 138L67.6 152.1L46 166.2L26.2 171.4M218.4 24.9L197.6 56.9L174.9 84.3L152.2 114.6L132.2 139.5L109.7 162L90.6 184L68.3 197.4M263.7 26.9L243.9 35.2L219.5 64.5L196.7 99.6L175.8 129L152.2 159.4L131.3 187.4L110.3 209M307.4 42.2L287.3 55.8L262.5 67.2L242.8 76L220.5 106.8L195.8 143.8L176.6 176.4L153.4 205.7L130.7 235.2M352.2 48.3L329.2 67.1L305.9 86.7L287.1 101.7L261.3 110.1L240.8 117.6L220.8 150.6L194.5 187M398.3 45.4L373.7 69.3L353 95.6L330.7 115.4L305.5 132.1L286.8 147.1L260.8 152.5L238.4 156.4M441.1 33.4L417.5 62.1L398.6 92.9L375.1 117L353.8 141.2L332.2 162L306.1 175.7L286.8 189.4M483 16.5L460.2 44.8L440.7 78.3L417.8 106.5L397.8 137.3L376 163L354.2 185.2L332.9 207.3M527.4 35.4L505.9 49.2L484.4 57.3L460 84.5L440.2 120.5L418.6 150.8L396.6 181.3L376.1 210.2L354.5 231.9M571.2 45L551.9 65.5L528.1 79L505 89.3L485.9 97.5L460.8 126.1L440 163.8L420.3 197.9L396.1 227.7M614.4 45.8L594.7 71.6L569.5 90.4L550.2 109.4L528.3 124.4L503.7 132.1L486.6 139.1M660.5 38.2L638 67.8L613.8 91.9L594.2 118.2L568.5 138.8L548.2 155.1L527.9 170.2L502.1 175.6M706.2 22.3L682.6 54.2L661 83.4L639.2 115.1L614.4 140.2L594 164.5L568.4 186L546.6 199.5L527.1 212.8M705.3 64.2L683.7 99.4L661.1 128.6L639.7 159.9L615.5 186.6L593.9 208.6M703.9 104.4L684.2 141.4L661 172.8M703 145.4L684.4 183.7L661 219.2" stroke="#1c2b27" stroke-width="1.4"/>
+        <path d="M0 13L10 18.4L20 23.4L30 27.9L40 31.9L50 35.4L60 38.5L70 41.1L80 43.2L90 44.9L100 46.1L110 46.8L120 47L130 46.8L140 46.1L150 44.9L160 43.2L170 41.1L180 38.5L190 35.4L200 31.9L210 27.9L220 23.4L230 18.4L240 13L250 18.4L260 23.4L270 27.9L280 31.9L290 35.4L300 38.5L310 41.1L320 43.2L330 44.9L340 46.1L350 46.8L360 47L370 46.8L380 46.1L390 44.9L400 43.2L410 41.1L420 38.5L430 35.4L440 31.9L450 27.9L460 23.4L470 18.4L480 13L490 18.4L500 23.4L510 27.9L520 31.9L530 35.4L540 38.5L550 41.1L560 43.2L570 44.9L580 46.1L590 46.8L600 47L610 46.8L620 46.1L630 44.9L640 43.2L650 41.1L660 38.5L670 35.4L680 31.9L690 27.9L700 23.4L710 18.4L720 13" fill="none" stroke="#5c4526" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#5c4526" stroke="#1c2b27" stroke-width="1.2"><circle cx="0" cy="14" r="4"/><circle cx="240" cy="14" r="4"/><circle cx="480" cy="14" r="4"/><circle cx="720" cy="14" r="4"/></g>
+      </svg>
+    </figure>
+    <p class="punch" data-reveal>基本上，<span class="nw">是拿來抓人用的。</span></p>
     <p class="closed" data-reveal>導覽到這裡結束<br>以下海域，不對<span class="nw">觀光客開放</span></p>
   </section>
 
-  <!-- 往下潛 -->
-  <section class="depth" aria-label="面對不同的人，他的思考和行動由亮到暗">
+  <!-- 名片背面 -->
+  <section class="night turn flush">
+    <figure class="hung" data-reveal role="img" aria-label="一張收攏的漁網掛在鐵鉤上，網腳的鉛墜垂在最底下">
+      <svg viewBox="-124 -66 248 430">
+        <g class="sway">
+          <g transform="translate(0 17)"><path class="mesh" d="M-86.5 277.2L-80.6 298.6L-67.5 320.2M-77.9 241.7L-74.9 263.6L-66.7 282.3L-58.6 305.1L-50.3 324.9M-64.4 204.7L-63.9 227.6L-61.3 246.3L-53.7 268.1L-48.5 286.6L-39.2 309.9L-32.4 327.7M-48.3 167.4L-49.6 188.9L-51.6 209.6L-46.3 231.2L-43.6 249.8L-35.3 271.2L-31.5 290.3L-18.7 312.4L-10.9 328.8M-32.4 130.1L-34.6 150.2L-38.9 171.3L-37 192.3L-36.3 213.4L-29.9 233.2L-27.4 252.6L-18.2 273.1L-10.8 292.7L2.2 312.4L9.4 328.5M-18.8 90.4L-21.3 111.1L-25.6 132.7L-26.6 152.5L-27.4 174.5L-23.9 194.6L-21.5 215.7L-16.1 234.1L-9.6 254.5L0.6 273.8L10.7 293.3L19.4 310.3L29.3 327.4M-9.7 48.3L-11.5 70.1L-14.4 92.4L-16.7 113L-18.3 134.6L-17.7 154.5L-15.3 176.7L-12.8 195.8L-7.4 216.6L-0.9 234.2L10.2 255.4L18.1 272.9L29.5 292L37.2 306.9L52 325.1M-6.3 0L-6.3 26.1L-7.2 49.2L-9 71.6L-10.3 93.6L-11.6 114.3L-9.9 135.8L-9.1 156.1L-4.9 177.6L-1.6 196.1L8.3 216.3L15.5 233.9L27.4 254.7L34.5 270.5L49.3 288.8L58.7 302.7L72.6 321.4M-4.9 0L-4.8 26.6L-5.1 50L-6.5 72.6L-5.8 94.2L-5.7 115.3L-2.7 136.4L-1.2 157L5.8 177.2L12 195.5L23 215L30.5 232.9L43.3 252L54.4 266.8L69.4 284L79 297.8L89.5 315.4M-3.5 0L-3.3 27L-3.1 50.5L-3.1 73.2L-1.4 94.4L-0.4 115.9L3.5 136.4L8.4 156.9L17 175.6L25.1 194.3L35.3 212.8L46.9 230.7L60.8 247.5L74.9 262.1L86.2 278M-2.1 0L-1.7 27.3L-0.9 50.7L0.1 73.3L1.9 94.2L5.2 115.9L10.7 135.6L18.5 155.8L26.4 173.3L37.4 192.4L48.9 209.6L65 227.1L77.3 241.4M-0.7 0L0.1 27.3L1 50.6L3 73L5.7 93.9L11.8 115.3L17.6 134.2L27.1 153.7L36 170.5L51.1 189.6L63.8 205.2M0.7 0L1.7 27.2L2.8 50.4L6.3 72.4L10.2 93.2L17.3 113.8L24 132L35.9 150.7L47.7 167.4M2.1 0L3.2 26.9L5.2 49.9L9.3 71.5L14.1 92.1L22 111.4L31.8 129.3M3.5 0L4.8 26.5L7.5 49.3L11.7 70.2L18.4 90.4M4.9 0L6.3 26L9.5 48.4M-4.9 0L-6.3 26.1L-9.7 48.3M-3.5 0L-4.8 26.6L-7.2 49.2L-11.5 70.1L-18.8 90.4M-2.1 0L-3.3 27L-5.1 50L-9 71.6L-14.4 92.4L-21.3 111.1L-32.4 130.1M-0.7 0L-1.7 27.3L-3.1 50.5L-6.5 72.6L-10.3 93.6L-16.7 113L-25.6 132.7L-34.6 150.2L-48.3 167.4M0.7 0L0.1 27.3L-0.9 50.7L-3.1 73.2L-5.8 94.2L-11.6 114.3L-18.3 134.6L-26.6 152.5L-38.9 171.3L-49.6 188.9L-64.4 204.7M2.1 0L1.7 27.2L1 50.6L0.1 73.3L-1.4 94.4L-5.7 115.3L-9.9 135.8L-17.7 154.5L-27.4 174.5L-37 192.3L-51.6 209.6L-63.9 227.6L-77.9 241.7M3.5 0L3.2 26.9L2.8 50.4L3 73L1.9 94.2L-0.4 115.9L-2.7 136.4L-9.1 156.1L-15.3 176.7L-23.9 194.6L-36.3 213.4L-46.3 231.2L-61.3 246.3L-74.9 263.6L-86.5 277.2M4.9 0L4.8 26.5L5.2 49.9L6.3 72.4L5.7 93.9L5.2 115.9L3.5 136.4L-1.2 157L-4.9 177.6L-12.8 195.8L-21.5 215.7L-29.9 233.2L-43.6 249.8L-53.7 268.1L-66.7 282.3L-80.6 298.6L-88.8 313.7M6.3 0L6.3 26L7.5 49.3L9.3 71.5L10.2 93.2L11.8 115.3L10.7 135.6L8.4 156.9L5.8 177.2L-1.6 196.1L-7.4 216.6L-16.1 234.1L-27.4 252.6L-35.3 271.2L-48.5 286.6L-58.6 305.1L-67.5 320.2M9.5 48.4L11.7 70.2L14.1 92.1L17.3 113.8L17.6 134.2L18.5 155.8L17 175.6L12 195.5L8.3 216.3L-0.9 234.2L-9.6 254.5L-18.2 273.1L-31.5 290.3L-39.2 309.9L-50.3 324.9M18.4 90.4L22 111.4L24 132L27.1 153.7L26.4 173.3L25.1 194.3L23 215L15.5 233.9L10.2 255.4L0.6 273.8L-10.8 292.7L-18.7 312.4L-32.4 327.7M31.8 129.3L35.9 150.7L36 170.5L37.4 192.4L35.3 212.8L30.5 232.9L27.4 254.7L18.1 272.9L10.7 293.3L2.2 312.4L-10.9 328.8M47.7 167.4L51.1 189.6L48.9 209.6L46.9 230.7L43.3 252L34.5 270.5L29.5 292L19.4 310.3L9.4 328.5M63.8 205.2L65 227.1L60.8 247.5L54.4 266.8L49.3 288.8L37.2 306.9L29.3 327.4M77.3 241.4L74.9 262.1L69.4 284L58.7 302.7L52 325.1M86.2 278L79 297.8L72.6 321.4M-6.3 0L-7 25.9L-9.7 48.3L-13.1 69.8L-18.8 90.4L-24.6 110.1L-32.4 130.1L-39.8 149.1L-48.3 167.4L-56.1 186.7L-64.4 204.7L-71.2 222.5L-77.9 241.7L-83 259.3L-86.5 277.2L-89.9 296.7L-88.8 313.7M6.3 0L7.1 26L9.5 48.4L13.4 69.5L18.4 90.4L25.2 110.1L31.8 129.3L40.4 149L47.7 167.4L56.7 185.8L63.8 205.2L71.8 222.9L77.3 241.4L83.5 260.7L86.2 278L89.8 296.5L89.5 315.4"/><path class="mesh" d="M-88.8 313.7Q-78.1 323 -67.5 320.2Q-58.9 328.6 -50.3 324.9Q-41.3 332.3 -32.4 327.7Q-21.6 334.2 -10.9 328.8Q-0.7 334.7 9.4 328.5Q19.4 333.9 29.3 327.4Q40.7 332.2 52 325.1Q62.3 329.2 72.6 321.4Q81.1 324.4 89.5 315.4" style="stroke-width:2"/><g class="lead"><ellipse cx="-88.8" cy="319.7" rx="2.6" ry="4.8"/><ellipse cx="-67.5" cy="326.2" rx="2.6" ry="4.8"/><ellipse cx="-50.3" cy="330.9" rx="2.6" ry="4.8"/><ellipse cx="-32.4" cy="333.7" rx="2.6" ry="4.8"/><ellipse cx="-10.9" cy="334.8" rx="2.6" ry="4.8"/><ellipse cx="9.4" cy="334.5" rx="2.6" ry="4.8"/><ellipse cx="29.3" cy="333.4" rx="2.6" ry="4.8"/><ellipse cx="52" cy="331.1" rx="2.6" ry="4.8"/><ellipse cx="72.6" cy="327.4" rx="2.6" ry="4.8"/><ellipse cx="89.5" cy="321.4" rx="2.6" ry="4.8"/></g><path class="ln" d="M-8 5h16M-9 10h18M-10 15h20" style="stroke-width:2"/></g>
+          <ellipse class="ln" cx="0" cy="8" rx="5" ry="9"/>
+        </g>
+        <path class="ln" d="M10-50V-10a10 10 0 0 1-20 0v-6" style="stroke:#d9c391;stroke-width:3.2"/>
+        <path class="ln" d="M2-64h16v16H2Z"/>
+      </svg>
+    </figure>
+    <article class="bcard" data-reveal>
+      <p>鐵鉤　副手與代理人</p>
+      <h3>江懷晝</h3>
+      <small><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ln" d="M3 3l18 18M3 9l12 12M3 15l6 6M9 3l12 12M15 3l6 6M21 3L3 21M15 3L3 15M9 3L3 9M21 9L9 21M21 15l-6 6" style="stroke-width:1"/></svg>代表自己的物件：漁網</small>
+    </article>
+    <div class="gap">
+      <p data-reveal>鐵鉤是從漁會分出來的黑道。漁會在明處，鐵<span class="nw">鉤在暗處。</span></p>
+      <p data-reveal>只要言鐶舂不在場，鐵鉤的事就交<span class="nw">給他處理。</span></p>
+    </div>
+  </section>
+
+  <!-- 貴賓室 -->
+  <section class="night room">
+    <p class="kicker" data-reveal>一樓・貴賓室</p>
+    <h2 data-reveal>不寫進訪客紀錄</h2>
+    <figure class="pic tea" data-reveal>
+      <svg viewBox="0 0 360 150" role="img" aria-label="茶盤上的一把茶壺和兩只茶杯，其中一杯冒著熱氣">
+        <g fill="none" stroke="#d9c391" stroke-width="2" stroke-linecap="round"><path class="st" d="M236 80q-8-8 0-16t0-16"/><path class="st s2" d="M252 84q-8-8 0-16t0-16"/></g>
+        <path class="ln" d="M30 122h300l-16 18H46Z"/>
+        <path class="ln" d="M52 131h256" style="stroke-width:1;opacity:.5"/>
+        <path class="ln" d="M84 122q-22-10-22-32q0-28 48-28t48 28q0 22-22 32M86 66q24-12 48 0M104 58q6-10 12 0M158 84q22-2 28-24M62 80q-22-4-22 12t26 14"/>
+        <path class="ln" d="M216 92h54q0 30-27 30t-27-30ZM290 98h40q0 24-20 24t-20-24Z"/>
+        <path class="ln" d="M223 100h40" style="stroke-width:1;opacity:.5"/>
+      </svg>
+    </figure>
+    <div class="gap">
+      <p data-reveal>他代表鐵鉤和政府機構、企業坐下來談，協助言鐶舂推動<span class="nw">黑道轉型。</span></p>
+      <p class="note" data-reveal>談話壓得很低，只聽得見茶杯放回茶盤的輕響。夜裡還亮著燈的時候，來的客人不會寫進<span class="nw">訪客紀錄。</span></p>
+    </div>
+  </section>
+
+  <!-- 一條網繩 -->
+  <section class="night line">
+    <p class="kicker" data-reveal>面對不同的人</p>
+    <h2 data-reveal>同一張網，<span class="nw" style="background:none">沉得不一樣深</span></h2>
     <ol>
-      <li style="--level:#0e5f57"><div data-reveal>
-        <span class="level">淺灘</span>
-        <div><h3>大港的民眾</h3><p>十分友善。這是他要親手守護的光明面。</p></div>
-      </div></li>
-      <li style="--level:#0c4f49"><div data-reveal>
-        <span class="level">近岸</span>
-        <div><h3>漁會</h3><p>平易近人的高人氣會長。他覺得這裡是自己距離光明最近的地方。</p></div>
-      </div></li>
-      <li style="--level:#0a3f3b"><div data-reveal>
-        <span class="level">外海</span>
-        <div><h3>言鐶舂</h3><p>既是兄弟，也是老大。很會開他玩笑，喜歡看他緊張。</p></div>
-      </div></li>
-      <li style="--level:#082e2d"><div data-reveal>
-        <span class="level">深海</span>
-        <div><h3>道上的事</h3><p>斯文的外表底下，有黑道的冷漠與距離感，手段很直接。</p></div>
-      </div></li>
-      <li style="--level:#06191b"><div data-reveal>
-        <span class="level">海溝</span>
-        <div><h3>黔鯨</h3><p>收起平易近人的樣子，像風平浪靜的海轉為波濤洶湧。</p></div>
-      </div></li>
+      <li data-reveal>
+        <svg viewBox="0 0 31 44" aria-hidden="true"><g class="bob"><ellipse cx="15.5" cy="20" rx="12" ry="16" fill="#c9402b" stroke="#d9c391" stroke-width="1.4"/><path d="M4 16q11.5 6 23 0M4 24q11.5 6 23 0" fill="none" stroke="#fbf6e8" stroke-width="3"/></g></svg>
+        <span>淺灘</span>
+        <div><h3>大港的民眾</h3><p>十分友善。這是他要親手守護<span class="nw">的光明面。</span></p></div>
+      </li>
+      <li data-reveal>
+        <svg viewBox="0 0 31 44" aria-hidden="true"><g class="bob" style="animation-delay:-1.6s"><ellipse cx="15.5" cy="20" rx="8" ry="11" fill="#fbf6e8" stroke="#d9c391" stroke-width="1.4"/><path d="M8 20h15" stroke="#c9402b" stroke-width="3"/></g></svg>
+        <span>近岸</span>
+        <div><h3>漁會</h3><p>平易近人的高人氣會長。他覺得這裡是自己距離光明<span class="nw">最近的地方。</span></p></div>
+      </li>
+      <li data-reveal>
+        <svg viewBox="0 0 31 44" aria-hidden="true"><path class="ln" d="M15.5 10c-9 2-9 12 0 12s9 10 0 12M9 16l13 12M22 16L9 28" style="stroke:#d9c391"/></svg>
+        <span>外海</span>
+        <div><h3>言鐶舂</h3><p>既是兄弟，也是老大。很會開他玩笑，喜歡<span class="nw">看他緊張。</span></p></div>
+      </li>
+      <li data-reveal>
+        <svg viewBox="0 0 31 44" aria-hidden="true"><path d="M15.5 9c5 6 7 12 7 18a7 7 0 0 1-14 0c0-6 2-12 7-18Z" fill="#3a3829" stroke="#b89a5c" stroke-width="1.4"/><circle cx="15.5" cy="14" r="1.6" fill="#0a1513"/></svg>
+        <span>深海</span>
+        <div><h3>道上的事</h3><p>斯文的外表底下，有黑道的冷漠與距離感，手段<span class="nw">很直接。</span></p></div>
+      </li>
+      <li data-reveal>
+        <svg viewBox="0 0 31 44" aria-hidden="true"><path d="M15.5 3c8 9 12 18 12 28a12 12 0 0 1-24 0c0-10 4-19 12-28Z" fill="#17322d" stroke="#b89a5c" stroke-width="1.4"/><circle cx="15.5" cy="10" r="2" fill="#0a1513"/><path d="M9 30q6.5 6 13 0" fill="none" stroke="#b89a5c" stroke-width="1"/></svg>
+        <span>海溝</span>
+        <div><h3>黔鯨</h3><p>收起平易近人的樣子，像風平浪靜的海轉為<span class="nw">波濤洶湧。</span></p></div>
+      </li>
     </ol>
   </section>
 
-  <!-- 名片背面 -->
-  <section class="back">
-    <figure><img src="images/4.jpg" width="600" height="750" alt="回過頭的江懷晝"></figure>
-    <div class="back-in">
-      <article class="card-back" data-reveal>
-        <p class="org">鐵鉤　副手與代理人</p>
-        <p class="card-name">江懷晝</p>
-        <small>代表自己的物件：漁網</small>
-      </article>
-      <p data-reveal>鐵鉤是從漁會分出來的黑道。漁會在明處，鐵<span class="nw">鉤在暗處。</span></p>
-      <p data-reveal>只要言鐶舂不在場，鐵鉤的事就交給他處理。他也代表鐵鉤與政府機構、企業交涉，協助言鐶舂推動<span class="nw">黑道轉型。</span></p>
-      <p class="gear" data-reveal><b>漁網發射器</b>綠色的小型發射器，貼著一張漁網貼紙。用了很多年，他視作「戰友」，<span class="nw">非常寶貝。</span></p>
-    </div>
-  </section>
-
   <!-- 漁網守則 -->
-  <section class="rules">
-    <div class="rules-box" data-reveal>
-      <h2 class="night-title">漁網守則</h2>
-      <ol>
-        <li><i>一</i><p>靜靜觀察，摸清對方的底細才出手。</p></li>
-        <li><i>二</i><p>不做沒有把握的事。必須出手時，一定出手。</p></li>
-        <li><i>三</i><p>不傷害普通民眾，也不過度重傷黑道成員。</p></li>
-        <li><i>四</i><p>不在民眾面前提起鐵鉤。</p></li>
-      </ol>
+  <section class="night rules">
+    <p class="kicker" data-reveal>漁網守則</p>
+    <ol data-reveal>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ln" d="M2 2l16 16M18 2L2 18"/><circle cx="10" cy="10" r="3.2" fill="#b89a5c"/></svg><p>靜靜觀察，摸清對方的底細<span class="nw">才出手。</span></p></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ln" d="M2 2l16 16M18 2L2 18"/><circle cx="10" cy="10" r="3.2" fill="#b89a5c"/></svg><p>不做沒有把握的事。必須出手時，<span class="nw">一定出手。</span></p></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ln" d="M2 2l16 16M18 2L2 18"/><circle cx="10" cy="10" r="3.2" fill="#b89a5c"/></svg><p>不傷害普通民眾，也不過度重傷<span class="nw">黑道成員。</span></p></li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ln" d="M2 2l16 16M18 2L2 18"/><circle cx="10" cy="10" r="3.2" fill="#b89a5c"/></svg><p>不在民眾面前<span class="nw">提起鐵鉤。</span></p></li>
+    </ol>
+  </section>
+
+  <!-- 戰友 -->
+  <section class="night gear">
+    <p class="kicker" data-reveal>用了很多年</p>
+    <h2 data-reveal>戰友</h2>
+    <figure class="scene" data-reveal>
+      <svg viewBox="0 0 640 262" role="img" aria-label="一把綠色的小型漁網發射器，側面貼著漁網貼紙，槍口打出一張張開的網">
+        <g class="shot"><g transform="translate(236 128)"><path d="M257.7 -148.8L296.5 -146.2L342 -141.6M181 -104.5L222.1 -109.5L275.9 -114.3L307.4 -104.3L360.6 -96.6M99.7 -57.6L141.3 -69.7L194.7 -80.7L235 -79.8L286 -76.6L316 -62.9L374.4 -49.3M0 -0L56.6 -27.9L105 -43.5L151.8 -51.5L203.4 -54.5L243.3 -48.4L289.4 -38.1L324.1 -21.2L380.2 0M0 -0L60 -20.4L109.2 -29.3L160.5 -31.9L206.2 -27.1L247.6 -16.2L288.6 0L330.4 21.7L375.6 49.4M0 -0L62.6 -12.5L112.2 -14.8L165.3 -10.8L204.1 0L248.6 16.3L285 37.5L331.1 65.9L360.6 96.6M0 -0L64.3 -4.2L113.7 0L165.2 10.8L199.2 26.2L246.5 49L278.4 74.6L322.8 109.6L338.4 140.2M0 0L64.7 4.2L113.1 14.9L160.4 31.9L193.6 51.9L240.3 81.6L267.5 110.8L304.5 150.2L313.1 180.8M0 0L63.3 12.6L110.2 29.5L152.6 51.8L187.6 77.7L228.4 112.6L251.3 145.1M0 0L60.2 20.4L105.5 43.7L143 70.5L179.5 103.7M0 0L56 27.6L99.3 57.4M0 -0L56.6 -27.9L99.7 -57.6M0 -0L60 -20.4L105 -43.5L141.3 -69.7L181 -104.5M0 -0L62.6 -12.5L109.2 -29.3L151.8 -51.5L194.7 -80.7L222.1 -109.5L257.7 -148.8M0 0L64.3 -4.2L112.2 -14.8L160.5 -31.9L203.4 -54.5L235 -79.8L275.9 -114.3L296.5 -146.2L319.6 -184.5M0 0L64.7 4.2L113.7 0L165.3 -10.8L206.2 -27.1L243.3 -48.4L286 -76.6L307.4 -104.3L342 -141.6M0 0L63.3 12.6L113.1 14.9L165.2 10.8L204.1 0L247.6 -16.2L289.4 -38.1L316 -62.9L360.6 -96.6M0 0L60.2 20.4L110.2 29.5L160.4 31.9L199.2 26.2L248.6 16.3L288.6 0L324.1 -21.2L374.4 -49.3M0 0L56 27.6L105.5 43.7L152.6 51.8L193.6 51.9L246.5 49L285 37.5L330.4 21.7L380.2 0M99.3 57.4L143 70.5L187.6 77.7L240.3 81.6L278.4 74.6L331.1 65.9L375.6 49.4M179.5 103.7L228.4 112.6L267.5 110.8L322.8 109.6L360.6 96.6M251.3 145.1L304.5 150.2L338.4 140.2"/><path d="M319.6 -184.5Q347.8 -171.5 342 -141.6Q365.1 -123.9 360.6 -96.6Q374.1 -74.4 374.4 -49.3Q376.7 -24.7 380.2 0Q375.9 24.6 375.6 49.4Q373.1 74.2 360.6 96.6Q366.8 124.5 338.4 140.2Q353.3 174.2 313.1 180.8" style="stroke-width:2"/><circle cx="319.6" cy="-184.5" r="3.4"/><circle cx="342" cy="-141.6" r="3.4"/><circle cx="360.6" cy="-96.6" r="3.4"/><circle cx="374.4" cy="-49.3" r="3.4"/><circle cx="380.2" cy="0" r="3.4"/><circle cx="375.6" cy="49.4" r="3.4"/><circle cx="360.6" cy="96.6" r="3.4"/><circle cx="338.4" cy="140.2" r="3.4"/><circle cx="313.1" cy="180.8" r="3.4"/></g></g>
+        <g stroke="#b89a5c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M98 156l-18 80q-2 12 10 12h36q9 0 11-9l16-83Z" fill="#12443c"/>
+          <path d="M96 190h44M92 208h44M88 226h44" fill="none" stroke-width="1" opacity=".6"/>
+          <path d="M153 158q4 38 44 32l8-32" fill="none"/>
+          <path d="M172 160q-2 14 9 18" fill="none" stroke-width="2.4"/>
+          <path d="M62 104h-18q-12 0-12 12v24q0 12 12 12h18Z" fill="#12443c"/>
+          <rect x="62" y="98" width="158" height="60" rx="10" fill="#1d6a5c"/>
+          <rect x="214" y="90" width="20" height="76" rx="5" fill="#12443c"/>
+          <path d="M104 98V86h24v12M76 112h118" fill="none"/>
+          <path d="M76 146h60" fill="none" stroke-width="1" opacity=".6"/>
+        </g>
+        <g transform="rotate(-7 168 132)"><rect x="150" y="116" width="36" height="32" rx="3" fill="#e8e1cf" stroke="#0a1513" stroke-width="1"/><path d="M150 127l11-11M150 138l22-22M152 148l32-32M164 148l22-22M175 148l11-11M186 138l-10 10M150 126l22 22M150 137l11 11M159 116l27 27M170 116l16 16" fill="none" stroke="#12443c" stroke-width="1"/></g>
+      </svg>
+    </figure>
+    <p data-reveal>綠色的小型漁網發射器，貼著一張漁網貼紙，輕得可以隨身帶。他非常寶貝，不帶出門時就收在辦公桌<span class="nw">的抽屜裡。</span></p>
+  </section>
+
+  <!-- 兄弟 -->
+  <section class="night bro">
+    <p class="kicker" data-reveal>海面下的人</p>
+    <p class="rel" data-reveal>兄弟</p>
+    <h3 data-reveal>言鐶舂</h3>
+    <div class="gap">
+      <p data-reveal>鐵鉤的老大。年輕時兩人爭過這個位置，後來他發現自己的心境不適合帶領鐵鉤，把位置<span class="nw">讓了出去。</span></p>
+      <p data-reveal>黑道轉型的想法，他覺得很蠢、很可愛，還是<span class="nw">選擇支持。</span></p>
+    </div>
+    <div class="prank" data-reveal>
+      <svg viewBox="0 0 150 120" role="img" aria-label="一只皮夾，裡面露出一張夜總會的名片">
+        <defs><clipPath id="jhSlot"><rect x="0" y="-40" width="150" height="94"/></clipPath></defs>
+        <g clip-path="url(#jhSlot)"><g class="peek"><g transform="rotate(-9 80 40)"><rect x="42" y="14" width="78" height="50" rx="3" fill="#e8e1cf" stroke="#0a1513" stroke-width="1"/><path d="M56 28h20l-10 12ZM66 40v10M60 51h12" fill="none" stroke="#a83220" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M86 32h24M86 40h18M86 48h22" stroke="#a83220" stroke-width="1.4" stroke-linecap="round"/></g></g></g>
+        <path d="M14 54h112q10 0 10 10v38q0 10-10 10H24q-10 0-10-10Z" fill="#17322d" stroke="#b89a5c" stroke-width="1.6" stroke-linejoin="round"/>
+        <path class="ln" d="M22 64h106M22 104h106" style="stroke-dasharray:3 4;stroke-width:1"/>
+        <path d="M136 74h-22q-8 0-8 9t8 9h22Z" fill="#12443c" stroke="#b89a5c" stroke-width="1.4"/><circle cx="117" cy="83" r="2.6" fill="#b89a5c"/>
+      </svg>
+      <p>他在言鐶舂的錢包裡放過夜總會的名片，害人被小弟誤會，自己看得<span class="nw">很愉快。</span></p>
     </div>
   </section>
 
-  <!-- 海面下的人 -->
-  <section class="people">
-    <h2 class="night-title" data-reveal>海面下的人</h2>
-    <div class="people-grid">
-      <article data-reveal>
-        <p class="rel">兄弟</p>
-        <h3>言鐶舂</h3>
-        <p>鐵鉤的老大。年輕時兩人爭過老大的位置，後來江懷晝把位置讓給了他。江懷晝覺得黑道轉型的想法很蠢、很可愛，還是選擇支持，也曾在他的錢包裡放夜總<span class="nw">會的名片。</span></p>
-      </article>
-      <article data-reveal>
-        <p class="rel">對手</p>
-        <h3>黔鯨</h3>
-        <p>幫主施十鉞帶領的新生代地下組織，目標是剷除鐵鉤。江懷晝暗中派手下阻擋，想在言鐶舂不知情的情況下剷除他們，替<span class="nw">兄弟分憂。</span></p>
-      </article>
-    </div>
-    <p class="footnote" data-reveal>附註：他水性很好，私底下會衝浪。這件事沒<span class="nw">有人知道。</span></p>
+  <!-- 對手 -->
+  <section class="night foe flush">
+    <figure class="sink" data-reveal><img src="images/4.jpg" width="600" height="750" alt="回過頭的江懷晝，臉上沒有笑"></figure>
+    <p class="rel" data-reveal>對手</p>
+    <h3 data-reveal>黔鯨</h3>
+    <p data-reveal>幫主施十鉞帶領的新生代地下組織，目標是剷除鐵鉤。他幾年前就知道這個小團體，沒想到後來會長得<span class="nw">這麼大。</span></p>
+    <figure class="scene haul" data-reveal>
+      <svg viewBox="0 0 640 300" role="img" aria-label="一頭抹香鯨被一張網罩住，網繩往上拉出畫面">
+        <defs>
+          <pattern id="jhMesh" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" fill="none" stroke="#d9c391" stroke-width="1.1" opacity=".8"/></pattern>
+        </defs>
+        <g class="wh">
+          <path d="M70 160C70 118 112 102 184 104C262 106 344 118 424 138C470 150 500 156 528 152C538 126 560 108 592 104C580 128 578 144 584 156C596 166 606 184 606 204C580 198 556 184 536 172C500 184 440 198 360 204C300 208 280 212 250 212C200 214 120 208 90 198C76 192 70 178 70 160Z" fill="#12302c" stroke="#5a938a" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M72 178q50 10 104 4M196 196q-10 26-44 32q10-20 8-34" fill="none" stroke="#5a938a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="168" cy="164" r="3" fill="#5a938a"/>
+          <path d="M210 124q60 4 120 20M230 148q60 6 130 24M330 132q50 12 100 30" fill="none" stroke="#5a938a" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+        </g>
+        <path d="M40 176C36 112 96 76 200 78C320 80 430 104 500 122C540 132 556 150 552 172C548 204 520 226 440 236C340 246 230 250 130 240C70 234 44 218 40 176Z" fill="url(#jhMesh)" stroke="#b89a5c" stroke-width="2" stroke-linejoin="round"/>
+        <path class="ln" d="M200 78Q150 30 96-4M330 86Q300 30 280-4M450 108Q420 44 440-4"/>
+        <g fill="#b89a5c"><circle cx="62" cy="220" r="4"/><circle cx="130" cy="240" r="4"/><circle cx="200" cy="245" r="4"/><circle cx="270" cy="246" r="4"/><circle cx="340" cy="243" r="4"/><circle cx="408" cy="239" r="4"/><circle cx="474" cy="231" r="4"/><circle cx="530" cy="208" r="4"/></g>
+      </svg>
+    </figure>
+    <p data-reveal>他暗中派手下先一步擋住黔鯨，想在言鐶舂不知情的情況下剷除他們，替<span class="nw">兄弟分憂。</span></p>
+    <p class="secret" data-reveal><svg viewBox="0 0 54 30" aria-hidden="true"><path class="ln" d="M2 24q7-6 13 0t13 0t13 0t11 0" style="stroke:#5a938a"/><g class="glide"><path d="M10 16q18-12 36-6q-16 10-36 6Z" fill="#e8e1cf" stroke="#b89a5c" stroke-width="1.2"/></g></svg><span>附註：他水性很好，私底下會衝浪。這件事沒<span class="nw">有人知道。</span></span></p>
   </section>
 
   <!-- 結尾 -->
   <section class="end">
-    <figure><img src="images/5.jpg" width="600" height="750" alt="摘下眼鏡的江懷晝"></figure>
-    <p class="vline"><span>安靜的時候，他是一張靜靜躺著的漁網。</span><span>動手的時候，必定<span class="nw">手到擒拿。</span></span></p>
+    <figure class="sink"><img src="images/5.jpg" width="600" height="750" alt="摘下眼鏡的江懷晝"></figure>
+    <div class="cast" data-reveal role="img" aria-label="一張撒開的漁網">
+      <svg viewBox="-330 -160 660 320"><g class="open"><path d="M0 0C-30-90-120-150-150-300" style="stroke-width:1.6;opacity:.75"/><g transform="scale(1 .46)"><g class="spin" style="transform-origin:0 0"><path d="M0 0L51 7.3L88.8 26.1L116.2 53L141.5 90.9L152.1 131.8L156.5 180.6L141.1 219.6L125.7 275.2M0 0L47 21.5L76.5 49.1L98.2 85.1L110 127L109.5 170.4L97.3 213.2L74.2 252.6L43.2 300.1M0 0L39 33.8L59 68.1L71.6 111.5L69.2 151.6L57.1 194.6L32.8 228.2L0 268.2L-43 299.3M0 0L27.9 43.4L37.6 82.4L37.8 128.7L23.4 162.8L0 202.5L-32.6 227L-77 262.3L-124.4 272.5M0 0L14.5 49.5L13 90.7L0 133.8L-23.2 161.1L-57 194.2L-95.9 210.1L-149.1 232L-193.6 223.4M0 0L0 51.7L-13.2 91.8L-37.1 126.4L-67.6 147.9L-109.6 170.6L-153.2 176.8L-207.2 179.6L-246.5 158.4M-0 0L-14.5 49.4L-38.7 84.8L-69.8 108.6L-107.8 124.4L-153.3 132.9L-198.9 127.8L-245.1 111.9L-281.8 82.7M-0 0L-27.6 43L-61 70.4L-96.2 83.4L-141.2 90.8L-183.8 83.9L-227.7 66.9L-261.5 37.6L-298 0M-0 0L-38.1 33L-78.2 50.3L-115.7 52.9L-163.7 48.1L-198 28.5L-237 0L-258.6 -37.2L-291.6 -85.6M-0 0L-45.5 20.8L-89.1 26.2L-127.3 18.3L-171.3 0L-195.7 -28.1L-226.8 -66.6L-238.2 -108.8L-259.3 -166.7M-0 0L-49.7 7.2L-92.9 0L-129.1 -18.6L-162.7 -47.8L-178.9 -81.7L-198.7 -127.7L-200.3 -173.6L-202 -233.1M-0 0L-50.5 -7.3L-89.1 -26.2L-119.8 -54.7L-139.8 -89.9L-149.6 -129.6L-154.8 -178.7L-145.3 -226L-126.4 -276.8M-0 -0L-47.3 -21.6L-77.7 -49.9L-99.7 -86.4L-106.9 -123.3L-108.8 -169.3L-98.1 -214.7L-76.3 -259.9L-42.4 -295.1M-0 -0L-39.8 -34.5L-59.9 -69.1L-71.1 -110.6L-67.3 -147.4L-57.8 -196.7L-33.4 -232.1L-0 -271L41.7 -290.3M-0 -0L-28.4 -44.3L-37.6 -82.4L-36.9 -125.7L-23.2 -161.5L-0 -207.1L33 -229.7L76.1 -259.1L121.4 -265.8M-0 -0L-14.6 -49.8L-12.9 -89.5L-0 -130.9L23.6 -163.9L58.1 -197.8L95.6 -209.4L145.5 -226.4L193.1 -222.9M-0 -0L-0 -50.8L13 -90.4L36.9 -125.6L69.7 -152.6L109.6 -170.5L150.9 -174.1L203.2 -176.1L251.9 -161.9M0 -0L14.1 -48L38.6 -84.6L70.6 -109.8L110.6 -127.6L150.1 -130L196.2 -126.1L244.5 -111.7L290.9 -85.4M0 -0L27 -42L61.9 -71.4L98 -84.9L141.8 -91.1L178.2 -81.4L227.9 -66.9L265.2 -38.1L301.1 -0M0 -0L38.1 -33L79.9 -51.4L116.9 -53.4L160.9 -47.2L194.2 -27.9L237.3 -0L266.7 38.3L289.6 85M0 -0L46.6 -21.3L90.4 -26.5L126.5 -18.2L167.4 -0L195 28L231.3 67.9L241.8 110.4L253.8 163.1M0 -0L51.4 -7.4L94.3 -0L125.7 18.1L161 47.3L181 82.6L203.4 130.7L198.3 171.8L197.6 228.1M0 0L51.4 -7.4L90.4 -26.5L116.9 -53.4L141.8 -91.1L150.1 -130L150.9 -174.1L145.5 -226.4L121.4 -265.8M0 0L51 7.3L94.3 0L126.5 -18.2L160.9 -47.2L178.2 -81.4L196.2 -126.1L203.2 -176.1L193.1 -222.9M0 0L47 21.5L88.8 26.1L125.7 18.1L167.4 0L194.2 -27.9L227.9 -66.9L244.5 -111.7L251.9 -161.9M0 0L39 33.8L76.5 49.1L116.2 53L161 47.3L195 28L237.3 0L265.2 -38.1L290.9 -85.4M0 0L27.9 43.4L59 68.1L98.2 85.1L141.5 90.9L181 82.6L231.3 67.9L266.7 38.3L301.1 0M0 0L14.5 49.5L37.6 82.4L71.6 111.5L110 127L152.1 131.8L203.4 130.7L241.8 110.4L289.6 85M-0 0L0 51.7L13 90.7L37.8 128.7L69.2 151.6L109.5 170.4L156.5 180.6L198.3 171.8L253.8 163.1M-0 0L-14.5 49.4L-13.2 91.8L0 133.8L23.4 162.8L57.1 194.6L97.3 213.2L141.1 219.6L197.6 228.1M-0 0L-27.6 43L-38.7 84.8L-37.1 126.4L-23.2 161.1L0 202.5L32.8 228.2L74.2 252.6L125.7 275.2M-0 0L-38.1 33L-61 70.4L-69.8 108.6L-67.6 147.9L-57 194.2L-32.6 227L0 268.2L43.2 300.1M-0 0L-45.5 20.8L-78.2 50.3L-96.2 83.4L-107.8 124.4L-109.6 170.6L-95.9 210.1L-77 262.3L-43 299.3M-0 0L-49.7 7.2L-89.1 26.2L-115.7 52.9L-141.2 90.8L-153.3 132.9L-153.2 176.8L-149.1 232L-124.4 272.5M-0 -0L-50.5 -7.3L-92.9 0L-127.3 18.3L-163.7 48.1L-183.8 83.9L-198.9 127.8L-207.2 179.6L-193.6 223.4M-0 -0L-47.3 -21.6L-89.1 -26.2L-129.1 -18.6L-171.3 0L-198 28.5L-227.7 66.9L-245.1 111.9L-246.5 158.4M-0 -0L-39.8 -34.5L-77.7 -49.9L-119.8 -54.7L-162.7 -47.8L-195.7 -28.1L-237 0L-261.5 37.6L-281.8 82.7M-0 -0L-28.4 -44.3L-59.9 -69.1L-99.7 -86.4L-139.8 -89.9L-178.9 -81.7L-226.8 -66.6L-258.6 -37.2L-298 0M-0 -0L-14.6 -49.8L-37.6 -82.4L-71.1 -110.6L-106.9 -123.3L-149.6 -129.6L-198.7 -127.7L-238.2 -108.8L-291.6 -85.6M0 -0L-0 -50.8L-12.9 -89.5L-36.9 -125.7L-67.3 -147.4L-108.8 -169.3L-154.8 -178.7L-200.3 -173.6L-259.3 -166.7M0 -0L14.1 -48L13 -90.4L-0 -130.9L-23.2 -161.5L-57.8 -196.7L-98.1 -214.7L-145.3 -226L-202 -233.1M0 -0L27 -42L38.6 -84.6L36.9 -125.6L23.6 -163.9L-0 -207.1L-33.4 -232.1L-76.3 -259.9L-126.4 -276.8M0 -0L38.1 -33L61.9 -71.4L70.6 -109.8L69.7 -152.6L58.1 -197.8L33 -229.7L-0 -271L-42.4 -295.1M0 -0L46.6 -21.3L79.9 -51.4L98 -84.9L110.6 -127.6L109.6 -170.5L95.6 -209.4L76.1 -259.1L41.7 -290.3"/><path d="M301.1 0Q305.7 44 289.6 85Q280.8 128.2 253.8 163.1Q233.4 202.2 197.6 228.1Q166.7 259.4 125.7 275.2Q86.6 294.9 43.2 300.1Q0 307.3 -43 299.3Q-87.1 296.7 -124.4 272.5Q-169.2 263.3 -193.6 223.4Q-239.4 207.4 -246.5 158.4Q-289.2 132.1 -281.8 82.7Q-312 44.9 -298 0Q-306.4 -44 -291.6 -85.6Q-276.3 -126.2 -259.3 -166.7Q-227.6 -197.3 -202 -233.1Q-164 -255.2 -126.4 -276.8Q-87.1 -296.6 -42.4 -295.1Q-0 -315.3 41.7 -290.3Q89.7 -305.7 121.4 -265.8Q171.7 -267.2 193.1 -222.9Q236.9 -205.3 251.9 -161.9Q281 -128.3 290.9 -85.4Q303.1 -43.6 301.1 -0" style="stroke-width:2.2"/><circle cx="301.1" cy="0" r="4.4"/><circle cx="289.6" cy="85" r="4.4"/><circle cx="253.8" cy="163.1" r="4.4"/><circle cx="197.6" cy="228.1" r="4.4"/><circle cx="125.7" cy="275.2" r="4.4"/><circle cx="43.2" cy="300.1" r="4.4"/><circle cx="-43" cy="299.3" r="4.4"/><circle cx="-124.4" cy="272.5" r="4.4"/><circle cx="-193.6" cy="223.4" r="4.4"/><circle cx="-246.5" cy="158.4" r="4.4"/><circle cx="-281.8" cy="82.7" r="4.4"/><circle cx="-298" cy="0" r="4.4"/><circle cx="-291.6" cy="-85.6" r="4.4"/><circle cx="-259.3" cy="-166.7" r="4.4"/><circle cx="-202" cy="-233.1" r="4.4"/><circle cx="-126.4" cy="-276.8" r="4.4"/><circle cx="-42.4" cy="-295.1" r="4.4"/><circle cx="41.7" cy="-290.3" r="4.4"/><circle cx="121.4" cy="-265.8" r="4.4"/><circle cx="193.1" cy="-222.9" r="4.4"/><circle cx="251.9" cy="-161.9" r="4.4"/><circle cx="290.9" cy="-85.4" r="4.4"/></g></g></g></svg>
+    </div>
+    <p class="last" data-reveal><small>動手的時候，</small>必定手到擒拿。</p>
   </section>
 
 </main>
