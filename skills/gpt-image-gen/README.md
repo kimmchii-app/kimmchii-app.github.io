@@ -96,6 +96,6 @@ Muse 會先讀參考照，或判斷問題屬於哪一類，再照對應的做法
 發現規則有錯、有實測結果，或想提出修改，可以用下面兩種方式：
 
 - **GitHub Issues**：[開一則新的 issue](https://github.com/kimmchii-app/kimmchii-app.github.io/issues/new?title=%5Bgpt-image-gen%5D%20&body=%E6%83%B3%E5%9B%9E%E5%A0%B1%E7%9A%84%E6%98%AF%EF%BC%9A%EF%BC%88%E9%8C%AF%E8%AA%A4%E3%80%81%E5%AF%A6%E6%B8%AC%E7%B5%90%E6%9E%9C%E6%88%96%E4%BF%AE%E6%94%B9%E5%BB%BA%E8%AD%B0%EF%BC%89%0A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E7%94%9F%E5%9C%96%E5%B7%A5%E5%85%B7%EF%BC%9A%0A%E7%94%A8%E5%88%B0%E7%9A%84%E6%8F%90%E7%A4%BA%E8%A9%9E%EF%BC%9A%0A%E5%87%BA%E5%9C%96%E7%B5%90%E6%9E%9C%EF%BC%9A%0A)，標題會自動加上 `[gpt-image-gen]`。需要 GitHub 帳號。
-- **私訊**：Threads [@kimmchii.obg](https://www.threads.com/@kimmchii.obg)。
+- **私訊**：[菜園宇宙的 Discord](https://discord.gg/2vAfyc8fkt)。
 
 回報實測結果時，請附上使用的生圖工具、用到的提示詞，以及出圖結果。
