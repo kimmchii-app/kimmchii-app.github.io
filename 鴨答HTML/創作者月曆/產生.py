@@ -1,7 +1,7 @@
-"""產生創作者頁的上圖下曆月曆，MYMI、網站首頁各一份。改排程只要動 MONTHS，再跑一次：python 產生.py
-輸出：MYMI.html（貼進平台用）、預覽-MYMI.html（本機看，圖片改讀專案裡的檔案），
+"""產生創作者頁的上圖下曆月曆，MYMI、鴨答、網站首頁各一份。改排程只要動 MONTHS，再跑一次：python 產生.py
+輸出：MYMI.html、鴨答.html（貼進平台用）、預覽-MYMI.html、預覽.html（本機看，圖片改讀專案裡的檔案），
 網站根目錄的 calendar.js（首頁「公開與事件紀錄月曆」分頁讀這份）
-鴨答 2026-12-17 起不再發角色卡，鴨答版停止產生；資料夾裡的 鴨答.html、預覽.html 是最後一版的存檔"""
+鴨答 2026-12-17 起不再發角色卡，不要再加鴨答的標籤；鴨答版 2026-12-31 起恢復產生，月曆內容跟其他版同步"""
 import calendar
 import datetime
 import json
@@ -97,7 +97,9 @@ def month(ms, k, mode):
         st = [f"grid-column:{lead+1}"] if d == 1 and lead else []
         col = SUN if i == 0 or d in mo["off"] else SAT if i == 6 else ""
         sa = ";".join(st + ([f"color:{col}"] if col else []))
-        a += f'<i style="{sa}">{d}</i>' if sa else f"<i>{d}</i>"   # 日期那層本來就是斜體，用 <i> 比 <div> 短
+        # 日期那層本來就是斜體，用 <i> 比 <div> 短；鴨答會拿掉名單外的標籤，<i> 沒測過，日期會黏在一起，所以鴨答版用 <div>
+        el = "div" if mode == "anchor" else "i"
+        a += f'<{el} style="{sa}">{d}</{el}>' if sa else f"<{el}>{d}</{el}>"
         evs = events(mo, d)
         f = mo["fest"].get(d)
         sb = ";".join(st + ([f'color:{SUN if d in mo["off"] else FEST}'] if f else []))
@@ -168,16 +170,16 @@ def build(code, mode, ms=MONTHS):
 <div style="position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;{bar};{SHARED}">{"".join(month(ms, k, mode) for k in range(len(ms)))}</div>
 </div>'''
 
-# (平台代號, 月份怎麼切換, 輸出檔名, 預覽檔名)。鴨答版停止產生，要恢復就把 ("C", "anchor", "鴨答.html", "預覽.html") 加回來
 def upcoming(n):
     """從這個月起算的 n 個月；排程裡已經沒有這個月以後的月份，就放最後 n 個月"""
     now = datetime.date.today()
     start = next((i for i, mo in enumerate(MONTHS) if (mo["y"], mo["m"]) >= (now.year, now.month)), max(len(MONTHS) - n, 0))
     return MONTHS[start:start + n]
 
-# MYMI 創作者頁上限 10,000 字，三個月放不下：只放這個月和下個月，過去的月份留在首頁。日期過了要重跑一次才會換月
-for code, mode, out, view in [("M", "hint", "MYMI.html", "預覽-MYMI.html")]:
-    html = build(code, mode, upcoming(2))
+# (平台代號, 月份怎麼切換, 輸出檔名, 預覽檔名, 放幾個月)，都從這個月開始放，過去的月份留在首頁。日期過了要重跑一次才會換月
+# MYMI 創作者頁上限 10,000 字，三個月放不下，只放兩個月；鴨答先照 15,000 字抓，放三個月
+for code, mode, out, view, n in [("M", "hint", "MYMI.html", "預覽-MYMI.html", 2), ("C", "anchor", "鴨答.html", "預覽.html", 3)]:
+    html = build(code, mode, upcoming(n))
     (HERE / out).write_text(html, encoding="utf-8")
     (HERE / view).write_text(f'<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{PLATFORM[code][0]}創作者月曆預覽</title><body style="margin:0">'
         + html.replace(BASE, "../../images/cal/") + "</body></html>", encoding="utf-8")
