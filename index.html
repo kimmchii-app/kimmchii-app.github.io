@@ -1110,7 +1110,7 @@
     scrollbar-width: none;
   }
   .notice-list::-webkit-scrollbar { display: none; }
-  .notice-list li {
+  .notice-list > li {
     flex: 0 0 min(78%, 300px);
     scroll-snap-align: start;
     padding: 12px 14px;
@@ -1133,6 +1133,11 @@
   .notice-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--primary-deep); text-decoration: none; }
   .notice-link .icon { width: 1em; height: 1em; }
   @media (hover: hover) { .notice-link:hover { text-decoration: underline; } }
+  /* 有步驟的公告：先收起來，手機上那排卡片才不會被撐高 */
+  .notice-steps summary { width: fit-content; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--primary-deep); cursor: pointer; }
+  .notice-steps ol { margin: 6px 0; padding-left: 1.5em; font-size: 13.5px; line-height: 1.65; color: var(--secondary-muted); }
+  .notice-steps li + li { margin-top: 4px; }
+  .notice-steps strong { color: var(--secondary-deep); }
 
   /* 寬螢幕：月曆靠左，公告排在右邊一欄。標題跟平台圖例同一列，卡片頂端對齊月曆的圖。
      不能直接寫 #calendar，會蓋掉分頁收起來時的 display: none */
@@ -1156,8 +1161,8 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow-sm);
     }
-    .notice-list li { padding: 14px 16px; background: none; border: 0; border-radius: 0; box-shadow: none; }
-    .notice-list li + li { border-top: 1px solid var(--line); }
+    .notice-list > li { padding: 14px 16px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+    .notice-list > li + li { border-top: 1px solid var(--line); }
   }
 
   /* 下排五顆排一列太擠時拆成三顆加兩顆，每列各自等寬 */
@@ -1302,6 +1307,28 @@
           <div class="notice-in">
           <h2 id="notice-title"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>公告</h2>
           <ul class="notice-list" tabindex="0" aria-labelledby="notice-title">
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-30">12/30</time><span class="notice-tag">站務</span></div>
+              <h3>菜園宇宙有噗浪了</h3>
+              <p>宣傳和更新公告之後也會發在噗浪 @kimmchii。連結放在「向外連結」和頁面最下面。</p>
+              <a class="notice-link" href="https://www.plurk.com/kimmchii" target="_blank" rel="noopener">看噗浪<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </li>
+            <li>
+              <div class="notice-meta"><time datetime="2026-12-30">12/30</time><span class="notice-tag">機器人</span></div>
+              <h3>把菜園公告接到你的伺服器</h3>
+              <p>想在自己的 Discord 伺服器收到菜園宇宙的公告，可以請機器人發到你指定的頻道。需要有「管理伺服器」權限。</p>
+              <details class="notice-steps">
+                <summary>看設定步驟</summary>
+                <ol>
+                  <li>邀請機器人進你的伺服器。</li>
+                  <li>在伺服器裡打 <strong>/設定公告頻道</strong>，「頻道」選要收公告的那個。</li>
+                  <li>公告要標人的話，「提及身分組」選要標的身分組。不需要就留空，「可發佈身分組」也留空。</li>
+                  <li>頻道出現「公告頻道設定完成 ✅」就好了，那則測試訊息可以刪掉。</li>
+                </ol>
+                <p>沒出現的話，到那個頻道的權限設定，幫機器人開啟「檢視頻道」「傳送訊息」「嵌入連結」，再打一次指令。</p>
+                <a class="notice-link" href="https://discord.com/oauth2/authorize?client_id=1548947513082511451&amp;scope=bot+applications.commands&amp;permissions=19456" target="_blank" rel="noopener">邀請機器人<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </details>
+            </li>
             <li>
               <div class="notice-meta"><time datetime="2026-12-29">12/29</time><span class="notice-tag">站務</span></div>
               <h3>捏圖提示詞可以搜尋了</h3>
@@ -1515,6 +1542,7 @@
           <button type="button" id="licence-open" aria-haspopup="dialog" hidden><span class="link-badge"><svg class="icon" aria-hidden="true"><use href="#i-licence"/></svg></span><span class="link-text">角色卡授權申請<small>申請正式授權書</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <button type="button" id="remind-open" aria-haspopup="dialog"><span class="link-badge"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span><span class="link-text">設定提醒<small>公告與更新私訊通知</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <a href="https://discord.gg/2vAfyc8fkt" target="_blank" rel="noopener"><span class="link-badge"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><span class="link-text">菜園宇宙DC<small>Discord</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="https://www.plurk.com/kimmchii" target="_blank" rel="noopener"><span class="link-badge"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><span class="link-text">噗浪帳號<small>@kimmchii</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a href="https://loveydovey.onelink.me/vs4G/arul4vty" target="_blank" rel="noopener"><span class="link-badge"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><span class="link-text">卿卿我我帳號<small>卿卿我我 App</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a href="https://caveduck.io/zh-hant/share/user/gardenuniverse?_share_hash=" target="_blank" rel="noopener"><span class="link-badge"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><span class="link-text">鴨答帳號<small>Caveduck</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a href="https://www.mymi.live/zh-TW/creator/kimmchii?utm_source=mymi_share&amp;utm_medium=referral&amp;utm_campaign=share_creator&amp;utm_content=web" target="_blank" rel="noopener"><span class="link-badge"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><span class="link-text">MYMI帳號<small>mymi.live</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -1531,6 +1559,7 @@
     <div class="divider" aria-hidden="true"><svg class="icon"><use href="#i-sprout"/></svg></div>
     <div class="contact">
       <span>聯絡信箱：<a href="mailto:yabai7788@gmail.com">yabai7788@gmail.com</a></span>
+      <span>噗浪：<a href="https://www.plurk.com/kimmchii" target="_blank" rel="noopener">@kimmchii</a></span>
     </div>
   </div>
 </footer>
