@@ -1,7 +1,7 @@
 """產生創作者頁的上圖下曆月曆，MYMI、鴨答、網站首頁各一份。改排程只要動 MONTHS，再跑一次：python 產生.py
 輸出：MYMI.html、鴨答.html（貼進平台用）、預覽-MYMI.html、預覽.html（本機看，圖片改讀專案裡的檔案），
 網站根目錄的 calendar.js（首頁「公開與事件紀錄月曆」分頁讀這份）
-鴨答 2026-12-17 起不再發角色卡，不要再加鴨答的標籤；鴨答版 2026-12-31 起恢復產生，月曆內容跟其他版同步"""
+鴨答 2026-12-17 起原則上不再發角色卡，使用者說有公開才加鴨答的標籤；鴨答版 2026-12-31 起恢復產生，月曆內容跟其他版同步"""
 import calendar
 import datetime
 import json
@@ -29,12 +29,12 @@ RETIRED = {"C"}
 
 # lunar：(這個月 1 號是農曆第幾天, 下個農曆月的 1 號落在幾號, 那個月的名字)
 # fest：節日／節氣，會蓋掉當天的農曆；off：放假日（數字變紅）；ev：角色公開 {公開日期: (角色名, 平台代號)}，公開了才加，不預告；
-# 同一天公開兩個角色就寫成清單 [(角色名, 代號), (角色名, 代號)]，標籤上下疊，那天的農曆／節日字讓出來不顯示
+# 同一天公開兩、三個角色就寫成清單 [(角色名, 代號), (角色名, 代號)]，標籤上下疊，那天的農曆／節日字讓出來不顯示
 # bg：月曆底色；hot：左右按鈕的顏色
 MONTHS = [
  dict(y=2026, m=12, bg="#14293f", hot="#f5b06c",
       lunar=(23, 9, "冬月"), fest={7:"大雪",14:"擁抱情人節",22:"冬至",24:"平安夜",25:"聖誕節",31:"跨年夜"}, off=[25],
-      ev={7:("尚川","LCM"), 11:("櫆向","M"), 12:("櫆向","C"), 13:("分手擂台","L"), 18:[("更衣室","M"), ("言鐶舂","M")], 23:("祁楝深","M"), 24:[("分手擂台","M"), ("江懷晝","M")]}),
+      ev={7:("尚川","LCM"), 11:("櫆向","M"), 12:("櫆向","C"), 13:("分手擂台","L"), 18:[("更衣室","M"), ("言鐶舂","M")], 23:("祁楝深","M"), 24:[("分手擂台","M"), ("江懷晝","M"), ("言鐶舂","C")]}),
  dict(y=2027, m=1, bg="#33241d", hot="#ffd98a",
       lunar=(24, 8, "臘月"), fest={1:"元旦",6:"小寒",14:"日記情人節",15:"臘八節",20:"大寒",21:"擁抱日",23:"尾牙"}, off=[1], ev={}),
  dict(y=2027, m=2, bg="#421d2e", hot="#ffb3bd",
@@ -88,8 +88,10 @@ def month(ms, k, mode):
     g = "grid-area:1/1;display:grid;"   # 四層疊在同一格：星期、日期、農曆、標籤
     wks = calendar.Calendar(6).monthdayscalendar(mo["y"], mo["m"])
     # 六週的月份壓低，各月總高才接近；MYMI 版整體再矮一點。有一天疊兩個標籤時不壓低，不然標籤會蓋到日期數字
-    low = len(wks) == 6 and not any(len(events(mo, d)) > 1 for d in mo["ev"])
+    most = max((len(events(mo, d)) for d in mo["ev"]), default=0)
+    low = len(wks) == 6 and most < 2
     row = (60, 50)[low] if mode == "hint" else (62, 54)[low]
+    if most > 2: row += 4   # 疊三個標籤時每列加高 4px，標籤行高也從 13 收到 12，才不會蓋到日期數字
     lead, days = wks[0].index(1), calendar.monthrange(mo["y"], mo["m"])[1]
     a = b = c = ""
     for d in range(1, days + 1):
@@ -117,7 +119,7 @@ def month(ms, k, mode):
         if len(tags) == 1:
             c += f'<div style="{at}{tags[0][0]}">{tags[0][1]}</div>'
         elif tags:   # 外框撐滿整格，標籤寬度的 % 才會照格子寬度算
-            c += (f'<div style="grid-area:{w+1}/{i+1};justify-self:stretch;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:13px">'
+            c += (f'<div style="grid-area:{w+1}/{i+1};justify-self:stretch;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:{13 if len(tags) < 3 else 12}px">'
                   + "".join(f'<div style="border-radius:4px;{s}">{n}</div>' for s, n in tags) + "</div>")
     rows = f"grid:auto-flow {row}px/{COL7};"
     prev = ms[k - 1] if k else None
