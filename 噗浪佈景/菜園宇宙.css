@@ -1,0 +1,84 @@
+/* 菜園宇宙 噗浪佈景｜底圖和配色跟 kimmchii.net 一樣 */
+/* 上面的「佈景配色」要選「大自然」：頂端列只能靠它換成深綠色，這份檔案改不到 */
+
+/* 整頁底色 */
+body { background: #eef4e8 !important; color: #553e12; }
+._lch_ { background: none !important; }
+
+/* 河道：菜園貼齊下緣，上面蓋一層霧 */
+#timeline_holder {
+  background:
+    linear-gradient(rgba(249,249,244,.75), rgba(249,249,244,.1) 70%),
+    #f9f9f4 url(https://kimmchii.net/images/bg.jpg) center bottom / cover no-repeat !important;
+}
+#bottom_line { background: #3f7a50 !important; }
+.bottom_start, .bottom_end { color: #6f5219 !important; }
+.day_start.bottom_start { color: #2f6542 !important; }
+
+/* 噗文卡片 */
+.plurk .plurk_cnt { border-radius: 10px; box-shadow: 0 2px 8px rgba(47,101,66,.22); }
+.plurk .p_img img { border-radius: 50%; }
+.plurk .plurk_cnt a.ex_link { color: #2f6542; }
+.plurk .response_count { background: #5c7a56 !important; color: #fff !important; border-radius: 9px; }
+.new .response_count { background: #946213 !important; }
+
+/* 噗文裡的連結預覽、時間、操作圖示 */
+.plurk_cnt a.ex_link.meta { background: #f3f7ee !important; border: 1px solid #d5e3cc; }
+.plurk_cnt .time a, .plurk_cnt .time .posted { color: #6f7f66 !important; }
+.manager .mute-off, .manager .replurk-off, .manager .like-off, .manager .mark-off, .manager .gift, .manager .option { color: #7d8f74 !important; }
+
+/* 點開噗文的回應視窗 */
+#form_holder { background: #eef4e8 !important; border-radius: 0 0 12px 12px; box-shadow: 0 6px 18px rgba(47,101,66,.3) !important; }
+#form_holder .response_box { background: #eef4e8 !important; border-color: #c5d9bc !important; }
+#form_holder .response .plurk_cnt { background: #fff !important; box-shadow: 0 1px 4px rgba(47,101,66,.18); }
+#form_holder .response.highlight_owner .plurk_cnt { box-shadow: inset 3px 0 0 #c9a24a, 0 1px 4px rgba(47,101,66,.18); }
+#form_holder .empty, #form_holder .response-count { color: #6f5219 !important; }
+#form_holder .favorite_count { background: #946213 !important; }
+#form_holder .replurk_count { background: #3f7a50 !important; }
+#form_holder .private_info { background: #6f5219 !important; }
+#form_holder .response-display-options { background: #fff !important; }
+#form_holder .response-display-options span { color: #2f6542 !important; }
+
+/* 回應視窗的輸入列 */
+#form_holder .mini_form { background: #dfead7 !important; border-color: #c5d9bc !important; border-radius: 0 0 12px 12px; }
+#form_holder .input_holder { border-color: #a9c49d !important; }
+#form_holder .char_updater, #form_holder .char_updater div, #form_holder .char_updater span { color: #6f5219 !important; }
+
+/* 河道按鈕、時間提示 */
+.morning, .day, .evening, .night { background-color: #3f7a50 !important; }
+.browse_button .cmp_arrow_right, .browse_button .cmp_arrow_left, .cmp_back_to_today:before { color: #3f7a50 !important; }
+.browse_button .cmp_back_to_today { background: #3f7a50 !important; }
+#filter_tab a, #updater .item a { color: #2f6542 !important; }
+
+#filter_tab a { background: rgba(249,249,244,.94) !important; }
+#filter_tab a.filter_selected, #filter_tab a:hover, #updater .item a:hover { background: #3f7a50 !important; color: #fff !important; }
+#filter_tab a.filter_selected { border-radius: 6px; box-shadow: 0 0 0 2px #f9f9f4; }
+.browse_button .cmp_arrow_right, .browse_button .cmp_arrow_left { text-shadow: 0 0 3px #fff, 0 0 8px #fff; }
+.browse_button .cmp_back_to_today { box-shadow: 0 0 0 2px #f9f9f4; }
+
+/* 發噗按鈕：只換預設的紅色，選了別的發語詞照樣用原本的顏色 */
+.submit_img_color[data-qual="freestyle"] { background: #3f7a50 !important; }
+.submit_img_color[data-qual="freestyle"]:hover { background: #2f6542 !important; }
+
+/* 個人檔案區 */
+#plurk-dashboard, #plurk-dashboard #dash-stats table td { color: #553e12 !important; }
+.dash-segment .segment-content { background: #fff !important; box-shadow: 0 1px 6px rgba(47,101,66,.14); }
+#plurk-dashboard .dash-segment-award .segment-content { background: none !important; box-shadow: none; }
+#plurk-dashboard a { color: #2f6542 !important; }
+#plurk-dashboard h2, #full_name .display_name { color: #2f6542 !important; }
+#full_name .nick_name { color: #8a6b30 !important; }
+#about_me .hashtag { color: #8a6b30 !important; font-weight: bold; }
+
+/* 頁尾 */
+footer.clearfix, #footer { background: none !important; }
+#footer, #footer a { color: #6f5219 !important; }
+
+/* 蓋掉「大自然」附帶的舊樣式：藍色時間標籤、橘色個人檔案區 */
+.bottom_start, .bottom_end { background: #fff !important; }
+#plurk-dashboard { background: none !important; border: 0 !important; margin-top: 0; }
+#plurk-dashboard h2 { background: none !important; border-bottom: 0 !important; padding: 0; }
+.dash-segment .segment-content { margin-top: 10px; border-radius: 10px; }
+
+/* 自己看的時候河道拉高，卡片多顯示一行；訪客維持噗浪預設的高度，一進來就看得到關於我 */
+._lc_:has(#plurk-dashboard.own) #timeline_holder { height: clamp(386px, calc(100vh - 193px), 820px) !important; }
+._lc_:has(#plurk-dashboard.own) #timeline_holder .plurk .text_holder { max-height: clamp(32px, calc(8.3vh - 16px), 68px); }
